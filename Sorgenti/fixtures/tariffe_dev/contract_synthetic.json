@@ -1,0 +1,102 @@
+{
+  "contract_id": "DEMO",
+  "supplier": "SYNTHETIC",
+  "site_id": "test-site",
+  "boundary": "declared delivery point",
+  "carrier": "ELECTRICITY",
+  "currency": "CHF",
+  "timezone": "Europe/Zurich",
+  "interval_minutes": 60,
+  "mapping_sha256": "fd26fe6f64b60872fcba7ce934aee58c7316cebfaaff10b13c8ae5273ef8d4a3",
+  "versions": [
+    {
+      "id": "v1",
+      "valid_from_utc": "2026-01-01T00:00:00Z",
+      "valid_until_utc": "2027-01-01T00:00:00Z",
+      "evidence": "synthetic fixture",
+      "bands": [
+        {
+          "id": "low",
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start_minute": 0,
+          "end_minute": 480,
+          "components": [
+            {
+              "id": "energy",
+              "category": "ENERGY",
+              "rate_chf": "0.10",
+              "vat_percent": "8.1"
+            },
+            {
+              "id": "grid",
+              "category": "GRID",
+              "rate_chf": "0.10",
+              "vat_percent": "8.1"
+            },
+            {
+              "id": "federal",
+              "category": "FEDERAL_LEVY",
+              "rate_chf": "0.025",
+              "vat_percent": "8.1"
+            },
+            {
+              "id": "public",
+              "category": "PUBLIC_LEVY",
+              "rate_chf": "0.005",
+              "vat_percent": "8.1"
+            }
+          ]
+        },
+        {
+          "id": "high",
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "start_minute": 480,
+          "end_minute": 1440,
+          "components": [
+            {
+              "id": "energy",
+              "category": "ENERGY",
+              "rate_chf": "0.30",
+              "vat_percent": "8.1"
+            },
+            {
+              "id": "grid",
+              "category": "GRID",
+              "rate_chf": "0.10",
+              "vat_percent": "8.1"
+            },
+            {
+              "id": "federal",
+              "category": "FEDERAL_LEVY",
+              "rate_chf": "0.025",
+              "vat_percent": "8.1"
+            },
+            {
+              "id": "public",
+              "category": "PUBLIC_LEVY",
+              "rate_chf": "0.005",
+              "vat_percent": "8.1"
+            }
+          ]
+        }
+      ],
+      "monthly_charges": []
+    }
+  ]
+}

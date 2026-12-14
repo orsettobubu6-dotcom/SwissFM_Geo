@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "sources": [
+    {"id":"METEOSWISS_SMN","owner":"MeteoSwiss","catalog":"https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-smn","documentation":"https://opendatadocs.meteoswiss.ch/a-data-groundbased/a1-automatic-weather-stations","attribution":"Source: MeteoSwiss","status":"ADAPTER_DEV_OFFLINE_TESTED","scope":"hourly observations from 2018; no forecast"},
+    {"id":"OPENDATA_CH","catalog":"https://opendata.swiss/","status":"REFERENCE_ONLY","scope":"catalog, dataset-specific terms"},
+    {"id":"CEA","catalog":"https://github.com/architecture-building-systems/CityEnergyAnalyst","status":"EXISTING_IMPORTER_UNCHANGED","scope":"simulation baseline, not observations"},
+    {"id":"ODTP","catalog":"https://github.com/odtp-org/odtp","status":"ARCHITECTURE_REFERENCE_ONLY","scope":"workflow reproducibility; no dependency or code reuse"}
+  ]
+}

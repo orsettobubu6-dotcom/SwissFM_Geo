@@ -1,0 +1,55 @@
+/* v0.4.31 - the local page of the collector: no external fonts, scripts or images. */
+:root{--sfondo:#ffffff;--testo:#1b2a30;--tenue:#4a5a60;--riga:#c9d2d5;--accento:#0b5a7a;--focus:#0b5a7a;--ok:#1f7a48;--attenzione:#b86e00;--linea:#0b5a7a;--pannello:#f3f6f7}
+@media (prefers-color-scheme:dark){:root{--sfondo:#11191c;--testo:#e8eef0;--tenue:#aebcc1;--riga:#33444a;--accento:#6cc4e6;--focus:#8fd6f0;--ok:#4cc27f;--attenzione:#f0a73a;--linea:#6cc4e6;--pannello:#1a2428}}
+*{box-sizing:border-box}
+/* v0.4.36 (design 18.10) - what is hidden is hidden, whatever «display» a class gives it (the three steps of 0.4.35 stayed on screen because .passi{display:grid} won over the attribute) */
+[hidden]{display:none!important}
+body{margin:0;background:var(--sfondo);color:var(--testo);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main{max-width:64rem;margin:0 auto;padding:0 1rem}
+h1{font-size:1.5rem;margin:1rem 0 0}
+h2{font-size:1.15rem;margin:1.5rem 0 .5rem}
+.piccolo{color:var(--tenue);font-size:.9rem;margin:.25rem 0}
+.stato{display:flex;align-items:center;gap:.6rem;padding:.75rem 1rem;background:var(--pannello);border:1px solid var(--riga);border-radius:.5rem;margin:0}
+.forma{flex:none}
+.scorri{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--riga);vertical-align:middle}
+th{font-weight:600}
+td.num{font-variant-numeric:tabular-nums}
+button.sensore{font:inherit;color:var(--accento);background:none;border:1px solid transparent;border-radius:.4rem;min-height:44px;min-width:44px;padding:.25rem .5rem;cursor:pointer;text-align:left;text-decoration:underline}
+button.sensore[aria-pressed="true"]{border-color:var(--accento);font-weight:600}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.solo-lettori{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.grafico{width:100%;height:auto;max-height:20rem;background:var(--pannello);border:1px solid var(--riga);border-radius:.5rem}
+svg.grafico text{fill:var(--tenue);font:12px system-ui,sans-serif}   /* v0.4.34 (accessibilita 5): drawn as wide as the box, so 12 px are shown as 12 px */
+svg.grafico .griglia{stroke:var(--riga);stroke-width:1}
+svg.grafico .serie{fill:none;stroke:var(--linea);stroke-width:2}
+svg.grafico .punto{fill:var(--linea)}
+svg.grafico .dubbio{fill:var(--attenzione)}
+/* v0.4.34 (accessibilita 4, 6) - on a phone the table of the sensors is stacked, one card for each sensor: no column is hidden; a scrolling zone has a visible focus */
+.scorri:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+@media (max-width:600px){
+  #tabella thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #tabella,#tabella tbody,#tabella tr,#tabella td{display:block;width:100%}
+  #tabella tr{border:1px solid var(--riga);border-radius:.5rem;margin:.6rem 0;padding:.25rem .75rem;background:var(--pannello)}
+  #tabella td{display:flex;gap:.75rem;justify-content:space-between;align-items:center;border-bottom:1px solid var(--riga);padding:.4rem 0;text-align:right;overflow-wrap:anywhere}
+  #tabella td:last-child{border-bottom:0}
+  #tabella td::before{content:attr(data-label);font-weight:600;text-align:left;flex:none;color:var(--tenue)}
+  #tabella td:first-child{justify-content:flex-start;text-align:left}
+  #tabella td:first-child::before{content:none}
+}
+/* v0.4.36 (design 18.3) - the reason of a reading that is not valid, under the word of the quality */
+/* v0.4.38 (design 20.I) - on a line of its own, left aligned: in the wide table under the word, in the card of a narrow screen as wide as the card */
+td.con-motivo .motivo-lettura{display:block;margin:0;max-width:22rem;overflow-wrap:anywhere;text-align:left}
+@media (max-width:600px){
+  #tabella td.con-motivo{flex-wrap:wrap}
+  #tabella td.con-motivo .motivo-lettura{flex:0 0 100%;max-width:none}
+  #tabella td.senza-stima{display:none}
+  #tabella tr.riga-senza-stima td:nth-last-child(2){border-bottom:0}
+}
+/* v0.4.39 (design 21.4) - the freshness of a sensor: the sentence of the program on a line of its own, under the shape and the word */
+td.con-freschezza .freschezza-frase{display:block;margin:0;max-width:24rem;overflow-wrap:anywhere;text-align:left}
+@media (max-width:600px){
+  #tabella td.con-freschezza{flex-wrap:wrap}
+  #tabella td.con-freschezza .freschezza-frase{flex:0 0 100%;max-width:none}
+}

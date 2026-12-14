@@ -1,0 +1,437 @@
+SwissFM Geo v0.4.44.24 - pacchetto Windows (x64)
+=============================================
+
+Novita' della v0.4.34: un sensore guasto che manda valori impossibili a raffica non riempie piu' la banca dati
+  (due letture rifiutate troppo vicine: la seconda non si scrive). Nient'altro cambia in SwissFM Geo.
+
+Novita' della v0.4.31: SwissFM Geo recupera le letture dal Raccoglitore dei sensori (vedi sotto).
+
+Novita' della v0.4.30 (sensori in diretta, stima degli occupanti)
+  - Le letture dei sensori possono arrivare da sole: il programma si collega a un "punto di raccolta" dei sensori
+    (un broker MQTT, per esempio Mosquitto, su questo computer o sul gateway dell'impianto) e scrive le letture
+    nei canali di misura che esistono gia'. Il programma continua ad ascoltare solo su questo computer: e' lui
+    che si collega al punto di raccolta, non il contrario. Legge soltanto: non manda mai comandi agli impianti.
+  - In "Telemetria" di ogni edificio, sezione "Sensori in diretta": si collega un canale all'indirizzo su cui
+    il sensore pubblica (per esempio  edificio/sala-1/co2 ). Si scollega con un motivo. Tutto resta nel registro.
+  - Una lettura impossibile (per esempio 999 gradi) resta visibile come "rifiutata"; un contatore che torna
+    indietro resta "da verificare"; una lettura ripetuta non viene scritta due volte.
+  - Se il punto di raccolta non risponde il programma riprova da solo; se la banca dati non si lascia scrivere
+    le letture aspettano in memoria e vengono scritte appena possibile.
+  - Nuova "Stima degli occupanti" da un canale di CO2: si indicano il volume del locale e i ricambi d'aria
+    all'ora. E' una stima, non un conteggio delle persone, ed e' un canale riservato (gli analisti non lo vedono).
+  - Chi usava la v0.4.29: copiare data\swissfm.sqlite in questa cartella. Non serve "3_Aggiorna_database.cmd".
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows, e il collegamento e' stato provato con
+    un punto di raccolta di prova, non con Mosquitto ne' con sensori veri.
+
+Raccoglitore dei sensori (dalla v0.4.31)
+  SwissFM Geo riceve le letture solo mentre e' aperto. Per non perdere quelle che arrivano a programma chiuso
+  c'e' un secondo programma, il Raccoglitore dei sensori (pacchetto a parte), che resta sempre acceso.
+  Per farlo leggere a SwissFM aggiungere in  data\sensori.cmd :
+       set "SWISSFM_COLLECTOR_URL=http://localhost:8766"
+       set "SWISSFM_COLLECTOR_KEY=la-chiave-del-raccoglitore"
+  (la seconda riga solo se il Raccoglitore ha una chiave). A ogni apertura SwissFM recupera le letture
+  dell'ultima settimana che non ha ancora. Con il Raccoglitore le righe SWISSFM_MQTT_... non servono.
+
+Sensori in diretta: come si accende
+  1. Serve un punto di raccolta (broker MQTT) raggiungibile da questo computer, e i sensori devono pubblicare
+     li'. Ogni messaggio e' un numero (per esempio  812.5 ) oppure un testo JSON come
+       {"value": 812.5, "ts": "2026-11-30T10:00:00+01:00"}
+     Il campo "ts" (data e ora del sensore) e' consigliato: senza, vale l'ora di arrivo.
+  2. Creare con il Blocco note il file  data\sensori.cmd  con queste righe (togliere quelle che non servono):
+       set "SWISSFM_MQTT_HOST=localhost"
+       set "SWISSFM_MQTT_PORT=1883"
+       set "SWISSFM_MQTT_USER=swissfm"
+       set "SWISSFM_MQTT_PASSWORD=la-password"
+       set "SWISSFM_MQTT_TLS=1"
+     Basta la prima riga se il punto di raccolta e' su questo computer e non chiede una password.
+     La password resta scritta in chiaro in quel file: tenerlo in una cartella non condivisa.
+  3. Avviare con 2_Avvia_SwissFM.cmd. In "Telemetria", "Sensori in diretta", la prima riga dice se il
+     collegamento e' attivo.
+  4. Perche' le letture inviate a programma chiuso non vadano perse, i sensori devono pubblicare con
+     "QoS 1" e il punto di raccolta deve conservare i messaggi (in Mosquitto: "persistence true").
+
+Novita' della v0.4.29 (edifici del portafoglio, disdetta tardiva)
+  - Il responsabile (MANAGER) aggiunge edifici ai portafogli che gli sono assegnati; creare portafogli resta
+    all'amministratore.
+  - Nuovo "Togli dal portafoglio" nella scheda edificio: l'edificio resta nello storico e si puo' rimettere.
+    Il responsabile toglie solo un edificio aggiunto da lui e senza interventi ne' costi; negli altri casi
+    lo toglie l'amministratore.
+  - Una disdetta arrivata in tempo ma registrata dopo l'ultimo giorno utile si puo' registrare anche dopo il termine,
+    ma solo per l'ultimo termine passato (mai per termini piu' vecchi). Serve la data in cui l'altra parte l'ha
+    ricevuta (e' quella che conta, non la data di spedizione) e la prova (per esempio il numero della raccomandata).
+  - La registrazione resta "in attesa di conferma" finche' un'altra persona con diritto non la conferma:
+    chi l'ha proposta non puo' confermarla; si puo' rifiutare o annullare come ogni decisione.
+  - Dopo la conferma il contratto risulta terminato a quel termine e il programma segnala le fatture dello stesso
+    fornitore sull'edificio con data successiva: da contestare o stornare. Le date sono un aiuto, non un parere
+    legale: la data che conta va confermata da chi segue i contratti.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.28 (accessibilita', velocita', sicurezza)
+  - Tastiera e lettori di schermo: i grafici hanno la tabella dei valori, il focus non si perde aprendo
+    e chiudendo il gestionale, Esc in un campo non cancella piu' il testo, bordi dei campi piu' visibili,
+    titolo della finestra diverso per ogni pagina. Le scorciatoie a un tasto si spengono dal pannello "?".
+  - Annullare uno spostamento: 15 secondi invece di 5, il tempo si ferma con il mouse sopra.
+  - Apertura piu' veloce: meno richieste doppie, meno codice caricato all'avvio, file del programma
+    tenuti in memoria dal browser.
+  - Sicurezza: accessi falliti, blocchi e accessi negati registrati; disattivare un utente e togliere
+    un portafoglio da riga di comando (vedi "Da sapere"); messaggi d'errore piu' precisi.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.27 (rifinitura di interfaccia e movimenti)
+  - Movimenti piu' brevi e coerenti: la mappa si sposta in 350 ms, l'evidenziazione non lampeggia piu',
+    con "riduci movimento" del sistema le animazioni si fermano.
+  - Pagina Oggi piu' compatta, tessere dei numeri neutre, mappa in tema scuro, aree di tocco di 44 px.
+  - Importi coerenti (centesimi solo quando ci sono), plurali corretti ("1 voce"), titoli lunghi leggibili
+    al passaggio del mouse.
+  - Telefono: campi a 16 px (niente zoom automatico), righe di filtri scorrevoli con bordo sfumato.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.26 (aggiungere edifici dalla ricerca)
+  - Nella ricerca per indirizzo o EGID ogni risultato ha "+ Aggiungi" e una casella: si aggiungono piu'
+    edifici insieme, con una sola data d'ingresso, con avanzamento e riepilogo.
+  - Ogni risultato dice se l'edificio e' gia' nel portafoglio o in un altro (viene condiviso).
+  - Un edificio gia' presente nel programma si aggiunge subito, senza chiedere al registro federale.
+  - Aggiungere resta riservato all'amministratore.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.25 (controllo del codice del programma)
+  - Diagnosi: la pagina non va piu' in errore con due fatture non di esercizio sovrapposte.
+  - Allarmi pianificati: una regola difettosa non ferma piu' le altre; giorno locale invece dell'ora UTC.
+  - Banca dati: modalita' WAL sempre attiva, indice per la storia delle posizioni e della mappa, pulizia
+    automatica delle sessioni scadute; registrazione di una fattura piu' veloce con molti documenti.
+  - Il file SwissFm.Api.exe dichiara la versione 0.4.25.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.24 (numeri e importi scritti tutti allo stesso modo)
+  - Separatore delle migliaia svizzero ovunque, anche a quattro cifre (prima 1493 restava senza), punto per i decimali,
+    segno meno tipografico; vale per costi, energia, telemetria, soglie, superfici, distanze e testi del programma.
+  - I file esportati (CSV, GeoJSON) restano con i numeri semplici, leggibili da Excel e QGIS.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.23 (la mappa accanto al lavoro, rifatta dentro)
+  - Nessun cambiamento visibile, salvo uno: sul telefono il segnaposto di una riga passa alla mappa e vola
+    sull'edificio appena la mappa e' pronta, senza attese fisse.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.22 (documenti confrontati con il programma)
+  - Allarmi: il filtro "Gravita'" propone e trova anche gli allarmi di livello "Avviso".
+  - Posizione: accettare le coordinate del registro federale lascia una riga nella storia delle posizioni.
+  - Finestra della posizione: il contorno del pulsante con il fuoco della tastiera ora si vede.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.21 (revisione del codice della v0.4.20)
+  - Energia sulla mappa: un canale con l'ultima lettura da verificare o scartata e' segnalato (triangolo),
+    non piu' verde.
+  - Posizione: "dentro la Svizzera" e' lo stesso controllo nella finestra e nel programma; la conferma di una
+    posizione lontana funziona anche per chi usa il programma da script.
+  - Numeri con l'apostrofo svizzero anche nelle frasi della mappa, nel file per QGIS e nella ricerca.
+  - Esporta CSV: l'origine della posizione e' scritta in parole ("registro federale", "manuale") e il file si
+    scarica anche se le posizioni non sono ancora caricate (colonne vuote).
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.20 (la mappa al centro)
+  - La mappa resta sempre visibile accanto al lavoro: in alto a destra dello spazio di lavoro si sceglie
+    "Mappa grande", "Meta'" oppure "Solo elenco" (come prima). Su telefono: interruttore "Mappa | Elenco".
+  - La mappa segue la pagina: Oggi, Interventi, Contratti, Costi, Stato, Allarmi, Energia. Ogni edificio ha un simbolo
+    (forma e colore) con il numero dentro; la legenda in basso a sinistra dice il tema e i conteggi.
+  - Clic su un edificio della mappa = la pagina mostra solo quell'edificio. "Solo edifici nella mappa" = la pagina
+    mostra solo cio' che sta nella parte visibile della mappa. Il segnaposto di una riga porta la mappa sull'edificio.
+  - Posizione degli edifici: coordinate LV95 (E/N) e WGS84 visibili e copiabili; gli edifici senza posizione sono
+    elencati nel pannello Portafoglio e si posizionano con un clic sulla mappa o scrivendo le coordinate.
+    Ogni cambio di posizione chiede da dove viene il dato, resta nella storia e si puo' riportare indietro.
+  - "Scarica per QGIS (GeoJSON)": i punti degli edifici con lo stato per tema, da aprire in QGIS.
+    "Esporta CSV" ha in piu' le colonne delle coordinate.
+  - Senza Internet la mappa non ha lo sfondo di swisstopo, ma gli edifici del portafoglio si vedono lo stesso.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.19 (correzione dei difetti del beta test della v0.4.18)
+  - Telemetria: le letture di oggi si vedono subito nel periodo proposto; "adesso" resta valido anche a scheda aperta
+    da tempo; l'analisi accetta un mese intero anche con il cambio dell'ora.
+  - Controllo dei testi: non si aggira piu' (richieste con codifica diversa o con il metodo scritto in altro modo
+    sono rifiutate); i caratteri invisibili non fanno piu' registrare due volte la stessa fattura.
+  - Contratti: una disdetta spedita in tempo ma registrata dopo l'ultimo giorno utile si puo' registrare,
+    con una nota che indichi la prova, finche' il termine non e' passato.
+  - Scheda dell'edificio: l'intervento appena creato e' quello scelto nei moduli; cambiando edificio nulla
+    viene inviato finche' non arrivano gli elenchi dell'edificio nuovo.
+  - Messaggi: un errore resta a schermo finche' non lo si chiude; una conferma scompare da sola.
+    Il messaggio si vede anche con una finestra aperta.
+  - Avvio: una banca dati vuota, danneggiata, di una versione precedente o in sola lettura non porta piu' a "pronto":
+    il programma e i file .cmd dicono che cosa fare. Vedi "Se la banca dati non e' a posto".
+  - Aspetto: tema scuro leggibile nella scheda dell'edificio, contorno del fuoco ben visibile, pulsanti piu' alti sul tocco.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows. I file .cmd sono stati riletti riga per riga
+    ma mai eseguiti. Se il browser non si apre da solo, aprire a mano http://localhost:8765/
+
+Novita' della v0.4.18 (data e ora della telemetria, apertura del browser)
+  - Telemetria: data e ora di una lettura si scelgono da un calendario, in ora svizzera.
+    Non si scrive piu' l'ora in UTC. Anche elenchi e tabelle mostrano l'ora svizzera.
+  - File CSV delle letture: prima riga observed_at;value;quality;source_event_id;evidence_ref
+    con data e ora svizzere, ad esempio 15.11.2026 09:00.
+  - 2_Avvia_SwissFM.cmd: il browser si apre quando il programma e' pronto, non prima.
+    Se il programma e' gia' avviato in un'altra finestra, si apre il browser su quello.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows. Se il browser non si apre da solo,
+    aprire a mano http://localhost:8765/ : il programma e' comunque avviato.
+
+Novita' della v0.4.17 (controlli sui dati inseriti)
+  - Una data futura puo' arrivare al massimo a 30 anni da oggi; la fine di un contratto a 100.
+    Un anno scritto male (9999) viene fermato, con un messaggio che dice il limite.
+  - I testi non accettano piu' caratteri di controllo ne' lunghezze senza limite.
+  - La data di spedizione di una disdetta non puo' essere di anni prima del termine.
+  - I dati gia' salvati non vengono modificati.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.16 (elenchi a scelta)
+  - Nella scheda dell'edificio non si scrive piu' nessun numero interno ("ID"):
+    intervento, piano, componente, fornitore, fattura, budget, dispositivo e canale si scelgono da un elenco.
+  - L'intervento appena creato e' gia' scelto nei moduli successivi.
+  - Ogni elenco mostra al massimo i 300 piu' recenti; se non e' completo, la scheda lo dice.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.15 (liste lunghe e scadenzario dei contratti)
+  - Oggi, "Da approvare": un pulsante per le fatture, uno per i budget, uno per gli investimenti.
+    Ognuno apre l'elenco completo, 25 righe per pagina. Una fattura si verifica dalla riga.
+  - Costi: i budget dell'esercizio si vedono 25 alla volta, con un filtro per stato.
+  - Scadenzario dei contratti: si apre da Oggi. Tutti i contratti del portafoglio, con filtri e ricerca.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.14 (messaggi)
+  - Il messaggio di conferma in basso scompare da solo dopo 6-15 secondi.
+  - Le conferme sono in parole: "Intervento n. 1 creato in bozza." Niente piu' codici come DRAFT o ASSIGNED.
+  - Gli errori dicono quale campo o quale oggetto: "Campo obbligatorio mancante: fornitore."
+  - I comandi rispondono in italiano se la banca dati e' danneggiata o se manca una cartella del pacchetto.
+    Un file data\swissfm.sqlite di zero byte conta come assente: "1_Primo_avvio" lo sostituisce.
+  - Corretto: nella prima ora dopo mezzanotte (due in estate) la data di oggi era rifiutata come futura.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.13 (contratti: una sola regola)
+  - Il numero in alto "Contratti (90 giorni)" e' ora lo stesso del riquadro di Oggi.
+    Prima contava in un altro modo e i due numeri non coincidevano.
+  - La finestra "Nuova fattura" propone tutti i contratti in corso, anche quelli rinnovati tacitamente.
+  - Nella scheda dell'edificio il "prossimo termine" dei contratti non mostra piu' una data passata.
+  - I numeri in alto si aggiornano subito dopo una verifica, una fattura o una decisione.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.12 (letture dei contatori)
+  - Una lettura non puo' piu' avere la data nel futuro. Prima veniva accettata
+    e da quel momento il contatore rifiutava le letture vere.
+  - Accanto a ogni lettura c'e' "Annulla", con il motivo. La lettura resta tra le annullate.
+  - Per correggere una lettura: annullarla e registrare quella giusta.
+  - Dove: scheda dell'edificio > Manutenzione > Registrazioni avanzate > Misurazione consumi.
+  - Il contatore si sceglie da un elenco, non piu' scrivendo il suo numero.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.11.1 (correzione; usare questa al posto della v0.4.11)
+  - Corretto un errore entrato con la v0.4.11: "Vedi su mappa" poteva non aprire la mappa
+    e cambiare portafoglio, se la pagina era stata aperta dal suo indirizzo.
+  - Ricaricando la pagina (F5) o aprendo un segnalibro si resta sul portafoglio giusto.
+  - Riguarda solo chi ha due o piu' portafogli.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.11 (correzione)
+  - Corretto un difetto grave per chi ha due o piu' portafogli: le finestre aperte dal gestionale
+    (nuova fattura, verifica, respingi, decisione sul contratto) usavano il portafoglio della mappa.
+  - Ora mappa e gestionale mostrano sempre lo stesso portafoglio.
+  - Ogni finestra scrive in testa "Portafoglio: ...".
+  - Chi ha un solo portafoglio non nota differenze.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.10 (contratti: decisione)
+  - Accanto a ogni contratto con un termine, in "Oggi" e nella scheda dell'edificio:
+    rinnova, disdici (o lascia terminare), rinegozia.
+  - Disdetta con data di spedizione: il contratto termina alla sua scadenza e non si rinnova piu' nel calcolo.
+  - Disdetta senza data di spedizione: l'avviso resta finche' la spedizione non e' registrata.
+  - "Annulla la decisione" la ritira; lo storico resta.
+  - Il programma NON scrive la lettera di disdetta e non invia nulla.
+  - "Rinnova" non sposta la scadenza: il rinnovo firmato va registrato a parte.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.9 (contratti: avvisi in "Oggi")
+  - In "Oggi" c'e' un riquadro "Contratti: disdette e scadenze entro 90 giorni".
+  - Tre soglie: 90, 30 e 7 giorni. Il piu' urgente e' in cima.
+  - Ogni riga dice che cosa fare ed entro quando. Un clic apre la scheda dell'edificio sui contratti.
+  - I contratti senza dati sufficienti sono contati a parte: per loro nessun avviso e' possibile.
+  - L'avviso si vede solo aprendo "Oggi": nessuna e-mail, nessuna notifica.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.8 (contratti: termine di disdetta)
+  - Per ogni contratto: tipo, preavviso in mesi, durata del rinnovo, regola della data di disdetta.
+  - Il programma calcola l'ultimo giorno per disdire, anche con rinnovo tacito,
+    e l'ultimo giorno per spedire la disdetta (7 giorni prima).
+  - Dove: scheda dell'edificio > Manutenzione > Registrazioni avanzate > Contratti.
+  - Se mancano dati, il programma dice quali e non calcola alcuna data.
+  - Il calcolo e' indicativo, non un parere legale (locazioni e assicurazioni hanno regole di legge proprie).
+  - Avvisi in "Oggi", decisione e scadenzario non ci sono ancora.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.7 (finestra "Nuova fattura")
+  - L'edificio si cerca scrivendo nome, indirizzo, Comune o EGID; quelli usati di recente sono in cima.
+  - Scelto un fornitore gia' usato, edificio e servizio della sua ultima fattura sono proposti.
+  - Se la fattura sembra gia' registrata, un avviso compare mentre si scrive.
+  - Una fattura si puo' ripartire su piu' edifici: parti uguali, per superficie o a mano.
+    Il totale si aggiorna mentre si scrive; se non torna, la fattura non si salva.
+  - La lettura del codice QR non c'e'.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.6 (fatture)
+  - "Nuova fattura" si trova in alto a destra in ogni pagina del gestionale, nella ricerca (Ctrl+K) e in Costi.
+    Si apre una finestra sopra la pagina: si compila, si salva, e si resta dove si era.
+  - L'edificio e' gia' scelto se se ne sta guardando uno; i fornitori gia' usati sono proposti.
+  - In "Oggi" e in "Costi" ogni fattura da verificare ha i pulsanti "Verifica" e "Respingi":
+    non serve piu' scrivere il numero a mano. Chi ha registrato la fattura vede "Ritira".
+  - Una fattura respinta o ritirata non viene cancellata: resta tra le respinte, con il motivo,
+    e si puo' registrare di nuovo corretta con lo stesso numero.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.5 (confronto con il registro e diagnostica)
+  - Nel gestionale ci sono due pagine nuove, nel menu a sinistra: "Registro" e "Diagnosi".
+  - Registro: premere "Verifica ora nel registro" (serve internet). Il programma mostra le differenze tra i dati
+    salvati e il registro federale degli edifici. Nulla cambia da solo: l'amministratore sceglie che cosa
+    aggiornare, oppure "Mantieni i miei". Ogni modifica resta in "Modifiche applicate".
+  - Diagnosi: nove controlli su contatori, letture mancanti, spese, interventi ripetuti, scadenze e fatture.
+    Ogni segnalazione dice che cosa e' stato misurato, con che cosa e' stato confrontato e la soglia.
+    Sono inviti a controllare, non conclusioni. Un controllo senza dati sufficienti lo dice e tace.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.4.4 (creazione della password)
+  - La password e' chiesta due volte. Mentre si scrive NON compare nulla, nemmeno gli asterischi: e' normale.
+  - Regole: da 12 a 128 caratteri. Se e' sbagliata il programma dice perche' e la richiede.
+  - Nome utente: da 3 a 40 caratteri, lettere minuscole senza accenti, cifre, punto o trattino,
+    senza spazi e con una lettera all'inizio. Esempio: gabriele
+  - 1_Primo_avvio.cmd si puo' rieseguire se l'amministratore non e' stato creato.
+  - 6_Password_dimenticata.cmd imposta una nuova password per un utente.
+
+Novita' della v0.4.4.3 (sicurezza)
+  - Chi non ha accesso a un portafoglio riceve sempre "non autorizzato": non puo' piu' capire quali
+    interventi, piani o allarmi esistono.
+  - Un intervento si puo' assegnare solo a un utente che ha accesso a quel portafoglio (o a una ditta esterna).
+  - Verificato con 194 controlli: ogni utente vede e modifica solo cio' che gli e' permesso.
+  - Chi usava la v0.4.3 o successive: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+  - Per togliere l'accesso a un utente non esiste ancora un comando.
+  - ATTENZIONE: questo pacchetto non e' ancora stato avviato su Windows.
+
+Novita' della v0.4.4.2 (controllo geografico)
+  - Conversione delle coordinate svizzere rigorosa: scarto verificato sotto i 5 cm (prima fino a 2,3 m).
+  - Se il registro federale non risponde, il programma lo dice ("Registro federale non raggiungibile");
+    non scrive piu' "non trovato" e non aggiunge edifici con dati incompleti.
+  - Il Comune e' solo quello del registro: la localita' postale (es. Rancate) e' indicata come localita'.
+  - Dati sconosciuti (abitazioni, anno, superficie) mostrati come "n.d.", non come 0.
+  - Chi usava la v0.4.3 o la v0.4.4: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+
+Novita' della v0.4.4
+  - Quando si aggiunge un edificio si indica da quando e' nel portafoglio. Budget e fatture si registrano
+    solo per gli esercizi a partire da quella data; l'amministratore puo' correggerla nella scheda dell'edificio.
+  - La finestra nera mostra solo gli avvisi, non piu' una riga per ogni richiesta.
+  - Scegliendo un portafoglio la mappa si porta sui suoi edifici.
+  - Chi usava la v0.4.3: copiare data\swissfm.sqlite in questa cartella. Non serve alcun aggiornamento.
+
+Come funziona senza GeoPackage (dalla v0.4.3)
+  Basta UNA banca dati: data\swissfm.sqlite. Il GeoPackage non serve piu'.
+  - Gli edifici si cercano per indirizzo o EGID nel registro federale (geo.admin.ch): serve internet.
+  - L'amministratore crea il portafoglio nella scheda "Portafoglio" e aggiunge un edificio trovato con "Aggiungi a ...".
+  - Sulla mappa compaiono solo gli edifici dei propri portafogli, colorati secondo lo stato.
+  - Non ci sono piu' i punti di tutti gli edifici del Ticino, i filtri REA e i conteggi per area
+    (tornano se si copia il GeoPackage in data\).
+
+Correzioni dal beta test
+  - Il quadro del portafoglio non rallenta piu' con molte fatture.
+  - Messaggi in parole: password sbagliata, troppi tentativi, programma non raggiungibile, porta occupata, banca dati mancante.
+  - Un intervento non si assegna a un utente di sola lettura o senza accesso al portafoglio.
+  - Un controllo non puo' essere eseguito nel futuro.
+  - 5_Copia_di_sicurezza.cmd salva una copia della banca dati nella cartella copie, anche a programma acceso.
+
+Contenuto
+  SwissFm.Api.exe             il programma: un solo file, non richiede di installare .NET
+  web\dist                    l'interfaccia
+  db\schema                   gli schemi della banca dati
+  data                        qui sta la banca dati (vedi data\LEGGIMI.txt)
+  1_Primo_avvio.cmd           crea una banca dati nuova (anche al posto di un file vuoto) e il primo amministratore
+  2_Avvia_SwissFM.cmd         avvia il programma, se la banca dati e' a posto; il browser si apre da solo quando e' pronto
+  3_Aggiorna_database.cmd     aggiorna una COPIA di una banca dati di una versione precedente
+  4_Utenti_e_permessi.cmd     aggiunge utenti e da' accesso ai portafogli
+  5_Copia_di_sicurezza.cmd    salva una copia della banca dati nella cartella copie\
+  6_Password_dimenticata.cmd  imposta una nuova password per un utente (serve il suo numero, scritto da 4_ o dall'elenco)
+
+Partire da zero
+  1. Estrarre TUTTA la cartella (non avviare l'exe dall'interno dello zip).
+  2. Eseguire 1_Primo_avvio.cmd (password dell'amministratore: da 12 a 128 caratteri).
+  3. Eseguire 2_Avvia_SwissFM.cmd ed entrare come amministratore.
+  4. Scheda "Portafoglio": scrivere un nome e premere "Crea portafoglio".
+  5. Scheda "Ricerca": cercare un indirizzo (per esempio "Via Municipio 13 Mendrisio") o un EGID,
+     aprire l'edificio, indicare "Nel portafoglio dal" e premere "Aggiungi a ...". Ripetere per ogni edificio.
+  6. Eseguire 4_Utenti_e_permessi.cmd e aggiungere il secondo utente (ruolo MANAGER).
+     Chi propone un budget, una fattura o un investimento non puo' approvarlo: serve l'altro utente.
+
+Fermare il programma e rilanciarlo
+  - Per fermare SwissFM: chiudere la finestra nera di 2_Avvia_SwissFM.cmd, oppure premere Ctrl+C
+    (se Windows chiede "Terminare il processo batch?", rispondere S). Il browser si puo' lasciare aperto: non funziona piu'.
+  - Se si rilancia 2_Avvia_SwissFM.cmd mentre SwissFM e' gia' avviato in un'altra finestra, non parte una seconda copia:
+    il programma lo dice ("e' gia' avviato in un'altra finestra"), apre il browser su quello e questa nuova finestra si puo' chiudere.
+  - Se invece la porta 8765 e' occupata da un altro programma, SwissFM lo dice e non parte.
+
+Se la banca dati non e' a posto
+  I file .cmd guardano la banca dati (data\swissfm.sqlite) prima di fare qualsiasi cosa e dicono che cosa fare:
+  - assente o vuota (file di zero byte, per esempio una copia non riuscita): eseguire 1_Primo_avvio.cmd, che la crea;
+  - di una versione precedente: eseguire 3_Aggiorna_database.cmd;
+  - danneggiata (o non e' una banca dati di SwissFM): non viene toccata. Chiudere il programma e copiare al suo posto
+    l'ultima copia di sicurezza (cartella copie). Se non ce n'e' nessuna e non c'e' nulla da salvare, rinominarla ed eseguire 1_Primo_avvio.cmd.
+  - in sola lettura (il file o la cartella data hanno "Sola lettura", oppure la cartella del programma sta in un posto dove
+    non si puo' scrivere): la banca dati non e' danneggiata. Togliere "Sola lettura" dalle proprieta', oppure spostare tutta
+    la cartella del programma in Documenti.
+  - Se la banca dati sparisce o si rovina mentre il programma e' acceso, la finestra nera lo scrive in italiano con che cosa fare.
+    Quando la banca dati torna a posto il programma riprende da solo, senza riavviarlo.
+  Dalla riga di comando, SwissFm.Api.exe --help elenca i comandi; --status risponde anche con un codice:
+  0 aggiornata, 3 assente o vuota, 4 da aggiornare, 5 danneggiata, 8 in sola lettura.
+
+Con una banca dati esistente
+  Copiarla in data\swissfm.sqlite ed eseguire 3_Aggiorna_database.cmd: se e' gia' aggiornata non fa nulla,
+  altrimenti prepara una copia e spiega come metterla al posto dell'originale.
+
+Da sapere
+  - Solo l'amministratore crea portafogli. Gli altri utenti vedono un portafoglio dopo che e' stato loro
+    assegnato con 4_Utenti_e_permessi.cmd.
+  - Aggiungere edifici: l'amministratore a ogni portafoglio, il responsabile (MANAGER) solo ai portafogli che gli sono
+    assegnati; l'analista non aggiunge nulla.
+  - Un edificio aggiunto resta nella banca dati com'era nel registro quel giorno: non si aggiorna da solo.
+  - Togli dal portafoglio (scheda dell'edificio): l'edificio non si cancella, resta nello storico e si puo' rimettere aggiungendolo di nuovo;
+    l'amministratore puo' sempre toglierlo; il responsabile solo se l'ha aggiunto lui e non ha ancora interventi ne' costi (fatture, voci di costo, contratti, letture).
+  - Disattivare un utente (SwissFm.Api.exe --disable-user <nome o numero>; --enable-user lo riattiva) e togliere un portafoglio (--revoke-portfolio <nome o numero> <id portafoglio>) si fa da riga di comando, con effetto immediato: l'utente disattivato perde subito le sessioni.
+  - Le variabili d'ambiente lette dal programma: SWISSFM_DB (banca dati), SWISSFM_GPKG (GeoPackage, facoltativo), SWISSFM_CONTACT (indirizzo e-mail o https:// per la ricerca nel registro federale). Il file appsettings.json non le sostituisce.
+  - La ricerca invia al servizio federale solo il testo cercato o l'EGID; al massimo 15 richieste al minuto.
+  - La riconciliazione contabile e' disattivata in questa versione.
+
+Da sapere prima del primo avvio
+  - L'eseguibile e' stato compilato per Windows da un sistema Linux e NON e' mai stato avviato su Windows.
+    Nemmeno i file .cmd sono stati eseguiti su Windows: gli stessi comandi sono stati provati con la versione Linux
+    dello stesso codice. Il primo avvio su Windows e' quindi la prima vera prova: farla su una copia dei dati.
+  - L'exe non e' firmato: Windows SmartScreen puo' mostrare un avviso ("Ulteriori informazioni" > "Esegui comunque").
+  - Il programma risponde solo da questo computer (localhost). Non e' pensato per essere esposto in rete.
+  - L'exe va avviato dalla sua cartella, come fanno i file .cmd.
+  - Richiede Windows 10 o 11 a 64 bit.
+  - E' una preview locale: non ha superato una revisione di sicurezza o di privacy indipendente.
+
+Verifica dei file: SHA256.txt (confrontabile con  certutil -hashfile SwissFm.Api.exe SHA256).

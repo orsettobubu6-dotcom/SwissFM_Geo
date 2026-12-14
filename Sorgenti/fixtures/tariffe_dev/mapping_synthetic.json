@@ -1,0 +1,11 @@
+{
+  "archive_id": "A",
+  "codice": "s",
+  "topic": "topic",
+  "value_key": "v",
+  "unita": "kWh",
+  "max_gap_seconds": 3600,
+  "modulo_milli": null,
+  "max_rate_milli_hour": null,
+  "events": []
+}

@@ -1,0 +1,5882 @@
+{
+ "anno": {
+  "base": {
+   "a_utc": "2026-03-31T22:00:00Z",
+   "da_utc": "2025-12-31T23:00:00Z",
+   "letture_ora_arrivo": 0,
+   "letture_ora_non_registrata": 0,
+   "metodo": "confronto v1",
+   "ora_del_modello": "solare",
+   "ore_del_periodo": 2159,
+   "ore_usate": 2159,
+   "quota_ore_pct": 100
+  },
+  "calcolabile": true,
+  "effetto_delle_escluse": {
+   "calcolabile": true,
+   "motivo": "Le due colonne possono usare ore diverse: la differenza è fra i due risultati, non ora per ora.",
+   "ore_usate": 0,
+   "scarto_kwh": "0",
+   "scarto_pct_punti": 0.0
+  },
+  "etichette": {
+   "effetto": "effetto delle escluse",
+   "solo_valide": "solo valide",
+   "tutte": "tutte le letture"
+  },
+  "famiglia": "RAFFRONTO",
+  "limiti": [
+   "Il modello è un anno tipo con il suo clima, non il clima reale di quei giorni: lo scarto di un'ora o di un giorno dice poco, quello di settimane e mesi di più.",
+   "Il modello non conosce guasti, ferie e occupazione reale.",
+   "Lo scarto non è un errore del sensore né del modello: è una differenza da spiegare.",
+   "Non provato con un file prodotto da CEA: solo con file costruiti nel formato documentato."
+  ],
+  "metodo": "confronto v1",
+  "modello": {
+   "codice": "M-EP",
+   "colonna": "Electricity:Facility",
+   "file": "eplusout.csv",
+   "finto": false,
+   "formato": "ENERGYPLUS",
+   "formato_frase": "Modello nel formato di EnergyPlus: colonna in Wh portata a kWh, ora di fine intervallo riportata all'inizio, anno tipo.",
+   "nome": "Edificio (EnergyPlus)",
+   "ora_del_modello": "solare",
+   "sensori": [
+    "CNT"
+   ],
+   "tipo": "CONTATORE"
+  },
+  "motivo": null,
+  "ore_con_escluse": 1,
+  "solo_valide": {
+   "calcolabile": true,
+   "etichetta": "solo valide",
+   "motivo": null,
+   "ore_del_periodo": 2159,
+   "ore_usate": 2159,
+   "parziale": false,
+   "per_giorno": [
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-01",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-02",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-03",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-04",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-05",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-06",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-07",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-08",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-09",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-10",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-11",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-12",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-13",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-14",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-15",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-16",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-17",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-18",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-19",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-20",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-21",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-22",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-23",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-24",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-25",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-26",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-27",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-28",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-29",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-30",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-31",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-01",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-02",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-03",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-04",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-05",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-06",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-07",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-08",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-09",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-10",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-11",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-12",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-13",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-14",
+     "motivo": null,
+     "ore_con_escluse": 1,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-15",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-16",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-17",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-18",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-19",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-20",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-21",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-22",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-23",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-24",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-25",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-26",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-27",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-28",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-01",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-02",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-03",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-04",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-05",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-06",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-07",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-08",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-09",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-10",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-11",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-12",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-13",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-14",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-15",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-16",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-17",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-18",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-19",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-20",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-21",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-22",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-23",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-24",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-25",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-26",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-27",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-28",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-29",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 23,
+     "ore_usate": 23,
+     "totale": {
+      "misurato_kwh": "23",
+      "modello_kwh": "25.3",
+      "scarto_kwh": "-2.3",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-30",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-31",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    }
+   ],
+   "scarto_orario": {
+    "definizione": "misurato meno modello, per ogni ora usata; percentili con il metodo del rango più vicino (nessuna interpolazione); la mediana è il 50° percentile",
+    "ore_con_escluse": {
+     "media_kwh": "0",
+     "mediana_kwh": "0",
+     "ore": 1,
+     "ore_sopra_il_modello": 0,
+     "ore_sotto_il_modello": 0,
+     "ore_uguali": 1,
+     "p10_kwh": "0",
+     "p90_kwh": "0"
+    },
+    "ore_senza_escluse": {
+     "media_kwh": "0",
+     "mediana_kwh": "0",
+     "ore": 2158,
+     "ore_sopra_il_modello": 744,
+     "ore_sotto_il_modello": 743,
+     "ore_uguali": 671,
+     "p10_kwh": "-0.1",
+     "p90_kwh": "0.1"
+    },
+    "ore_usate": {
+     "media_kwh": "0",
+     "mediana_kwh": "0",
+     "ore": 2159,
+     "ore_sopra_il_modello": 744,
+     "ore_sotto_il_modello": 743,
+     "ore_uguali": 672,
+     "p10_kwh": "-0.1",
+     "p90_kwh": "0.1"
+    }
+   },
+   "totale": {
+    "misurato_kwh": "2159",
+    "modello_kwh": "2158.9",
+    "scarto_kwh": "0.1",
+    "scarto_pct": 0.0
+   },
+   "totale_parziale": null
+  },
+  "tutte_le_letture": {
+   "calcolabile": true,
+   "etichetta": "tutte le letture",
+   "motivo": null,
+   "ore_del_periodo": 2159,
+   "ore_usate": 2159,
+   "parziale": false,
+   "per_giorno": [
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-01",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-02",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-03",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-04",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-05",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-06",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-07",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-08",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-09",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-10",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-11",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-12",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-13",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-14",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-15",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-16",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-17",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-18",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-19",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-20",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-21",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-22",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-23",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-24",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-25",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-26",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-27",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-28",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-29",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-30",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-31",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "21.6",
+      "scarto_kwh": "2.4",
+      "scarto_pct": 11.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-01",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-02",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-03",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-04",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-05",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-06",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-07",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-08",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-09",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-10",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-11",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-12",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-13",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-14",
+     "motivo": null,
+     "ore_con_escluse": 1,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-15",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-16",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-17",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-18",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-19",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-20",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-21",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-22",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-23",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-24",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-25",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-26",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-27",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-28",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "24",
+      "scarto_kwh": "0",
+      "scarto_pct": 0
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-01",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-02",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-03",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-04",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-05",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-06",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-07",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-08",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-09",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-10",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-11",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-12",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-13",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-14",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-15",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-16",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-17",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-18",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-19",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-20",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-21",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-22",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-23",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-24",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-25",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-26",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-27",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-28",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-29",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 23,
+     "ore_usate": 23,
+     "totale": {
+      "misurato_kwh": "23",
+      "modello_kwh": "25.3",
+      "scarto_kwh": "-2.3",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-30",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-31",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "26.4",
+      "scarto_kwh": "-2.4",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    }
+   ],
+   "scarto_orario": {
+    "definizione": "misurato meno modello, per ogni ora usata; percentili con il metodo del rango più vicino (nessuna interpolazione); la mediana è il 50° percentile",
+    "ore_con_escluse": {
+     "media_kwh": "0",
+     "mediana_kwh": "0",
+     "ore": 1,
+     "ore_sopra_il_modello": 0,
+     "ore_sotto_il_modello": 0,
+     "ore_uguali": 1,
+     "p10_kwh": "0",
+     "p90_kwh": "0"
+    },
+    "ore_senza_escluse": {
+     "media_kwh": "0",
+     "mediana_kwh": "0",
+     "ore": 2158,
+     "ore_sopra_il_modello": 744,
+     "ore_sotto_il_modello": 743,
+     "ore_uguali": 671,
+     "p10_kwh": "-0.1",
+     "p90_kwh": "0.1"
+    },
+    "ore_usate": {
+     "media_kwh": "0",
+     "mediana_kwh": "0",
+     "ore": 2159,
+     "ore_sopra_il_modello": 744,
+     "ore_sotto_il_modello": 743,
+     "ore_uguali": 672,
+     "p10_kwh": "-0.1",
+     "p90_kwh": "0.1"
+    }
+   },
+   "totale": {
+    "misurato_kwh": "2159",
+    "modello_kwh": "2158.9",
+    "scarto_kwh": "0.1",
+    "scarto_pct": 0.0
+   },
+   "totale_parziale": null
+  }
+ },
+ "giorno_29_03": {
+  "base": {
+   "a_utc": "2026-03-29T22:00:00Z",
+   "da_utc": "2026-03-28T23:00:00Z",
+   "letture_ora_arrivo": 0,
+   "letture_ora_non_registrata": 0,
+   "metodo": "confronto v1",
+   "ora_del_modello": "solare",
+   "ore_del_periodo": 23,
+   "ore_usate": 23,
+   "quota_ore_pct": 100
+  },
+  "calcolabile": true,
+  "effetto_delle_escluse": {
+   "calcolabile": true,
+   "motivo": "Le due colonne possono usare ore diverse: la differenza è fra i due risultati, non ora per ora.",
+   "ore_usate": 0,
+   "scarto_kwh": "0",
+   "scarto_pct_punti": 0.0
+  },
+  "etichette": {
+   "effetto": "effetto delle escluse",
+   "solo_valide": "solo valide",
+   "tutte": "tutte le letture"
+  },
+  "famiglia": "RAFFRONTO",
+  "limiti": [
+   "Il modello è un anno tipo con il suo clima, non il clima reale di quei giorni: lo scarto di un'ora o di un giorno dice poco, quello di settimane e mesi di più.",
+   "Il modello non conosce guasti, ferie e occupazione reale.",
+   "Lo scarto non è un errore del sensore né del modello: è una differenza da spiegare.",
+   "Non provato con un file prodotto da CEA: solo con file costruiti nel formato documentato."
+  ],
+  "metodo": "confronto v1",
+  "modello": {
+   "codice": "M-EP",
+   "colonna": "Electricity:Facility",
+   "file": "eplusout.csv",
+   "finto": false,
+   "formato": "ENERGYPLUS",
+   "formato_frase": "Modello nel formato di EnergyPlus: colonna in Wh portata a kWh, ora di fine intervallo riportata all'inizio, anno tipo.",
+   "nome": "Edificio (EnergyPlus)",
+   "ora_del_modello": "solare",
+   "sensori": [
+    "CNT"
+   ],
+   "tipo": "CONTATORE"
+  },
+  "motivo": null,
+  "ore_con_escluse": 0,
+  "solo_valide": {
+   "calcolabile": true,
+   "etichetta": "solo valide",
+   "motivo": null,
+   "ore_del_periodo": 23,
+   "ore_usate": 23,
+   "parziale": false,
+   "per_giorno": [
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-29",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 23,
+     "ore_usate": 23,
+     "totale": {
+      "misurato_kwh": "23",
+      "modello_kwh": "25.3",
+      "scarto_kwh": "-2.3",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    }
+   ],
+   "scarto_orario": {
+    "definizione": "misurato meno modello, per ogni ora usata; percentili con il metodo del rango più vicino (nessuna interpolazione); la mediana è il 50° percentile",
+    "ore_con_escluse": {
+     "media_kwh": null,
+     "mediana_kwh": null,
+     "ore": 0,
+     "ore_sopra_il_modello": 0,
+     "ore_sotto_il_modello": 0,
+     "ore_uguali": 0,
+     "p10_kwh": null,
+     "p90_kwh": null
+    },
+    "ore_senza_escluse": {
+     "media_kwh": "-0.1",
+     "mediana_kwh": "-0.1",
+     "ore": 23,
+     "ore_sopra_il_modello": 0,
+     "ore_sotto_il_modello": 23,
+     "ore_uguali": 0,
+     "p10_kwh": "-0.1",
+     "p90_kwh": "-0.1"
+    },
+    "ore_usate": {
+     "media_kwh": "-0.1",
+     "mediana_kwh": "-0.1",
+     "ore": 23,
+     "ore_sopra_il_modello": 0,
+     "ore_sotto_il_modello": 23,
+     "ore_uguali": 0,
+     "p10_kwh": "-0.1",
+     "p90_kwh": "-0.1"
+    }
+   },
+   "totale": {
+    "misurato_kwh": "23",
+    "modello_kwh": "25.3",
+    "scarto_kwh": "-2.3",
+    "scarto_pct": -9.1
+   },
+   "totale_parziale": null
+  },
+  "tutte_le_letture": {
+   "calcolabile": true,
+   "etichetta": "tutte le letture",
+   "motivo": null,
+   "ore_del_periodo": 23,
+   "ore_usate": 23,
+   "parziale": false,
+   "per_giorno": [
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-29",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 23,
+     "ore_usate": 23,
+     "totale": {
+      "misurato_kwh": "23",
+      "modello_kwh": "25.3",
+      "scarto_kwh": "-2.3",
+      "scarto_pct": -9.1
+     },
+     "totale_parziale": null
+    }
+   ],
+   "scarto_orario": {
+    "definizione": "misurato meno modello, per ogni ora usata; percentili con il metodo del rango più vicino (nessuna interpolazione); la mediana è il 50° percentile",
+    "ore_con_escluse": {
+     "media_kwh": null,
+     "mediana_kwh": null,
+     "ore": 0,
+     "ore_sopra_il_modello": 0,
+     "ore_sotto_il_modello": 0,
+     "ore_uguali": 0,
+     "p10_kwh": null,
+     "p90_kwh": null
+    },
+    "ore_senza_escluse": {
+     "media_kwh": "-0.1",
+     "mediana_kwh": "-0.1",
+     "ore": 23,
+     "ore_sopra_il_modello": 0,
+     "ore_sotto_il_modello": 23,
+     "ore_uguali": 0,
+     "p10_kwh": "-0.1",
+     "p90_kwh": "-0.1"
+    },
+    "ore_usate": {
+     "media_kwh": "-0.1",
+     "mediana_kwh": "-0.1",
+     "ore": 23,
+     "ore_sopra_il_modello": 0,
+     "ore_sotto_il_modello": 23,
+     "ore_uguali": 0,
+     "p10_kwh": "-0.1",
+     "p90_kwh": "-0.1"
+    }
+   },
+   "totale": {
+    "misurato_kwh": "23",
+    "modello_kwh": "25.3",
+    "scarto_kwh": "-2.3",
+    "scarto_pct": -9.1
+   },
+   "totale_parziale": null
+  }
+ },
+ "mille": {
+  "base": {
+   "a_utc": "2026-03-31T22:00:00Z",
+   "da_utc": "2025-12-31T23:00:00Z",
+   "letture_ora_arrivo": 0,
+   "letture_ora_non_registrata": 0,
+   "metodo": "confronto v1",
+   "ora_del_modello": "solare",
+   "ore_del_periodo": 2159,
+   "ore_usate": 2159,
+   "quota_ore_pct": 100
+  },
+  "calcolabile": true,
+  "effetto_delle_escluse": {
+   "calcolabile": true,
+   "motivo": "Le due colonne possono usare ore diverse: la differenza è fra i due risultati, non ora per ora.",
+   "ore_usate": 0,
+   "scarto_kwh": "0",
+   "scarto_pct_punti": 0.0
+  },
+  "etichette": {
+   "effetto": "effetto delle escluse",
+   "solo_valide": "solo valide",
+   "tutte": "tutte le letture"
+  },
+  "famiglia": "RAFFRONTO",
+  "limiti": [
+   "Il modello è un anno tipo con il suo clima, non il clima reale di quei giorni: lo scarto di un'ora o di un giorno dice poco, quello di settimane e mesi di più.",
+   "Il modello non conosce guasti, ferie e occupazione reale.",
+   "Lo scarto non è un errore del sensore né del modello: è una differenza da spiegare.",
+   "Non provato con un file prodotto da CEA: solo con file costruiti nel formato documentato."
+  ],
+  "metodo": "confronto v1",
+  "modello": {
+   "codice": "M-MILLE",
+   "colonna": "Electricity:Facility",
+   "file": "mille.csv",
+   "finto": false,
+   "formato": "ENERGYPLUS",
+   "formato_frase": "Modello nel formato di EnergyPlus: colonna in kWh portata a kWh, ora di fine intervallo riportata all'inizio, anno tipo.",
+   "nome": "Edificio (unita sbagliata)",
+   "ora_del_modello": "solare",
+   "sensori": [
+    "CNT"
+   ],
+   "tipo": "CONTATORE"
+  },
+  "motivo": null,
+  "ore_con_escluse": 1,
+  "solo_valide": {
+   "calcolabile": true,
+   "etichetta": "solo valide",
+   "motivo": null,
+   "ore_del_periodo": 2159,
+   "ore_usate": 2159,
+   "parziale": false,
+   "per_giorno": [
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-01",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-02",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-03",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-04",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-05",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-06",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-07",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-08",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-09",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-10",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-11",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-12",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-13",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-14",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-15",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-16",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-17",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-18",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-19",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-20",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-21",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-22",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-23",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-24",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-25",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-26",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-27",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-28",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-29",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-30",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-31",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-01",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-02",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-03",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-04",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-05",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-06",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-07",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-08",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-09",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-10",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-11",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-12",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-13",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-14",
+     "motivo": null,
+     "ore_con_escluse": 1,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-15",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-16",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-17",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-18",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-19",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-20",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-21",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-22",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-23",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-24",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-25",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-26",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-27",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-28",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-01",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-02",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-03",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-04",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-05",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-06",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-07",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-08",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-09",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-10",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-11",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-12",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-13",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-14",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-15",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-16",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-17",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-18",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-19",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-20",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-21",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-22",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-23",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-24",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-25",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-26",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-27",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-28",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-29",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 23,
+     "ore_usate": 23,
+     "totale": {
+      "misurato_kwh": "23",
+      "modello_kwh": "0.025",
+      "scarto_kwh": "22.975",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-30",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-31",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    }
+   ],
+   "scarto_orario": {
+    "definizione": "misurato meno modello, per ogni ora usata; percentili con il metodo del rango più vicino (nessuna interpolazione); la mediana è il 50° percentile",
+    "ore_con_escluse": {
+     "media_kwh": "0.999",
+     "mediana_kwh": "0.999",
+     "ore": 1,
+     "ore_sopra_il_modello": 1,
+     "ore_sotto_il_modello": 0,
+     "ore_uguali": 0,
+     "p10_kwh": "0.999",
+     "p90_kwh": "0.999"
+    },
+    "ore_senza_escluse": {
+     "media_kwh": "0.999",
+     "mediana_kwh": "0.999",
+     "ore": 2158,
+     "ore_sopra_il_modello": 2158,
+     "ore_sotto_il_modello": 0,
+     "ore_uguali": 0,
+     "p10_kwh": "0.999",
+     "p90_kwh": "0.999"
+    },
+    "ore_usate": {
+     "media_kwh": "0.999",
+     "mediana_kwh": "0.999",
+     "ore": 2159,
+     "ore_sopra_il_modello": 2159,
+     "ore_sotto_il_modello": 0,
+     "ore_uguali": 0,
+     "p10_kwh": "0.999",
+     "p90_kwh": "0.999"
+    }
+   },
+   "totale": {
+    "misurato_kwh": "2159",
+    "modello_kwh": "2.159",
+    "scarto_kwh": "2156.841",
+    "scarto_pct": 99904.6
+   },
+   "totale_parziale": null
+  },
+  "tutte_le_letture": {
+   "calcolabile": true,
+   "etichetta": "tutte le letture",
+   "motivo": null,
+   "ore_del_periodo": 2159,
+   "ore_usate": 2159,
+   "parziale": false,
+   "per_giorno": [
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-01",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-02",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-03",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-04",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-05",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-06",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-07",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-08",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-09",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-10",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-11",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-12",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-13",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-14",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-15",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-16",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-17",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-18",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-19",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-20",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-21",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-22",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-23",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-24",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-25",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-26",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-27",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-28",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-29",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-30",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-01-31",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.022",
+      "scarto_kwh": "23.978",
+      "scarto_pct": 111011.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-01",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-02",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-03",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-04",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-05",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-06",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-07",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-08",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-09",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-10",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-11",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-12",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-13",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-14",
+     "motivo": null,
+     "ore_con_escluse": 1,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-15",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-16",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-17",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-18",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-19",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-20",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-21",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-22",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-23",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-24",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-25",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-26",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-27",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-02-28",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.024",
+      "scarto_kwh": "23.976",
+      "scarto_pct": 99900
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-01",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-02",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-03",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-04",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-05",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-06",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-07",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-08",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-09",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-10",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-11",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-12",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-13",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-14",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-15",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-16",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-17",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-18",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-19",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-20",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-21",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-22",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-23",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-24",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-25",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-26",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-27",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-28",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-29",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 23,
+     "ore_usate": 23,
+     "totale": {
+      "misurato_kwh": "23",
+      "modello_kwh": "0.025",
+      "scarto_kwh": "22.975",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-30",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    },
+    {
+     "calcolabile": true,
+     "giorno": "2026-03-31",
+     "motivo": null,
+     "ore_con_escluse": 0,
+     "ore_del_giorno": 24,
+     "ore_usate": 24,
+     "totale": {
+      "misurato_kwh": "24",
+      "modello_kwh": "0.026",
+      "scarto_kwh": "23.974",
+      "scarto_pct": 90809.1
+     },
+     "totale_parziale": null
+    }
+   ],
+   "scarto_orario": {
+    "definizione": "misurato meno modello, per ogni ora usata; percentili con il metodo del rango più vicino (nessuna interpolazione); la mediana è il 50° percentile",
+    "ore_con_escluse": {
+     "media_kwh": "0.999",
+     "mediana_kwh": "0.999",
+     "ore": 1,
+     "ore_sopra_il_modello": 1,
+     "ore_sotto_il_modello": 0,
+     "ore_uguali": 0,
+     "p10_kwh": "0.999",
+     "p90_kwh": "0.999"
+    },
+    "ore_senza_escluse": {
+     "media_kwh": "0.999",
+     "mediana_kwh": "0.999",
+     "ore": 2158,
+     "ore_sopra_il_modello": 2158,
+     "ore_sotto_il_modello": 0,
+     "ore_uguali": 0,
+     "p10_kwh": "0.999",
+     "p90_kwh": "0.999"
+    },
+    "ore_usate": {
+     "media_kwh": "0.999",
+     "mediana_kwh": "0.999",
+     "ore": 2159,
+     "ore_sopra_il_modello": 2159,
+     "ore_sotto_il_modello": 0,
+     "ore_uguali": 0,
+     "p10_kwh": "0.999",
+     "p90_kwh": "0.999"
+    }
+   },
+   "totale": {
+    "misurato_kwh": "2159",
+    "modello_kwh": "2.159",
+    "scarto_kwh": "2156.841",
+    "scarto_pct": 99904.6
+   },
+   "totale_parziale": null
+  }
+ }
+}

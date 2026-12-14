@@ -1,0 +1,20 @@
+{
+  "management": {
+    "sha256": "cda11090aa92465cf45ae2cd9529837f0c6ac294c7deef5cf4b7eccb7921aec7",
+    "integrity": "ok",
+    "fm_users": 2,
+    "portfolios": 1,
+    "fm_documents": 1,
+    "fm_resource_scopes": 2,
+    "fm_cost_allocations": 1,
+    "fm_ledger_coverage": 1,
+    "fm_invoice_identity_conflicts": 0,
+    "scope_missing_documents": 0
+  },
+  "geopackage": {
+    "sha256": "463df697c87552ed6bb1e8a5e4f0aceea6431be6cb58d1f3e778c93500cb71d8",
+    "integrity": "ok",
+    "buildings": 197857,
+    "egid_duplicates": 0
+  }
+}

@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>SwissFM Geo · Geographic Asset Intelligence</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<div id="app">
+<header id="toolbar">
+  <div class="sh-group">
+    <button id="sh-panel-toggle" type="button" class="sh-icon-btn" aria-expanded="false" aria-controls="sidebar" aria-label="Ricerca, livelli e portafoglio" title="Ricerca, livelli e portafoglio"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"></path><path d="m2 13 10 5 10-5"></path><path d="m2 18 10 5 10-5"></path></svg></button>
+    <div class="sh-brand"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12Z"></path></svg><span>SwissFM Geo</span></div>
+    <button id="sh-search-open" type="button" class="sh-search-trigger" aria-keyshortcuts="Control+K Meta+K"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"></path><path d="m21 21-4.3-4.3"></path></svg><span title="Cerca edificio, intervento, indirizzo">Cerca edificio, intervento, indirizzo</span><kbd>Ctrl K</kbd></button>
+  </div>
+  <div class="sh-group">
+    <nav aria-label="Aree di lavoro">
+      <button id="mode-strategy" class="selected" type="button" hidden>Strategico</button>
+      <button id="mode-management" type="button" hidden>Gestionale</button>
+      <button id="mode-maintenance" type="button">Gestionale</button>
+    </nav>
+    <button id="theme-toggle" type="button" aria-pressed="false" title="Cambia tema">Tema scuro</button>
+    <button id="sh-login-open" type="button">Accedi</button>
+    <span id="whoami" hidden>Accesso richiesto</span>
+    <button id="logout" type="button" hidden>Esci</button>
+  </div>
+</header>
+<div id="layout">
+  <aside id="sidebar" data-pane="search" aria-label="Ricerca, livelli e portafoglio">
+    <div class="sh-panel-head">
+      <div class="sh-seg" role="tablist" aria-label="Sezioni del pannello">
+        <button type="button" role="tab" data-sh-pane-btn="search" aria-selected="true">Ricerca</button>
+        <button type="button" role="tab" data-sh-pane-btn="layers" aria-selected="false">Livelli</button>
+        <button type="button" role="tab" data-sh-pane-btn="portfolio" aria-selected="false">Portafoglio</button>
+      </div>
+      <button id="sh-panel-close" type="button" class="sh-icon-btn" aria-label="Chiudi pannello"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+    </div>
+    <section id="login-box" data-sh-pane="portfolio">
+      <h2>Accesso riservato</h2>
+      <form id="login-form">
+        <label>Username<input autocomplete="username" id="username" required maxlength="40" /></label>
+        <label>Password<input autocomplete="current-password" type="password" id="password" required /></label>
+        <button type="submit">Accedi</button>
+      </form>
+    </section>
+    <section id="workspace-box" data-sh-pane="portfolio" hidden>
+      <h2>Contesto</h2>
+      <div class="filters">
+        <label>Portafoglio<select id="portfolio"><option value="">Seleziona</option></select></label>
+        <label>Esercizio<input id="year" type="number" min="2000" max="2200" value="2025" /></label>
+        <label>Territorio<select id="region"><option value="TI">Ticino</option><option value="CH">Svizzera</option></select></label>
+        <button id="refresh" type="button">Aggiorna</button>
+        <button id="export" type="button" disabled>Esporta CSV</button>
+      </div>
+      <form id="pf-new-form" class="filters pf-new" hidden>
+        <label>Nuovo portafoglio<input id="pf-new-name" type="text" maxlength="160" required placeholder="Nome, ad esempio Immobili Mendrisio" autocomplete="off" /></label>
+        <button type="submit">Crea portafoglio</button>
+      </form>
+      <div id="numbers" role="status">Nessun portafoglio selezionato</div>
+      <div id="context-warning" class="warning" hidden></div>
+      <div id="pos-panel" class="pos-panel"></div>
+      <h3>Edifici</h3>
+      <div id="building-list" class="scroll"></div>
+    </section>
+    <section class="public-search" data-sh-pane="search layers">
+      <div data-sh-pane="search">
+      <div class="section-overline">CATALOGO TERRITORIALE</div><h2>Trova un edificio <span class="heading-mark">REA</span></h2>
+      <form id="search-form" class="inline" role="search">
+        <input id="egid-search" type="search" placeholder="Via e civico, Comune, NPA, EGID" maxlength="120"
+          minlength="2" autocomplete="off" aria-label="Cerca indirizzo, numero civico o EGID"
+          aria-controls="search-results" required />
+        <button id="search-button" type="submit">Trova</button>
+      </form>
+      <div class="search-filter-row">
+        <label>Comune<select id="address-municipality"><option value="">Tutti i Comuni</option></select></label>
+        <label>Categoria REA<select id="address-category"><option value="">Tutte</option></select></label>
+      </div>
+      <div id="search-status" class="hint" role="status" aria-live="polite">Inizia a scrivere almeno 2 caratteri.</div>
+      <button id="search-export" type="button" disabled hidden title="Esporta soltanto la pagina di risultati visibile">Esporta pagina CSV</button>
+      <div id="search-results" class="scroll" role="region" aria-label="Risultati ricerca indirizzi"></div>
+      <div class="search-pagination" id="search-pagination" hidden>
+        <button id="search-prev" type="button">Precedenti</button>
+        <span id="search-pages"></span>
+        <button id="search-next" type="button">Successivi</button>
+      </div>
+      </div>
+      <div data-sh-pane="layers">
+      <div class="carto-panel" aria-label="Strumenti cartografici">
+        <div class="section-overline">STRUMENTI GIS</div><h3>Coordinate e analisi geografica</h3>
+        <form id="coordinate-form" class="inline">
+          <input id="coordinate-input" type="text" maxlength="110" placeholder="LV95: 2713759 / 1090207" aria-label="Cerca coordinate LV95 o WGS84" required />
+          <button type="submit">Vai</button>
+        </form>
+        <div class="hint">Accetta LV95 E/N e WGS84 lon/lat oppure lat/lon, con controllo del dominio svizzero.</div>
+        <div class="carto-buttons">
+          <button id="area-analyze" type="button">Analizza area visibile</button>
+          <button id="measure-toggle" type="button" aria-pressed="false">Misura distanza</button>
+        </div>
+        <div id="area-results" class="carto-summary" role="status" aria-live="polite" hidden></div>
+        <div id="measure-results" class="hint">La misura è indicativa, non topografica.</div>
+        <div class="hint">Shift + trascina sulla mappa per zoomare su un rettangolo; poi analizza l'area visibile.</div>
+        <div class="geo-visual-options">
+          <label class="gpu-switch"><input type="checkbox" id="gpu-effects" /><span>Bagliori grafici <strong>deck.gl</strong></span></label>
+          <div id="effects-status" class="hint">Effetti grafici opzionali; i dati REA restano invariati.</div>
+          <div class="proximity-config">
+            <button id="proximity-toggle" type="button" aria-pressed="false">Mostra raggio</button>
+            <label>Raggio indicativo
+              <select id="proximity-distance"><option value="100">100 m</option><option value="250" selected>250 m</option><option value="500">500 m</option></select>
+            </label>
+          </div>
+          <p id="proximity-status" class="hint">Seleziona un edificio e attiva un raggio di analisi indicativo.</p>
+        </div>
+        <div class="geo-filter-panel" aria-label="Filtri cartografici REA">
+          <div class="section-overline">FILTRI DINAMICI REA</div>
+          <p class="hint">L'anno è quello di costruzione; SUP indica una superficie stimata. Se filtri una grandezza, i valori assenti sono esclusi. I cluster e i conteggi definitivi sono calcolati dal server.</p>
+          <label>Anno costruzione da <output id="map-year-min-value">1000</output>
+            <input id="map-year-min" type="range" min="1000" max="2026" step="1" value="1000" /></label>
+          <label>Anno costruzione a <output id="map-year-max-value">2026</output>
+            <input id="map-year-max" type="range" min="1000" max="2026" step="1" value="2026" /></label>
+          <label>SUP stimata minima <output id="map-sup-min-value">0 m²</output>
+            <input id="map-sup-min" type="range" min="0" max="15000" step="50" value="0" /></label>
+          <label>SUP stimata massima <output id="map-sup-max-value">15'000 m²</output>
+            <input id="map-sup-max" type="range" min="0" max="15000" step="50" value="15000" /></label>
+          <label>Categoria REA
+            <select id="map-category-filter"><option value="">Tutte le categorie</option>
+              <option value="1020">Solo abitativo (1020)</option><option value="1030">Abitativo con uso accessorio (1030)</option>
+              <option value="1040">Parzialmente abitativo (1040)</option><option value="1060">Non abitativo (1060)</option><option value="1080">Costruzione speciale (1080)</option>
+            </select>
+          </label>
+          <button id="map-filter-reset" type="button">Azzera filtri</button>
+          <div id="map-filter-status" role="status" aria-live="polite" class="hint">Nessun filtro REA applicato.</div>
+        </div>
+        <div class="geo-filter-panel" aria-label="Livelli privati del portafoglio">
+          <div class="section-overline">LIVELLI GESTIONALI · ACCESSO RISERVATO</div>
+          <label class="gpu-switch"><input id="fm-ledger-map" type="checkbox" disabled />Stato riconciliazione annuale per edificio</label>
+          <label class="gpu-switch"><input id="portfolio-arcs" type="checkbox" disabled />Collegamenti visivi al centroide del portafoglio</label>
+          <div id="portfolio-map-status" class="hint">Accedi e seleziona un portafoglio. Non sono mostrati pagamenti, fornitori geolocalizzati o percorsi tecnici non documentati.</div>
+        </div>
+        <label>Tematizzazione degli edifici
+          <select id="map-theme">
+            <option value="category">Categoria REA</option>
+            <option value="sup">SUP stimata (m²)</option>
+            <option value="uniform">Nessuna tematizzazione</option>
+          </select>
+        </label>
+      </div>
+      <label>Cartografia
+        <select id="basemap">
+          <option value="ch.swisstopo.lightbasemap.vt" selected>swisstopo Light · Analisi</option>
+          <option value="ch.swisstopo.basemap.vt">swisstopo BaseMap · Topografia</option>
+          <option value="ch.swisstopo.imagerybasemap.vt">swisstopo Imagery / ortofoto</option>
+        </select>
+      </label>
+      <label>Layer federale<select id="federal-layer"><option value="">Nessuno</option></select></label>
+      <div class="hint">Le sovrapposizioni federali non costituiscono costi effettivi.</div>
+      </div>
+    </section>
+  </aside>
+  <main id="main">
+    <div id="map-wrap">
+      <div id="map" aria-label="Mappa svizzera interattiva" role="region"></div>
+      <div class="map-topline" aria-hidden="true"><span class="signal-dot"></span> Swiss Federal Data <span class="map-topline-sep">/</span> REA TICINO</div>
+      <div id="map-selection" class="map-overlay" hidden role="status"></div>
+      <div id="map-legend" class="map-overlay" aria-label="Legenda REA"></div>
+      <div id="fm-tip" class="fm-tip" role="status" hidden></div>
+      <div id="fm-legend" class="fm-legend" role="group" aria-label="Legenda della mappa" hidden></div>
+      <div id="sh-return-bar" class="map-overlay sh-return-bar" hidden>
+        <button type="button" id="sh-return-workspace-map" class="sh-return">← Torna al gestionale</button>
+      </div>
+      <div id="map-readout" class="map-overlay" role="status">Coordinate mappa · EPSG:2056</div>
+      <div id="map-population" class="map-overlay" role="status">Caricamento edifici REA…</div>
+    </div>
+    <div id="map-fallback" hidden class="warning" role="status">WebGL non disponibile: puoi continuare a usare tabelle, ricerca e contabilità.</div>
+    <div id="details" data-tab="dossier" role="complementary" aria-label="Scheda edificio">
+      <div class="sh-drawer-head">
+        <div class="sh-drawer-title">
+          <div><h2 id="detail-title">Seleziona un edificio</h2><p id="sh-subtitle" class="sh-subtitle"></p></div>
+          <button type="button" id="sh-return-workspace" class="sh-return" hidden>← Torna al gestionale</button>
+          <button id="sh-drawer-wide" type="button" class="sh-icon-btn" aria-pressed="false" aria-label="Allarga la scheda" title="Allarga la scheda"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path></svg></button>
+          <button id="sh-drawer-close" type="button" class="sh-icon-btn" aria-label="Chiudi la scheda"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        </div>
+        <div id="sh-keyfacts" class="sh-keyfacts" aria-live="polite"></div>
+        <div id="sh-facts" class="sh-facts" aria-live="polite"></div>
+        <div id="sh-actions" class="sh-actions"></div>
+        <div class="sh-tabs" role="tablist" aria-label="Sezioni della scheda">
+          <button type="button" role="tab" class="sh-tab" data-sh-tab="dossier" aria-selected="true">Dossier</button>
+          <button type="button" role="tab" class="sh-tab" data-sh-tab="energy" aria-selected="false" tabindex="-1">Energia</button>
+          <button type="button" role="tab" class="sh-tab" data-sh-tab="maintenance" aria-selected="false" tabindex="-1">Manutenzione</button>
+          <button type="button" role="tab" class="sh-tab" data-sh-tab="telemetry" aria-selected="false" tabindex="-1">Telemetria</button>
+        </div>
+      </div>
+      <div class="sh-drawer-body">
+      <div class="sh-tabpanel" data-sh-tabpanel="dossier">
+      <div id="detail-body" class="hint">Scheda tecnica REA con indirizzi, superfici, impianti, abitazioni e qualità dei dati. I dati gestionali restano separati per portafoglio.</div>
+      <form id="asset-form" hidden>
+        <h3>Registra componente FM</h3>
+        <input id="asset-name" placeholder="Nome del componente" maxlength="160" required />
+        <input id="asset-evidence" placeholder="Riferimento documentale" maxlength="240" required />
+        <label>Condizione <select id="asset-grade"><option value="">Non verificata</option><option value="1">1 · ottimo</option><option value="2">2 · buono</option><option value="3">3 · discreto</option><option value="4">4 · scadente</option><option value="5">5 · critico</option></select></label>
+        <button id="asset-submit" type="submit">Salva componente</button>
+      </form>
+      <div id="management-content"></div>
+      </div>
+      <div class="sh-tabpanel" data-sh-tabpanel="maintenance">
+      <div id="sh-maint"></div>
+      <details class="sh-advanced"><summary>Registrazioni avanzate (piani, contratti, contatori, fatture)</summary>
+      <section id="fm-workbench" class="fm-workbench" hidden aria-label="Gestione tecnica e amministrativa">
+        <div class="fm-head"><div><span class="section-overline">SWISSFM · OPERATIONS</span><h3>Workbench Facility Management</h3>
+        <p class="hint">Dati reali documentati per il portafoglio selezionato. Budget e previsioni separati dai costi effettivi.</p></div>
+        <button id="fm-ops-refresh" type="button">Aggiorna</button></div>
+        <div id="fm-queue" class="fm-queue" role="status">Caricamento coda operativa…</div>
+        <p id="fm-choice-note" class="hint" hidden></p>
+        <h3>Ordini di lavoro</h3><div id="fm-orders"></div>
+        <details id="fm-order-details" class="fm-panel"><summary>Nuovo ordine di lavoro</summary><form id="fm-order-form" class="fm-form">
+          <label>Attività<input name="title" required maxlength="200" placeholder="Verifica pompa di circolazione" /></label>
+          <label>Tipo<select name="order_type"><option value="PREVENTIVE">Preventiva</option><option value="CORRECTIVE">Correttiva</option><option value="INSPECTION">Ispezione</option></select></label>
+          <label>Priorità<select name="priority"><option value="NORMAL">Normale</option><option value="LOW">Bassa</option><option value="HIGH">Alta</option><option value="URGENT">Urgente</option></select></label>
+          <label>Componente (facoltativo)<select name="asset_id" data-fm-choice="assets"></select></label>
+          <label>Piano periodico (facoltativo)<select name="plan_id" data-fm-choice="plans-active"></select></label>
+          <label>Scadenza<input name="due_on" type="date" /></label>
+          <label>Descrizione<input name="description" maxlength="500" /></label>
+          <label>Riferimento documentale<input name="evidence_ref" required maxlength="240" /></label>
+          <button type="submit">Registra ordine</button></form></details>
+        <details id="fm-transition-details" class="fm-panel"><summary>Avanza ordine di lavoro</summary><form id="fm-transition-form" class="fm-form">
+          <label>Intervento<select name="order_id" required data-fm-choice="orders-open"></select></label>
+          <label>Nuovo stato<select name="new_status"><option value="OPEN">Aperto</option><option value="ASSIGNED">Assegnato</option>
+            <option value="IN_PROGRESS">In corso</option><option value="DONE">Eseguito</option><option value="CLOSED">Chiuso (da chi non l'ha creato)</option><option value="CANCELLED">Annullato</option></select></label>
+          <label>Assegnatario (se assegnato)<input name="assignee" maxlength="160" /></label>
+          <label>Nota di avanzamento<input name="note" required maxlength="1000" /></label>
+          <label>Documento / prova<input name="evidence_ref" required maxlength="240" /></label>
+          <button type="submit">Conferma passaggio</button></form></details>
+        <details class="fm-panel"><summary>Consuntivo tecnico dell'intervento</summary>
+          <p class="hint">Tempo e materiali sono quantità documentate, non costi CHF. Il valore economico resta nelle fatture verificate.</p>
+          <form id="fm-time-form" class="fm-form">
+            <label>Intervento<select name="order_id" required data-fm-choice="orders-work"></select></label>
+            <label>Data esecuzione<input name="performed_on" type="date" required /></label>
+            <label>Tecnico<input name="technician" required maxlength="160" /></label>
+            <label>Minuti<input name="minutes" type="number" min="1" max="1440" required /></label>
+            <label>Prova<input name="evidence_ref" required /></label><button type="submit">Registra tempo</button>
+          </form>
+          <form id="fm-material-form" class="fm-form">
+            <label>Intervento<select name="order_id" required data-fm-choice="orders-work"></select></label>
+            <label>Materiale<input name="material_name" required /></label>
+            <label>Quantità (max 3 decimali)<input name="quantity" required /></label>
+            <label>Unità<select name="unit"><option value="pcs">Pezzi</option><option value="m">m</option><option value="m2">m²</option><option value="m3">m³</option><option value="L">L</option><option value="kg">kg</option></select></label>
+            <label>Prova<input name="evidence_ref" required /></label><button type="submit">Registra materiale</button>
+          </form>
+        </details>
+        <details class="fm-panel"><summary>Programma manutenzione periodica</summary><form id="fm-plan-form" class="fm-form">
+          <label>Attività pianificata<input name="title" required maxlength="200" /></label>
+          <label>Periodicità mesi<input name="interval_months" type="number" min="1" max="120" required value="12" /></label>
+          <label>Prima scadenza<input name="next_due_on" type="date" required /></label>
+          <label>Norma / istruzione<input name="standard_ref" maxlength="160" /></label>
+          <label>Documento di riferimento<input name="evidence_ref" required maxlength="240" /></label><button type="submit">Registra piano</button>
+        </form></details>
+        <details id="fm-plan-action-details" class="fm-panel"><summary>Avanzare, sospendere o chiudere un piano</summary>
+          <p class="hint">Per avanzare la prossima scadenza serve un ordine dello stesso piano chiuso con verifica indipendente. La data avanza della periodicità registrata.</p>
+          <form id="fm-plan-action-form" class="fm-form">
+          <label>Piano periodico<select name="plan_id" required data-fm-choice="plans"></select></label>
+          <label>Azione<select name="action"><option value="ADVANCE">Avanza dopo intervento chiuso</option>
+            <option value="SUSPEND">Sospendi</option><option value="RESUME">Riprendi</option><option value="CLOSE">Chiudi definitivamente</option></select></label>
+          <label>Intervento chiuso (solo per avanzare)<select name="work_order_id" data-fm-choice="orders-closed"></select></label>
+          <label>Documento<input name="evidence_ref" required /></label><button type="submit">Conferma piano</button></form>
+        </details>
+        <div id="fm-plan-list" role="group" aria-label="Piani manutenzione"></div>
+        <details class="fm-panel"><summary>Controllo periodico e risultato</summary><form id="fm-control-form" class="fm-form">
+          <label>Controllo<input name="title" required /></label><label>Componente (facoltativo)<select name="asset_id" data-fm-choice="assets"></select></label>
+          <label>Scadenza prevista<input name="due_on" type="date" /></label><label>Data esecuzione<input name="checked_on" type="date" /></label>
+          <label>Risultato<select name="result"><option value="NOT_ASSESSED">Da eseguire</option><option value="PASSED">Superato</option><option value="ISSUES_RECORDED">Non conformità registrate</option></select></label>
+          <label>Norma<input name="standard_ref" maxlength="240" /></label><label>Documento<input name="document_ref" required /></label>
+          <button type="submit">Registra controllo</button></form></details>
+        <details class="fm-panel" id="fm-contract-details"><summary id="fm-contract-summary">Contratti e termini di disdetta</summary>
+          <div id="fm-contract-list" class="fm-contracts" aria-live="polite"></div>
+          <form id="fm-notice-form" class="fm-form"><h4>Termine di disdetta di un contratto</h4>
+          <p class="hint">Dati da leggere sul contratto. Servono a calcolare l'ultimo giorno per disdire; il calcolo è un aiuto operativo, non un parere legale.</p>
+          <label>Contratto<select name="contract_id" required data-fm-contracts><option value="">Scegliere il contratto</option></select></label>
+          <label>Tipo di contratto<select name="contract_type"><option value="SERVICE">Servizio</option><option value="UTILITY">Utenza</option><option value="LEASE">Locazione</option><option value="INSURANCE">Assicurazione</option><option value="OTHER">Altro</option></select></label>
+          <label>Preavviso in mesi<input name="notice_months" type="number" min="0" max="120" placeholder="3" /></label>
+          <label>Si rinnova ogni (mesi)<input name="renewal_months" type="number" min="1" max="600" placeholder="12" /></label>
+          <label>La disdetta vale per<select name="termination_rule"><option value="TERM_END">Fine del periodo in corso</option><option value="MONTH_END">Fine di un mese</option><option value="QUARTER_END">Fine di un trimestre</option><option value="YEAR_END">Fine di un anno</option></select></label>
+          <label>Articolo o pagina del contratto<input name="evidence_ref" required maxlength="300" placeholder="Contratto n. …, art. 8" /></label>
+          <button type="submit">Salva il termine di disdetta</button></form>
+        </details>
+        <details class="fm-panel"><summary>Anagrafica fornitori e contratti</summary>
+          <form id="fm-supplier-form" class="fm-form"><h4>Nuovo fornitore</h4><label>Ragione sociale<input name="name" required /></label>
+          <label>Identificativo<input name="identifier" maxlength="240" /></label><label>Contatto<input name="contact" maxlength="240" /></label>
+          <label>Prova<input name="evidence_ref" required /></label><button type="submit">Registra fornitore</button></form>
+          <form id="fm-contract-form" class="fm-form"><h4>Nuovo contratto</h4><label>Fornitore<input name="provider" required /></label>
+          <label>Codice servizio FM<select name="service_code" required data-fm-services><option value="">Seleziona servizio</option></select></label><label>Riferimento contratto<input name="contract_ref" required /></label>
+          <label>Decorrenza<input name="valid_from" type="date" required /></label><label>Scadenza<input name="valid_to" type="date" /></label>
+          <label>Prova documentale<input name="document_ref" required /></label><button type="submit">Registra contratto</button></form>
+          <form id="fm-terms-form" class="fm-form"><h4>Condizioni economiche di un contratto esistente</h4>
+          <label>Contratto<select name="contract_id" required data-fm-contracts><option value="">Scegliere il contratto</option></select></label>
+          <label>Fornitore del catalogo (facoltativo)<select name="supplier_id" data-fm-choice="suppliers"></select></label>
+          <label>Importo ricorrente CHF (facoltativo)<input name="recurring_chf" placeholder="1200.00" /></label>
+          <label>Periodicità<select name="billing_period"><option value="UNSPECIFIED">Non disponibile</option><option value="MONTH">Mensile</option><option value="QUARTER">Trimestrale</option><option value="YEAR">Annuale</option><option value="ONE_TIME">Una tantum</option></select></label>
+          <label>Preavviso giorni<input name="notice_days" type="number" min="0" max="3650" /></label>
+          <label>Rinnovo<select name="renewal_type"><option value="UNKNOWN">Non verificato</option><option value="AUTOMATIC">Automatico</option><option value="MANUAL">Manuale</option><option value="NO_RENEWAL">Non rinnovabile</option></select></label>
+          <label>SLA / prestazioni<input name="sla_ref" maxlength="240" /></label><label>Prova documentale<input name="evidence_ref" required /></label>
+          <button type="submit">Registra condizioni</button></form>
+        </details>
+        <details class="fm-panel"><summary>Scheda tecnica di un impianto</summary><form id="fm-spec-form" class="fm-form">
+          <label>Componente già registrato<select name="asset_id" required data-fm-choice="assets"></select></label>
+          <label>Produttore<input name="manufacturer" maxlength="240" /></label><label>Modello<input name="model" maxlength="240" /></label><label>Matricola<input name="serial_no" maxlength="240" /></label>
+          <label>Posizione<input name="location" maxlength="240" /></label><label>Installazione<input name="installed_on" type="date" /></label>
+          <label>Garanzia fino al<input name="warranty_until" type="date" /></label>
+          <label>Criticità<select name="criticality"><option value="UNASSESSED">Non verificata</option><option value="LOW">Bassa</option><option value="MEDIUM">Media</option><option value="HIGH">Alta</option><option value="CRITICAL">Critica</option></select></label>
+          <label>Documento<input name="evidence_ref" required /></label><button type="submit">Salva scheda tecnica</button></form></details>
+        <details class="fm-panel"><summary>Misurazione consumi / indici</summary>
+          <form id="fm-meter-form" class="fm-form"><h4>Nuovo contatore</h4><label>Codice contatore<input name="meter_code" required /></label>
+          <label>Vettore<select name="vector"><option value="electricity">Elettricità</option><option value="heat">Calore</option><option value="water">Acqua</option><option value="gas">Gas</option><option value="oil">Olio</option></select></label>
+          <label>Unità<select name="unit"><option>kWh</option><option>m3</option><option>L</option></select></label><label>Fonte<input name="source_ref" required /></label>
+          <button type="submit">Registra contatore</button></form>
+          <div id="fm-reading-list" class="fm-readings" aria-live="polite"></div>
+          <form id="fm-index-form" class="fm-form"><h4>Lettura indice cumulativo</h4><label>Contatore<select name="meter_id" required data-fm-meters><option value="">Scegliere il contatore</option></select></label>
+          <label>Data lettura<input name="observed_on" type="date" required /></label><label>Indice (3 decimali max)<input name="index_value" required /></label>
+          <label>Reset documentato<select name="reset_documented"><option value="false">No</option><option value="true">Sì</option></select></label>
+          <label>Prova<input name="evidence_ref" required /></label><button type="submit">Registra lettura</button></form>
+        </details>
+        <details class="fm-panel"><summary>Fattura semplice (una riga, un edificio)</summary><form id="fm-invoice-form" class="fm-form">
+          <p class="hint">Documenti con più righe, allocazioni o IVA specifica richiedono l'API avanzata. La registrazione NON equivale a fattura pagata o a OPEX riconciliato.</p>
+          <label>Fornitore<input name="supplier" required /></label><label>Numero fattura<input name="document_ref" required /></label>
+          <label>Data fattura<input name="document_date" type="date" required /></label><label>Lordo CHF<input name="gross_chf" required placeholder="120.50" /></label>
+          <label>Categoria<select name="cost_type"><option value="OPEX">OPEX</option><option value="CAPEX">CAPEX</option></select></label>
+          <label>Codice prestazione<select name="service_code" required data-fm-services><option value="">Seleziona servizio</option></select></label><label>Riferimento prova<input name="evidence_ref" required /></label>
+          <button type="submit">Registra fattura da verificare</button></form>
+          <form id="fm-verify-form" class="fm-form"><h4>Verifica documentale indipendente</h4>
+          <label>Fattura da verificare<select name="document_id" required data-fm-choice="invoices-pending"></select></label><label>Prova revisore<input name="verification_ref" required /></label>
+          <button type="submit">Verifica (secondo utente)</button></form></details>
+        <details class="fm-panel"><summary>Budget approvati (separati dai costi effettivi)</summary>
+          <div id="fm-budget-state" class="hint">Nessun budget caricato</div>
+          <form id="fm-budget-form" class="fm-form"><label>Categoria<select name="cost_type"><option value="OPEX">OPEX</option><option value="CAPEX">CAPEX</option></select></label>
+          <label>Codice servizio (facoltativo)<select name="service_code" data-fm-services><option value="">Non classificato</option></select></label><label>Importo CHF<input name="amount_chf" required placeholder="1500.00" /></label>
+          <label>Delibera / documento<input name="evidence_ref" required /></label><button type="submit">Crea budget in bozza</button></form>
+          <form id="fm-approve-form" class="fm-form"><label>Budget da approvare<select name="budget_id" required data-fm-choice="budgets-draft"></select></label>
+          <label>Documento approvazione<input name="evidence_ref" required /></label><button type="submit">Approva (secondo utente)</button></form>
+        </details>
+        <details class="fm-panel"><summary>Allegati privati (PDF/JPEG/PNG)</summary>
+          <p class="hint">Limite preview: 512 KiB per allegato. File privati nel database gestionale, con checksum SHA-256, senza pubblicazione sul GeoPackage.</p>
+          <form id="fm-evidence-form" class="fm-form">
+            <label>Allegato a<select name="kind"><option value="work_order">Intervento</option><option value="asset">Componente</option><option value="contract">Contratto</option><option value="control">Controllo</option><option value="invoice">Fattura</option></select></label>
+            <label>Quale<select name="resource_id" required data-fm-choice="resource"></select></label>
+            <label>File<input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png" required /></label>
+            <label>Prova / descrizione<input name="evidence_ref" required /></label>
+            <button type="submit">Allega documento</button>
+          </form><div id="fm-evidence-list"></div>
+        </details>
+      </section>
+      </details>
+      </div>
+      <div class="sh-tabpanel" data-sh-tabpanel="energy telemetry">
+      <section id="telemetry-workbench" class="tel-workbench" hidden aria-label="Monitoraggio tecnico ed energetico">
+        <div class="fm-head"><div><span class="section-overline">SWISSFM · SMART BUILDING</span>
+          <h3>Monitoraggio energetico e tecnico</h3>
+          <p class="hint">Misure documentate nel database privato. Nessun sensore viene letto automaticamente.
+            Consumi, gradi-giorno e fatture rimangono grandezze distinte.</p></div>
+          <button id="tel-refresh" type="button">Aggiorna misure</button></div>
+        <div class="tel-statusbar"><span class="tel-led"></span><span id="tel-counter" role="status">Nessun edificio selezionato</span></div>
+        <div class="tel-layout">
+          <div class="tel-panel"><h4>Canali dell'edificio</h4><div id="tel-points" class="tel-points"></div>
+            <details class="fm-panel"><summary>Dispositivi registrati</summary><div id="tel-device-list"></div></details>
+            <details class="fm-panel"><summary>Gradi-giorno per stazione e metodo</summary><div id="tel-hdd-list"></div></details>
+          </div>
+          <div class="tel-panel"><h4>Serie storica e qualità del dato</h4>
+            <label class="tel-full">Canale da visualizzare<select id="tel-sample-point"><option value="">Seleziona un canale</option></select></label>
+            <div class="tel-dates"><label>Dal<input id="tel-from" type="date" /></label>
+              <label>Al<input id="tel-to" type="date" /></label>
+              <button id="tel-load-series" type="button">Mostra curva</button></div>
+            <div id="tel-chart" class="tel-chart" role="region" aria-label="Grafico delle letture"></div>
+            <p id="tel-series-state" class="hint">Seleziona un canale. Una curva non implica lettura in tempo reale.</p>
+            <div id="tel-table" class="tel-table" role="region" aria-label="Tabella delle letture"></div>
+            <p class="hint">Gli indici cumulativi vengono confrontati solo tra letture valide, senza reset intermedi.
+              La visualizzazione non interpola i dati assenti.</p>
+          </div>
+        </div>
+        <section id="live-workbench" class="live-workbench" aria-label="Sensori in diretta"></section>   <!-- v0.4.30 -->
+        <div class="tel-config">
+          <details class="fm-panel"><summary>1. Registra contatore o dispositivo</summary>
+            <form id="tel-device-form" class="fm-form">
+              <label>Codice dispositivo<input name="device_code" required maxlength="100" placeholder="ELEC-GEN-01" /></label>
+              <label>Protocollo<select name="protocol"><option value="MANUAL">Manuale</option><option value="CSV">File CSV</option><option>REST</option><option>MQTT</option><option>MODBUS</option><option>BACNET</option><option value="OTHER">Altro</option></select></label>
+              <label>Produttore<input name="manufacturer" maxlength="100" /></label>
+              <label>Modello<input name="model" maxlength="100" /></label>
+              <label>Matricola<input name="serial_number" maxlength="100" /></label>
+              <label>Riferimento prova<input name="evidence_ref" required maxlength="240" placeholder="doc:contatore-generale" /></label>
+              <button type="submit">Registra dispositivo</button></form>
+          </details>
+          <details class="fm-panel"><summary>2. Configura canale di misura</summary>
+            <form id="tel-point-form" class="fm-form">
+              <label>Codice canale<input name="channel_code" required maxlength="100" placeholder="ELEC_IMPORT_KWH" /></label>
+              <label>Descrizione<input name="label" required maxlength="200" placeholder="Energia elettrica generale" /></label>
+              <label>Categoria<select name="sensor_family" id="tel-family" required><option value="1">1 · Elettricità generale</option><option value="2">2 · Calore</option><option value="3">3 · Acqua</option><option value="4">4 · Gradi-giorno</option></select></label>
+              <label>Codice grandezza<input name="metric_code" required maxlength="80" placeholder="electricity_import" /></label>
+              <label>Unità<select name="unit_code"><option>kWh</option><option>kW</option><option>m3</option><option>m3/h</option><option>L</option><option>C</option><option>degdays</option><option>count</option><option>bool</option><option>ppm</option><option>pct</option><option>Pa</option><option>h</option><option>W</option><option>K</option><option>L/h</option><option>mm</option></select></label>
+              <label>Tipo<select name="reading_kind"><option value="CUMULATIVE">Cumulativo (contatore)</option><option value="INSTANT">Istantaneo</option><option value="STATE">Stato (sì o no)</option><option value="EVENT">Evento</option><option value="DAILY_DERIVED">Valore giornaliero derivato</option></select></label>
+              <label>Origine<select name="origin"><option value="MANUAL">Manuale</option><option value="METER">Contatore</option><option value="SENSOR">Sensore</option><option value="FEDERAL_OPEN_DATA">Dati pubblici federali</option><option value="CALCULATED">Calcolato</option></select></label>
+              <label>Dispositivo (per un sensore o un contatore)<select name="device_id" data-tel-choice="devices"></select></label>
+              <label>Campionamento previsto (secondi; 900 per l'analisi a 15 minuti)<input name="sampling_seconds" type="number" min="1" max="2592000" /></label>
+              <label>Riservatezza<select name="privacy_class"><option value="BUILDING">Edificio autorizzato</option><option value="RESTRICTED">Riservato, non visibile agli analisti</option></select></label>
+              <label>Riferimento prova<input name="evidence_ref" required maxlength="240" /></label>
+              <button type="submit">Crea canale</button></form>
+          </details>
+          <details class="fm-panel"><summary>3. Inserisci lettura documentata</summary>
+            <form id="tel-sample-form" class="fm-form">
+              <label class="fm-wide">Canale di misura<select name="point_id" required data-tel-choice="points"></select></label>
+              <label class="fm-wide">Data e ora della lettura (ora svizzera)<input name="observed_at" type="datetime-local" required /></label>
+              <label>Valore (3 decimali max)<input name="value" required placeholder="1234.500" /></label>
+              <label>Qualità<select name="quality"><option value="VALID">Valida</option><option value="SUSPECT">Da verificare</option><option value="REJECTED">Scartata</option></select></label>
+              <label>Reset contatore<select name="reset_flag"><option value="false">No</option><option value="true">Sì, documentato</option></select></label>
+              <label>ID evento sorgente<input name="source_event_id" maxlength="200" placeholder="import-20261115-001" /></label>
+              <label>Riferimento documentale<input name="evidence_ref" required maxlength="240" /></label>
+              <button type="submit">Registra lettura</button></form>
+            <div class="tel-import"><h4>Importazione CSV a lotti</h4>
+              <p class="hint">CSV UTF-8, separatore punto e virgola. Prima riga:
+              <code>observed_at;value;quality;source_event_id;evidence_ref</code>, con data e ora svizzere
+              (<code>15.11.2026 09:00</code> oppure <code>2026-11-15 09:00</code>).
+              Per un file prodotto da uno strumento in UTC la prima colonna si chiama <code>observed_at_utc</code> (<code>2026-11-15T08:00:00Z</code>).
+              Massimo 500 letture e 128 KiB. Se una riga non è valida, nessuna lettura del file viene registrata.</p>
+              <input type="file" id="tel-csv-file" accept=".csv,text/csv" aria-label="File letture CSV" />
+              <button type="button" id="tel-csv-import">Importa nel canale selezionato</button>
+            </div>
+          </details>
+          <details class="fm-panel"><summary>4. Registra gradi-giorno derivati (fonte meteo)</summary>
+            <form id="tel-hdd-form" class="fm-form">
+              <label>Data meteo<input name="weather_date" type="date" required /></label>
+              <label>Codice stazione<input name="station_code" required maxlength="20" placeholder="LUG" /></label>
+              <label>Temperatura media giornaliera °C<input name="temp_avg_c" required placeholder="8.500" /></label>
+              <label>Temperatura base °C<input name="base_temp_c" required value="18" /></label>
+              <label>Metodo versionato<input name="method_version" required value="SIMPLE_18C_V1" /></label>
+              <label>Fonte e identificativo dato<input name="source_ref" required placeholder="MeteoSvizzera: dataset e data" /></label>
+              <button type="submit">Calcola e registra</button></form>
+            <p class="hint">Gradi-giorno = max(0, temperatura base − temperatura media). Metodo semplice esplicito, non equivalente automaticamente agli indicatori normativi.</p>
+          </details>
+        </div>
+        <section class="ae-workbench" aria-label="Diagnostica energetica e allarmi">
+          <div class="fm-head"><div><span class="section-overline">SWISSFM · OPERATIONS INTELLIGENCE</span>
+            <h3>Allarmi e analisi energetica</h3>
+            <p class="hint">Regole approvate a quattro occhi, nessun comando OT. Analisi a 15 minuti soltanto su misure disponibili e valide.</p>
+          </div><button type="button" id="ae-refresh">Aggiorna allarmi</button></div>
+          <div class="ae-summary" id="ae-alarm-summary" role="status">Nessun edificio selezionato</div>
+          <div class="ae-columns">
+            <div class="tel-panel"><div class="ae-title"><h4>Regole di supervisione</h4>
+              <button type="button" id="ae-evaluate">Valuta ora</button></div>
+              <div id="ae-rules" class="ae-list"></div>
+              <details class="fm-panel"><summary>Crea regola (bozza, approvazione indipendente)</summary>
+                <form id="ae-rule-form" class="fm-form ae-form">
+                  <label>Canale<select name="point_id" id="ae-point-select" required><option value="">Seleziona canale</option></select></label>
+                  <label>Codice univoco<input name="rule_code" required maxlength="100" placeholder="ACQUA_NOTTE_01" /></label>
+                  <label>Condizione<select name="comparator" id="ae-rule-comparator"><option value="GT">Maggiore di</option><option value="GE">Maggiore o uguale a</option><option value="LT">Minore di</option><option value="LE">Minore o uguale a</option><option value="EQ">Uguale a</option><option value="NE">Diverso da</option><option value="STALE">Non aggiornato</option></select></label>
+                  <label>Soglia nella unità del canale<input name="threshold" id="ae-rule-threshold" value="0" required placeholder="12.500" /></label>
+                  <label>Campioni consecutivi<input name="consecutive_samples" type="number" min="1" max="12" value="2" required /></label>
+                  <label>Gap massimo (secondi)<input name="max_gap_seconds" type="number" min="60" max="86400" value="1800" required /></label>
+                  <label>Non aggiornato dopo (secondi)<input name="stale_after_seconds" id="ae-rule-stale" type="number" min="60" max="2592000" value="7200" disabled /></label>
+                  <label>Gravità<select name="severity"><option value="WARNING">Avviso</option><option value="INFO">Informazione</option><option value="HIGH">Alta</option><option value="CRITICAL">Critica</option></select></label>
+                  <label>Procedura di risposta<input name="procedure_ref" maxlength="240" required placeholder="PROC-ACQUA-03" /></label>
+                  <label>Prova documentale<input name="evidence_ref" maxlength="240" required placeholder="DOC-ANALISI-01" /></label>
+                  <button type="submit">Salva regola in bozza</button>
+                </form>
+                <p class="hint">La regola rimane in bozza finché un altro utente abilitato non la approva. Un sensore disconnesso non è trattato come consumo zero.</p>
+              </details>
+            </div>
+            <div class="tel-panel"><h4>Casi aperti e cronologia</h4>
+              <div id="ae-cases" class="ae-list"></div>
+              <p class="hint">Un caso viene creato solo sul fronte di salita della condizione. Presa in carico, risoluzione e ordine di lavoro richiedono un operatore autenticato.</p>
+            </div>
+          </div>
+          <div class="tel-panel ae-analytics">
+            <div class="ae-title"><div><h4 aria-level="3">Profilo energetico a intervalli di 15 minuti</h4>
+              <p class="hint">Utilizza il canale e le date scelti nella sezione «Serie storica». Fino a 31 giorni per analisi.</p></div>
+              <div class="ae-actions"><button type="button" id="ae-load-energy">Analizza misure</button>
+                <button type="button" id="ae-compare-energy">Confronta periodo precedente</button></div></div>
+            <p id="ae-energy-summary" class="ae-summary" role="status">Seleziona un canale a 15 minuti</p>
+            <p id="ae-quality" class="hint">Qualità, copertura e anomalie disponibili dopo l'analisi.</p>
+            <p id="ae-compare-state" class="hint" role="status">Confronto disponibile solo per due intervalli della stessa durata e con dati completi.</p>
+            <h5 aria-level="4">Profilo orario — fuso Europe/Zurich</h5><div id="ae-energy-bars" class="ae-bars"></div>
+            <details class="fm-panel"><summary>Consumi giornalieri osservati e intervalli validi</summary><div id="ae-daily" class="ae-daily"></div></details>
+            <details class="fm-panel"><summary>Gradi-giorno documentati (nessuna normalizzazione automatica)</summary>
+              <div class="ae-hdd-config"><label>Stazione meteo<input id="ae-hdd-station" placeholder="LUG" maxlength="20" /></label>
+                <label>Versione metodo<input id="ae-hdd-method" placeholder="SIMPLE_18C_V1" maxlength="80" /></label>
+                <button id="ae-hdd-load" type="button">Verifica giorni coperti</button></div>
+              <p id="ae-hdd-state" role="status" class="hint">Stazione e metodo devono riferirsi a osservazioni documentate già registrate.</p>
+            </details>
+            <p class="hint">I campioni di potenza puntuale NON sono energia misurata. I consumi da indici cumulativi sommano solo incrementi validi senza reset e senza intervalli mancanti.</p>
+          </div>
+        </section>
+      </section>
+      </div>
+      <div id="sh-private-note" hidden></div>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+<div id="maint-view" class="mt-root" hidden>
+  <nav class="mt-nav" aria-label="Aree">
+    <div class="mt-brand"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12Z"></path></svg><span>SwissFM Geo</span></div>
+    <button type="button" class="mt-nav-link" data-mt-nav="today" aria-current="page"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.5 5h13l3.5 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"></path></svg><span>Oggi</span></button>
+    <button type="button" class="mt-nav-link" data-mt-nav="maintenance"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg><span>Interventi</span></button>
+    <button type="button" class="mt-nav-link" data-mt-nav="costs" title="Costi, fatture e budget del portafoglio"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span>Costi</span></button>
+    <button type="button" class="mt-nav-link" data-mt-nav="energy" title="Profilo energetico del portafoglio e dell'edificio selezionato"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg><span>Energia</span></button>
+    <button type="button" class="mt-nav-link" data-mt-nav="state" title="Stato di conservazione e piano degli investimenti"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-5h6v5"></path><path d="M9 10h.01M15 10h.01"></path></svg><span>Stato</span></button>
+    <button type="button" class="mt-nav-link" data-mt-nav="diagnostics" title="Anomalie di contatori, spese, interventi e fatture: regole spiegabili"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg><span>Diagnosi</span></button>
+    <button type="button" class="mt-nav-link" data-mt-nav="registry" title="Confronto dei dati salvati con il registro federale degli edifici"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-3 8 3v16"></path><path d="M9 21v-5h6v5M9 9h.01M15 9h.01M9 13h.01M15 13h.01"></path></svg><span>Registro</span></button>
+    <button type="button" class="mt-nav-link" data-mt-nav="map" title="Torna alla mappa (Esc)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3z"></path><path d="M9 3v15M15 6v15"></path></svg><span>Mappa</span></button>
+    <div class="mt-nav-foot"><button type="button" id="mt-help" class="mt-nav-link" title="Scorciatoie da tastiera (?)">Scorciatoie</button><button type="button" id="mt-theme" class="mt-nav-link">Tema scuro</button></div>
+  </nav>
+  <div class="mt-shell">
+    <div class="mt-topbar" role="region" aria-label="Portafoglio, edificio ed esercizio">
+      <label class="mt-ctx"><span>Portafoglio</span><select id="mt-portfolio" aria-label="Portafoglio"><option value="">—</option></select></label>
+      <label class="mt-ctx"><span>Edificio</span><select id="mt-building" aria-label="Edificio"><option value="">—</option></select></label>
+      <label class="mt-ctx"><span>Esercizio</span><select id="mt-year" aria-label="Esercizio"></select></label>
+      <button type="button" id="pm-toggle" class="mt-btn pm-toggle" aria-pressed="false" aria-describedby="pm-note">Solo edifici nella mappa</button>
+      <div class="sp-group" id="sp-group" role="group" aria-label="Spazio fra mappa ed elenco" data-text="1"><button type="button" id="sp-map" class="sp-btn" data-sp-set="map" aria-pressed="false" aria-label="Mappa grande: il lavoro occupa circa un terzo dello schermo" title="Mappa grande: il lavoro occupa circa un terzo dello schermo"><svg class="sp-ico" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M15.5 4v16"></path></svg><span class="sp-txt">Mappa grande</span></button><button type="button" id="sp-half" class="sp-btn" data-sp-set="half" aria-pressed="false" aria-label="Metà: mappa e lavoro, metà e metà" title="Metà: mappa e lavoro, metà e metà"><svg class="sp-ico" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M12 4v16"></path></svg><span class="sp-txt">Metà</span></button><button type="button" id="sp-list" class="sp-btn" data-sp-set="list" aria-pressed="false" aria-label="Solo elenco: il lavoro copre la mappa" title="Solo elenco: il lavoro copre la mappa"><svg class="sp-ico" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7.5 9h9M7.5 12h9M7.5 15h9"></path></svg><span class="sp-txt">Solo elenco</span></button></div>
+      <div class="mt-user">
+        <button type="button" id="mt-user-chip" class="mt-user-chip" hidden title="Modifica il nome visualizzato">
+          <span id="mt-whoami">Accesso richiesto</span>
+        </button>
+        <span id="mt-whoami-guest">Accesso richiesto</span>
+        <button type="button" id="mt-account-open" class="mt-avatar" hidden title="Account" aria-label="Account" aria-haspopup="dialog"></button>
+        <button type="button" id="mt-logout" class="mt-btn" hidden>Esci</button>
+      </div>
+    </div>
+    <div class="mt-main" role="region" aria-label="Spazio di lavoro">
+      <div class="mt-head">
+        <div><h1>Oggi</h1><p id="mt-subtitle" class="mt-muted">Ordini di lavoro del portafoglio selezionato. Dati gestionali privati, separati dal catasto REA.</p></div>
+        <div class="mt-head-actions"><button type="button" id="mt-new-invoice" class="mt-btn" hidden title="Registra una fattura senza lasciare questa pagina">Nuova fattura</button><button type="button" id="mt-new" class="mt-btn mt-primary" disabled>Nuovo intervento</button></div>
+      </div>
+      <div id="pm-bar" class="pm-bar">
+        <button type="button" id="pm-building" class="pm-chip" hidden><span class="pm-chip-name"></span><span class="pm-chip-x" aria-hidden="true">✕</span></button>
+        <p id="pm-note" class="pm-note" role="status"></p>
+        <button type="button" id="pm-all" class="mt-btn mt-small pm-all" hidden>Mostra tutti</button>
+      </div>
+      <div id="mt-login" class="mt-card mt-empty" hidden>
+        <h2>Accesso richiesto</h2>
+        <p class="mt-muted">La manutenzione contiene dati privati del portafoglio. Accedi con il tuo account per continuare.</p>
+        <button type="button" id="mt-goto-login" class="mt-btn mt-primary">Vai all'accesso</button>
+      </div>
+      <div id="mt-work" hidden>
+        <div id="mt-panel-today" class="mt-today" data-mt-panel="today" hidden>
+          <div id="mt-today-hello" class="mt-hello" aria-live="polite"></div>
+          <section id="mt-today-alarms" class="mt-card mt-today-card" aria-label="Allarmi da gestire ora"></section>
+          <section id="mt-today-due" class="mt-card mt-today-card" aria-label="Interventi in scadenza oggi"></section>
+          <section id="mt-today-contracts" class="mt-card mt-today-card" aria-label="Contratti: disdette e scadenze"></section>
+          <section id="mt-today-approvals" class="mt-card mt-today-card" aria-label="Da approvare"></section>
+        </div>
+        <div id="mt-panel-state" class="en-page" data-mt-panel="state" hidden>
+          <div id="st-empty" class="mt-card en-empty" hidden></div>
+          <div id="st-body" class="en-body" hidden>
+            <div class="en-top">
+              <p id="st-sub" class="mt-muted" aria-live="polite"></p>
+              <div class="en-top-actions"><button type="button" id="st-map" class="mt-btn" title="Porta la mappa su questo edificio" hidden>Mostra sulla mappa</button><button type="button" id="st-assess" class="mt-btn">Nuova valutazione</button><button type="button" id="st-new-item" class="mt-btn mt-primary">Nuova voce di piano</button></div>
+            </div>
+            <section id="st-hero" class="mt-card co-hero" aria-label="Stato di conservazione"></section>
+            <section class="mt-card en-card" aria-labelledby="st-buildings-title">
+              <div class="co-card-head"><h2 id="st-buildings-title" class="en-h2">Per edificio</h2><span id="st-buildings-hint" class="co-hint"></span></div>
+              <div id="st-buildings" class="co-rows st-buildings"></div>
+            </section>
+            <div id="st-detail" class="en-body" hidden>
+              <section class="mt-card en-card" aria-labelledby="st-components-title">
+                <div class="co-card-head"><h2 id="st-components-title" class="en-h2">Componenti e impianti</h2><span id="st-components-count" class="co-hint"></span></div>
+                <div class="co-table-wrap"><table class="co-table st-table"><thead><tr><th scope="col">Componente</th><th scope="col">Stato</th><th scope="col">Vita utile dichiarata</th><th scope="col" class="co-cell-amount">Sostituzione</th><th scope="col"><span class="mt-sr">Azioni</span></th></tr></thead><tbody id="st-components"></tbody></table></div>
+                <p id="st-components-empty" class="mt-muted co-none" hidden></p>
+              </section>
+              <div class="st-split">
+                <section class="mt-card en-card" aria-labelledby="st-elements-title"><h2 id="st-elements-title" class="en-h2">Elementi dell'edificio</h2><div id="st-elements" class="st-elements"></div></section>
+                <section class="mt-card en-card" aria-labelledby="st-fund-title"><h2 id="st-fund-title" class="en-h2">Fondo di rinnovamento</h2><div id="st-fund" class="st-fund"></div></section>
+              </div>
+            </div>
+            <section class="mt-card en-card" aria-labelledby="st-plan-title">
+              <div class="co-card-head"><h2 id="st-plan-title" class="en-h2">Piano degli investimenti</h2><span id="st-plan-sub" class="co-hint"></span></div>
+              <div class="st-plan-tools"><button type="button" id="st-export" class="mt-btn st-mini">Esporta CSV</button><button type="button" id="st-print" class="mt-btn st-mini">Stampa il piano</button></div>
+              <div id="st-plan-chart" class="en-chart"></div>
+              <div id="st-plan-legend" class="en-legend"></div>
+              <p id="st-plan-note" class="en-note"></p>
+              <p id="st-plan-bridge" class="st-bridge"></p>
+              <ul id="st-items" class="co-budgets st-items"></ul>
+            </section>
+            <p id="st-note" class="en-note co-foot"></p>
+          </div>
+        </div>
+        <div id="mt-panel-diagnostics" class="en-page" data-mt-panel="diagnostics" hidden><div id="dg-root" class="dg-root"></div></div>
+        <div id="mt-panel-registry" class="en-page" data-mt-panel="registry" hidden><div id="rg-root" class="dg-root"></div></div>
+        <div id="mt-panel-costs" class="en-page" data-mt-panel="costs" hidden>
+          <div id="co-empty" class="mt-card en-empty" hidden></div>
+          <div id="co-body" class="en-body" hidden>
+            <div class="en-top">
+              <p id="co-sub" class="mt-muted" aria-live="polite"></p>
+              <div class="en-top-actions"><button type="button" id="co-map" class="mt-btn" title="Porta la mappa su questo edificio" hidden>Mostra sulla mappa</button><button type="button" id="co-ledger" class="mt-btn" title="Registra una fattura per l'edificio scelto qui sopra; senza un edificio scelto, lo indichi nella finestra">Fattura per l'edificio</button><button type="button" id="co-new" class="mt-btn mt-primary">Nuovo budget</button></div>
+            </div>
+            <section id="co-hero" class="mt-card co-hero" aria-label="Budget e speso"></section>
+            <div class="co-grid">
+              <section class="mt-card en-card" aria-labelledby="co-buildings-title">
+                <div class="co-card-head"><h2 id="co-buildings-title" class="en-h2">Per edificio</h2><span id="co-buildings-hint" class="co-hint"></span></div>
+                <div id="co-buildings" class="co-rows"></div>
+                <div class="en-legend"><span class="en-key"><span class="co-key-spent"></span><span>Speso confermato</span></span><span class="en-key"><span class="co-key-pending"></span><span>Da verificare</span></span><span class="en-key"><span class="co-key-marker"></span><span>Budget</span></span></div>
+              </section>
+              <div class="en-side">
+                <section class="mt-card en-card" aria-labelledby="co-services-title"><h2 id="co-services-title" class="en-h2">Per prestazione</h2><ul id="co-services" class="co-services"></ul></section>
+                <section class="mt-card en-card" aria-labelledby="co-months-title"><h2 id="co-months-title" class="en-h2">Speso confermato per mese</h2><div id="co-months" class="co-months"></div></section>
+              </div>
+            </div>
+            <section class="mt-card en-card" aria-labelledby="co-invoices-title">
+              <div class="co-card-head"><h2 id="co-invoices-title" class="en-h2">Fatture</h2><span id="co-invoices-count" class="co-hint" aria-live="polite"></span></div>
+              <div class="co-tools">
+                <div id="co-chips" class="co-chips" role="group" aria-label="Stato delle fatture"></div>
+                <div class="co-tools-right"><input id="co-search" type="search" class="co-search" placeholder="Cerca fornitore, numero, prestazione" aria-label="Cerca nelle fatture" /><button type="button" id="co-export" class="mt-btn">Esporta CSV</button></div>
+              </div>
+              <div class="co-table-wrap"><table class="co-table"><thead><tr><th scope="col">Data</th><th scope="col">Fornitore e numero</th><th scope="col">Edificio</th><th scope="col">Prestazione</th><th scope="col" class="co-cell-amount">Importo</th><th scope="col">Stato</th></tr></thead><tbody id="co-invoices"></tbody></table></div>
+              <p id="co-invoices-empty" class="mt-muted co-none" hidden></p>
+              <button type="button" id="co-more" class="mt-btn co-more" hidden></button>
+            </section>
+            <section class="mt-card en-card" aria-labelledby="co-budgets-title"><div class="co-card-head"><h2 id="co-budgets-title" class="en-h2">Budget dell'esercizio</h2><span id="co-budgets-count" class="co-hint" aria-live="polite"></span></div>
+              <div id="co-budget-chips" class="co-chips co-budget-chips" role="group" aria-label="Stato dei budget"></div>
+              <ul id="co-budgets" class="co-budgets"></ul>
+              <button type="button" id="co-budgets-more" class="mt-btn co-more" hidden></button></section>
+            <p id="co-note" class="en-note co-foot"></p>
+            <button type="button" id="co-to-plan" class="mt-link en-step-link co-to-plan" hidden>Vedi il piano degli investimenti</button>
+          </div>
+        </div>
+        <div id="mt-panel-energy" class="en-page" data-mt-panel="energy" hidden>
+          <details id="en-report" class="mt-card en-card" hidden>
+            <summary>Rapporto ingegneristico locale (DEV)</summary>
+            <p class="mt-muted">Apri il rapporto JSON generato dallo strumento di consolidamento. Il file resta nel browser e non modifica le misure operative.</p>
+            <label for="en-report-file">Seleziona il rapporto JSON</label>
+            <input type="file" id="en-report-file" accept=".json,application/json">
+            <button type="button" class="mt-btn" id="en-report-clear">Chiudi rapporto</button>
+            <p id="en-report-status" role="status">Nessun rapporto aperto.</p>
+            <div id="en-report-output"></div>
+          </details>
+          <div id="en-overview" class="en-overview" hidden></div>
+          <div id="en-empty" class="mt-card en-empty" hidden></div>
+          <div id="en-body" class="en-body" hidden>
+            <div class="en-top">
+              <p id="en-sub" class="mt-muted" aria-live="polite"></p>
+              <div class="en-top-actions">
+                <div class="mt-view" role="group" aria-label="Periodo">
+                  <button type="button" id="en-range-day" class="mt-view-btn" aria-pressed="true">Oggi</button>
+                  <button type="button" id="en-range-week" class="mt-view-btn" aria-pressed="false">7 giorni</button>
+                </div>
+                <button type="button" id="en-map" class="mt-btn" title="Porta la mappa su questo edificio" hidden>Mostra sulla mappa</button>
+                <button type="button" id="en-setup" class="mt-btn" title="Apre nella scheda dell'edificio i moduli per dispositivi, punti di misura e letture">Configura punti</button>
+                <button type="button" id="en-evaluate" class="mt-btn" title="Controlla adesso tutte le regole di allarme di questo edificio">Verifica soglie ora</button>
+              </div>
+            </div>
+            <div id="en-points" class="en-points" role="group" aria-label="Punti di misura"></div>
+            <div id="en-banner" class="en-banner" role="status"></div>
+            <div class="en-grid">
+              <section class="mt-card en-chart-card" aria-labelledby="en-chart-title">
+                <div class="en-chart-head">
+                  <div><h2 id="en-chart-title" class="en-h2"></h2><div id="en-chart-sub" class="en-chart-sub"></div></div>
+                  <div id="en-kpis" class="en-kpis"></div>
+                </div>
+                <div id="en-chart" class="en-chart"></div>
+                <div id="en-legend" class="en-legend"></div>
+                <p id="en-note" class="en-note"></p>
+              </section>
+              <div class="en-side">
+                <section class="mt-card en-card" aria-labelledby="en-rules-title"><div class="co-card-head"><h2 id="en-rules-title" class="en-h2">Regole di allarme su questo punto</h2><button type="button" id="en-rules-setup" class="mt-link en-step-link">Crea o approva regole</button></div><ul id="en-rules" class="en-rules"></ul></section>
+                <section class="mt-card en-card" aria-labelledby="en-quality-title"><h2 id="en-quality-title" class="en-h2">Qualità dei dati di oggi</h2><div id="en-quality" class="en-quality"></div></section>
+              </div>
+            </div>
+            <section class="mt-card en-card" aria-labelledby="en-flow-title"><h2 id="en-flow-title" class="en-h2">Dalla lettura all'intervento</h2><ol id="en-flow" class="en-flow"></ol></section>
+          </div>
+        </div>
+        <div class="mt-kpis" id="mt-kpis"></div>
+        <div class="mt-tabs" id="mt-tabs" role="tablist" aria-label="Sezioni manutenzione">
+          <button type="button" role="tab" class="mt-tab" id="mt-tab-orders" data-mt-tab="orders" aria-selected="true" aria-controls="mt-panel-orders">Interventi</button>
+          <button type="button" role="tab" class="mt-tab" id="mt-tab-plans" data-mt-tab="plans" aria-selected="false" aria-controls="mt-panel-plans">Piani periodici</button>
+          <button type="button" role="tab" class="mt-tab" id="mt-tab-controls" data-mt-tab="controls" aria-selected="false" aria-controls="mt-panel-controls">Controlli</button>
+        </div>
+        <div id="mt-panel-orders" class="mt-columns" data-mt-panel="orders" role="tabpanel" aria-labelledby="mt-tab-orders">
+          <section class="mt-card mt-list" aria-label="Elenco interventi del portafoglio">
+            <div class="mt-toolbar">
+              <label class="mt-sr" for="mt-search">Cerca intervento</label>
+              <input id="mt-search" type="search" placeholder="Cerca codice, attività o persona" title="Cerca per codice ordine, titolo, creatore o assegnatario" />
+              <div class="mt-view" role="group" aria-label="Vista">
+                <button type="button" id="mt-view-list" class="mt-view-btn" aria-pressed="true">Lista</button>
+                <button type="button" id="mt-view-board" class="mt-view-btn" aria-pressed="false">Bacheca</button>
+              </div>
+              <label class="mt-group" id="mt-group-wrap" hidden><span>Raggruppa per</span>
+                <select id="mt-group"><option value="none">Nessuno</option><option value="building">Edificio</option><option value="assignee">Assegnatario</option></select></label>
+              <div class="mt-chips" id="mt-chips" role="group" aria-label="Filtri rapidi"></div>
+              <label class="mt-sr" for="mt-priority" hidden>Priorità</label>
+              <select id="mt-priority" class="mt-select" hidden><option value="">Tutte le priorità</option><option value="URGENT">Urgente</option><option value="HIGH">Alta</option><option value="NORMAL">Normale</option><option value="LOW">Bassa</option></select>
+              <label class="mt-check" hidden><input type="checkbox" id="mt-overdue" /> Solo in ritardo</label>
+            </div>
+            <div id="mt-board" class="mt-board" aria-label="Bacheca degli interventi" hidden></div>
+            <div class="mt-table-wrap" id="mt-table-wrap">
+              <table class="mt-table">
+                <thead><tr>
+                  <th scope="col">Codice</th>
+                  <th scope="col">Intervento</th>
+                  <th scope="col" class="mt-col-optional">Edificio</th>
+                  <th scope="col" class="mt-col-priority">Priorità</th>
+                  <th scope="col">Stato</th>
+                  <th scope="col" class="mt-col-person">Creato da</th>
+                  <th scope="col" class="mt-col-optional">Assegnatario</th>
+                  <th scope="col" class="mt-right">Scadenza</th>
+                  <th scope="col" class="mt-col-act"><span class="mt-sr">Prossimo passo</span></th>
+                  <th scope="col" class="mt-col-map"><span class="mt-sr">Mappa</span></th>
+                </tr></thead>
+                <tbody id="mt-rows"></tbody>
+              </table>
+            </div>
+            <div class="mt-foot" id="mt-list-foot"><span id="mt-count">—</span>
+              <span class="mt-pager"><button type="button" id="mt-prev" class="mt-btn mt-small" disabled>Precedenti</button><span id="mt-page">Pagina 1</span><button type="button" id="mt-next" class="mt-btn mt-small" disabled>Successivi</button></span>
+            </div>
+          </section>
+          <aside class="mt-card mt-detail" id="mt-detail" aria-label="Dettaglio intervento"></aside>
+        </div>
+        <div id="mt-panel-plans" class="mt-columns" data-mt-panel="plans" role="tabpanel" aria-labelledby="mt-tab-plans" hidden>
+          <section class="mt-card mt-list" aria-label="Piani periodici">
+            <div class="mt-table-wrap">
+              <table class="mt-table">
+                <thead><tr><th>Piano</th><th class="mt-col-optional">Edificio</th><th>Intervallo</th><th>Stato</th><th class="mt-right">Prossima scadenza</th></tr></thead>
+                <tbody id="mt-plan-rows"></tbody>
+              </table>
+            </div>
+            <div class="mt-foot"><span id="mt-plan-count">—</span>
+              <span class="mt-pager"><button type="button" id="mt-plan-prev" class="mt-btn mt-small" disabled>Precedenti</button><span id="mt-plan-page">Pagina 1</span><button type="button" id="mt-plan-next" class="mt-btn mt-small" disabled>Successivi</button></span>
+            </div>
+          </section>
+        </div>
+        <div id="mt-panel-controls" class="mt-columns" data-mt-panel="controls" role="tabpanel" aria-labelledby="mt-tab-controls" hidden>
+          <section class="mt-card mt-list" aria-label="Controlli">
+            <div class="mt-table-wrap">
+              <table class="mt-table">
+                <thead><tr><th>Controllo</th><th class="mt-col-optional">Edificio</th><th>Esito</th><th>Eseguito il</th><th class="mt-right">Scadenza</th></tr></thead>
+                <tbody id="mt-control-rows"></tbody>
+              </table>
+            </div>
+            <div class="mt-foot"><span id="mt-control-count">—</span>
+              <span class="mt-pager"><button type="button" id="mt-control-prev" class="mt-btn mt-small" disabled>Precedenti</button><span id="mt-control-page">Pagina 1</span><button type="button" id="mt-control-next" class="mt-btn mt-small" disabled>Successivi</button></span>
+            </div>
+          </section>
+        </div>
+        <div id="mt-panel-alarms" class="mt-columns" data-mt-panel="alarms" hidden>
+          <section class="mt-card mt-list" aria-label="Casi di allarme">
+            <div class="mt-toolbar">
+              <div class="mt-chips" id="mt-alarm-chips" role="group" aria-label="Filtro stato allarme"></div>
+              <label class="mt-sr" for="mt-alarm-severity">Gravità</label>
+              <select id="mt-alarm-severity" class="mt-select"><option value="">Tutte le gravità</option><option value="CRITICAL">Critica</option><option value="HIGH">Alta</option><option value="WARNING">Avviso</option><option value="INFO">Info</option></select>
+            </div>
+            <div class="mt-table-wrap">
+              <table class="mt-table">
+                <thead><tr><th>Caso</th><th>Regola</th><th class="mt-col-optional">Edificio</th><th>Gravità</th><th>Stato</th><th>Ordine</th><th class="mt-right">Sollevato</th></tr></thead>
+                <tbody id="mt-alarm-rows"></tbody>
+              </table>
+            </div>
+            <div class="mt-foot"><span id="mt-alarm-count">—</span>
+              <span class="mt-pager"><button type="button" id="mt-alarm-prev" class="mt-btn mt-small" disabled>Precedenti</button><span id="mt-alarm-page">Pagina 1</span><button type="button" id="mt-alarm-next" class="mt-btn mt-small" disabled>Successivi</button></span>
+            </div>
+          </section>
+          <aside class="mt-card mt-detail" id="mt-alarm-detail" aria-label="Dettaglio allarme"></aside>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dialog id="mt-name-dialog" class="mt-dialog" aria-labelledby="mt-name-title">
+    <form id="mt-name-form" class="mt-form">
+      <h2 id="mt-name-title">Nome visualizzato</h2>
+      <p class="mt-muted">Compare negli ordini e nella cronologia al posto dello username. Lascia vuoto per usare solo lo username.</p>
+      <label>Nome e cognome<input id="mt-name-input" name="display_name" maxlength="80" autocomplete="name" /></label>
+      <p id="mt-name-msg" class="mt-form-msg" role="status"></p>
+      <div class="mt-form-actions">
+        <button type="button" class="mt-btn" id="mt-name-cancel">Annulla</button>
+        <button type="submit" class="mt-btn mt-primary">Salva</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="mt-dialog" class="mt-dialog" aria-labelledby="mt-new-title">
+    <form id="mt-new-form" method="dialog" class="mt-form">
+      <h2 id="mt-new-title">Nuovo intervento</h2>
+      <div id="mt-new-templates" class="mt-templates" role="group" aria-label="Modelli di intervento"></div>
+      <label>Edificio<select name="building_id" id="mt-new-building" required></select></label>
+      <label>Titolo<input name="title" required maxlength="200" placeholder="Che cosa c'è da fare?" /></label>
+      <fieldset class="mt-prio">
+        <legend>Priorità</legend>
+        <label><input type="radio" name="priority" value="LOW" /><span>Bassa</span></label>
+        <label><input type="radio" name="priority" value="NORMAL" checked /><span>Normale</span></label>
+        <label><input type="radio" name="priority" value="HIGH" /><span>Alta</span></label>
+        <label><input type="radio" name="priority" value="URGENT" /><span>Urgente</span></label>
+      </fieldset>
+      <label>Assegnatario<select name="assignee" id="mt-new-assignee"><option value="">Da assegnare</option></select></label>
+      <label id="mt-new-external-wrap" hidden>Ditta o tecnico esterno<input name="assignee_external" id="mt-new-external" maxlength="160" /></label>
+      <details id="mt-new-more" class="mt-more">
+        <summary>Dettagli amministrativi e contabili</summary>
+        <div class="mt-form-row">
+          <label>Tipo<select name="order_type"><option value="CORRECTIVE">Correttiva</option><option value="PREVENTIVE">Preventiva</option><option value="INSPECTION">Ispezione</option></select></label>
+          <label>Scadenza<input name="due_on" id="mt-new-due" type="date" /></label>
+        </div>
+        <label>Descrizione<textarea name="description" maxlength="2000" rows="3"></textarea></label>
+        <label>Riferimento prova / documento<input name="evidence_ref" id="mt-new-evidence" required maxlength="200" /></label>
+      </details>
+      <p class="mt-muted mt-small-text">Nasce come bozza con scadenza proposta dalla priorità. La chiusura sarà confermata da un secondo utente.</p>
+      <div class="mt-form-actions"><button type="button" class="mt-btn" id="mt-new-cancel">Annulla</button><button type="submit" class="mt-btn mt-primary" value="create">Crea intervento</button></div>
+    </form>
+  </dialog>
+  <p id="mt-undo-live" class="mt-sr" role="status" aria-live="polite" aria-atomic="true"></p>
+  <p id="mt-live" class="mt-sr" role="status" aria-live="polite" aria-atomic="true"></p>
+  <div id="mt-undo" class="mt-undo" role="group" aria-label="Annulla l’ultima azione" hidden><span id="mt-undo-text"></span><button type="button" id="mt-undo-btn" class="mt-btn mt-small">Annulla</button></div>
+    <dialog id="mt-account-dialog" class="mt-dialog" aria-labelledby="mt-account-title">
+    <form id="mt-account-form" class="mt-form" method="dialog">
+      <h2 id="mt-account-title">Account</h2>
+      <p id="mt-account-name" class="mt-account-name"></p>
+      <p id="mt-account-role" class="mt-muted"></p>
+      <label class="mt-ctx">Esercizio<select id="mt-account-year"></select></label>
+      <div class="mt-form-actions mt-account-actions">
+        <button type="button" id="mt-account-theme" class="mt-btn">Tema scuro</button>
+        <button type="button" id="mt-account-help" class="mt-btn">Scorciatoie</button>
+        <button type="button" id="mt-account-name-edit" class="mt-btn">Modifica nome</button>
+        <button type="button" id="mt-account-logout" class="mt-btn">Esci</button>
+        <button type="submit" id="mt-account-close" class="mt-btn mt-quiet">Chiudi</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="mt-help-dialog" class="mt-dialog" aria-labelledby="mt-help-title">
+    <form method="dialog" class="mt-form">
+      <h2 id="mt-help-title">Scorciatoie da tastiera</h2>
+      <dl class="mt-keys">
+        <dt><kbd>N</kbd></dt><dd>Nuovo intervento</dd>
+        <dt><kbd>/</kbd></dt><dd>Cerca tra gli interventi</dd>
+        <dt><kbd>G</kbd> poi <kbd>O</kbd></dt><dd>Vai a Oggi</dd>
+        <dt><kbd>G</kbd> poi <kbd>I</kbd></dt><dd>Vai a Interventi</dd>
+        <dt><kbd>G</kbd> poi <kbd>C</kbd> / <kbd>E</kbd></dt><dd>Vai a Costi / Energia</dd>
+        <dt><kbd>G</kbd> poi <kbd>S</kbd></dt><dd>Vai a Stato e investimenti</dd>
+        <dt><kbd>G</kbd> poi <kbd>M</kbd></dt><dd>Vai alla Mappa</dd>
+        <dt><kbd>L</kbd> / <kbd>B</kbd></dt><dd>Vista Lista / Bacheca</dd>
+        <dt><kbd>U</kbd></dt><dd>Annulla l’ultimo spostamento (entro 15 secondi)</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Esce dal campo; fuori dai campi torna alla mappa</dd>
+        <dt><kbd>?</kbd></dt><dd>Mostra questo promemoria</dd>
+      </dl>
+      <label class="mt-keys-switch"><input type="checkbox" id="mt-keys-on" checked><span>Scorciatoie a un tasto attive</span></label>
+      <p class="mt-muted mt-keys-note">Spegnile se i tasti dettati o premuti per errore cambiano pagina. Con il cursore in un campo non scattano mai. La scelta resta su questo dispositivo.</p>
+      <div class="mt-form-actions"><button type="submit" class="mt-btn mt-primary">Chiudi</button></div>
+    </form>
+  </dialog>
+  <dialog id="co-new-dialog" class="mt-dialog mt-dialog-narrow" aria-labelledby="co-new-title">
+    <form id="co-new-form" class="mt-form">
+      <h2 id="co-new-title">Nuovo budget</h2>
+      <p id="co-new-sub" class="mt-muted"></p>
+      <label>Edificio<select id="co-new-building"></select></label>
+      <label>Prestazione<select id="co-new-service"></select></label>
+      <label>Importo in CHF<input id="co-new-amount" required inputmode="decimal" maxlength="14" placeholder="48000" autocomplete="off" /></label>
+      <label>Riferimento (preventivo, risoluzione)<input id="co-new-evidence" required maxlength="200" /></label>
+      <p id="co-new-msg" class="mt-form-msg mt-error" role="alert"></p>
+      <div class="mt-form-actions"><button type="button" class="mt-btn" id="co-new-cancel">Annulla</button><button type="submit" class="mt-btn mt-primary" id="co-new-confirm">Crea in bozza</button></div>
+    </form>
+  </dialog>
+  <dialog id="co-approve-dialog" class="mt-dialog mt-dialog-narrow" aria-labelledby="co-approve-title">
+    <form id="co-approve-form" class="mt-form">
+      <h2 id="co-approve-title">Approva il budget</h2>
+      <p id="co-approve-sub" class="mt-muted"></p>
+      <label>Riferimento dell'approvazione<input id="co-approve-evidence" required maxlength="200" /></label>
+      <p id="co-approve-msg" class="mt-form-msg mt-error" role="alert"></p>
+      <div class="mt-form-actions"><button type="button" class="mt-btn" id="co-approve-cancel">Annulla</button><button type="submit" class="mt-btn mt-primary" id="co-approve-confirm">Approva</button></div>
+    </form>
+  </dialog>
+  <dialog id="st-assess-dialog" class="mt-dialog mt-dialog-narrow" aria-labelledby="st-assess-title">
+    <form id="st-assess-form" class="mt-form">
+      <h2 id="st-assess-title">Nuova valutazione di stato</h2>
+      <p id="st-assess-sub" class="mt-muted"></p>
+      <label>Cosa si valuta<select id="st-assess-target" required></select></label>
+      <fieldset class="st-grades"><legend>Stato</legend><div id="st-assess-grades"></div></fieldset>
+      <label>Data del sopralluogo<input id="st-assess-date" type="date" required /></label>
+      <label>Chi ha valutato<input id="st-assess-assessor" required maxlength="120" /></label>
+      <label>Osservazioni (facoltative)<input id="st-assess-note" maxlength="1000" /></label>
+      <label>Riferimento prova / rapporto<input id="st-assess-evidence" required maxlength="200" /></label>
+      <p id="st-assess-msg" class="mt-form-msg mt-error" role="alert"></p>
+      <div class="mt-form-actions"><button type="button" class="mt-btn" id="st-assess-cancel">Annulla</button><button type="submit" class="mt-btn mt-primary" id="st-assess-confirm">Registra</button></div>
+    </form>
+  </dialog>
+  <dialog id="st-life-dialog" class="mt-dialog mt-dialog-narrow" aria-labelledby="st-life-title">
+    <form id="st-life-form" class="mt-form">
+      <h2 id="st-life-title">Ciclo di vita del componente</h2>
+      <p id="st-life-sub" class="mt-muted"></p>
+      <label>Anno di installazione<input id="st-life-year" type="number" min="1800" required /></label>
+      <label>Vita utile attesa (anni)<input id="st-life-years" type="number" min="1" max="200" required /></label>
+      <label>Costo di sostituzione in CHF (facoltativo)<input id="st-life-cost" inputmode="decimal" maxlength="14" autocomplete="off" /></label>
+      <label>Da dove vengono questi dati<input id="st-life-basis" required maxlength="200" placeholder="Scheda del costruttore, offerta, perizia…" /></label>
+      <label>Riferimento prova / documento<input id="st-life-evidence" required maxlength="200" /></label>
+      <p id="st-life-msg" class="mt-form-msg mt-error" role="alert"></p>
+      <div class="mt-form-actions"><button type="button" class="mt-btn" id="st-life-cancel">Annulla</button><button type="submit" class="mt-btn mt-primary" id="st-life-confirm">Registra</button></div>
+    </form>
+  </dialog>
+  <dialog id="st-item-dialog" class="mt-dialog mt-dialog-narrow" aria-labelledby="st-item-title-h">
+    <form id="st-item-form" class="mt-form">
+      <h2 id="st-item-title-h">Nuova voce del piano investimenti</h2>
+      <p class="mt-muted">Nasce in bozza: la approva una seconda persona.</p>
+      <label>Edificio<select id="st-item-building" required></select></label>
+      <label>Componente (facoltativo)<select id="st-item-asset"></select></label>
+      <label>Intervento<input id="st-item-title" required maxlength="160" placeholder="Risanamento tetto piano" /></label>
+      <label>Anno previsto<input id="st-item-year" type="number" required /></label>
+      <label>Importo in CHF<input id="st-item-amount" required inputmode="decimal" maxlength="14" placeholder="240000" autocomplete="off" /></label>
+      <label>Priorità<select id="st-item-priority"><option value="NECESSARY">Necessario</option><option value="RECOMMENDED">Consigliato</option><option value="OPTIONAL">Facoltativo</option></select></label>
+      <label>Motivazione (facoltativa)<input id="st-item-reason" maxlength="1000" /></label>
+      <label>Riferimento (offerta, perizia, risoluzione)<input id="st-item-evidence" required maxlength="200" /></label>
+      <p id="st-item-msg" class="mt-form-msg mt-error" role="alert"></p>
+      <div class="mt-form-actions"><button type="button" class="mt-btn" id="st-item-cancel">Annulla</button><button type="submit" class="mt-btn mt-primary" id="st-item-confirm">Crea in bozza</button></div>
+    </form>
+  </dialog>
+  <dialog id="st-action-dialog" class="mt-dialog mt-dialog-narrow" aria-labelledby="st-action-title">
+    <form id="st-action-form" class="mt-form">
+      <h2 id="st-action-title">Voce del piano</h2>
+      <p id="st-action-sub" class="mt-muted"></p>
+      <label id="st-action-reason-row">Motivo<input id="st-action-reason" maxlength="300" placeholder="Importo errato, sostituita da…" /></label>
+      <label id="st-action-done-row">Data di realizzazione<input id="st-action-done" type="date" /></label>
+      <label id="st-action-actual-row">Consuntivo in CHF (facoltativo)<input id="st-action-actual" inputmode="decimal" maxlength="14" autocomplete="off" /></label>
+      <label>Riferimento prova / documento<input id="st-action-evidence" required maxlength="200" /></label>
+      <p id="st-action-msg" class="mt-form-msg mt-error" role="alert"></p>
+      <div class="mt-form-actions"><button type="button" class="mt-btn" id="st-action-cancel">Annulla</button><button type="submit" class="mt-btn mt-primary" id="st-action-confirm">Conferma</button></div>
+    </form>
+  </dialog>
+  <dialog id="st-fund-dialog" class="mt-dialog mt-dialog-narrow" aria-labelledby="st-fund-title-h">
+    <form id="st-fund-form" class="mt-form">
+      <h2 id="st-fund-title-h">Saldo del fondo di rinnovamento</h2>
+      <p class="mt-muted">Il saldo si riporta da un documento contabile: il programma non lo calcola.</p>
+      <label>Data del saldo<input id="st-fund-date" type="date" required /></label>
+      <label>Saldo in CHF<input id="st-fund-balance" required inputmode="decimal" maxlength="14" autocomplete="off" /></label>
+      <label>Documento (consuntivo, estratto)<input id="st-fund-doc" required maxlength="200" /></label>
+      <p id="st-fund-msg" class="mt-form-msg mt-error" role="alert"></p>
+      <div class="mt-form-actions"><button type="button" class="mt-btn" id="st-fund-cancel">Annulla</button><button type="submit" class="mt-btn mt-primary" id="st-fund-confirm">Registra</button></div>
+    </form>
+  </dialog>
+  <dialog id="co-pick-dialog" class="mt-dialog mt-dialog-narrow" aria-labelledby="co-pick-title">
+    <div class="mt-form">
+      <h2 id="co-pick-title">Per quale edificio?</h2>
+      <p class="mt-muted">La fattura si registra nella scheda dell'edificio: si apre il modulo già pronto.</p>
+      <div id="co-pick-list" class="en-choose"></div>
+      <div class="mt-form-actions"><button type="button" class="mt-btn" id="co-pick-cancel">Annulla</button></div>
+    </div>
+  </dialog>
+  <dialog id="co-withdraw-dialog" class="mt-dialog mt-dialog-narrow" aria-labelledby="co-withdraw-title">
+    <form id="co-withdraw-form" class="mt-form">
+      <h2 id="co-withdraw-title">Ritira il budget</h2>
+      <p id="co-withdraw-sub" class="mt-muted"></p>
+      <label>Motivo<input id="co-withdraw-reason" required maxlength="300" placeholder="Importo errato, sostituito da…" /></label>
+      <label>Riferimento prova / documento<input id="co-withdraw-evidence" required maxlength="200" /></label>
+      <p id="co-withdraw-msg" class="mt-form-msg mt-error" role="alert"></p>
+      <div class="mt-form-actions"><button type="button" class="mt-btn" id="co-withdraw-cancel">Annulla</button><button type="submit" class="mt-btn mt-primary" id="co-withdraw-confirm">Ritira</button></div>
+    </form>
+  </dialog>
+  <dialog id="en-dialog" class="mt-dialog mt-dialog-narrow" aria-labelledby="en-dialog-title">
+    <form id="en-dialog-form" class="mt-form">
+      <h2 id="en-dialog-title">Allarme</h2>
+      <p id="en-dialog-sub" class="mt-muted"></p>
+      <label>Nota<input id="en-dialog-note" required maxlength="1000" /></label>
+      <label>Riferimento prova / documento<input id="en-dialog-evidence" required maxlength="200" /></label>
+      <p id="en-dialog-msg" class="mt-form-msg mt-error" role="alert"></p>
+      <div class="mt-form-actions"><button type="button" class="mt-btn" id="en-dialog-cancel">Annulla</button><button type="submit" class="mt-btn mt-primary" id="en-dialog-confirm">Conferma</button></div>
+    </form>
+  </dialog>
+  <dialog id="mt-save-dialog" class="mt-dialog mt-dialog-narrow" aria-labelledby="mt-save-title">
+    <form id="mt-save-form" class="mt-form">
+      <h2 id="mt-save-title">Salva questo filtro</h2>
+      <p id="mt-save-sub" class="mt-muted"></p>
+      <label>Nome<input id="mt-save-name" required maxlength="28" placeholder="es. Urgenti di Laura" /></label>
+      <div class="mt-form-actions"><button type="button" class="mt-btn" id="mt-save-cancel">Annulla</button><button type="submit" class="mt-btn mt-primary">Salva</button></div>
+    </form>
+  </dialog>
+  <dialog id="mt-move-dialog" class="mt-dialog" aria-labelledby="mt-move-title">
+    <form id="mt-move-form" class="mt-form">
+      <h2 id="mt-move-title">Sposta intervento</h2>
+      <p id="mt-move-sub" class="mt-muted"></p>
+      <label>Nota<input id="mt-move-note" required maxlength="1000" /></label>
+      <label>Riferimento prova / documento<input id="mt-move-evidence" required maxlength="200" /></label>
+      <div class="mt-form-actions"><button type="button" class="mt-btn" id="mt-move-cancel">Annulla</button><button type="submit" class="mt-btn mt-primary">Conferma</button></div>
+    </form>
+  </dialog>
+</div>
+
+<dialog id="iv-dialog" class="iv-dialog" aria-labelledby="iv-title">
+  <form id="iv-form" class="iv-form">
+    <p id="iv-pf" class="iv-pf"></p>
+    <h2 id="iv-title">Nuova fattura</h2>
+    <p class="iv-sub">Una riga, su uno o più edifici. Entra nei costi quando un secondo utente la verifica. Questa finestra si chiude e si resta sulla pagina.</p>
+    <div class="iv-field" role="group" aria-labelledby="iv-b-label">
+      <span class="iv-label" id="iv-b-label">Edifici</span>
+      <div id="iv-chosen" class="iv-chosen" aria-live="polite"></div>
+      <input id="iv-bsearch" type="search" placeholder="Cerca per nome, indirizzo, Comune o EGID" aria-label="Cerca un edificio" autocomplete="off" spellcheck="false" maxlength="80" />
+      <ul id="iv-blist" class="iv-blist" aria-label="Edifici"></ul>
+      <p id="iv-bmore" class="iv-none" hidden></p>
+    </div>
+    <p id="iv-building-hint" class="iv-hint" hidden></p>
+    <div class="iv-row">
+      <label>Categoria<select id="iv-cost-type"><option value="OPEX">Esercizio (OPEX)</option><option value="CAPEX">Investimento (CAPEX)</option></select></label>
+      <label><span id="iv-service-label">Servizio</span><select id="iv-service" required></select></label>
+    </div>
+    <label>Fornitore<input id="iv-supplier" required maxlength="160" list="iv-suppliers" autocomplete="off" /></label>
+    <datalist id="iv-suppliers"></datalist>
+    <p id="iv-supplier-hint" class="iv-hint" hidden></p>
+    <div class="iv-row">
+      <label>Numero fattura<input id="iv-ref" required maxlength="80" autocomplete="off" /></label>
+      <label>Data fattura<input id="iv-date" type="date" required /></label>
+    </div>
+    <div class="iv-row">
+      <label>Importo lordo CHF<input id="iv-amount" required inputmode="decimal" autocomplete="off" placeholder="1250.50" /></label>
+      <label>Esercizio<select id="iv-year"></select></label>
+    </div>
+    <fieldset id="iv-split" class="iv-split" hidden>
+      <legend>Riparto tra gli edifici</legend>
+      <div class="iv-modes">
+        <label class="iv-mode"><input type="radio" name="iv-mode" value="equal" checked /> Parti uguali</label>
+        <label class="iv-mode"><input type="radio" name="iv-mode" value="area" /> Per superficie</label>
+        <label class="iv-mode"><input type="radio" name="iv-mode" value="manual" /> A mano</label>
+      </div>
+      <p id="iv-area-note" class="iv-none"></p>
+      <div id="iv-shares" class="iv-shares"></div>
+      <p id="iv-split-total" class="iv-total" aria-live="polite"></p>
+    </fieldset>
+    <p id="iv-dup" class="iv-dup" role="status" hidden></p>
+    <p id="iv-msg" class="iv-msg" role="alert"></p>
+    <div class="iv-buttons"><button type="button" id="iv-cancel" class="iv-btn">Annulla</button><button type="submit" id="iv-save" class="iv-btn iv-primary">Registra fattura</button></div>
+  </form>
+</dialog>
+<dialog id="iv-reject-dialog" class="iv-dialog iv-narrow" aria-labelledby="iv-reject-title">
+  <form id="iv-reject-form" class="iv-form">
+    <h2 id="iv-reject-title">Respingi la fattura</h2>
+    <p id="iv-reject-pf" class="iv-pf"></p>
+    <p id="iv-reject-sub" class="iv-sub"></p>
+    <label>Motivo<input id="iv-reject-reason" required maxlength="300" placeholder="Importo errato, doppia registrazione, edificio sbagliato…" /></label>
+    <p id="iv-reject-msg" class="iv-msg" role="alert"></p>
+    <div class="iv-buttons"><button type="button" id="iv-reject-cancel" class="iv-btn">Annulla</button><button type="submit" id="iv-reject-ok" class="iv-btn iv-danger">Respingi</button></div>
+  </form>
+</dialog>
+<dialog id="mr-dialog" class="iv-dialog iv-narrow" aria-labelledby="mr-title">
+  <form id="mr-form" class="iv-form">
+    <h2 id="mr-title">Annulla la lettura</h2>
+    <p id="mr-sub" class="iv-sub"></p>
+    <label>Motivo<input id="mr-reason" required maxlength="300" placeholder="Anno sbagliato, valore sbagliato, contatore sbagliato…" /></label>
+    <p id="mr-msg" class="iv-msg" role="alert"></p>
+    <div class="iv-buttons"><button type="button" id="mr-cancel" class="iv-btn">Chiudi</button><button type="submit" id="mr-ok" class="iv-btn iv-danger">Annulla la lettura</button></div>
+  </form>
+</dialog>
+<dialog id="rb-dialog" class="iv-dialog iv-narrow" aria-labelledby="rb-title" aria-describedby="rb-lines">
+  <form id="rb-form" class="iv-form" novalidate>
+    <h2 id="rb-title">Togliere l’edificio dal portafoglio?</h2>
+    <div id="rb-lines"></div>
+    <p id="rb-msg" class="iv-msg" role="alert"></p>
+    <div class="iv-buttons"><button type="button" id="rb-cancel" class="iv-btn">Annulla</button><button type="submit" id="rb-ok" class="iv-btn iv-danger">Togli dal portafoglio</button></div>
+  </form>
+</dialog>
+<dialog id="kd-dialog" class="iv-dialog iv-narrow" aria-labelledby="kd-title">
+  <form id="kd-form" class="iv-form" novalidate>
+    <p id="kd-pf" class="iv-pf"></p>
+    <h2 id="kd-title">Decisione sul contratto</h2>
+    <p id="kd-sub" class="iv-sub"></p>
+    <label id="kd-sent-row">Disdetta spedita il (vuoto se non ancora spedita)<input id="kd-sent" type="date" /></label>
+    <label id="kd-received-row" hidden>Ricevuta dall'altra parte il (data che conta)<input id="kd-received" type="date" aria-describedby="kd-late" /></label>
+    <label id="kd-note-row">Nota (facoltativa)<input id="kd-note" maxlength="300" placeholder="Offerta accettata, raccomandata n. …" /></label>
+    <p id="kd-msg" class="iv-msg" role="alert"></p>
+    <div class="iv-buttons"><button type="button" id="kd-cancel" class="iv-btn">Chiudi</button><button type="submit" id="kd-ok" class="iv-btn iv-primary">Conferma</button></div>
+  </form>
+</dialog>
+<dialog id="pos-dialog" class="iv-dialog" aria-labelledby="pos-title">
+  <form id="pos-form" class="iv-form pos-form" novalidate>
+    <h2 id="pos-title">Posizione dell’edificio</h2>
+    <p id="pos-sub" class="iv-sub"></p>
+    <p id="pos-now" class="iv-sub"></p>
+    <div class="pos-pick">
+      <button type="button" id="pos-pick" class="iv-btn">Indica sulla mappa</button>
+      <span class="iv-sub">Questa finestra si chiude: cliccare sulla mappa il punto dell’edificio.</span>
+    </div>
+    <fieldset class="pos-fields">
+      <legend>Oppure scrivi le coordinate</legend>
+      <label class="iv-mode"><input type="checkbox" id="pos-wgs" />Uso latitudine e longitudine (WGS84) invece di Est e Nord</label>
+      <div class="iv-row" id="pos-row-lv95">
+        <label>Est (E, LV95)<input id="pos-e" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="2’720’183" /></label>
+        <label>Nord (N, LV95)<input id="pos-n" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="1’081’187" /></label>
+      </div>
+      <div class="iv-row" id="pos-row-wgs" hidden>
+        <label>Latitudine (gradi)<input id="pos-lat" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="45,87164" /></label>
+        <label>Longitudine (gradi)<input id="pos-lon" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="8,98638" /></label>
+      </div>
+      <p class="iv-sub">Si può incollare la coppia in un solo campo, ad esempio «2720183 1081187».</p>
+    </fieldset>
+    <label>Da dove viene questa posizione<input id="pos-note" maxlength="300" autocomplete="off" placeholder="Rilievo del 12.11.2026, piano catastale, ortofoto…" /></label>
+    <div id="pos-preview" class="pos-preview" aria-live="polite"></div>
+    <label id="pos-confirm-row" class="iv-mode pos-confirm" hidden><input type="checkbox" id="pos-confirm" /><span id="pos-confirm-text"></span></label>
+    <details id="pos-hist" class="pos-hist" hidden><summary id="pos-hist-sum">Posizioni precedenti</summary><div id="pos-hist-body" class="pos-hist-body"></div></details>
+    <p id="pos-shared" class="pos-shared" hidden></p>
+    <p id="pos-msg" class="iv-msg" role="alert"></p>
+    <div class="iv-buttons"><button type="button" id="pos-cancel" class="iv-btn">Chiudi</button><button type="submit" id="pos-ok" class="iv-btn iv-primary">Salva la posizione</button></div>
+  </form>
+</dialog>
+<dialog id="lw-dialog" class="iv-dialog lw-dialog" aria-labelledby="lw-title">
+  <div class="lw-box">
+    <p id="lw-pf" class="iv-pf"></p>
+    <div class="lw-head"><h2 id="lw-title"></h2><span id="lw-count" class="lw-count" aria-live="polite"></span></div>
+    <div id="lw-tools" class="lw-tools">
+      <div id="lw-chips" class="lw-chips" role="group" aria-label="Quali contratti mostrare"></div>
+      <input id="lw-search" type="search" class="lw-search" placeholder="Cerca fornitore, numero, edificio" aria-label="Cerca nei contratti" />
+    </div>
+    <ul id="lw-list" class="lw-list" tabindex="-1"></ul>
+    <p id="lw-msg" class="iv-msg" role="alert"></p>
+    <div class="lw-foot">
+      <button type="button" id="lw-prev" class="iv-btn">Precedenti</button><span id="lw-page" class="lw-page" aria-live="polite"></span><button type="button" id="lw-next" class="iv-btn">Successive</button>
+      <button type="button" id="lw-close" class="iv-btn lw-close">Chiudi</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="sh-palette" class="sh-palette" aria-label="Ricerca universale">
+  <div class="sh-pal-box">
+    <label class="mt-sr" for="sh-palette-input">Cerca edifici, interventi o comandi</label>
+    <input id="sh-palette-input" type="search" role="combobox" aria-expanded="true" aria-controls="sh-palette-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" maxlength="120" placeholder="Cerca edificio, intervento, indirizzo o comando" />
+    <ul id="sh-palette-list" class="sh-pal-list" role="listbox" aria-label="Risultati"></ul>
+    <p class="sh-pal-hint"><kbd>↑</kbd><kbd>↓</kbd> per scorrere · <kbd>Invio</kbd> per aprire · <kbd>Esc</kbd> per chiudere</p>
+  </div>
+</dialog>
+<div id="mt-print" aria-hidden="true"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* v0.4.42 (design 24.6) - the view «Misure contro modello»: no external fonts, scripts or images; light and dark theme (the colours are the variables of pagina.css and grafici.css);
+   visible focus; no animation and no transition. The verdict is a shape AND a big word AND a sentence, never colour alone. */
+.verdetto-esito{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:.75rem 0 .25rem}
+.verdetto-esito .forma{width:2.25rem;height:2.25rem}
+.verdetto-parola{font-size:2rem;font-weight:700;line-height:1.15;letter-spacing:.01em}
+.verdetto-frase{font-size:1.05rem;margin:.25rem 0 .75rem;max-width:48rem}
+.verdetto-libero{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;margin:.25rem 0 .5rem}
+.verdetto-libero input{font:inherit;color:var(--testo);background:var(--sfondo);border:1px solid var(--testo);border-radius:.4rem;min-height:44px;padding:.2rem .5rem;color-scheme:light dark}
+.verdetto-libero input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.verdetto-grafico{margin:.5rem 0}
+svg.verdetto-svg{max-height:none;display:block}
+svg.verdetto-svg .modello{stroke:var(--modello);stroke-width:2.5;fill:none}
+svg.verdetto-svg .serie{stroke:var(--linea);stroke-width:2.5;fill:none}
+svg.verdetto-svg .punto{fill:var(--linea)}
+.verdetto-indizi li,.verdetto-limiti li{margin:.25rem 0}
+.verdetto-scarica a{color:var(--accento);display:inline-flex;align-items:center;min-height:44px}
+.verdetto-scarica a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (max-width:600px){.verdetto-parola{font-size:1.6rem}}
+@media (prefers-reduced-motion:reduce){#vista-verdetto,#vista-verdetto *{transition:none!important;animation:none!important}}

@@ -1,0 +1,12 @@
+{
+  "portfolio_id": 1,
+  "building_id": 1,
+  "egid": 12345,
+  "point_id": 1,
+  "binding_id": 1,
+  "channel_code": "E1",
+  "mapping_sha256": "fd26fe6f64b60872fcba7ce934aee58c7316cebfaaff10b13c8ae5273ef8d4a3",
+  "site_id": "test-site",
+  "boundary": "declared delivery point",
+  "evidence": "SYNTHETIC fixture; operator must replace with verified scope and mapping"
+}

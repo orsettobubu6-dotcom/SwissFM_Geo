@@ -1,0 +1,13 @@
+{
+  "dotnet_compiled": false,
+  "csharp_contracts_passed": false,
+  "ledger_sha256_parity": false,
+  "maplibre_webgl_real": false,
+  "federal_live_verified": false,
+  "migration_backup_restore": false,
+  "windows_installer_tested": false,
+  "independent_security_review": false,
+  "privacy_review": false,
+  "signed_release_manifest": false,
+  "note": "Impostare true solo allegando prove eseguite su Windows reale; NON modificare per aggirare i gate."
+}

@@ -1,0 +1,7 @@
+SwissFM Geo C# v0.1.4 — preview tecnica
+Data: 2026-11-14
+GeoPackage source: gestionale_fm_ticino.gpkg
+GeoPackage SHA-256: 463df697c87552ed6bb1e8a5e4f0aceea6431be6cb58d1f3e778c93500cb71d8
+REA FTS5 index SHA-256: 6586e450c8575ac5338f84ff8d15cc95bf17d15494c81e547bfddbcb3371bb8d
+Le modifiche v0.1.4 non sono state compilate da .NET in questo ambiente.
+Consultare docs/CARTOGRAFIA_V014.md per limitazioni geodetiche.

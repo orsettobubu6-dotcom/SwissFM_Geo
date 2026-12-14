@@ -1,0 +1,56 @@
+/* v0.4.26 · Adding buildings from the search results: box, state and «+» on each row, the bar below the list, the summary. */
+.search-row{display:block;margin:0}
+.search-row.add-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:start;column-gap:.25rem}
+.search-row.add-row .add-pick{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:center;width:44px;min-height:44px;margin:.38rem 0 0;padding:0;cursor:pointer}
+.search-row.add-row .add-pick input{width:22px;height:22px;margin:0;padding:0;cursor:pointer;accent-color:#117b79}
+.search-row.add-row .item{grid-column:2;grid-row:1}
+/* compact rows: «+ Aggiungi» beside the address, the state under it */
+.search-row.add-row .add-side{display:contents}
+.search-row.add-row .add-state{grid-column:2;grid-row:2;justify-self:start;margin:0 0 .3rem}
+.search-row.add-row .add-plus{grid-column:3;grid-row:1;align-self:center;margin-top:.38rem;padding:.35rem .6rem}
+.add-state{font-size:.78rem;font-weight:600;color:#46605f}
+.add-state[data-kind="in_portfolio"]{padding:.15rem .55rem;border-radius:999px;background:#e1f3ea;color:#14573a}
+.add-state[data-kind="shared"]{padding:.15rem .55rem;border-radius:999px;background:#fff4de;color:#5f3a00}
+.search-row .add-plus,.add-bar .add-go,.add-bar .add-link,.add-building .add-go,.add-summary .add-go{min-height:44px;min-width:44px;padding:.35rem .9rem;border-radius:8px;font-weight:600;cursor:pointer}
+.search-row .add-plus{border:1px solid #117b79;background:#fff;color:#0f4b4d}
+@media (hover:hover) and (pointer:fine){.search-row .add-plus:hover:not(:disabled){background:#e6f3f0}}
+.add-bar .add-go,.add-building .add-go,.add-summary .add-go{border:1px solid #117b79;background:#117b79;color:#fff}
+@media (hover:hover) and (pointer:fine){.add-bar .add-go:hover:not(:disabled),.add-building .add-go:hover:not(:disabled),.add-summary .add-go:hover:not(:disabled){background:#0d6664}}
+.add-bar .add-link{border:1px solid #b9ceca;background:#fff;color:#154e53}
+.add-bar{margin:.6rem 0 0}
+.add-bar-text{margin:0;font-weight:600;overflow-wrap:anywhere}
+.add-bar-buttons{display:flex;flex-wrap:wrap;gap:.4rem}
+.add-bar input[type=date]{min-height:44px}
+.add-problem{margin:0;font-size:.84rem;font-weight:600;color:#8a1c12}
+.add-problem:empty{display:none}
+.add-progress{margin:0;font-weight:600}
+.add-summary{border-top:1px solid #c9d8d6;padding-top:.5rem}
+.add-summary-title{margin:0 0 .3rem;font-size:.9rem}
+.add-summary ul{margin:0 0 .5rem;padding-left:1.1rem}
+.add-summary li{margin:.2rem 0}
+.add-summary li small{color:#46605f;overflow-wrap:anywhere}
+.add-summary li[data-outcome="not_found"],.add-summary li[data-outcome="no_municipality"],.add-summary li[data-outcome="failed"],.add-summary li[data-outcome="retry"]{color:#7a4a00;font-weight:600}
+.search-row .add-plus:focus-visible,.add-bar .add-go:focus-visible,.add-bar .add-link:focus-visible,.add-building .add-go:focus-visible,.add-summary .add-go:focus-visible,
+.search-row .add-pick input:focus-visible,.add-bar input:focus-visible,.add-summary:focus-visible,.add-progress:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+:root[data-theme="dark"] .add-state{color:#a9c8ca}
+:root[data-theme="dark"] .add-state[data-kind="in_portfolio"]{background:#21493a;color:#c7f0d8}
+:root[data-theme="dark"] .add-state[data-kind="shared"]{background:#47391c;color:#ffe1a9}
+:root[data-theme="dark"] .search-row button.add-plus:not(.selected){background:#15282d;border-color:#7fd6c8;color:#c3f4e3}
+@media (hover:hover) and (pointer:fine){:root[data-theme="dark"] .search-row button.add-plus:hover:not(:disabled){background:#214d4a}}
+:root[data-theme="dark"] .add-bar button.add-go:not(.selected),:root[data-theme="dark"] .add-building button.add-go:not(.selected),:root[data-theme="dark"] .add-summary button.add-go:not(.selected){background:#91dac5;border-color:#91dac5;color:#10383c}
+:root[data-theme="dark"] .add-bar button.add-link:not(.selected){background:#15282d;border-color:#476a6f;color:#e0ebed}
+:root[data-theme="dark"] .add-problem{color:#ffc9c0}
+:root[data-theme="dark"] .add-summary{border-color:#32494e}
+:root[data-theme="dark"] .add-summary li small{color:#a9c8ca}
+:root[data-theme="dark"] .add-summary li[data-outcome="not_found"],:root[data-theme="dark"] .add-summary li[data-outcome="no_municipality"],
+:root[data-theme="dark"] .add-summary li[data-outcome="failed"],:root[data-theme="dark"] .add-summary li[data-outcome="retry"]{color:#ffe1a9}
+/* v0.4.29 · «Togli dal portafoglio» on the building sheet (button) and its confirmation dialog (iv-dialog) */
+.rb-action{margin:.6rem 0 0}
+.add-building .rb-open{min-height:44px;min-width:44px;padding:.35rem .9rem;border-radius:8px;border:1px solid #8a1c12;background:#fff;color:#8a1c12;font-weight:600;cursor:pointer}
+@media (hover:hover) and (pointer:fine){.add-building .rb-open:hover{background:#fdecea}}
+.add-building .rb-open:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+:root[data-theme="dark"] .add-building button.rb-open{background:#15282d;border-color:#ffb3a8;color:#ffc9c0}
+@media (hover:hover) and (pointer:fine){:root[data-theme="dark"] .add-building button.rb-open:hover{background:#3a1f1c}}
+#rb-lines{display:grid;gap:.35rem;margin:.2rem 0 .6rem}
+#rb-lines p{line-height:1.45}
+#rb-dialog .iv-btn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}

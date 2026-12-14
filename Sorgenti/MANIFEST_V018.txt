@@ -1,0 +1,8 @@
+SwissFM Geo C# v0.1.8 preview — filtered maps and protected portfolio overlays
+- REA viewport + area-summary shared server predicates
+- SVG-free MapLibre slider UI, optional deck.gl GPU DataFilterExtension
+- Protected annual ledger reconciliation dots and illustrative portfolio-hub ArcLayer
+- Documented route PathLayer guarded but no route backend; no invented supplier nodes or coordinates
+- C# tests and Windows smoke script, Node and SQLite independent checks
+- Original GeoPackage retained (full package) in read-only usage
+- NOT production certified; .NET and npm build pending Windows validation

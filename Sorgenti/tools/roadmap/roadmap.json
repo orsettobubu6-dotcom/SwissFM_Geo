@@ -1,0 +1,1830 @@
+{
+ "schema": "swissfm-roadmap/1",
+ "titolo": "SwissFM Universal Telemetry — Roadmap di sviluppo e collaudo",
+ "base": "Collector v0.4.41 / SwissFM Geo v0.4.34. Data: 05.12.2026.",
+ "origine": {
+  "roadmap_file": "tools/roadmap/ROADMAP.md",
+  "roadmap_sha256": "dc0fa78bf8dfa95699af93b0e9f90aaa68c55f07cef0af91e4a071a2a0fefeb3",
+  "specifica_sha256": "e848eba315017a3b3fabecfec7094a30253c2f7ac3532b203c919ced453bfae1",
+  "nota": "Generato da tools/roadmap/genera_roadmap.py. Gate, dipendenze e id dei controlli sono quelli del testo; i controlli supplementari di G00 vengono dalla specifica del proprietario (sezione 16: non sostituiscono G00-C01..C08)."
+ },
+ "politica": {
+  "testo_originale": "PASS richiede evidenza e tutti i check del gate PASS, oltre ai predecessori PASS. FAIL blocca il gate e tutti i successori. NOT_RUN o SKIP non approvato non è PASS. Ogni cambio invalida il gate interessato e i discendenti, con riesecuzione della baseline e regressioni trasversali. Il verificatore dimostra la coerenza strutturale e simula scenari; non esegue automaticamente i check applicativi.",
+  "regole": {
+   "pass_richiede_evidenza_e_tutti_i_controlli": true,
+   "fail_blocca_gate_e_successori": true,
+   "not_run_o_skip_non_approvato_non_e_pass": true,
+   "ogni_cambio_invalida_gate_e_discendenti": true,
+   "skip_critico_non_chiude_mai_il_gate": true,
+   "supplementari_fail_bloccano": true,
+   "supplementari_non_eseguiti_bloccano_go": true,
+   "pass_richiede_log_verificabile": true,
+   "regressioni_end_to_end_obbligatorie_per_i_gate_indicati": true
+  },
+  "nota_verificatore": "Il verificatore dimostra la coerenza strutturale e simula scenari; non esegue i controlli applicativi (testo della roadmap)."
+ },
+ "comandi_registrati": {
+  "G00-C01": [
+   "python3 tools/verifica_pacchetto\\.py \\S+ --versione \\S+"
+  ],
+  "G00-C02": [
+   "dotnet build SwissFm\\.sln -c (Debug|Release) -warnaserror"
+  ],
+  "G00-C03": [
+   "python3 tools/test_(fm_v030|telemetry_v031|alarm_energy_v033)_sql\\.py"
+  ],
+  "G00-C04": [
+   "dotnet run -c Release --no-build --project tests/SwissFm\\.ContractChecks",
+   "python3 tools/inventario_skip\\.py contract\\.txt skip_inventario\\.txt --solo-problemi"
+  ],
+  "G00-C05": [
+   "python3 tools/test_(correzioni_v0443|analisi_v0439)\\.py <copia pulita> <cartella di lavoro>"
+  ],
+  "G00-C06": [
+   "bash tools/smoke_collector_linux\\.sh <copia pulita> <cartella di lavoro>",
+   "pwsh tools/smoke_collector_windows\\.ps1.*"
+  ],
+  "G00-C07": [
+   "python3 tools/test_[a-z0-9_]+\\.py <copia pulita> <cartella di lavoro>",
+   "node tools/browser_[a-z0-9_]+\\.mjs",
+   "python3 tools/test_geo_ripristino_v0443\\.py <copia pulita> <cartella di lavoro>"
+  ],
+  "G00-C08": [
+   "python3 tools/test_[a-z0-9_]+\\.py <copia pulita> <cartella di lavoro>",
+   "python3 tools/test_geo_ripristino_v0443\\.py <copia pulita> <cartella di lavoro>",
+   "bash tools/smoke_collector_linux\\.sh <copia pulita> <cartella di lavoro>"
+  ],
+  "ENG-*": [
+   "dotnet run -c Release --no-build --project tests/SwissFm\\.ContractChecks",
+   "python3 tools/test_[a-z0-9_]+\\.py <copia pulita> <cartella di lavoro>",
+   "python3 tools/test_(verifica_roadmap|strumenti_v04431|strumenti_v04432|evidenze_v04432|ci_v04432)\\.py"
+  ],
+  "DET-*": [
+   "dotnet run -c Release --no-build --project tests/SwissFm\\.ContractChecks",
+   "python3 tools/test_[a-z0-9_]+\\.py <copia pulita> <cartella di lavoro>",
+   "python3 tools/test_(verifica_roadmap|strumenti_v04431|strumenti_v04432|evidenze_v04432|ci_v04432)\\.py"
+  ],
+  "MAT-*": [
+   "dotnet run -c Release --no-build --project tests/SwissFm\\.ContractChecks",
+   "python3 tools/test_[a-z0-9_]+\\.py <copia pulita> <cartella di lavoro>",
+   "python3 tools/test_(verifica_roadmap|strumenti_v04431|strumenti_v04432|evidenze_v04432|ci_v04432)\\.py"
+  ],
+  "DB-*": [
+   "dotnet run -c Release --no-build --project tests/SwissFm\\.ContractChecks",
+   "python3 tools/test_[a-z0-9_]+\\.py <copia pulita> <cartella di lavoro>",
+   "python3 tools/test_(verifica_roadmap|strumenti_v04431|strumenti_v04432|evidenze_v04432|ci_v04432)\\.py"
+  ],
+  "REG-*": [
+   "dotnet run -c Release --no-build --project tests/SwissFm\\.ContractChecks",
+   "python3 tools/test_[a-z0-9_]+\\.py <copia pulita> <cartella di lavoro>",
+   "python3 tools/test_(verifica_roadmap|strumenti_v04431|strumenti_v04432|evidenze_v04432|ci_v04432)\\.py"
+  ],
+  "REG-020": [
+   "dotnet run -c Release --no-build --project tests/SwissFm\\.ContractChecks",
+   "python3 tools/test_[a-z0-9_]+\\.py <copia pulita> <cartella di lavoro>",
+   "python3 tools/test_(verifica_roadmap|strumenti_v04431|strumenti_v04432|evidenze_v04432|ci_v04432)\\.py",
+   "bash -c <controllo dei passi falliti della baseline>"
+  ]
+ },
+ "gate": [
+  {
+   "id": "G00",
+   "titolo": "Baseline e riproducibilità",
+   "dipendenze": [],
+   "criterio": "Build Release Windows/Linux, suite obbligatorie verdi, inventario skip e fixture congelate",
+   "controlli": [
+    {
+     "id": "G00-C01",
+     "testo": "CRC ZIP e manifest verificati; hash sorgente registrato",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G00-C02",
+     "testo": "Build .NET 10 Release con warnaserror su Windows e Linux",
+     "obbligatorio": true,
+     "piattaforme_richieste": [
+      "linux",
+      "windows"
+     ]
+    },
+    {
+     "id": "G00-C03",
+     "testo": "SQL FM 23/23, telemetria 16/16, allarmi 21/21",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G00-C04",
+     "testo": "ContractChecks: zero fallimenti, skip motivati e nessuno critico",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G00-C05",
+     "testo": "Riprodurre o isolare l’intermittenza totali.csv con snapshot fisso",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G00-C06",
+     "testo": "Avvio del Collector pubblicato su Windows e Linux",
+     "obbligatorio": true,
+     "piattaforme_richieste": [
+      "linux",
+      "windows"
+     ]
+    },
+    {
+     "id": "G00-C07",
+     "testo": "Test browser e API senza skip critici",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G00-C08",
+     "testo": "Backup e ripristino baseline con confronto record e hash logico",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    }
+   ]
+  },
+  {
+   "id": "G01",
+   "titolo": "Contratti dati e metrologia",
+   "dipendenze": [
+    "G00"
+   ],
+   "criterio": "Compatibilità delle 17 unità e validazione dimensionale condivisa",
+   "controlli": [
+    {
+     "id": "G01-C01",
+     "testo": "Registro unico per grandezza, unità, scala, offset, dominio e tipo lettura",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G01-C02",
+     "testo": "Le 17 unità esistenti conservano codici e semantica",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G01-C03",
+     "testo": "1 m³ = 1000 L; 1 kWh = 3.6 MJ; 0 °C = 273.15 K",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G01-C04",
+     "testo": "Differenze di temperatura senza offset; pH non trattato come grandezza lineare",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G01-C05",
+     "testo": "Risoluzione configurabile; nessun overflow o troncamento silenzioso di value_milli",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G01-C06",
+     "testo": "Rifiutare NaN, infinito, unità incompatibili e conversioni non definite",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G01-C07",
+     "testo": "Timestamp osservato/ricevuto distinti, UTC e precisione esplicita",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G01-C08",
+     "testo": "Qualità e motivazione preservate tra Collector, API, CSV e database",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G01-C09",
+     "testo": "Migrazione transazionale e ripristino delle fixture precedenti",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    }
+   ]
+  },
+  {
+   "id": "G02",
+   "titolo": "Integrità acquisizione e archivio",
+   "dipendenze": [
+    "G01"
+   ],
+   "criterio": "Nessuna perdita di eventi confermati negli scenari di guasto definiti; recupero idempotente",
+   "controlli": [
+    {
+     "id": "G02-C01",
+     "testo": "Sostituire coda volatile di Servizi.cs con spool durevole e limite in byte",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G02-C02",
+     "testo": "Verificare ACK MQTT solo dopo persistenza durevole per QoS 1; QoS 0 dichiarato best effort",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G02-C03",
+     "testo": "Crash prima e dopo commit: replay con effetto unico",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G02-C04",
+     "testo": "Duplicato identico ignorato; duplicato discordante quarantinato",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G02-C05",
+     "testo": "Disco pieno, DB bloccato e spool saturo: backpressure e allarme visibile",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G02-C06",
+     "testo": "Reset, rollover e sostituzione contatori: segmenti separati e nessun delta fittizio",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G02-C07",
+     "testo": "Letture tardive, fuori ordine e orologio guasto: classificazione esplicita",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G02-C08",
+     "testo": "Snapshot rapporti con cutoff e ID stabile; confronto CSV/ZIP/CLI",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G02-C09",
+     "testo": "Backup coerente in WAL e ripristino verificato",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G02-C10",
+     "testo": "Separare identificativo evento, punto, sorgente e sequenza; niente collisioni tra gateway",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    }
+   ]
+  },
+  {
+   "id": "G03",
+   "titolo": "Modello semantico e catalogo",
+   "dipendenze": [
+    "G01"
+   ],
+   "criterio": "Impianti configurabili senza ricompilare; nessuna perdita o duplicazione dell’anagrafica",
+   "controlli": [
+    {
+     "id": "G03-C01",
+     "testo": "Riutilizzare portfolios, buildings, assets e fm_telemetry_points_v031",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G03-C02",
+     "testo": "Migrare Zona libera preservando codice sensore e vecchi dati",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G03-C03",
+     "testo": "Schema versionato per sito, zona, sistema, impianto, dispositivo, punto",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G03-C04",
+     "testo": "Relazioni N:M per reti condivise; rilevare cicli illegali e doppi conteggi",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G03-C05",
+     "testo": "JSON Schema rifiuta ruoli duplicati, unità errate e formula ignota",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G03-C06",
+     "testo": "Modello minimo: un contatore senza edificio dettagliato o impianto complesso",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G03-C07",
+     "testo": "Template per quadro elettrico, acqua, pompa di calore, UTA, piscina, FV",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G03-C08",
+     "testo": "Template riutilizzabile tra residenza, retail, scuola, campus e ufficio",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G03-C09",
+     "testo": "Duplicazione e aggiornamento template senza modificare storico",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G03-C10",
+     "testo": "Isolamento portafogli e autorizzazioni per ogni relazione",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    }
+   ]
+  },
+  {
+   "id": "G04",
+   "titolo": "Motore tariffario CHF",
+   "dipendenze": [
+    "G02",
+    "G03"
+   ],
+   "criterio": "Riconciliazione su fatture e fixture tariffarie; nessun costo senza prezzo valido",
+   "controlli": [
+    {
+     "id": "G04-C01",
+     "testo": "Prezzo semplice CHF/kWh e CHF/m³; conversione da ct/kWh",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G04-C02",
+     "testo": "Componenti energia, rete, tributi, acqua, reflui, misurazione, fissi",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G04-C03",
+     "testo": "Più fornitori e contratti; versioni senza sovrapposizioni non autorizzate",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G04-C04",
+     "testo": "Cambio tariffa a metà periodo: suddivisione deterministica e qualità stima",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G04-C05",
+     "testo": "Fasce orarie e DST Europe/Zurich con giorni di 23/25 ore",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G04-C06",
+     "testo": "Potenza fatturabile secondo contratto, non max campione istantaneo",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G04-C07",
+     "testo": "IVA, esenzione e arrotondamento per componente e regola contrattuale",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G04-C08",
+     "testo": "Prezzi mancanti, consumo negativo o export: stato esplicito, non zero fittizio",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G04-C09",
+     "testo": "Non sommare fattura principale e costi allocati ai sottocontatori",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G04-C10",
+     "testo": "Riconciliare fixture al centesimo secondo regola di arrotondamento; confronto fatture reali",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    }
+   ]
+  },
+  {
+   "id": "G05",
+   "titolo": "Driver e sicurezza OT",
+   "dipendenze": [
+    "G02",
+    "G03"
+   ],
+   "criterio": "Driver isolati, sola lettura, prove con broker e hardware reale",
+   "controlli": [
+    {
+     "id": "G05-C01",
+     "testo": "Interfaccia driver con eventi normalizzati e cancellazione",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G05-C02",
+     "testo": "MQTT con broker Mosquitto: TLS, QoS 1, sessione e riconnessione",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G05-C03",
+     "testo": "Modbus TCP e RTU: endian, registri, fattore scala, timeout",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G05-C04",
+     "testo": "M-Bus: unità, identificativi, accesso e profili contatore",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G05-C05",
+     "testo": "BACnet/IP: oggetti, unità, lettura e sottoscrizioni supportate",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G05-C06",
+     "testo": "Driver non affidabile isolato senza bloccare le altre sorgenti",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G05-C07",
+     "testo": "Credenziali fuori dal JSON in chiaro; rotazione e ACL per gateway",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G05-C08",
+     "testo": "Certificato scaduto o non valido rifiutato",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G05-C09",
+     "testo": "Nessuna scrittura o comando a impianti OT; test negativo",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G05-C10",
+     "testo": "Collaudo almeno un dispositivo reale per protocollo dichiarato supportato",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    }
+   ]
+  },
+  {
+   "id": "G06",
+   "titolo": "Calcoli fisici e bilanci",
+   "dipendenze": [
+    "G02",
+    "G03"
+   ],
+   "criterio": "Oracoli analitici, intervalli comuni e risultati tracciabili",
+   "controlli": [
+    {
+     "id": "G06-C01",
+     "testo": "Potenza termica da portata e ΔT con densità e cp dichiarati",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G06-C02",
+     "testo": "COP/SPF: numeratore e denominatore coerenti, zero gestito",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G06-C03",
+     "testo": "Integrazione a gradini e trapezi con gap non inventati",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G06-C04",
+     "testo": "Bilancio su intersezione degli intervalli e copertura esplicita",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G06-C05",
+     "testo": "Accumuli e flussi bidirezionali: segni e variazioni di energia",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G06-C06",
+     "testo": "Reti: nessun doppio conteggio di rami o contatori",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G06-C07",
+     "testo": "Idraulica, SFP, punto di rugiada e PUE con casi analitici",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G06-C08",
+     "testo": "Propagazione incertezza con covarianze se note",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G06-C09",
+     "testo": "Misura stimata distinta da misura originale; niente riscritture",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G06-C10",
+     "testo": "Ricalcolo con formula e configurazione versionate riproducibile",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    }
+   ]
+  },
+  {
+   "id": "G07",
+   "titolo": "Motore FDD e check",
+   "dipendenze": [
+    "G04",
+    "G06"
+   ],
+   "criterio": "Regole applicabili, spiegabili, configurabili e con stati non eseguibile",
+   "controlli": [
+    {
+     "id": "G07-C01",
+     "testo": "Registro regole con ID, versione, input, unità, prerequisiti e gravità",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G07-C02",
+     "testo": "Sensore mancante o qualità bassa: NON_ESEGUIBILE, non PASS",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G07-C03",
+     "testo": "Soglie, isteresi, permanenza e debounce con test ai confini",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G07-C04",
+     "testo": "Sensore congelato distinto da processo fisicamente stabile",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G07-C05",
+     "testo": "Fuori orario con calendario, festività e override documentato",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G07-C06",
+     "testo": "Perdita acqua: flusso persistente, confronto con usi legittimi",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G07-C07",
+     "testo": "Filtro UTA: pressione confrontata con portata e stato ventola",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G07-C08",
+     "testo": "COP basso, cicli brevi e simultaneità caldo/freddo con contesto",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G07-C09",
+     "testo": "Bilanci fuori incertezza: avviso con cause possibili e confidenza",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G07-C10",
+     "testo": "Stima CHF anomalia separata da risparmio verificato",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G07-C11",
+     "testo": "Eventi deduplicati, chiusura, riapertura e audit; niente azioni automatiche OT",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    }
+   ]
+  },
+  {
+   "id": "G08",
+   "titolo": "UX adattiva e simulatori",
+   "dipendenze": [
+    "G04",
+    "G05",
+    "G07"
+   ],
+   "criterio": "Flussi minimo/professionale/ingegneristico con regressioni browser",
+   "controlli": [
+    {
+     "id": "G08-C01",
+     "testo": "Wizard minimo: contatore + tariffa + dashboard senza campi non necessari",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G08-C02",
+     "testo": "Wizard impianti: ruolo sensore, test collegamento, qualità e anteprima",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G08-C03",
+     "testo": "Dashboard grande: filtri sito/edificio/impianto e ricerca globale",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G08-C04",
+     "testo": "Vista sensore: timestamp, qualità, dato mancante, storico e unità",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G08-C05",
+     "testo": "Sinottici template con stato non disponibile distinto da zero",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G08-C06",
+     "testo": "Import massivo con dry-run, errori per riga, rollback e idempotenza",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G08-C07",
+     "testo": "Simulatore deterministico con seed e namespace isolato dalla produzione",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G08-C08",
+     "testo": "Export CSV/JSON e rapporti coerenti con API e UI",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G08-C09",
+     "testo": "Test navigazione tastiera, locale italiano e tedesco opzionale",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G08-C10",
+     "testo": "Test autorizzazioni e segregazione dati degli appartamenti",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    }
+   ]
+  },
+  {
+   "id": "G09",
+   "titolo": "Edge, capacità e recovery",
+   "dipendenze": [
+    "G05",
+    "G07"
+   ],
+   "criterio": "Benchmark documentati per profili dichiarati; recovery senza perdita confermata",
+   "controlli": [
+    {
+     "id": "G09-C01",
+     "testo": "Spool gateway locale: replay ordinato e idempotente",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G09-C02",
+     "testo": "72 h disconnessione su carico scelto, dimensionamento su byte reali",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G09-C03",
+     "testo": "Batch scrittura, backpressure e limiti di RAM misurati",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G09-C04",
+     "testo": "Archivi SQLite locali per nodo, niente WAL su filesystem di rete",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G09-C05",
+     "testo": "Retention per classe dati, aggregati con copertura e min/max",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G09-C06",
+     "testo": "Test 10, 500, 10 000 e 100 000 punti con frequenze realistiche",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G09-C07",
+     "testo": "Misurare p95 latenza, throughput, RAM, disco, backlog e recupero",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G09-C08",
+     "testo": "Saturazione storage con allarme anticipato e politica esplicita",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G09-C09",
+     "testo": "Ripristino nodo e backup con RPO/RTO dichiarati e verificati",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G09-C10",
+     "testo": "Separazione carichi di report e ingest; simulare gateway multipli",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    }
+   ]
+  },
+  {
+   "id": "G10",
+   "titolo": "CEA, EnergyPlus e meteo",
+   "dipendenze": [
+    "G06",
+    "G08"
+   ],
+   "criterio": "Import file reali, confronto indipendente e funzionamento senza simulatore",
+   "controlli": [
+    {
+     "id": "G10-C01",
+     "testo": "Import CEA file reale con versione, edificio, grandezza e unità",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G10-C02",
+     "testo": "Import EnergyPlus file reale, colonne e intervalli verificati",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G10-C03",
+     "testo": "UTC/ora locale/ora solare espliciti; anno bisestile e DST",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G10-C04",
+     "testo": "Separare energia finale misurata da domanda utile simulata",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G10-C05",
+     "testo": "Meteo: timestamp, fonte e lacune; nessuna imputation silenziosa",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G10-C06",
+     "testo": "Confronto su periodo comune e copertura minima",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G10-C07",
+     "testo": "Calibrazione su training e validazione temporale separata",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G10-C08",
+     "testo": "Residui, bias, errore e incertezza; nessun risparmio automaticamente dedotto",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G10-C09",
+     "testo": "Motore CEA indisponibile non blocca acquisizione o costi",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    }
+   ]
+  },
+  {
+   "id": "G11",
+   "titolo": "Piloti reali e release",
+   "dipendenze": [
+    "G08",
+    "G09",
+    "G10"
+   ],
+   "criterio": "Collaudo reale dei profili e nessun blocker aperto; rollback provato",
+   "controlli": [
+    {
+     "id": "G11-C01",
+     "testo": "Pilota piccolo: contatore acqua/elettricità e tariffa",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G11-C02",
+     "testo": "Pilota medio: pompa di calore/UTA, bilancio e allarme",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G11-C03",
+     "testo": "Pilota complesso: più gateway, rete condivisa e contratti multipli",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G11-C04",
+     "testo": "Piscina: monitoraggio in sola lettura senza sostituire autocontrollo",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G11-C05",
+     "testo": "Liceo: calendario, CO₂ e ventilazione; amministrazione: zone",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G11-C06",
+     "testo": "Campus: rami termici, laboratori e isolamento dei dati",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G11-C07",
+     "testo": "Confronto fatture e misure manuali con evidenze e tolleranze",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G11-C08",
+     "testo": "Test sicurezza e ripristino su installazione reale",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G11-C09",
+     "testo": "Soak test 7 giorni proposto, nessuna perdita di eventi confermati",
+     "obbligatorio": true,
+     "piattaforme_richieste": []
+    },
+    {
+     "id": "G11-C10",
+     "testo": "Upgrade/rollback Windows con dati esistenti; release firmata e note limiti",
+     "obbligatorio": true,
+     "piattaforme_richieste": [
+      "windows"
+     ]
+    }
+   ]
+  }
+ ],
+ "supplementari": [
+  {
+   "id": "ENG-001",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "dipendenze circolari rilevate",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "ENG-002",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "identificativi duplicati rifiutati",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "ENG-003",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "dipendenze inesistenti rifiutate",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "ENG-004",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "propagazione corretta dei FAIL",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "ENG-005",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "propagazione corretta dei NOT_RUN obbligatori",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "ENG-006",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "invalidazione delle evidenze obsolete",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "ENG-007",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "conservazione dei rami indipendenti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "ENG-008",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "associazione delle evidenze all'hash sorgente",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "ENG-009",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "rifiuto delle evidenze incomplete",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "ENG-010",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "distinzione tra risultato dichiarato ed eseguito",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "ENG-011",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "autorizzazione GO soltanto con requisiti soddisfatti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "ENG-012",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "codice di uscita CI coerente con il risultato",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DET-001",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "stesso input e stesso snapshot producono lo stesso risultato logico",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DET-002",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "nuove misure durante un'esportazione non alterano lo snapshot",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DET-003",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "ripetizione dell'elaborazione dopo il riavvio",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DET-004",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "passaggio della mezzanotte",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DET-005",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "cambio del mese",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DET-006",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "cambio dell'anno",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DET-007",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "anno bisestile",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DET-008",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "giornata svizzera di 23 ore",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DET-009",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "giornata svizzera di 25 ore",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DET-010",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "modifica della configurazione durante l'elaborazione",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DET-011",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "modifica del modello energetico",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DET-012",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "modifica dell'algoritmo di analisi",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DET-013",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "esportazioni concorrenti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DET-014",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "snapshot riferito a un archivio ripristinato",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DET-015",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "snapshot non più riproducibile segnalato esplicitamente",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-001",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "copertura effettiva del 25%",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-002",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "copertura nulla",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-003",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "copertura completa",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-004",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "copertura esattamente sulla soglia",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-005",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "lacune concentrate",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-006",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "lacune distribuite",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-007",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "media osservata nulla",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-008",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "denominatore nullo",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-009",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "osservazioni insufficienti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-010",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "valori negativi, secondo semantica della grandezza",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-011",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "NaN e infinito",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-012",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "overflow numerico",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-013",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "valori immediatamente inferiori e superiori alle soglie",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-014",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "differenze tra convenzioni statistiche",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-015",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "confronto con un calcolo indipendente",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-016",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "anni climatici differenti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-017",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "intervalli temporali non coincidenti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-018",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "valori estremi",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-019",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "riproducibilità dei risultati",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-020",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "assenza di regressioni nelle analisi precedenti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-001",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "\"PRAGMA integrity_check\"",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-002",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "\"PRAGMA foreign_key_check\"",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-003",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "apertura simultanea di due processi",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-004",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "lock residuo dopo un crash",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-005",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "cancellazione del file di lock",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-006",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "accesso concorrente mediante processo esterno",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-007",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "database occupato",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-008",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "permessi insufficienti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-009",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "disco pieno",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-010",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "backup con WAL attivo",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-011",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "copia incompleta",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-012",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "copia corrotta",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-013",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "ripristino interrotto",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-014",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "ripristino di una versione precedente",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-015",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "conservazione delle configurazioni",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-016",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "confronto del numero di record",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-017",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "confronto degli hash logici",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-018",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "percorsi contenenti spazi e caratteri Unicode",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-019",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "comportamento NTFS",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "DB-020",
+   "gate": "G00",
+   "fase": "E",
+   "testo": "comportamento filesystem Linux",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-001",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Installazione pulita",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-002",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Aggiornamento dalla v0.4.41",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-003",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Aggiornamento dalla v0.4.42",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-004",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Aggiornamento dalla v0.4.43",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-005",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Importazione configurazione precedente",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-006",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Acquisizione durante elaborazione",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-007",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Arresto improvviso",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-008",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Riavvio dopo arresto anomalo",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-009",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Database temporaneamente bloccato",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-010",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Esportazione simultanea",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-011",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Backup durante acquisizione",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-012",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Ripristino dopo danneggiamento",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-013",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Modifica della configurazione",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-014",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Modifica del modello energetico",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-015",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Passaggio ora legale",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-016",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Elaborazione di dati incompleti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-017",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Compatibilità delle API",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-018",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Compatibilità dei rapporti precedenti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-019",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Indisponibilità di CEA",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-020",
+   "gate": "G00",
+   "fase": "I",
+   "testo": "Verifica completa dopo ogni correzione",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  }
+ ],
+ "regressioni": [
+  {
+   "id": "E01",
+   "flusso": "Contatore 1000→1010 kWh a 0.25 CHF/kWh → costo",
+   "oracolo": "10 kWh, CHF 2.50",
+   "gate": [
+    "G04"
+   ],
+   "obbligatorio": true
+  },
+  {
+   "id": "E02",
+   "flusso": "Acqua 12→13.5 m³ a 2 CHF/m³",
+   "oracolo": "1.5 m³, CHF 3.00",
+   "gate": [
+    "G04"
+   ],
+   "obbligatorio": true
+  },
+  {
+   "id": "E03",
+   "flusso": "Contatore 990→1000, reset confermato a 0→4",
+   "oracolo": "14 unità note; intervallo reset non inventato",
+   "gate": [
+    "G02"
+   ],
+   "obbligatorio": true
+  },
+  {
+   "id": "E04",
+   "flusso": "Eventi duplicati + crash tra persistenza e ACK",
+   "oracolo": "effetti unici dopo replay; zero perdita confermata",
+   "gate": [
+    "G02"
+   ],
+   "obbligatorio": true
+  },
+  {
+   "id": "E05",
+   "flusso": "Giorno 23 h / 25 h con carico costante 1 kW",
+   "oracolo": "23/25 kWh in Europe/Zurich",
+   "gate": [
+    "G04"
+   ],
+   "obbligatorio": true
+  },
+  {
+   "id": "E06",
+   "flusso": "Principale 100 kWh, secondari 30+50 kWh",
+   "oracolo": "resto 20 kWh solo su copertura comune",
+   "gate": [
+    "G06"
+   ],
+   "obbligatorio": true
+  },
+  {
+   "id": "E07",
+   "flusso": "Temperatura/portata mancanti durante calcolo COP",
+   "oracolo": "NON_ESEGUIBILE",
+   "gate": [
+    "G06",
+    "G07"
+   ],
+   "obbligatorio": true
+  },
+  {
+   "id": "E08",
+   "flusso": "Guasto di driver e CEA offline",
+   "oracolo": "altre sorgenti continuano; stato degradato",
+   "gate": [
+    "G05",
+    "G10"
+   ],
+   "obbligatorio": true
+  },
+  {
+   "id": "E09",
+   "flusso": "Cambio template / tariffa / formula",
+   "oracolo": "storico invariato, nuovo risultato versionato",
+   "gate": [
+    "G03",
+    "G04",
+    "G06"
+   ],
+   "obbligatorio": true
+  },
+  {
+   "id": "E10",
+   "flusso": "Modello edificio piccolo e campus condiviso",
+   "oracolo": "stesso core, aggregazioni senza duplicati",
+   "gate": [
+    "G08",
+    "G09"
+   ],
+   "obbligatorio": true
+  },
+  {
+   "id": "E11",
+   "flusso": "Modifica concorrente durante generazione CSV",
+   "oracolo": "stesso snapshot, contenuto equivalente",
+   "gate": [
+    "G02"
+   ],
+   "obbligatorio": true
+  },
+  {
+   "id": "E12",
+   "flusso": "Accesso portafoglio non autorizzato",
+   "oracolo": "rifiuto senza esposizione dati",
+   "gate": [
+    "G03",
+    "G08"
+   ],
+   "obbligatorio": true
+  }
+ ]
+}

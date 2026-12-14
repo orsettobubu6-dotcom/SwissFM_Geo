@@ -1,0 +1,292 @@
+{
+ "schema": "swissfm-rischi-residui/1",
+ "nota": "Registro DATI dei rischi residui (le descrizioni complete sono in docs/RISCHI_RESIDUI.md). `gate` = gate che deve decidere; `blocca_gate` = gate che il rischio tiene chiusi finche' lo stato e' `aperto`. Nessuna voce si chiude scrivendola: la chiusura richiede un'evidenza REQUIREMENT_PASS o la decisione del proprietario. Le gravita' sono proposte.",
+ "rischi": [
+  {
+   "id": "RR-01",
+   "titolo": "Coda MQTT volatile: letture confermate non persistite dopo arresto improvviso",
+   "gravita": "alta",
+   "gate": "G02",
+   "blocca_gate": [
+    "G02"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-02",
+   "titolo": "Regola d'arrivo del contatore dopo un azzeramento",
+   "gravita": "media",
+   "gate": "G02",
+   "blocca_gate": [
+    "G02"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-03",
+   "titolo": "Geo dopo un ripristino: letture fantasma, in ritardo, stesso istante",
+   "gravita": "media",
+   "gate": "G02",
+   "blocca_gate": [
+    "G02"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-04",
+   "titolo": "21 controlli Geo saltati (GeoPackage ufficiale assente)",
+   "gravita": "alta",
+   "gate": "G00",
+   "blocca_gate": [
+    "G00"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-05",
+   "titolo": "Lettore fermo su un archivio in modo DELETE",
+   "gravita": "bassa",
+   "gate": "G02",
+   "blocca_gate": [
+    "G02"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-06",
+   "titolo": "Riferimento della copia non firmato",
+   "gravita": "media",
+   "gate": "G11",
+   "blocca_gate": [
+    "G11"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-07",
+   "titolo": "Windows mai eseguito",
+   "gravita": "alta",
+   "gate": "G00",
+   "blocca_gate": [
+    "G00"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-08",
+   "titolo": "Suite di sicurezza dell'API Geo: gira in rete privata, non e' una certificazione, serve `unshare -n`",
+   "gravita": "media",
+   "gate": "G11",
+   "blocca_gate": [
+    "G11"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-09",
+   "titolo": "Modello energetico mancante all'avvio",
+   "gravita": "media",
+   "gate": "G02",
+   "blocca_gate": [
+    "G02"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-10",
+   "titolo": "Limite di 2000 sensori",
+   "gravita": "media",
+   "gate": "G09",
+   "blocca_gate": [
+    "G09"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-11",
+   "titolo": "Broker vero (Mosquitto) non provato",
+   "gravita": "media",
+   "gate": "G02",
+   "blocca_gate": [
+    "G02",
+    "G05"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-12",
+   "titolo": "Archivi grandi e prove lunghe",
+   "gravita": "media",
+   "gate": "G09",
+   "blocca_gate": [
+    "G09"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-13",
+   "titolo": "Scalabilita non qualificata",
+   "gravita": "media",
+   "gate": "G09",
+   "blocca_gate": [
+    "G09"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-14",
+   "titolo": "Soglie e decisioni del proprietario",
+   "gravita": "bassa",
+   "gate": "G02",
+   "blocca_gate": [],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-15",
+   "titolo": "Dipendenze con vulnerabilita future",
+   "gravita": "bassa",
+   "gate": "G11",
+   "blocca_gate": [],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-16",
+   "titolo": "Archivio e copie non cifrati",
+   "gravita": "bassa",
+   "gate": "G11",
+   "blocca_gate": [],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-17",
+   "titolo": "Cartella dei log fabbricata (coerenza, non autenticita')",
+   "gravita": "media",
+   "gate": "G00",
+   "blocca_gate": [
+    "G00"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.1"
+  },
+  {
+   "id": "RR-18",
+   "titolo": "CI mai eseguita su GitHub Actions (workflow validato solo staticamente)",
+   "gravita": "alta",
+   "gate": "G00",
+   "blocca_gate": [
+    "G00"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.2"
+  },
+  {
+   "id": "RR-19",
+   "titolo": "Integrita' senza autenticita' delle evidenze portabili: il manifest SHA-256 non e' firmato",
+   "gravita": "media",
+   "gate": "G00",
+   "blocca_gate": [
+    "G00"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.2"
+  },
+  {
+   "id": "RR-20",
+   "titolo": "Convenzione dei marcatori dei requisiti: log senza marcatori danno REQUIREMENT_UNKNOWN, non una conformita'",
+   "gravita": "media",
+   "gate": "G00",
+   "blocca_gate": [],
+   "stato": "aperto",
+   "origine": "0.4.43.2"
+  },
+  {
+   "id": "RR-21",
+   "titolo": "Il log Windows e' normalizzato dopo la prova (marcatori della corsa aggiunti da tools/windows_log.py); l'originale e' conservato",
+   "gravita": "media",
+   "gate": "G00",
+   "blocca_gate": [
+    "G00"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.2"
+  },
+  {
+   "id": "RR-22",
+   "titolo": "Anno climatico reale diverso dall'anno tipo: il verdetto non separa il clima dal difetto del modello (MAT-020)",
+   "gravita": "media",
+   "gate": "G10",
+   "blocca_gate": [
+    "G10"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.2"
+  },
+  {
+   "id": "RR-23",
+   "titolo": "Il gettone di sicurezza della pagina non scade finche' il programma non si riavvia (SEC-005)",
+   "gravita": "bassa",
+   "gate": "G11",
+   "blocca_gate": [],
+   "stato": "aperto",
+   "origine": "0.4.43.2"
+  },
+  {
+   "id": "RR-24",
+   "titolo": "Nessun registro proprio da proteggere: l'accesso ai log e' quello del sistema operativo (SEC-016)",
+   "gravita": "bassa",
+   "gate": "G11",
+   "blocca_gate": [],
+   "stato": "aperto",
+   "origine": "0.4.43.2"
+  },
+  {
+   "id": "RR-25",
+   "titolo": "Con l'ascolto in rete scelto esplicitamente il programma ascolta senza HTTPS; la separazione delle reti tecniche e' una decisione di installazione (SEC-020)",
+   "gravita": "media",
+   "gate": "G11",
+   "blocca_gate": [
+    "G11"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.2"
+  },
+  {
+   "id": "RR-26",
+   "titolo": "Il profilo di stress da 10000 punti non e' eseguibile (il prodotto rifiuta oltre 2000 sensori): richiesto dal piano, resta NOT_RUN (STRESS-10000; stessa causa di RR-10)",
+   "gravita": "media",
+   "gate": "G09",
+   "blocca_gate": [
+    "G09"
+   ],
+   "stato": "aperto",
+   "origine": "0.4.43.2"
+  },
+  {
+   "id": "RR-27",
+   "titolo": "Aprire «Impostazioni» rilegge la configurazione in modo asincrono e puo' sovrascrivere quanto l'utente sta scrivendo durante il caricamento (comportamento del PRODOTTO)",
+   "gravita": "media",
+   "gate": "G08",
+   "blocca_gate": [
+    "G08"
+   ],
+   "stato": "corretto in 0.4.43.3 (macchina a stati, scarto delle risposte tardive, precondizione X-Impronta-Configurazione), da ricontrollare dall'audit",
+   "origine": "0.4.43.2"
+  }
+ ]
+}

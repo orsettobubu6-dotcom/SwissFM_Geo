@@ -1,0 +1,124 @@
+name: Native stability DEV (not G00 approval)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5 · GitHub API 2026-12-14
+        with: {python-version: '3.13'}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '24.22.3'}
+      - run: python -m pip install --no-input -r tools/requirements-ci.txt
+      - name: Verify source and run complete DEV regression
+        run: |
+          python -B -I tools/manifest_sorgente.py . --verifica MANIFEST_V044424.txt
+          python -B -I tools/dev_parallel.py --out "$RUNNER_TEMP/dev-regression" --timeout 300
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4 · GitHub API 2026-12-14
+        if: always()
+        with:
+          name: dev-regression-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dev-regression
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5 · GitHub API 2026-12-14
+        with: {python-version: '3.13'}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '24.22.3'}
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with: {global-json-file: global.json}
+      - name: Source identity and SDK
+        run: |
+          mkdir -p "$RUNNER_TEMP/native-logs"
+          python -B -I tools/manifest_sorgente.py . --verifica MANIFEST_V044424.txt | tee "$RUNNER_TEMP/native-logs/manifest.log"
+          python -B -I tools/manifest_sorgente.py . | tee "$RUNNER_TEMP/native-logs/tree.hash"
+          dotnet --info | tee "$RUNNER_TEMP/native-logs/dotnet-info.log"
+      - name: Build main solution and experimental project
+        run: |
+          dotnet build SwissFm.sln -c Release -warnaserror | tee "$RUNNER_TEMP/native-logs/build.log"
+          dotnet build tests/SwissFm.ExperimentalChecks/SwissFm.ExperimentalChecks.csproj -c Release -warnaserror | tee "$RUNNER_TEMP/native-logs/build-experimental.log"
+      - name: Run native experimental checks
+        run: dotnet run --project tests/SwissFm.ExperimentalChecks -c Release --no-build | tee "$RUNNER_TEMP/native-logs/experimental.log"
+      - name: Run contract checks (critical skips assessed below)
+        run: dotnet run --project tests/SwissFm.ContractChecks -c Release --no-build | tee "$RUNNER_TEMP/native-logs/contracts.log"
+      - name: Frontend dependency resolution and build
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund | tee "$RUNNER_TEMP/native-logs/npm-ci.log"
+          npm run build | tee "$RUNNER_TEMP/native-logs/frontend.log"
+      - name: Published Collector Linux smoke
+        if: runner.os == 'Linux'
+        run: bash tools/smoke_collector_linux.sh "$PWD" "$RUNNER_TEMP/collector-smoke" | tee "$RUNNER_TEMP/native-logs/smoke.log"
+      - name: Published Collector Windows smoke
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          dotnet publish src/SwissFm.Collector -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o "$env:RUNNER_TEMP/collector-published"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & tools/smoke_collector_windows.ps1 -Exe "$env:RUNNER_TEMP/collector-published/SwissFm.Raccoglitore.exe" -LogDir "$env:RUNNER_TEMP/native-logs/smoke-windows"
+          exit $LASTEXITCODE
+      - name: Linux real MQTT and HTTP Collector tests (legacy test configuration)
+        if: runner.os == 'Linux'
+        run: |
+          python -m pip install --no-input -r tools/requirements-collector.txt
+          python -B tools/test_raccoglitore_v0431.py "$PWD" "$RUNNER_TEMP/collector-mqtt" | tee "$RUNNER_TEMP/native-logs/mqtt.log"
+      - name: Inventory critical contract skips
+        if: always()
+        run: |
+          test -f "$RUNNER_TEMP/native-logs/contracts.log"
+          python -B -I tools/inventario_skip.py "$RUNNER_TEMP/native-logs/contracts.log" "$RUNNER_TEMP/native-logs/skip.md"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4 · GitHub API 2026-12-14
+        if: always()
+        with:
+          name: native-dev-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-logs
+
+  durable-mqtt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5 · GitHub API 2026-12-14
+        with: {python-version: '3.13'}
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with: {global-json-file: global.json}
+      - name: Verify exact source tree
+        run: python -B -I tools/manifest_sorgente.py . --verifica MANIFEST_V044424.txt
+      - name: Build native Collector
+        run: dotnet build src/SwissFm.Collector -c Release -warnaserror
+      - name: Install isolated broker and test client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends mosquitto
+          python -m pip install --no-input -r tools/requirements-collector.txt
+      - name: Durable MQTT, process interruption, automatic reconnection, HTTP audit
+        run: python -B -I tools/qualifica_mqtt_durevole_dev.py --out "$RUNNER_TEMP/durable-mqtt" --cycles 3 --events 32
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4 · GitHub API 2026-12-14
+        if: always()
+        with:
+          name: durable-mqtt-dev-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/durable-mqtt

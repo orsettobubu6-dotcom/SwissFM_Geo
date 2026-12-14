@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict';
+import {quickAction,ORDER_TEMPLATES,groupOrders} from '../web/src/maintenance-model.ts';
+import {dueLabel,greeting,todaySummary} from '../web/src/maintenance-model.ts';
+import {SMART_CHIPS,chipQuery,monthRange,boardColumn,boardMove,defaultDueDate,autoEvidence} from '../web/src/maintenance-model.ts';
+import {nextStates,visibleOrders,matchesFilter,orderCode,formatDate,formatMinutes,isOverdue,canRecordWork,
+  needsFourEyes,statusLabel,countLabel,statusParam,buildOrderQuery,createdByLabel,personLabel,buildingLine} from '../web/src/maintenance-model.ts';
+const o=(id,status,extra={})=>({id,title:'T'+id,priority:'NORMAL',order_type:'CORRECTIVE',status,due_on:null,assignee:'',recorded_minutes:0,materials_recorded:0,...extra});
+// State machine identical to OperationsService.Transition
+assert.deepEqual(nextStates('DRAFT'),['OPEN','CANCELLED']);
+assert.deepEqual(nextStates('OPEN'),['ASSIGNED','IN_PROGRESS','CANCELLED']);
+assert.deepEqual(nextStates('ASSIGNED'),['IN_PROGRESS','CANCELLED']);
+assert.deepEqual(nextStates('IN_PROGRESS'),['DONE']);
+assert.deepEqual(nextStates('DONE'),['CLOSED']);
+assert.deepEqual(nextStates('CLOSED'),[]);assert.deepEqual(nextStates('CANCELLED'),[]);
+const list=[o(1,'DRAFT'),o(2,'OPEN',{priority:'URGENT'}),o(3,'IN_PROGRESS',{assignee:'M. Rossi'}),o(4,'DONE'),o(5,'CLOSED'),o(6,'CANCELLED')];
+assert.deepEqual(visibleOrders(list,'TODO','','').map(x=>x.id),[1,2,3]);
+assert.deepEqual(visibleOrders(list,'REVIEW','','').map(x=>x.id),[4]);
+assert.deepEqual(visibleOrders(list,'CLOSED','','').map(x=>x.id),[5,6]);
+assert.deepEqual(visibleOrders(list,'ALL','rossi','').map(x=>x.id),[3]);
+assert.deepEqual(visibleOrders(list,'ALL','OL-0002','').map(x=>x.id),[2]);
+assert.deepEqual(visibleOrders(list,'ALL','','URGENT').map(x=>x.id),[2]);
+assert.equal(matchesFilter(o(9,'DONE'),'TODO'),false);
+assert.equal(orderCode(7),'OL-0007');assert.equal(formatDate('2026-11-12'),'12.11.2026');assert.equal(formatDate(null),'—');
+assert.equal(formatMinutes(210),'3 h 30 min');assert.equal(formatMinutes(0),'Nessuno');assert.equal(formatMinutes(45),'45 min');
+assert.equal(isOverdue(o(1,'OPEN',{due_on:'2026-01-01'}),'2026-11-15'),true);
+assert.equal(isOverdue(o(1,'DONE',{due_on:'2026-01-01'}),'2026-11-15'),false,'done orders are not overdue');
+assert.equal(canRecordWork('OPEN'),false);assert.equal(canRecordWork('IN_PROGRESS'),true);
+assert.equal(needsFourEyes('DONE'),true);assert.equal(statusLabel('DONE'),'Da verificare');
+assert.equal(countLabel(3,120,50),"3 di 50 interventi in questa pagina · 120 nel portafoglio");
+// v0.4.20 (M9): filtered on a building the numbers are the building's: the word «portafoglio» is only for the whole portfolio
+assert.equal(countLabel(2,2,25,true),"2 interventi di questo edificio");assert.equal(countLabel(2,9,25,true),"2 di 9 interventi di questo edificio");
+assert.doesNotMatch(countLabel(2,2,25,true),/portafoglio/);assert.doesNotMatch(countLabel(25,40,25,true),/portafoglio/);
+assert.equal(statusParam('TODO'),'DRAFT,OPEN,ASSIGNED,IN_PROGRESS');
+assert.equal(statusParam('REVIEW'),'DONE');
+assert.equal(statusParam('ALL'),'');
+const qs=buildOrderQuery({status:'DONE',priority:'HIGH',building:3,q:'OL-0009',overdue:true,page:2,pageSize:25,sort:'due_on',dir:'asc'});
+const params=new URLSearchParams(qs);
+assert.equal(params.get('status'),'DONE');assert.equal(params.get('priority'),'HIGH');
+assert.equal(params.get('building'),'3');assert.equal(params.get('q'),'OL-0009');
+assert.equal(params.get('overdue'),'1');assert.equal(params.get('page'),'2');assert.equal(params.get('page_size'),'25');
+assert.equal(createdByLabel({created_by:{id:1,username:'author'},created_by_you:true}),'Creato da te');
+assert.equal(createdByLabel({created_by:{id:2,username:'reviewer',display_name:'Laura Ferrari'},created_by_you:false}),'Laura Ferrari (reviewer)');
+assert.equal(createdByLabel({created_by:{id:2,username:'reviewer',display_name:null},created_by_you:false}),'reviewer');
+assert.equal(createdByLabel({created_by:{id:2,username:'reviewer',display_name:'  '},created_by_you:false}),'reviewer');
+assert.equal(personLabel({username:'author',display_name:'Marco Bernasconi'}),'Marco Bernasconi (author)');
+assert.equal(personLabel({username:'author',display_name:'author'}),'author');
+assert.equal(personLabel({username:'author'}),'author');
+assert.equal(personLabel(null),'—');
+assert.equal(buildingLine({building_name:'Lugano, civico 635a',building_municipality:'Lugano',building_egid:728736}),'Lugano, civico 635a · Lugano · EGID 728736');
+// v0.3.7: smart chips, board moves, quick-form defaults
+assert.deepEqual(monthRange('2026-11-17'),{from:'2026-11-01',to:'2026-11-30'});
+assert.deepEqual(monthRange('2028-02-10'),{from:'2028-02-01',to:'2028-02-29'});
+assert.equal(chipQuery('URGENT','2026-11-17').priority,'URGENT');
+assert.equal(chipQuery('ASSIGNED_ME','2026-11-17').mine,'assigned');
+assert.deepEqual(chipQuery('MONTH','2026-12-31'),{status:'DRAFT,OPEN,ASSIGNED,IN_PROGRESS,DONE',dueFrom:'2026-12-01',dueTo:'2026-12-31'});
+assert.equal(chipQuery('REVIEW','2026-11-17').status,'DONE');
+assert.equal(SMART_CHIPS.length,8);
+assert.equal(buildOrderQuery({page:1,pageSize:25,mine:'created',dueFrom:'2026-11-01',dueTo:'2026-11-30'}),'page=1&page_size=25&mine=created&due_from=2026-11-01&due_to=2026-11-30');
+assert.equal(boardColumn('ASSIGNED'),'todo');assert.equal(boardColumn('DONE'),'review');assert.equal(boardColumn('CANCELLED'),null);
+assert.deepEqual(boardMove({status:'DRAFT'},'doing'),{steps:['OPEN','IN_PROGRESS']});
+assert.deepEqual(boardMove({status:'ASSIGNED'},'doing'),{steps:['IN_PROGRESS']});
+assert.deepEqual(boardMove({status:'IN_PROGRESS'},'review'),{steps:['DONE']});
+assert.ok('blocked' in boardMove({status:'DONE',created_by_you:true},'done'));
+assert.deepEqual(boardMove({status:'DONE',created_by_you:false},'done'),{steps:['CLOSED']});
+assert.ok('blocked' in boardMove({status:'OPEN'},'review'));assert.ok('blocked' in boardMove({status:'DONE'},'doing'));
+assert.equal(defaultDueDate('URGENT','2026-12-31'),'2027-01-01');
+assert.equal(autoEvidence('writer','2026-11-17'),'Segnalazione di writer del 17.11.2026');
+// v0.3.9: due dates in words, greeting, summary line
+assert.equal(dueLabel('2026-11-17','2026-11-17'),'oggi');assert.equal(dueLabel('2026-11-18','2026-11-17'),'domani');
+assert.equal(dueLabel('2026-11-20','2026-11-17'),'tra 3 giorni');assert.equal(dueLabel('2026-12-31','2026-11-17'),'31.12.2026');
+assert.equal(dueLabel('2026-11-10','2026-11-17',true),'in ritardo di 7 giorni');assert.equal(dueLabel('2026-11-16','2026-11-17',true),'in ritardo di 1 giorno');
+assert.equal(dueLabel('2026-11-10','2026-11-17',false),'10.11.2026');assert.equal(dueLabel(null,'2026-11-17'),'senza scadenza');
+assert.equal(greeting(9),'Buongiorno');assert.equal(greeting(15),'Buon pomeriggio');assert.equal(greeting(21),'Buonasera');
+assert.equal(todaySummary({alarms:0,due:0,approvals:0}),null);
+assert.equal(todaySummary({alarms:1,due:2,approvals:0}),'1 allarme da gestire, 2 interventi in scadenza');
+// v0.3.11: quick actions, templates, grouping
+assert.deepEqual(quickAction({status:'DRAFT'}),{steps:['OPEN'],label:'Apri'});
+assert.deepEqual(quickAction({status:'ASSIGNED'}),{steps:['IN_PROGRESS'],label:'Prendi in carico'});
+assert.deepEqual(quickAction({status:'IN_PROGRESS'}),{steps:['DONE'],label:'Segna fatto'});
+assert.ok('blocked' in quickAction({status:'DONE',created_by_you:true}));
+assert.deepEqual(quickAction({status:'DONE',created_by_you:false}),{steps:['CLOSED'],label:'Verifica e chiudi'});
+assert.equal(quickAction({status:'CLOSED'}),null);
+assert.equal(ORDER_TEMPLATES.length,6);assert.ok(ORDER_TEMPLATES.every(t=>['LOW','NORMAL','HIGH','URGENT'].includes(t.priority)));
+{const os=[{id:1,assignee:'writer'},{id:2,assignee:''},{id:3,assignee:'Writer'},{id:4,assignee:'Ditta Rossi'}];
+ const lanes=groupOrders(os,'assignee');
+ assert.deepEqual(lanes.map(l=>[l.label,l.orders.length]),[['Ditta Rossi',1],['writer',2],['Da assegnare',1]]);
+ assert.equal(groupOrders(os,'none').length,1);
+ assert.deepEqual(groupOrders([{building_id:2,building_name:'B'},{building_id:1,building_name:'A'},{building_id:2,building_name:'B'}],'building').map(l=>l.label+l.orders.length),['A1','B2']);}
+console.log('PASS maintenance model: state machine parity, filters, search, formatting, query builder, chips, board, due labels, quick actions (90 assertions)');
+

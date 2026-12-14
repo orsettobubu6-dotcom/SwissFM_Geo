@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- v0.4.32 · Pure analysis rules on certain data (docs/designs/analisi-telemetria.md): no package, no project reference, no I/O, no clock. -->
+  <PropertyGroup>
+    <RootNamespace>SwissFm.Analisi</RootNamespace>
+    <VersionPrefix>0.4.44.24</VersionPrefix>
+  </PropertyGroup>
+</Project>

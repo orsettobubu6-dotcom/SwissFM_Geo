@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {chfFit,plural,chf} from '../web/src/ui-format.ts';
+import {countLabel} from '../web/src/maintenance-model.ts';
+assert.equal(chfFit(0.05),'CHF 0.05');
+assert.equal(chfFit(1234567.89),'CHF 1’234’567.89');
+assert.equal(chfFit(250000),'CHF 250’000');
+assert.equal(chfFit(0),'CHF 0');
+assert.equal(chfFit(-12.5),'−CHF 12.50');
+assert.equal(chfFit(null),'—');assert.equal(chfFit(NaN),'—');
+assert.equal(chfFit(0.1+0.2),'CHF 0.30');
+assert.equal(chf(1.5,2),'CHF 1.50');
+assert.equal(plural(1,'voce','voci'),'1 voce');assert.equal(plural(0,'voce','voci'),'0 voci');assert.equal(plural(1284,'voce','voci'),'1’284 voci');
+assert.equal(countLabel(1,1,25),'1 intervento nel portafoglio');
+assert.equal(countLabel(0,0,25),'Nessun intervento nel portafoglio');
+assert.equal(countLabel(3,120,50),'3 di 50 interventi in questa pagina · 120 nel portafoglio');
+assert.equal(countLabel(25,40,25),'25 di 25 interventi in questa pagina · 40 nel portafoglio');
+console.log('ok test_breakui_v0427');

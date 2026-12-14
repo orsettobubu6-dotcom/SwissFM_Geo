@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {REA_LABELS,GKAT_SHORT,reaText,reaWithCode,categoryShort} from '../web/src/rea-codes.ts';
+assert.equal(reaText(1020),'Edifici ad uso esclusivamente abitativo');
+assert.equal(reaText('1004'),'Esistente');
+assert.equal(reaText(7520),'Gas');
+assert.equal(reaText(8011),'Prima del 1919');
+assert.equal(reaText(1122),'Edifici a tre e più abitazioni');
+assert.equal(reaText(858),'Secondo il Certificato energetico cantonale degli edifici (CECE)');
+assert.equal(reaText(1006),null,'1006 is not in the catalogue');
+assert.equal(reaText(null),null);assert.equal(reaText(''),null);assert.equal(reaText('abc'),null);assert.equal(reaText(10.5),null);
+assert.equal(reaWithCode(7430),'Caldaia (generica) per un solo edificio · 7430');
+assert.equal(reaWithCode(7430,'Etichetta del server'),'Etichetta del server · 7430','a label sent by the server wins');
+assert.equal(reaWithCode(7430,'  '),'Caldaia (generica) per un solo edificio · 7430');
+assert.equal(reaWithCode(9999),'Codice 9999 (non presente nel catalogo)');
+assert.equal(reaWithCode(null),'Non disponibile');
+assert.equal(categoryShort(1020),'Solo abitativo');assert.equal(categoryShort('1060'),'Non abitativo');
+assert.equal(categoryShort(1234),'Categoria 1234');assert.equal(categoryShort(null),'Senza categoria');
+for(const code of Object.keys(GKAT_SHORT))assert.ok(REA_LABELS[code],'every short category has its full text');
+const count=(from,to)=>Object.keys(REA_LABELS).map(Number).filter(c=>c>=from&&c<=to).length;
+assert.deepEqual([count(1001,1008),count(1010,1080),count(1110,1278),count(8011,8023),count(7400,7499),count(7500,7599),count(7600,7699),count(852,871)],
+  [7,6,26,13,20,20,11,12],'size of each official list');
+assert.ok(Object.values(REA_LABELS).every(v=>v.trim()===v&&v.length>2));
+console.log('PASS REA codes: catalogue 4.1 lists, lookups, fallbacks (25 assertions)');

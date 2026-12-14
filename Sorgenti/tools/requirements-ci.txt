@@ -1,0 +1,2 @@
+# Needed only by the static tests of the CI workflow (tools/test_ci_v04432.py): it parses .github/workflows/build-net10.yml. Without it those tests report NOT_RUN, never PASS.
+PyYAML==6.0.3

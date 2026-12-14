@@ -1,0 +1,362 @@
+/* v0.4.20 · The map beside the workspace (agent M3).
+   State is written on <body> by split-layout.ts: data-split (map | half | list), data-split-view (narrow window: map | list), data-split-narrow,
+   data-split-open, data-split-side (map and workspace side by side), data-split-live (the map can be used while the workspace is open).
+   Side by side: --sp-w (width of the workspace) and --sp-covered (pixels from the right edge) are set on <body>.
+   Imported after shell.css and workspace.css: equal selectors here win. «Solo elenco» and the workspace closed are exactly as before. */
+
+/* ---------- 1. the three widths: one compact control of three segments in the top row of the workspace, beside the filters ----------
+   Icons always; the words only when there is room (split-layout.ts sets data-text="0" on the group when the top row would wrap). */
+#maint-view .sp-group{display:none}
+body:not([data-split-narrow]) #maint-view .sp-group{display:inline-flex;flex:none;align-self:flex-end;gap:0;padding:2px;border:1px solid var(--mt-border);border-radius:10px;background:var(--mt-surface)}
+#maint-view .sp-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:40px;padding:0 10px;border:0;border-radius:8px;background:transparent;
+  color:var(--mt-text);font:600 13px/1.2 inherit;white-space:nowrap;cursor:pointer}
+#maint-view .sp-btn .sp-ico{flex:none}
+#maint-view .sp-group[data-text="0"] .sp-txt{display:none}
+#maint-view .sp-group[data-text="0"] .sp-btn{padding:0 8px}
+@media (hover:hover) and (pointer:fine){#maint-view .sp-btn:hover{background:var(--mt-row,#e6efed)}}
+#maint-view .sp-btn[aria-pressed="true"],#maint-view .sp-btn[aria-pressed="true"]:focus{background:var(--mt-chip-on,#10383c);color:#fff}
+@media (hover:hover) and (pointer:fine){#maint-view .sp-btn[aria-pressed="true"]:hover{background:var(--mt-chip-on,#10383c);color:#fff}}
+#maint-view .sp-btn:focus-visible{outline:3px solid var(--focus-ring);outline-offset:1px}
+:root[data-theme="dark"] #maint-view .sp-btn{background:transparent;color:var(--mt-text);border:0}
+@media (hover:hover) and (pointer:fine){:root[data-theme="dark"] #maint-view .sp-btn:hover{background:var(--mt-row)}}
+:root[data-theme="dark"] #maint-view .sp-btn[aria-pressed="true"],:root[data-theme="dark"] #maint-view .sp-btn[aria-pressed="true"]:focus{background:#17635f;color:#fff;box-shadow:inset 0 0 0 1px #8fe8da}
+@media (hover:hover) and (pointer:fine){:root[data-theme="dark"] #maint-view .sp-btn[aria-pressed="true"]:hover{background:#17635f;color:#fff;box-shadow:inset 0 0 0 1px #8fe8da}}
+@media (pointer:coarse){#maint-view .sp-btn{min-height:44px}}
+
+/* ---------- 2. skip links, visible at the focus ---------- */
+.sp-skip{display:none}
+body[data-split-side] .sp-skip{display:block;position:fixed;z-index:80;left:8px;top:8px;padding:10px 14px;border-radius:10px;background:var(--sh-accent);color:var(--sh-on-accent);
+  font-weight:700;text-decoration:underline;transform:translateY(-300%);transition:none}
+body[data-split-side] #maint-view .sp-skip{position:absolute;z-index:60;left:8px;top:8px}
+body[data-split-side] .sp-skip:focus{transform:none;outline:3px solid var(--focus-ring);outline-offset:2px}
+
+/* ---------- 3. map and workspace side by side ---------- */
+body[data-split-side] #maint-view{left:auto;right:var(--sh-gap);width:var(--sp-w);container:sp/inline-size}
+body[data-split-side] #maint-view[data-sp-s]{flex-direction:column}
+body[data-split-live] :is(#sidebar,#details){display:none!important}   /* closed while the work is open; back as they were when it closes (their state is not touched) */
+body[data-split-live] #sh-panel-toggle{display:none}
+body[data-split-live] #toolbar .sh-group:has(#mode-maintenance){display:none}   /* theme, account and exit are in the workspace */
+body[data-split-side] #toolbar{right:calc(var(--sp-covered) + var(--sh-gap))}
+/* the map is under the workspace: its controls, legend and notes stay in the part that can be seen */
+body[data-split-side] #map-wrap .maplibregl-ctrl-top-right,body[data-split-side] #map-wrap .maplibregl-ctrl-bottom-right{right:var(--sp-covered)}
+body[data-split-side] #map-legend{right:calc(var(--sp-covered) + var(--sh-gap))}
+body[data-split-side] #map-readout,body[data-split-side] #map-selection,body[data-split-side] #map-population{max-width:calc(100vw - var(--sp-covered) - 2*var(--sh-gap))}
+body[data-split-side] #map-fallback{left:calc((100vw - var(--sp-covered))/2);max-width:calc(100vw - var(--sp-covered) - 2*var(--sh-gap))}
+/* messages: over the map, in the middle of the part that can be seen; closable (the map is not inert) */
+body[data-split-side] #toast{left:var(--sh-gap);right:auto;bottom:16px;transform:none;max-width:min(520px,calc(100vw - var(--sp-covered) - 90px))}
+
+/* ---------- 4. narrow window: one part at a time ---------- */
+body[data-split-narrow]{--sp-bar-h:52px;--sp-strip-h:64px}
+.sp-bar,.sp-strip{display:none}
+body[data-split-narrow][data-split-open] .sp-bar{display:flex;position:fixed;z-index:70;top:0;left:0;right:0;height:var(--sp-bar-h);box-sizing:border-box;padding:4px 8px;gap:6px;
+  align-items:center;justify-content:center;background:var(--sh-solid);border-bottom:1px solid var(--sh-border);box-shadow:0 2px 8px rgba(12,32,36,.16)}
+.sp-bar-btn{flex:1 1 0;max-width:220px;min-height:44px;padding:0 14px;border:1px solid var(--sh-border);border-radius:10px;background:var(--sh-solid);color:var(--sh-text);font:700 16px/1.2 inherit;cursor:pointer}
+.sp-bar-btn[aria-pressed="true"]{background:var(--sh-accent);border-color:var(--sh-accent);color:var(--sh-on-accent)}
+.sp-bar-btn:focus-visible,.sp-strip-back:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+body[data-split-narrow][data-split-open] #maint-view{top:var(--sp-bar-h)}
+body[data-split-narrow] #maint-view .mt-nav-foot .mt-nav-link{min-height:44px}   /* touch target (it was 38 px) */
+body[data-split-narrow][data-split-view="map"][data-split-open] #maint-view{display:none}
+body[data-split-narrow][data-split-view="map"][data-split-open] .sp-strip{display:flex;position:fixed;z-index:70;left:0;right:0;bottom:0;min-height:var(--sp-strip-h);box-sizing:border-box;
+  padding:6px max(12px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:12px;align-items:center;justify-content:space-between;background:var(--sh-solid);color:var(--sh-text);
+  border-top:1px solid var(--sh-border);box-shadow:0 -2px 8px rgba(12,32,36,.16)}
+.sp-strip-text{flex:1 1 auto;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.sp-strip-back{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--sh-accent);border-radius:10px;background:var(--sh-accent);color:var(--sh-on-accent);font:700 15px/1.2 inherit;cursor:pointer}
+body[data-split-narrow][data-split-live] #toolbar{top:calc(var(--sp-bar-h) + var(--sh-gap))}
+body[data-split-narrow][data-split-view="map"][data-split-open]{--sp-covered-bottom:var(--sp-strip-h)}
+body[data-split-narrow][data-split-view="map"][data-split-open] #map-wrap :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right){bottom:var(--sp-strip-h)}
+body[data-split-narrow][data-split-view="map"][data-split-open] #map-readout{bottom:calc(46px + var(--sp-strip-h))}
+body[data-split-narrow][data-split-view="map"][data-split-open] #map-selection{bottom:calc(82px + var(--sp-strip-h))}
+body[data-split-narrow][data-split-view="map"][data-split-open] #map-population{bottom:calc(118px + var(--sp-strip-h))}
+body[data-split-narrow][data-split-view="map"][data-split-open] #map-legend{bottom:calc(150px + var(--sp-strip-h))}
+body[data-split-narrow][data-split-view="map"][data-split-open] #toast{bottom:calc(var(--sp-strip-h) + 12px)}
+@media (max-width:760px){
+  body[data-split-narrow][data-split-view="map"][data-split-open] #map-legend{display:none}
+}
+
+/* ---------- 5. the pages follow the width of the workspace, not that of the window ----------
+   Only while the workspace is side by side with the map (body[data-split-side]): the workspace is then a container named «sp». Each block below is the
+   same rule as the @media of workspace.css / style.css it comes from (its file and line are in the comment), now asking about the width of the workspace.
+   Outside this layout there is no container, so these blocks do nothing and the old @media rules decide, as before. */
+/* a workspace up to 760 px wide gets the arrangement of a phone: undo what the wide-window rules gave (min-width:761px) first */
+@container sp (max-width:760px){
+  #maint-view .mt-nav{flex:none;flex-direction:row;align-items:center;gap:4px;padding:8px 12px}
+  #maint-view .mt-nav-link{width:auto}
+  #maint-view .mt-brand{display:none}
+  #maint-view .mt-nav-foot{margin:0 0 0 auto;padding:0;border:0}
+  #maint-view .mt-shell{flex:1 1 auto;min-width:0}
+  #maint-view .mt-chip{min-height:44px;padding:0 14px}
+  #maint-view .mt-view-btn{min-height:38px}
+}
+@container sp (max-width:519px){#maint-view .mt-prio label{flex:1 1 40%}}
+/* style.css:539 @media (max-width:760px) */
+@container sp (max-width:760px){
+.mt-main{padding:16px}.mt-nav{flex-direction:row;flex-wrap:wrap;padding:8px}.mt-brand{padding:4px 8px}.mt-nav-foot{margin-top:0;border:0;padding:0}
+}
+/* workspace.css:118 @media (max-width:760px) */
+@container sp (max-width:760px){
+  #maint-view .mt-kpi{flex:1 1 calc(50% - 10px)}
+}
+/* workspace.css:127 @media (max-width:760px) */
+@container sp (max-width:760px){
+  #maint-view #mt-user-chip,#maint-view #mt-whoami-guest,#maint-view #mt-logout{display:none!important}
+  #maint-view #mt-account-open{display:inline-grid;flex:none}
+  #maint-view .mt-nav-foot{display:none!important}
+}
+/* workspace.css:165 @media (max-width:760px) */
+@container sp (max-width:760px){
+  #maint-view .mt-nav{order:2;flex-wrap:nowrap;justify-content:space-between;gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  #maint-view .mt-nav-link{flex:1 1 0;justify-content:center;padding:0 2px;min-height:52px;font-size:13px}
+  #maint-view .mt-nav-foot{display:none}
+  #maint-view .mt-topbar{flex-wrap:nowrap;gap:6px;padding:8px 12px}
+  #maint-view .mt-ctx{flex:1 1 0;min-width:0}
+  #maint-view .mt-ctx:nth-of-type(3){flex:0 0 78px}
+  #maint-view .mt-ctx span{display:none}
+  #maint-view .mt-ctx select{width:100%;min-width:0;text-overflow:ellipsis}
+  #maint-view .mt-user{display:flex;flex:none;align-items:center;margin-left:0}
+  #maint-view #mt-account-open{display:inline-grid;width:40px;height:40px;min-width:40px}
+  #maint-view .mt-head h1{font-size:22px}
+  #maint-view #mt-subtitle{display:none}
+  /* list above, detail below: never side by side on a phone */
+  #maint-view #mt-panel-orders{flex-direction:column}
+  #maint-view #mt-panel-orders .mt-list,#maint-view #mt-panel-orders .mt-detail{flex:0 0 auto;width:100%;max-width:none;max-height:none}
+  /* each intervention becomes a small card instead of a squeezed table row */
+  #maint-view #mt-table-wrap .mt-table,#maint-view #mt-table-wrap tbody{display:block;width:100%}
+  #maint-view #mt-table-wrap thead,#maint-view #mt-table-wrap .mt-col-optional{display:none}
+  #maint-view #mt-table-wrap tr.mt-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 8px;padding:10px 12px;border-bottom:1px solid var(--mt-border)}
+  #maint-view #mt-table-wrap tr.mt-row>td{display:block;padding:0;border:0;width:auto;min-width:0}
+  #maint-view #mt-table-wrap tr.mt-row>td.mt-col-optional,#maint-view #mt-table-wrap tr.mt-row>td.mt-col-person{display:none}
+  #maint-view #mt-table-wrap td.mt-code{grid-area:1/1}
+  #maint-view #mt-table-wrap td.mt-col-priority{grid-area:1/2}
+  #maint-view #mt-table-wrap td.mt-col-map{grid-area:1/3}
+  #maint-view #mt-table-wrap td.mt-col-title{grid-area:2/1/3/4}
+  #maint-view #mt-table-wrap td.mt-col-status{grid-area:3/1/4/3}
+  #maint-view #mt-table-wrap td.mt-due{grid-area:3/2/4/4;justify-self:end;display:flex;gap:6px}
+  #maint-view #mt-table-wrap tr.mt-row-msg,#maint-view #mt-table-wrap tr.mt-row-msg>td{display:block}
+}
+/* workspace.css:201 @media (max-width:760px) */
+@container sp (max-width:760px){
+  #maint-view .mt-nav-link{flex-direction:column;justify-content:center;gap:2px;font-size:11px;min-height:56px}
+}
+/* workspace.css:229 @media (max-width:760px) */
+@container sp (max-width:760px){
+#maint-view .mt-undo{left:12px;right:12px;bottom:calc(124px + env(safe-area-inset-bottom));justify-content:space-between;white-space:normal}
+}
+/* workspace.css:336 @media (max-width:760px) */
+@container sp (max-width:760px){
+#maint-view .mt-nav-link[aria-current="page"]{box-shadow:inset 0 3px 0 #7fd6c2}
+}
+/* workspace.css:392 @media (max-width:760px) */
+@container sp (max-width:760px){
+#maint-view .mt-saved-apply{min-height:42px}
+}
+/* workspace.css:395 @media (max-width:760px) */
+@container sp (max-width:760px){
+  #maint-view #mt-table-wrap td.mt-col-act{grid-area:4/1/5/4;justify-self:start;padding:4px 0 0;width:auto}
+  #maint-view #mt-table-wrap td.mt-col-act:empty{display:none}
+  #maint-view .mt-act{min-height:40px}
+  .mt-board-wrap{min-width:820px}
+}
+/* workspace.css:565 @media (max-width:760px) */
+@container sp (max-width:760px){
+  .en-points{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,78%);overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 6px;margin:0 -2px}
+  .en-point{scroll-snap-align:start}
+  .en-spark{width:64px}
+  .en-banner{flex-wrap:wrap}.en-banner-text{flex-basis:calc(100% - 50px)}
+  .en-banner-actions{width:100%}#maint-view .en-banner-actions .mt-btn{flex:1 1 0;min-height:44px}
+  #maint-view .en-card,#maint-view .en-chart-card{padding:16px 14px}
+  .en-kpis{gap:14px;width:100%}.en-kpi{flex:1 1 40%;min-width:0}
+  .en-chart{overflow-x:auto;margin-inline:-6px}.en-svg{min-width:560px}
+  .en-flow{grid-template-columns:minmax(0,1fr)}
+  .en-step{grid-template-columns:28px minmax(0,1fr);gap:12px}
+  .en-step-rail{flex-direction:column;align-items:center}
+  .en-step-line{width:2px;height:auto;min-height:18px;margin:6px 0}
+  .en-step-text{padding:2px 0 14px}
+}
+/* workspace.css:657 @media (max-width:760px) */
+@container sp (max-width:760px){
+  #maint-view .co-hero{padding:18px 16px}.co-big strong{font-size:28px}
+  .co-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .co-row{padding:12px 4px}.co-row-name{flex-direction:column;gap:0}
+  .co-tools-right{flex-basis:100%}.co-search{max-width:none}
+  .co-table thead{display:none}
+  .co-table,.co-table tbody{display:block}
+  .co-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 6px;border-bottom:1px solid var(--mt-border)}
+  .co-table td{padding:0;border:0}
+  .co-table .co-cell-main{grid-column:1;grid-row:1}.co-table .co-cell-amount{grid-column:2;grid-row:1}
+  .co-table .co-cell-building{grid-column:1;grid-row:2;font-size:12px}.co-table .co-cell-state{grid-column:2;grid-row:2;justify-self:end}
+  .co-table .co-cell-date{grid-column:1;grid-row:3;font-size:12px}.co-table .co-cell-service{display:none}
+  .co-budget{flex-direction:column;align-items:stretch}.co-budget-side{justify-content:space-between}
+}
+/* workspace.css:685 @media (max-width:760px) */
+@container sp (max-width:760px){
+.en-banner-step{width:40px;height:40px}
+}
+/* workspace.css:743 @media (max-width:760px) */
+@container sp (max-width:760px){
+  /* one component = one stacked card: name, state, life, cost, actions */
+  .st-table tr{grid-template-columns:minmax(0,1fr);gap:6px}
+  .st-table td,.st-table .co-cell-main,.st-table .co-cell-amount{grid-column:1;grid-row:auto;min-width:0}
+  .st-table .st-cell-state{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.st-table .st-cell-state .st-cell-sub{margin-top:0}
+  .st-table .st-cell-life{min-width:0}.st-life{max-width:none}
+  .st-table .co-cell-amount{text-align:left;font-weight:400;color:var(--mt-muted)}
+  .st-table .co-cell-amount::before{content:"Sostituzione: "}
+  .st-table .st-cell-actions{text-align:left;display:flex;gap:8px;margin-top:4px}
+  #maint-view .st-cell-actions .st-mini{flex:1 1 0;min-height:40px;margin-left:0}
+  .st-elements{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-items .co-budget-side{justify-content:flex-start}
+}
+/* workspace.css:777 @media (max-width:760px) */
+@container sp (max-width:760px){
+.st-bar-row{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+/* style.css:562 @media (max-width:1100px) */
+@container sp (max-width:1100px){
+#maint-view .mt-detail{flex-basis:300px}
+}
+/* style.css:584 @media (max-width:1100px) */
+@container sp (max-width:1100px){
+#maint-view .mt-detail{flex-basis:280px;max-width:40%}
+}
+/* workspace.css:17 @media (max-width:1100px) */
+@container sp (max-width:1100px){
+.mt-today{grid-template-columns:minmax(0,1fr)}
+}
+/* workspace.css:564 @media (max-width:1100px) */
+@container sp (max-width:1100px){
+.en-grid{grid-template-columns:minmax(0,1fr)}.en-side{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+}
+/* workspace.css:656 @media (max-width:1100px) */
+@container sp (max-width:1100px){
+.co-grid{grid-template-columns:minmax(0,1fr)}.co-hero{grid-template-columns:minmax(0,1fr)}.co-kpis{padding-left:0;border-left:0;padding-top:18px;border-top:1px solid var(--mt-border);grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* v0.4.20 (M9): in «Mappa grande» (a panel of about 450 px) the four figures at the top of Costi were in one row and their amounts touched or left the box:
+   two by two, and an amount that does not fit goes to the next line (this comes after the 1100 px rule above, which it must beat) */
+@container sp (max-width:700px){
+.co-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.co-kpi strong{white-space:normal;overflow-wrap:anywhere}
+}
+@container sp (max-width:1100px){.co-kpi strong{overflow-wrap:anywhere}}
+/* workspace.css:742 @media (max-width:1100px) */
+@container sp (max-width:1100px){
+.st-split{grid-template-columns:minmax(0,1fr)}
+}
+/* workspace.css:345 @media (max-width:1240px) */
+@container sp (max-width:1240px){
+#maint-view.mt-detail-open .mt-col-act{display:none}
+}
+/* style.css:656 @media (max-width:720px) */
+@container sp (max-width:720px){
+  #maint-view .dg-diff thead{display:none}
+  #maint-view .dg-diff tr{display:grid;grid-template-columns:44px 1fr;gap:2px 0;padding:10px 0;border-top:1px solid var(--mt-row)}
+  #maint-view .dg-diff td{border:0;padding:0}
+  #maint-view .dg-diff td.dg-pick{grid-row:1/5}
+  #maint-view .dg-diff td:nth-child(3)::before{content:"Salvato: ";color:var(--mt-muted);font-weight:400}
+  #maint-view .dg-diff td:nth-child(4)::before{content:"Registro: ";color:var(--mt-muted);font-weight:400}
+  #maint-view .dg-sla{overflow-x:auto}
+}
+/* ---------- 6. corrections found while measuring the pages (see the report of v0.4.20 M3) ---------- */
+/* Costi: the month chart is 560 px wide at least and sat in a box that does not scroll: the whole page scrolled sideways (591 px on a 390 px phone).
+   Orders on a phone: the box of the state overlapped the box of the due date in the card (text did not collide; the boxes did).
+   These are also true outside the split layout, so they are plain media rules as well. */
+@media (max-width:760px){
+  #co-months{overflow-x:auto;margin-inline:-6px}
+  #maint-view #mt-table-wrap td.mt-col-status{justify-self:start}
+  .co-rows{grid-template-columns:minmax(0,1fr)}.co-row-name strong{white-space:normal}   /* the longest building name pushed the list 6 px out of a 420 px workspace */
+  .co-tools-right{flex-wrap:wrap}.co-search{min-width:0}   /* search field and export button together were 334 px: 45 px out of a 320 px phone */
+}
+@container sp (max-width:760px){
+  #co-months{overflow-x:auto;margin-inline:-6px}
+  #maint-view #mt-table-wrap td.mt-col-status{justify-self:start}
+  .co-rows{grid-template-columns:minmax(0,1fr)}.co-row-name strong{white-space:normal}
+  .co-tools-right{flex-wrap:wrap}.co-search{min-width:0}
+}
+/* Orders: the 44 px map button of a row was cut by its 44 px cell (36 px inside the padding). Only in the split layout: «Solo elenco» stays as it was. */
+body[data-split-side] #maint-view .mt-table th.mt-col-map,body[data-split-side] #maint-view .mt-table td.mt-col-map{width:52px}
+/* A workspace between 761 and 960 px: list above, detail below (side by side the list was 379 px for a 421 px table), and tighter cells in the invoice list */
+@container sp (min-width:761px) and (max-width:960px){
+  #maint-view #mt-panel-orders{flex-direction:column}
+  #maint-view #mt-panel-orders .mt-list,#maint-view #mt-panel-orders .mt-detail{flex:0 0 auto;width:100%;max-width:none;max-height:none}
+  .co-table th,.co-table td{padding-left:6px;padding-right:6px}
+}
+/* A phone narrower than 340 px (320x568): the eight places of the bottom bar did not fit and «Mappa» was 15 px outside the screen: two rows of four. */
+@media (max-width:339px){
+  #maint-view .mt-nav{flex-wrap:wrap;justify-content:center}
+  #maint-view .mt-nav-link{flex:1 1 calc(25% - 2px);min-width:0;min-height:48px}
+}
+/* The legacy dark theme restyles every button: restore the roles of the new controls above it (contrast measured in both themes, split.mjs «contrast»).
+   The round account button of the phone arrangement had no background in the dark theme (dark text on the dark bar: invisible); it is the only account control
+   of a workspace up to 760 px wide, so it gets the light chip colour that the phone rules always meant. */
+/* by id: the legacy button:hover / :focus rules must not change the pressed button into light text on a light ground */
+#sp-bar .sp-bar-btn,:root[data-theme="dark"] #sp-bar .sp-bar-btn{background:var(--sh-solid);color:var(--sh-text);border-color:var(--sh-border)}
+#sp-bar .sp-bar-btn[aria-pressed="true"],#sp-bar .sp-bar-btn[aria-pressed="true"]:focus,
+#sp-strip .sp-strip-back,#sp-strip .sp-strip-back:focus,
+:root[data-theme="dark"] #sp-bar .sp-bar-btn[aria-pressed="true"],:root[data-theme="dark"] #sp-strip .sp-strip-back{background:var(--sh-accent);color:var(--sh-on-accent);border-color:var(--sh-accent)}
+@media (hover:hover) and (pointer:fine){#sp-bar .sp-bar-btn[aria-pressed="true"]:hover,#sp-strip .sp-strip-back:hover{background:var(--sh-accent);color:var(--sh-on-accent);border-color:var(--sh-accent)}}
+:root[data-theme="dark"] #maint-view button.mt-avatar{background:var(--mt-chip-on);color:#0a2427;border-color:var(--mt-chip-on)}
+/* the bottom bar of the workspace: eight places in one row (the three widths are in the top row now) */
+@container sp (max-width:760px){
+  #maint-view .mt-nav{flex-wrap:wrap;gap:0 4px}
+  #maint-view .mt-nav-link{flex:1 1 calc(12.5% - 4px);min-width:0;padding:0 1px}   /* the eight places in one row, as on a phone (a workspace is 420 px wide at least) */
+}
+/* the top row of a workspace up to 760 px wide: filters and account on the first line, «Solo edifici nella mappa» and the three widths on the second */
+@container sp (max-width:760px){
+  body #maint-view .mt-topbar{flex-wrap:wrap;gap:6px 6px}
+  body #maint-view .mt-topbar .mt-ctx{flex:1 1 90px;min-width:90px}
+  body #maint-view .mt-topbar .mt-ctx:nth-of-type(3){flex:0 0 78px;min-width:78px}
+  body #maint-view .mt-topbar .mt-user{order:1}
+  body #maint-view .mt-topbar::before{content:"";order:2;flex:0 0 100%;height:0}
+  body #maint-view .mt-topbar #pm-toggle{order:3;flex:0 0 auto;justify-content:center}
+  body #maint-view .mt-topbar .sp-group{order:3}
+}
+/* wider: the same row with less air between the parts */
+@container sp (min-width:761px){body #maint-view .mt-topbar{gap:8px 14px;padding:8px 16px}}/* v0.4.27 (R2): the lists are 44 px tall now, the bar gives back the air */
+
+/* A phone (window up to 760 px): the three filters on the first line, «Solo edifici nella mappa» and the account button on the second.
+   Before, the five parts squeezed into one line and the filters were cut to a few pixels (390 px: the first two lists were 8 px wide). */
+@media (max-width:760px){
+  body #maint-view .mt-topbar{flex-wrap:wrap;gap:6px 6px}
+  body #maint-view .mt-topbar .mt-ctx{flex:1 1 90px;min-width:70px}
+  body #maint-view .mt-topbar .mt-ctx:nth-of-type(3){flex:0 0 78px;min-width:78px}
+  body #maint-view .mt-topbar::before{content:"";order:2;flex:0 0 100%;height:0}
+  body #maint-view .mt-topbar #pm-toggle,body #maint-view .mt-topbar .mt-user{order:3}
+  body #maint-view .mt-topbar #pm-toggle{flex:1 1 auto;justify-content:center;min-width:0}
+}
+/* Wide workspace: the top row keeps the filters, the switch, the three widths and the account on one line when it can (long building names are cut with the usual ellipsis) */
+@media (min-width:761px){
+  body #maint-view .mt-topbar{gap:8px 12px}
+  body #maint-view .mt-topbar .mt-ctx select{max-width:210px;text-overflow:ellipsis}
+}
+/* The top row is a container of its own: when it is under 1112 px wide the account is the round button (as on a phone) so that filters, switch,
+   three widths and account keep one line. A wider row shows the name. */
+body #maint-view .mt-topbar{container:tb/inline-size}
+@container tb (max-width:1112px){
+  body #maint-view #mt-user-chip,body #maint-view #mt-whoami-guest,body #maint-view #mt-logout{display:none!important}
+  body #maint-view #mt-account-open:not([hidden]){display:inline-grid;flex:none}
+  body #maint-view .mt-topbar .mt-ctx select{max-width:180px}
+}
+
+/* v0.4.27 (A4): the header line of Costi / Stato / Energia: text on the left, actions on the right on one line; stacked and in equal halves only when really narrow */
+.en-top p{flex:1 1 240px}
+.en-top-actions{margin-left:auto}
+@container sp (max-width:520px){
+  .en-top-actions{width:100%}
+  #maint-view .en-top-actions .mt-btn{flex:1 1 0}
+}
+@media (max-width:520px){
+  .en-top-actions{width:100%}
+  #maint-view .en-top-actions .mt-btn{flex:1 1 0}
+}
+
+/* v0.4.27 robustezza */
+html{-webkit-tap-highlight-color:transparent}
+button,a,[role=button],summary,select{touch-action:manipulation}
+#numbers{margin-top:12px}
+@media (max-width:600px){
+  :is(input,select,textarea):not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=color],[type=file]){font-size:16px!important}
+  /* a row that scrolls sideways says so: its edges fade out */
+  #maint-view .mt-chips,.lw-chips,.sh-tabs{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 8px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 8px,#000 calc(100% - 28px),transparent 100%)}
+}
+@media (min-width:601px){
+  #maint-view .mt-chips{flex-wrap:wrap;overflow-x:visible}
+}
+.mt-pager[hidden]{display:none!important}

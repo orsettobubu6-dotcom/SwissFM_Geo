@@ -1,0 +1,41 @@
+/* v0.4.32 (v0.4.33: families, new views) - the «Analisi» view of the collector page: no external fonts, scripts or images; light and dark theme; focus visible. */
+:root{--critico:#c5372c;--neutro:#6b7a80}
+@media (prefers-color-scheme:dark){:root{--critico:#ff7a6e;--neutro:#9aa8ad}}
+nav.viste{max-width:64rem;margin:.75rem auto 0;padding:0 1rem;display:flex;gap:.5rem;flex-wrap:wrap}
+/* v0.4.38 (design 20.F) - on a narrow screen the views are ONE row that scrolls sideways (the scroller of the browser; no wrapping on three rows); the room around the buttons keeps
+   the focus ring whole inside the scroller */
+@media (max-width:600px){
+  nav.viste{flex-wrap:nowrap;overflow-x:auto;padding:.35rem 1rem;margin-top:.4rem;scroll-padding:0 1rem}
+  nav.viste button.vista{flex:none;white-space:nowrap}
+}
+button.vista,button.periodo{font:inherit;color:var(--testo);background:var(--pannello);border:1px solid var(--riga);border-radius:.4rem;min-height:44px;min-width:44px;padding:.25rem .9rem;cursor:pointer}
+button.vista[aria-pressed="true"],button.periodo[aria-pressed="true"]{border-color:var(--accento);border-width:2px;font-weight:600;color:var(--accento)}
+.periodi{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
+.blocco{border:1px solid var(--riga);border-radius:.5rem;padding:.25rem 1rem 1rem;margin:1rem 0;background:var(--sfondo)}
+.blocco h3{font-size:1.05rem;margin:.75rem 0 .25rem}
+.blocco h4{font-size:1rem;margin:1rem 0 .25rem}
+.soglia{border-top:1px solid var(--riga);margin-top:.75rem}
+.base{color:var(--tenue);font-size:.9rem;margin:.4rem 0 0}
+.etichetta{display:inline-flex;align-items:center;gap:.4rem;font-weight:600}
+.nonc{font-weight:600}
+details{margin:.4rem 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--accento);text-decoration:underline}
+details ul{margin:.25rem 0 .5rem 1.25rem;padding:0}
+.blocco table{margin:.25rem 0}
+.blocco td.num,.blocco th.num{white-space:nowrap}
+.errore-analisi{color:var(--critico);font-weight:600}
+/* v0.4.33 - the three families are told apart by a word AND by the frame (solid, dashed, dotted), never by colour alone */
+.famiglia{display:inline-block;padding:.05rem .55rem;margin:.1rem .4rem .1rem 0;border-radius:.3rem;border:2px solid var(--testo);font-size:.85rem;font-weight:600;background:var(--pannello);color:var(--testo)}
+.fam-certi{border-style:solid}
+.fam-raffronto{border-style:dashed}
+.fam-escluse{border-style:dotted}
+.limiti{border-top:1px solid var(--riga);margin-top:1rem;padding-top:.25rem}
+.limiti li{margin:.25rem 0}
+.serie-confronto{border-top:1px solid var(--riga);margin-top:.75rem}
+.serie-confronto h4{margin-top:.75rem}
+.ore-usate{font-weight:600;margin:.25rem 0}
+.effetto{margin:.75rem 0 .25rem}
+/* v0.4.39 (design 21.3, 21.5) - totals per day and month, silences and events under each sensor of «Qualità dei dati» */
+.totali-passo{border-top:1px solid var(--riga);margin-top:.5rem}
+.aumenti-esclusi,.totali-raffronto{margin-top:.75rem}
+p.silenzio,p.eventi{margin:.4rem 0}

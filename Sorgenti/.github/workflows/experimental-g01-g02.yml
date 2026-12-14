@@ -1,0 +1,25 @@
+name: Experimental G01 G02 (not qualification)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experimental:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4 · GitHub API 2026-12-14
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9  # v4 · GitHub API 2026-12-14
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build experimental checks and Collector
+        run: dotnet build tests/SwissFm.ExperimentalChecks/SwissFm.ExperimentalChecks.csproj -c Release -warnaserror
+      - name: Run experimental checks (does not approve a gate)
+        run: dotnet run --project tests/SwissFm.ExperimentalChecks/SwissFm.ExperimentalChecks.csproj -c Release --no-build
+      - name: Build Geo API (does not approve a gate)
+        run: dotnet build src/SwissFm.Api/SwissFm.Api.csproj -c Release -warnaserror
+      - name: Build and run Geo contract checks
+        run: dotnet run --project tests/SwissFm.ContractChecks/SwissFm.ContractChecks.csproj -c Release

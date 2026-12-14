@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Manutenzione · ordini di lavoro</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#172f37;background:#f4f8f7}
+a{color:#0f6b69}a:hover{color:#0a4f4d}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 960px; background: #f4f8f7; font-size: 14px; line-height: 1.45">
+
+<nav aria-label="Aree" style="flex: 1 1 220px; max-width: 100%; box-sizing: border-box; background: #10383c; color: #ffffff; padding: 20px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 12px 20px">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#91dac5" stroke-width="2" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12Z"></path></svg>
+<div style="font-size: 16px; font-weight: 700">SwissFM Geo</div>
+</div>
+<a href="Mappa.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px; border-radius: 8px; color: #d6e6e3; text-decoration: none">Mappa ed edifici </a>
+<a href="Main.dc.html" aria-current="page" style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px; border-radius: 8px; color: #ffffff; background: #1b5a5c; font-weight: 600; text-decoration: none">Manutenzione </a>
+<a href="Costi.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px; border-radius: 8px; color: #d6e6e3; text-decoration: none">Costi e fatture </a>
+<a href="Energia.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px; border-radius: 8px; color: #d6e6e3; text-decoration: none">Energia </a>
+<a href="Allarmi.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px; border-radius: 8px; color: #d6e6e3; text-decoration: none">Allarmi <span style="background: #ffedd5; color: #7c2d12; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px">1</span></a>
+</nav>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 12px 24px; background: #ffffff; border-bottom: 1px solid #d9e7e4">
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #52686f">Portafoglio</span><span style="font-weight: 600">Portafoglio di esempio</span></div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #52686f">Edificio</span><span style="font-weight: 600">Via Esempio 14, Mendrisio · EGID 1234567</span></div>
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #52686f">Esercizio</span><span style="font-weight: 600">2026</span></div>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 12px"><span style="color: #52686f">writer · Manager</span><button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #b9cfcb; border-radius: 8px; background: #ffffff; color: #172f37; font-size: 14px; cursor: pointer">Esci</button></div>
+</header>
+
+<main style="padding: 24px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div>
+<h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.01em">Manutenzione</h1>
+<p style="margin: 4px 0 0; color: #52686f">Dati di esempio per mostrare la struttura della schermata.</p>
+</div>
+<button type="button" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: {{accent}}; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer">Nuovo ordine</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #d9e7e4">
+<a href="#" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; color: #172f37; font-weight: 600; text-decoration: none; border-bottom: 3px solid {{accent}}">Ordini di lavoro</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; color: #52686f; text-decoration: none; border-bottom: 3px solid transparent">Piani periodici</a>
+<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; color: #52686f; text-decoration: none; border-bottom: 3px solid transparent">Controlli</a>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px">
+
+<section aria-label="Elenco ordini" style="flex: 999 1 520px; min-width: 0; background: #ffffff; border: 1px solid #d9e7e4; border-radius: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #d9e7e4">
+<label for="wo-search" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Cerca ordine</label>
+<input id="wo-search" type="search" placeholder="Cerca per codice, attività, componente" style="flex: 1 1 220px; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #b9cfcb; border-radius: 8px; font: inherit; color: #172f37">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid {{f.border}}; background: {{f.bg}}; color: {{f.fg}}; font-size: 14px; font-weight: 500; cursor: pointer">{{f.label}}</button>
+</sc-for>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-variant-numeric: tabular-nums">
+<thead>
+<tr style="text-align: left; color: #52686f; font-size: 12px">
+<th scope="col" style="padding: 10px 16px; font-weight: 600">Ordine</th>
+<th scope="col" style="padding: 10px 12px; font-weight: 600">Attività</th>
+<th scope="col" style="padding: 10px 12px; font-weight: 600">Priorità</th>
+<th scope="col" style="padding: 10px 12px; font-weight: 600">Stato</th>
+<th scope="col" style="padding: 10px 12px; font-weight: 600">Assegnatario</th>
+<th scope="col" style="padding: 10px 16px; font-weight: 600; text-align: right">Scadenza</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{rows}}" as="o" hint-placeholder-count="6">
+<tr style="border-top: 1px solid #e6efed; background: {{o.rowBg}}">
+<td style="padding: 4px 16px 4px 8px; box-shadow: inset 3px 0 0 {{o.marker}}"><button type="button" aria-pressed="{{o.selected}}" onClick="{{o.pick}}" style="min-height: 44px; padding: 0 8px; border: 0; background: transparent; color: #0f6b69; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: underline">{{o.code}}</button></td>
+<td style="padding: 8px 12px"><div style="font-weight: 500">{{o.title}}</div><div style="color: #52686f; font-size: 12px">{{o.asset}} · {{o.type}}</div></td>
+<td style="padding: 8px 12px; color: {{o.prioFg}}; font-weight: {{o.prioWeight}}">{{o.priority}}</td>
+<td style="padding: 8px 12px"><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; background: {{o.statusBg}}; color: {{o.statusFg}}; font-size: 12px; font-weight: 600; white-space: nowrap">{{o.status}}</span></td>
+<td style="padding: 8px 12px">{{o.assignee}}</td>
+<td style="padding: 8px 16px; text-align: right; white-space: nowrap; color: {{o.dueFg}}; font-weight: {{o.dueWeight}}">{{o.due}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="padding: 12px 16px; border-top: 1px solid #e6efed; color: #52686f; font-size: 12px">{{countLabel}}</div>
+</section>
+
+<aside aria-label="Dettaglio ordine" style="flex: 1 1 320px; min-width: 0; box-sizing: border-box; background: #ffffff; border: 1px solid #d9e7e4; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="color: #52686f; font-weight: 600">{{sel.code}}</span><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; background: {{sel.statusBg}}; color: {{sel.statusFg}}; font-size: 12px; font-weight: 600">{{sel.status}}</span></div>
+<h2 style="margin: 0; font-size: 20px; font-weight: 700">{{sel.title}}</h2>
+</div>
+
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px">
+<div><dt style="font-size: 12px; color: #52686f">Componente</dt><dd style="margin: 0; font-weight: 500">{{sel.asset}}</dd></div>
+<div><dt style="font-size: 12px; color: #52686f">Tipo</dt><dd style="margin: 0; font-weight: 500">{{sel.type}}</dd></div>
+<div><dt style="font-size: 12px; color: #52686f">Scadenza</dt><dd style="margin: 0; font-weight: 500; font-variant-numeric: tabular-nums">{{sel.due}}</dd></div>
+<div><dt style="font-size: 12px; color: #52686f">Assegnatario</dt><dd style="margin: 0; font-weight: 500">{{sel.assignee}}</dd></div>
+<div><dt style="font-size: 12px; color: #52686f">Creato da</dt><dd style="margin: 0; font-weight: 500">{{sel.createdBy}}</dd></div>
+<div><dt style="font-size: 12px; color: #52686f">Tempo registrato</dt><dd style="margin: 0; font-weight: 500; font-variant-numeric: tabular-nums">{{sel.time}}</dd></div>
+</dl>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 14px; font-weight: 600">Avanzamento</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{sel.steps}}" as="s" hint-placeholder-count="3">
+<li style="display: flex; gap: 10px; align-items: baseline"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: {{accent}}"></span><span><span style="font-weight: 500">{{s.label}}</span> <span style="color: #52686f; font-size: 12px">· {{s.who}} · {{s.when}}</span></span></li>
+</sc-for>
+</ol>
+</div>
+
+<sc-if value="{{sel.fourEyes}}" hint-placeholder-val="{{true}}">
+<div role="note" style="display: flex; gap: 10px; padding: 12px; border-radius: 8px; background: #fff4de; color: #5f3a00">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>
+<span>La chiusura richiede un secondo utente: l'ordine è stato creato da te.</span>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{sel.actions}}" as="a" hint-placeholder-count="3">
+<button type="button" disabled="{{a.disabled}}" style="flex: 1 1 140px; min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid {{a.border}}; background: {{a.bg}}; color: {{a.fg}}; font-size: 14px; font-weight: 600; cursor: pointer">{{a.label}}</button>
+</sc-for>
+</div>
+</aside>
+
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#117b79","options":["#117b79","#1d4ed8","#10383c"]},"$preview":{"width":1360,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+var accent = this.props.accent ?? '#117b79';
+var st = this.state || {};
+var filter = st.filter || 'Tutti';
+var chips = {
+'Aperto': ['#eef2f4', '#33474e'],
+'Assegnato': ['#dbeafe', '#1e3a8a'],
+'In esecuzione': ['#ffedd5', '#7c2d12'],
+'Da verificare': ['#fde68a', '#5f3a00'],
+'Chiuso': ['#d5efe9', '#0c4f4d']
+};
+var orders = [
+{ id: 1, code: 'OL-0142', title: 'Sostituzione pompa di circolazione', asset: 'Centrale termica', type: 'Correttiva', priority: 'Urgente', status: 'Da verificare', assignee: 'L. Bernasconi', due: '12.11.2026', late: true, createdBy: 'writer (tu)', time: '3 h 30 min', mine: true,
+  steps: [{ label: 'Creato', who: 'writer', when: '03.11.2026' }, { label: 'Assegnato', who: 'writer', when: '04.11.2026' }, { label: 'Eseguito', who: 'L. Bernasconi', when: '11.11.2026' }] },
+{ id: 2, code: 'OL-0143', title: 'Controllo semestrale ascensore', asset: 'Ascensore A', type: 'Ispezione', priority: 'Alta', status: 'In esecuzione', assignee: 'M. Rossi', due: '20.11.2026', late: false, createdBy: 'reviewer', time: '1 h 15 min', mine: false,
+  steps: [{ label: 'Creato', who: 'reviewer', when: '05.11.2026' }, { label: 'Assegnato', who: 'reviewer', when: '05.11.2026' }, { label: 'In esecuzione', who: 'M. Rossi', when: '13.11.2026' }] },
+{ id: 3, code: 'OL-0144', title: 'Pulizia filtri ventilazione', asset: 'Monoblocco UTA 1', type: 'Preventiva', priority: 'Normale', status: 'Assegnato', assignee: 'M. Rossi', due: '27.11.2026', late: false, createdBy: 'writer (tu)', time: 'Nessuno', mine: true,
+  steps: [{ label: 'Creato', who: 'writer', when: '06.11.2026' }, { label: 'Assegnato', who: 'writer', when: '09.11.2026' }] },
+{ id: 4, code: 'OL-0145', title: 'Verifica estintori', asset: 'Antincendio', type: 'Ispezione', priority: 'Normale', status: 'Aperto', assignee: 'Da assegnare', due: '04.12.2026', late: false, createdBy: 'reviewer', time: 'Nessuno', mine: false,
+  steps: [{ label: 'Creato', who: 'reviewer', when: '10.11.2026' }] },
+{ id: 5, code: 'OL-0139', title: 'Riparazione perdita tetto piano', asset: 'Copertura', type: 'Correttiva', priority: 'Alta', status: 'Chiuso', assignee: 'L. Bernasconi', due: '30.10.2026', late: false, createdBy: 'writer (tu)', time: '6 h', mine: true,
+  steps: [{ label: 'Creato', who: 'writer', when: '20.10.2026' }, { label: 'Eseguito', who: 'L. Bernasconi', when: '28.10.2026' }, { label: 'Chiuso con verifica', who: 'reviewer', when: '29.10.2026' }] },
+{ id: 6, code: 'OL-0146', title: 'Taratura contatore calore', asset: 'Contatore CT-01', type: 'Preventiva', priority: 'Bassa', status: 'Aperto', assignee: 'Da assegnare', due: '15.12.2026', late: false, createdBy: 'writer (tu)', time: 'Nessuno', mine: true,
+  steps: [{ label: 'Creato', who: 'writer', when: '12.11.2026' }] }
+];
+var self = this;
+var primary = { border: accent, bg: accent, fg: '#ffffff' };
+var plain = { border: '#b9cfcb', bg: '#ffffff', fg: '#172f37' };
+var off = { border: '#d9e7e4', bg: '#eef2f4', fg: '#52686f' };
+function actionsFor(o) {
+  function act(label, look, disabled) { return { label: label, border: look.border, bg: look.bg, fg: look.fg, disabled: !!disabled }; }
+  if (o.status === 'Aperto') return [act('Assegna', primary), act('Annulla ordine', plain)];
+  if (o.status === 'Assegnato') return [act('Avvia esecuzione', primary), act('Riassegna', plain)];
+  if (o.status === 'In esecuzione') return [act('Segna eseguito', primary), act('Registra tempo', plain), act('Aggiungi materiale', plain)];
+  if (o.status === 'Da verificare') return [act('Chiudi con verifica', o.mine ? off : primary, o.mine), act('Registra tempo', plain), act('Allega prova', plain)];
+  return [act('Apri prove allegate', plain)];
+}
+var decorated = orders.map(function (o) {
+  var c = chips[o.status];
+  return Object.assign({}, o, {
+    statusBg: c[0], statusFg: c[1],
+    prioFg: o.priority === 'Urgente' ? '#9a3412' : '#172f37',
+    prioWeight: o.priority === 'Urgente' || o.priority === 'Alta' ? 600 : 400,
+    dueFg: o.late ? '#9a3412' : '#172f37', dueWeight: o.late ? 600 : 400,
+    due: o.late ? o.due + ' · in ritardo' : o.due,
+    fourEyes: o.status === 'Da verificare' && o.mine,
+    actions: actionsFor(o)
+  });
+});
+var visible = decorated.filter(function (o) {
+  if (filter === 'Tutti') return true;
+  if (filter === 'Da fare') return o.status === 'Aperto' || o.status === 'Assegnato' || o.status === 'In esecuzione';
+  return o.status === filter;
+});
+var selId = st.selected || 1;
+var sel = decorated.filter(function (o) { return o.id === selId; })[0] || decorated[0];
+var rows = visible.map(function (o) {
+  var on = o.id === sel.id;
+  return Object.assign({}, o, { selected: on, rowBg: on ? '#eef6f4' : '#ffffff', marker: on ? accent : 'transparent',
+    pick: function () { self.setState({ selected: o.id }); } });
+});
+var filters = ['Tutti', 'Da fare', 'Da verificare', 'Chiuso'].map(function (label) {
+  var on = label === filter;
+  return { label: label, pressed: on, bg: on ? '#10383c' : '#ffffff', fg: on ? '#ffffff' : '#172f37', border: on ? '#10383c' : '#b9cfcb',
+    pick: function () { self.setState({ filter: label }); } };
+});
+return { accent: accent, rows: rows, sel: sel, filters: filters,
+  countLabel: rows.length + ' di ' + decorated.length + ' ordini · selezionare un codice per aprire il dettaglio' };
+}
+}
+</script>
+</body>
+</html>

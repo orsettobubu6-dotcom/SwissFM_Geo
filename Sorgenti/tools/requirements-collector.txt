@@ -1,0 +1,3 @@
+# Needed by the Python suites of the Collector (tools/test_raccoglitore_*.py, test_base_v0443.py, ...): the versions the suites were run with by the author (0.4.43.2 baseline).
+amqtt==0.12.2
+paho-mqtt==2.2.0

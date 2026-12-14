@@ -1,0 +1,20 @@
+/** v0.4.44.14: cross-language report envelope and local display contract. */
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {parseEnergyReport} from '../web/src/energy-report-model.ts';
+const original=process.argv[2]?JSON.parse(readFileSync(process.argv[2],'utf8')):JSON.parse(readFileSync(new URL('../fixtures/consolidamento_dev/report_synthetic.json',import.meta.url),'utf8'));
+const parsed=await parseEnergyReport(JSON.stringify(original));
+assert.equal(parsed.energy,300);assert.equal(parsed.carbon,36);assert.equal(parsed.evidence,'SYNTHETIC');assert.equal(parsed.complete,true);
+const reseal=fn=>{const p=JSON.parse(original.payload);fn(p);const payload=JSON.stringify(p);return JSON.stringify({...original,payload,sha256:createHash('sha256').update(payload).digest('hex')});};
+await assert.rejects(parseEnergyReport(JSON.stringify({...original,payload:original.payload+' '})),/SHA-256/);
+await assert.rejects(parseEnergyReport(reseal(p=>p.not_verified=false)),/Schema/);
+await assert.rejects(parseEnergyReport(reseal(p=>p.summary.gross_chf=null)),/incoerenti/);
+await assert.rejects(parseEnergyReport(reseal(p=>p.summary.kgco2e='-5')),/non validi/);
+await assert.rejects(parseEnergyReport(reseal(p=>{p.summary.start_utc='2026-02-30T00:00:00Z';p.reports.joint.cost.meter_period.start_utc=p.summary.start_utc;})),/Periodo/);
+await assert.rejects(parseEnergyReport(reseal(p=>{p.summary.site_id='\u0000';p.reports.joint.cost.identity.site_id='\u0000';})),/Identificativo/);
+await assert.rejects(parseEnergyReport(reseal(p=>{p.summary.factor_evidence='OFFICIAL';p.reports.joint.carbon.evidence_kind='OFFICIAL';})),/Stato/);
+await assert.rejects(parseEnergyReport(reseal(p=>p.summary.statuses.cea='COMPLETE')),/incoerenti/);
+const incomplete=await parseEnergyReport(reseal(p=>{p.status='INCOMPLETE_DEV';p.summary.statuses.cost='INCOMPLETE';p.summary.gross_chf=null;p.reports.joint.cost.status='INCOMPLETE';p.reports.joint.cost.gross_chf=null;}));
+assert.equal(incomplete.complete,false);assert.equal(incomplete.cost,null);assert.equal(incomplete.energy,300);
+console.log('ok 10 local report import checks');

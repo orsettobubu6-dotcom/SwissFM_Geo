@@ -1,0 +1,68 @@
+/* v0.4.20 · Position of the buildings: coordinate block, box «senza posizione», GeoJSON link and the window «Posizione dell'edificio». */
+.pos-block{margin:.35rem 0 .1rem;padding:.55rem .7rem;border:1px solid #cfe0dc;border-radius:8px;background:#f4faf8;color:#1d3a3c}
+.pos-block p{margin:0}
+.pos-line{display:flex;flex-wrap:wrap;gap:.4rem .7rem;align-items:center;justify-content:space-between}
+.pos-main{font-size:.9rem;font-weight:600}
+.pos-label{font-weight:400;color:#46605f}
+.pos-coord{font-variant-numeric:tabular-nums;user-select:all}
+.pos-small{font-size:.78rem;color:#46605f;margin-top:.15rem}
+.pos-gap{margin-top:.35rem;font-size:.84rem;font-weight:600;color:#7a4a00}
+.pos-none{font-size:.84rem;font-weight:600;color:#7a4a00}
+.pos-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+.pos-btn{min-height:36px;padding:.25rem .7rem;border:1px solid #8fb5ae;border-radius:7px;background:#fff;color:#0f4b4d;font-size:.8rem;font-weight:600;cursor:pointer}
+@media (hover:hover) and (pointer:fine){.pos-btn:hover{background:#e6f3f0}}
+.pos-btn.pos-primary{background:#117b79;border-color:#117b79;color:#fff}@media (hover:hover) and (pointer:fine){.pos-btn.pos-primary:hover{background:#0e6563}}
+.pos-btn:focus-visible,.pos-link:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.pos-item{margin:.25rem 0}.pos-item .item{margin-bottom:0}
+.pos-compact{margin-top:.2rem;padding:.4rem .6rem}
+.pos-host{margin:.4rem 0 .8rem}
+.pos-panel:empty{display:none}
+.pos-export{margin:.6rem 0;display:grid;gap:.15rem}
+.pos-link{font-weight:600;font-size:.86rem;color:#0f5f61;text-decoration:underline;text-underline-offset:2px;min-height:32px;display:inline-flex;align-items:center;width:max-content;max-width:100%}
+.pos-hint{font-size:.78rem;color:#46605f}
+.pos-missing{margin:.6rem 0;padding:.65rem .75rem;border:2px solid #b86e00;border-radius:8px;background:#fff4e0;color:#4a2f00}
+.pos-missing-title{margin:0 0 .4rem;font-weight:700;font-size:.9rem}
+.pos-missing-list{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.pos-missing-item{display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;justify-content:space-between}
+.pos-missing-name{font-size:.86rem;overflow-wrap:anywhere}
+:root[data-theme="dark"] .pos-block{background:#17302f;border-color:#3b6561;color:#dcecea}
+:root[data-theme="dark"] .pos-label,:root[data-theme="dark"] .pos-small,:root[data-theme="dark"] .pos-hint{color:#a9c8c4}
+:root[data-theme="dark"] .pos-gap,:root[data-theme="dark"] .pos-none{color:#ffc766}
+:root[data-theme="dark"] .pos-btn{background:#1c3b3a;border-color:#5b8e89;color:#dff1ee}
+@media (hover:hover) and (pointer:fine){:root[data-theme="dark"] .pos-btn:hover{background:#25504d}}
+:root[data-theme="dark"] .pos-btn.pos-primary{background:#1b8c88;border-color:#1b8c88;color:#fff}
+:root[data-theme="dark"] .pos-link{color:#8fe0d8}
+:root[data-theme="dark"] .pos-missing{background:#3a2a0c;border-color:#e0a030;color:#ffe3b0}
+/* window */
+#pos-dialog [hidden]{display:none!important}
+#pos-dialog{width:min(520px,calc(100% - 24px))}
+.pos-pick{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pos-fields{margin:0;padding:10px 12px 12px;border:1px solid var(--iv-border);border-radius:10px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pos-fields legend{padding:0 6px;font-size:13px;font-weight:700;color:var(--iv-text)}
+.pos-preview{min-height:0}.pos-preview:not(:empty){padding:10px 12px;border-radius:8px;background:var(--iv-hint);border:1px solid var(--iv-border)}
+.pos-preview p{margin:0}.pos-prev-title{font-size:12px;font-weight:700;color:var(--iv-muted)}
+.pos-prev-main{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.pos-preview .pos-small{color:var(--iv-muted)}
+.pos-move{margin-top:4px!important;font-weight:600}
+.pos-preview.pos-bad{background:var(--iv-err-bg);border-color:var(--iv-err);color:var(--iv-err)}
+.iv-form label.pos-confirm{padding:8px 10px;border:2px solid var(--iv-err);border-radius:8px;background:var(--iv-err-bg);color:var(--iv-err);font-weight:700}
+/* v0.4.20: history of the positions, shared building line, confirmation of a far position */
+.pos-hist{margin:.5rem 0 0;border:1px solid var(--iv-border,#cfe0dc);border-radius:8px;padding:.35rem .6rem}
+.pos-hist>summary{cursor:pointer;font-size:.84rem;font-weight:700;min-height:32px;display:flex;align-items:center}
+.pos-hist>summary:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.pos-hist-body{padding:.2rem 0 .3rem}
+.pos-hist-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;max-height:220px;overflow:auto}
+.pos-hist-item{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center;justify-content:space-between;font-size:.8rem;padding-bottom:.45rem;border-bottom:1px solid var(--iv-border,#cfe0dc)}
+.pos-hist-item:last-child{border-bottom:0;padding-bottom:0}
+.pos-hist-text{flex:1 1 220px;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.pos-hist-err{color:var(--iv-err,#a02020)}
+.pos-shared{margin:0;padding:8px 10px;border:1px solid var(--iv-border,#cfe0dc);border-left:4px solid #b86e00;border-radius:8px;background:var(--iv-hint,#fff4e0);color:var(--iv-text,#4a2f00);font-size:.86rem;font-weight:600}
+#pos-dialog .pos-shared[hidden],#pos-dialog .pos-hist[hidden]{display:none!important}
+.pos-far-label{display:block;margin-top:2px}
+.pos-block .pos-hist{margin-top:.4rem}
+@media (max-width:520px){.pos-hist>summary{min-height:44px}}
+@media (max-width:520px){.pos-line{flex-direction:column;align-items:flex-start}.pos-btn{min-height:44px}.pos-link{min-height:44px}}
+@media (hover:none){.pos-btn,.pos-link{min-height:44px}}
+@media print{.pos-actions{display:none}}
+/* v0.4.20 (M9): the line that tells a reader why the box «senza posizione» has no button */
+.pos-why{margin:2px 0 6px;font-size:13px;line-height:1.4;color:var(--sh-muted,#4d6366)}

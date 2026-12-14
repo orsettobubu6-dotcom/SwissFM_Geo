@@ -1,0 +1,132 @@
+{
+ "schema": "swissfm-skip-classificati/1",
+ "nota": "FONTE UNICA della classificazione dei controlli saltati dei ContractChecks (G00-C04). docs/INVENTARIO_SKIP_V04432.md ne mostra la tabella e una prova (tools/test_strumenti_v04432.py) la tiene uguale a questo file. Chiave = nome ESATTO del controllo nella riga «SKIP <nome>: <motivo>». Uno skip che qui non c'e' e' «non_classificato» e blocca. Uno skip «critico» non si approva MAI. Le classi sono PROPOSTE di chi ha scritto l'inventario, non approvazioni del proprietario.",
+ "skip": {
+  "Cartography bbox category totals conserve REA point population": {
+   "id": "SK01",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1; riclassificato critico nella correzione 1 su rilievo dell'audit (gemelle #2 e #6 critiche, gravita' alta)"
+  },
+  "REA viewport filter count matches area summary after construction/SUP/category filtering": {
+   "id": "SK02",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1 (agente di sviluppo)"
+  },
+  "REA points include real construction year and null-safe SUP metadata": {
+   "id": "SK03",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1 (agente di sviluppo)"
+  },
+  "GeoPackage read-only status / 197857 buildings": {
+   "id": "SK04",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1 (agente di sviluppo)"
+  },
+  "Geo viewport GRID covers all visible buildings": {
+   "id": "SK05",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1 (agente di sviluppo)"
+  },
+  "Geo viewport and area summary use identical WGS84 membership": {
+   "id": "SK06",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1 (agente di sviluppo)"
+  },
+  "Small cluster limit never hides visible REA buildings": {
+   "id": "SK07",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1 (agente di sviluppo)"
+  },
+  "Geo viewport BUILDINGS returns EGIDs at high zoom": {
+   "id": "SK08",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "riclassificato critico nella correzione 2 (rilievo G-5 del QA indipendente): gemella di SK05 (vista a griglia, critico): con BUILDINGS a zoom alto e' l'unica prova su dati reali che l'EGID scelto sia nella vista"
+  },
+  "REA professional search Via Casoro 14 -> EGID 728736": {
+   "id": "SK09",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "riclassificato critico nella correzione 2 (rilievo G-5 del QA indipendente): unica prova su dati reali della ricerca per indirizzo (Via Casoro 14 -> EGID 728736): nessun altro controllo la ripete"
+  },
+  "REA professional search Via Campagna 15 Camorino": {
+   "id": "SK10",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "riclassificato critico nella correzione 2 (rilievo G-5 del QA indipendente): unica prova su dati reali della ricerca per indirizzo con localita' (Via Campagna 15 Camorino -> EGID 690099)"
+  },
+  "REA EGID exact search returns street and house number": {
+   "id": "SK11",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "riclassificato critico nella correzione 2 (rilievo G-5 del QA indipendente): unica prova su dati reali della ricerca per EGID (EGID -> Via Casoro 14)"
+  },
+  "REA fuzzy Lugao proposes Lugano": {
+   "id": "SK12",
+   "classificazione": "non_critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1 (agente di sviluppo)"
+  },
+  "REA address pagination and count invariants": {
+   "id": "SK13",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1 (agente di sviluppo)"
+  },
+  "Building dossier: EGID, official Casoro 14 and municipal identity": {
+   "id": "SK14",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1 (agente di sviluppo)"
+  },
+  "Building dossier: category/status translated from official REA codes": {
+   "id": "SK15",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1 (agente di sviluppo)"
+  },
+  "Building dossier: estimated SUP/SP and registered SAB are not certified": {
+   "id": "SK16",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1 (agente di sviluppo)"
+  },
+  "Building dossier: dwelling aggregation does not expose unit identities": {
+   "id": "SK17",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1 (agente di sviluppo)"
+  },
+  "Building dossier: energy codes, origin and date": {
+   "id": "SK18",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1 (agente di sviluppo)"
+  },
+  "Building dossier: data quality, geometry and source provenance": {
+   "id": "SK19",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1 (agente di sviluppo)"
+  },
+  "Building dossier: idempotent GET and coherent address membership": {
+   "id": "SK20",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "riclassificato critico nella correzione 2 (rilievo G-5 del QA indipendente): nessun altro controllo prova l'idempotenza del GET del fascicolo ne' il conteggio degli ingressi collegati all'edificio (coerenza dell'indirizzo): criterio dell'inventario, non critico solo se la stessa invarianza e' coperta altrove"
+  },
+  "Building dossier: missing EGID rejected": {
+   "id": "SK21",
+   "classificazione": "critico",
+   "motivo": "trusted GeoPackage absent",
+   "proposto_da": "inventario V0.4.43.1 (agente di sviluppo)"
+  }
+ }
+}

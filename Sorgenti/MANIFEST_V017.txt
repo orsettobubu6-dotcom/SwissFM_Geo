@@ -1,0 +1,7 @@
+SwissFM Geo v0.1.7 - Visual UX / deck.gl / Turf.js
+Porting base: v0.1.6 Python/C# unchanged except UI files listed below
+Changed: README.md, web/package.json, web/index.html, web/src/main.ts, web/src/style.css
+New: web/src/map-effects.ts, web/src/visual-data.ts, tools/test_visual_data_v017.mjs, docs/VISUAL_UPGRADE_V017.md
+C# and SQL: UNCHANGED
+GPKG original SHA256: 463df697c87552ed6bb1e8a5e4f0aceea6431be6cb58d1f3e778c93500cb71d8
+Windows npm install/build and .NET build: NOT TESTED in this environment

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- v0.4.31 · Raccoglitore dei sensori: a stand-alone program that works without SwissFM Geo (see docs/RACCOGLITORE_V0431.md).
+       v0.4.32 · Four layers (v0.4.33: plus «Modelli/», the reading of the model files) (Acquisizione, Archivio, Analisi = the library SwissFm.Analisi, Presentazione); see docs/designs/analisi-telemetria.md. -->
+  <PropertyGroup>
+    <AssemblyName>SwissFm.Raccoglitore</AssemblyName>
+    <RootNamespace>SwissFm.Collector</RootNamespace>
+    <VersionPrefix>0.4.44.24</VersionPrefix>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="MQTTnet" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SwissFm.Application/SwissFm.Application.csproj" />
+    <ProjectReference Include="../SwissFm.Analisi/SwissFm.Analisi.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Presentazione/Pagina/**" />
+    <EmbeddedResource Include="Presentazione/Pagina/**" LogicalName="Pagina/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

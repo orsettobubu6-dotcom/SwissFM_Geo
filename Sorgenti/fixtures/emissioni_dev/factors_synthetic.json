@@ -1,0 +1,24 @@
+{
+  "id": "DEMO-CARBON",
+  "site_id": "test-site",
+  "boundary": "declared delivery point",
+  "carrier": "ELECTRICITY",
+  "country": "CH",
+  "method": "GRID_CONSUMPTION_LIFECYCLE",
+  "gwp_basis": "synthetic illustrative GWP100",
+  "mapping_sha256": "fd26fe6f64b60872fcba7ce934aee58c7316cebfaaff10b13c8ae5273ef8d4a3",
+  "versions": [
+    {
+      "id": "v1",
+      "valid_from_utc": "2026-01-01T00:00:00Z",
+      "valid_until_utc": "2027-01-01T00:00:00Z",
+      "value": "120",
+      "unit": "gCO2e/kWh",
+      "source": "synthetic fixture, NOT official",
+      "source_version": "demo-1",
+      "reference_period": "2026 illustrative",
+      "evidence_kind": "SYNTHETIC",
+      "supplier": null
+    }
+  ]
+}

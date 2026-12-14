@@ -1,0 +1,12 @@
+SwissFM Geo C# v0.1.7.1 - Hotfix MapLibre font, null guard, deck.gl lazy + npm security manifest
+
+README.md
+.github/workflows/build-net10.yml
+web/index.html
+web/package.json
+web/src/main.ts
+web/src/map-effects.ts
+web/src/map-style-guards.ts
+web/src/proximity.ts
+tools/test_map_cluster_fonts_v0171.mjs
+docs/FIX_V0171.md

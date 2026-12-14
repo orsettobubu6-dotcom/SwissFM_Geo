@@ -1,0 +1,66 @@
+/* v0.4.40 (design 22.1, 22.2, 22.3) - the view «Grafici» and the marks of the invented sensors: no external fonts, scripts or images; light and dark theme; visible focus;
+   no animation and no transition anywhere (nothing to switch off for prefers-reduced-motion; the rule below makes it explicit). */
+:root{--modello:#7a3a8c;--finto-bordo:#8a4b00;--finto-sfondo:#fff3d6;--finto-testo:#3d2500}
+@media (prefers-color-scheme:dark){:root{--modello:#d9a0ea;--finto-bordo:#f0a73a;--finto-sfondo:#3a2a08;--finto-testo:#ffe2a8}}
+@media (prefers-reduced-motion:reduce){.tessera,.tessera *,#grafici-dettaglio,#grafici-dettaglio *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* the banner of the invented data: on every view, a thick dashed frame and capital words (never colour alone) */
+.banner-finti{max-width:64rem;margin:.75rem auto 0;padding:.6rem 1rem;border:3px dashed var(--finto-bordo);border-radius:.5rem;background:var(--finto-sfondo);color:var(--finto-testo)}
+.banner-finti p{margin:.2rem 0}
+.banner-finti button,.finti-riquadro button,.conferma-finti button{font:inherit;color:var(--testo);background:var(--sfondo);border:1px solid var(--testo);border-radius:.4rem;min-height:44px;min-width:44px;padding:.25rem .9rem;margin:.25rem .5rem .25rem 0;cursor:pointer}
+.finti-riquadro button.principale{border-width:2px;font-weight:600;border-color:var(--accento);color:var(--accento)}
+.conferma-finti{border-top:1px solid var(--finto-bordo);margin-top:.4rem;padding-top:.3rem}
+.conferma-finti p{font-weight:600}
+.finti-riquadro{border:1px solid var(--riga);border-radius:.5rem;padding:.25rem 1rem .75rem;margin:1.5rem 0 1rem;background:var(--pannello)}
+.finti-riquadro h3{font-size:1.05rem;margin:.75rem 0 .25rem}
+.finti-riquadro a{color:var(--accento);display:inline-flex;align-items:center;min-height:44px}
+.tag-finto{display:inline-block;margin-left:.4rem;padding:0 .4rem;border:2px dashed var(--finto-bordo);border-radius:.3rem;background:var(--finto-sfondo);color:var(--finto-testo);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;vertical-align:middle;white-space:nowrap}
+/* the grid: one column on a phone, then as many as fit */
+.grafici-griglia{display:grid;grid-template-columns:1fr;gap:.9rem;margin:.75rem 0}
+@media (min-width:601px){.grafici-griglia{grid-template-columns:repeat(auto-fill,minmax(20rem,1fr))}}
+.tessera{border:1px solid var(--riga);border-radius:.5rem;padding:.4rem .75rem .6rem;background:var(--sfondo);min-width:0}
+.tessera-finta{border-style:dashed;border-width:2px;border-color:var(--finto-bordo)}
+.tessera-nome{font-size:1rem;margin:0;display:flex;align-items:center;flex-wrap:wrap}
+button.tessera-apri{font:inherit;font-weight:600;color:var(--accento);background:none;border:1px solid transparent;border-radius:.4rem;min-height:44px;min-width:44px;padding:.2rem .3rem;cursor:pointer;text-align:left;text-decoration:underline}
+button.tessera-apri[aria-expanded="true"]{border-color:var(--accento)}
+.tessera-riga{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin:0 0 .25rem}
+.tessera-valore{font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.tessera-stato .etichetta{font-weight:600}
+.tessera-disegno{cursor:pointer;min-height:2rem}
+svg.tessera-svg{max-height:none;display:block}
+svg.grafico .soglia{stroke:var(--critico);stroke-width:1.5;fill:none}
+svg.grafico text.soglia-nome{fill:var(--critico);font-weight:600}
+svg .modello{stroke:var(--modello);stroke-width:2.5;fill:none}
+svg .serie{stroke:var(--linea);stroke-width:2;fill:none}
+svg.grafico .gradini{stroke-width:2.5;stroke-linejoin:miter}
+svg.grafico .mirino{stroke:var(--testo);stroke-width:1}
+svg.grafico .mirino-punto{fill:none;stroke:var(--testo);stroke-width:2}
+svg.grafico .mirino-riquadro{fill:var(--sfondo);stroke:var(--testo);stroke-width:1}
+svg.grafico text.mirino-testo{fill:var(--testo)}
+.tessera-legenda{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .9rem;margin:.3rem 0;font-size:.9rem}
+.tessera-legenda .voce{display:inline-flex;align-items:center;gap:.35rem}
+.tessera-testo{margin:.3rem 0 0}
+.grafici-comandi{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.25rem 0}
+#grafici-errore{margin:.4rem 0}
+#grafici-dettaglio{border:2px solid var(--accento);border-radius:.5rem;padding:.25rem 1rem 1rem;margin:1rem 0;background:var(--sfondo)}
+#grafici-dettaglio h3{font-size:1.15rem;margin:.75rem 0 .25rem}
+#grafici-dettaglio h4{font-size:1rem;margin:1rem 0 .25rem}
+#dettaglio-disegno{margin:.5rem 0;min-height:3rem}
+#dettaglio-disegno:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#dettaglio-punto{font-weight:600;min-height:1.5rem}
+.dettaglio-numeri{display:grid;grid-template-columns:minmax(9rem,auto) 1fr;gap:.2rem 1rem;margin:.4rem 0}
+.dettaglio-numeri dt{color:var(--tenue)}
+.dettaglio-numeri dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+button.collegamento{font:inherit;color:var(--accento);background:none;border:1px solid transparent;border-radius:.4rem;min-height:44px;padding:.2rem .3rem;cursor:pointer;text-decoration:underline;text-align:left}
+/* v0.4.40 (design 22.4) - on a phone a table marked «schede» is one card for each row: every cell on a line of its own with the name of its column in front; no column is
+   hidden and nothing scrolls sideways (the totals per day and month, their comparisons, the table of the drawn points) */
+@media (max-width:600px){
+  table.schede thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  table.schede,table.schede tbody,table.schede tr,table.schede td{display:block;width:100%}
+  table.schede tr{border:1px solid var(--riga);border-radius:.5rem;margin:.5rem 0;padding:.15rem .7rem;background:var(--pannello)}
+  table.schede td,.blocco table.schede td.num{display:flex;gap:.75rem;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--riga);padding:.3rem 0;text-align:right;overflow-wrap:anywhere;white-space:normal}
+  table.schede td:last-child{border-bottom:0}
+  table.schede td::before{content:attr(data-label);font-weight:600;text-align:left;flex:0 0 42%;color:var(--tenue)}
+  table.schede td:empty{display:none}
+  table.schede td[data-label="Note"]{display:block;text-align:left}
+  table.schede td[data-label="Note"]::before{display:block}
+}

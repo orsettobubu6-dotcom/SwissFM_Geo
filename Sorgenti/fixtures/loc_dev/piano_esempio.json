@@ -1,0 +1,13 @@
+{
+  "unita": "kWh", "da_utc": "2026-12-01T00:00:00Z", "a_utc": "2026-12-02T00:00:00Z", "riferimento": 1000,
+  "rami": [
+    {"id":"a", "uso":"HVAC", "energia":400, "origine":"misurato", "evidenza":"DEMO-A"},
+    {"id":"b", "uso":"LIGHT", "energia":100, "origine":"stimato", "evidenza":"DEMO-B"},
+    {"id":"c", "uso":"WATER", "energia":300, "origine":"stimato", "evidenza":"DEMO-C"},
+    {"id":"d", "uso":"OTHER", "energia":200, "origine":"stimato", "evidenza":"DEMO-D"}
+  ],
+  "gruppi": [
+    {"id":"M1", "tipo":"fisico", "rami":["a","b"], "evidenza":"DEMO-M1"},
+    {"id":"V1", "tipo":"virtuale", "rami":["c"], "evidenza":"DEMO-V1"}
+  ]
+}

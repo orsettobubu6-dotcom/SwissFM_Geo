@@ -1,0 +1,49 @@
+{
+  "python_unicode_version": "15.1.0",
+  "cases": [
+    {
+      "input": "MÜLLER SA",
+      "canonical": "müller sa"
+    },
+    {
+      "input": "Müller SA",
+      "canonical": "müller sa"
+    },
+    {
+      "input": "Straße",
+      "canonical": "strasse"
+    },
+    {
+      "input": "STRASSE",
+      "canonical": "strasse"
+    },
+    {
+      "input": "Ｆ-２０２５-１",
+      "canonical": "f-2025-1"
+    },
+    {
+      "input": "F-2025-1",
+      "canonical": "f-2025-1"
+    },
+    {
+      "input": "İSTANBUL",
+      "canonical": "i̇stanbul"
+    },
+    {
+      "input": "σ",
+      "canonical": "σ"
+    },
+    {
+      "input": "ς",
+      "canonical": "σ"
+    },
+    {
+      "input": "Σ",
+      "canonical": "σ"
+    },
+    {
+      "input": "ﬃ",
+      "canonical": "ffi"
+    }
+  ]
+}

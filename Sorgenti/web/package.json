@@ -1,0 +1,23 @@
+{
+  "name": "swissfm-geo-maplibre-net10",
+  "private": true,
+  "version": "0.4.44-dev.24",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node -e \"require('fs').mkdirSync('public/assets',{recursive:true});require('fs').copyFileSync('node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs','public/assets/maplibre-gl-worker.mjs')\" && tsc --noEmit && vite build",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "maplibre-gl": "6.18.0",
+    "@deck.gl/maplibre": "9.4.1",
+    "@deck.gl/layers": "9.4.1",
+    "@deck.gl/extensions": "9.4.1",
+    "@turf/buffer": "7.4.0",
+    "@turf/helpers": "7.4.0"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "vite": "7.3.7"
+  }
+}

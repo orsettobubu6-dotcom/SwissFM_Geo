@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Raccoglitore dei sensori</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/assets/pagina.css">
+<link rel="stylesheet" href="/assets/analisi.css">
+<link rel="stylesheet" href="/assets/impostazioni.css">
+<link rel="stylesheet" href="/assets/grafici.css">
+<link rel="stylesheet" href="/assets/collegare.css">
+<link rel="stylesheet" href="/assets/verdetto.css">
+</head>
+<body>
+<p id="annuncio" class="solo-lettori" role="status" aria-live="polite"></p>
+<header>
+  <h1>Raccoglitore dei sensori</h1>
+  <p class="piccolo" id="versione"></p>
+</header>
+<!-- v0.4.35 (design 17) · the line of the summary and the state of the connection are at the top of every view -->
+<!-- v0.4.38 (design 20.2) · at the first start (no sensor) the program has the page show only the title and «Primi passi»: see in_alto in pagina.js -->
+<!-- v0.4.40 (design 22.3, rule 4) · while the invented sensors exist this banner is at the top of EVERY view -->
+<div id="banner-finti" class="banner-finti" role="status" hidden>
+  <p id="banner-finti-testo"></p>
+  <button type="button" id="banner-togli">Togli i sensori finti</button>
+  <div id="banner-conferma" class="conferma-finti" hidden></div>
+</div>
+<div class="alto">
+  <p id="riepilogo" class="riepilogo" role="status" aria-live="polite">Caricamento…</p>
+  <p id="avviso-file" class="avviso-alto" role="status" hidden></p>
+  <p id="avviso-riavvio" class="avviso-alto" role="status" hidden></p>
+  <p id="avviso-modifiche" class="avviso-alto" role="status" hidden></p>
+  <section aria-labelledby="t-collegamento" id="sez-collegamento">
+    <h2 id="t-collegamento">Collegamento</h2>
+    <p id="collegamento" class="stato" role="status" aria-live="polite">Caricamento…</p>
+  </section>
+</div>
+<nav class="viste" aria-label="Viste della pagina">
+  <button type="button" class="vista" id="b-letture" aria-pressed="true">Adesso</button>
+  <button type="button" class="vista" id="b-grafici" aria-pressed="false">Grafici</button>
+  <button type="button" class="vista" id="b-analisi" aria-pressed="false">Qualità dei dati</button>
+  <button type="button" class="vista" id="b-escluse" aria-pressed="false">Letture scartate</button>
+  <button type="button" class="vista" id="b-confronto" aria-pressed="false">Misurato e previsto</button>
+  <button type="button" class="vista" id="b-verdetto" aria-pressed="false">Misure contro modello</button>
+  <button type="button" class="vista" id="b-impostazioni" aria-pressed="false">Impostazioni</button>
+</nav>
+<main>
+<div id="vista-letture">
+  <section aria-labelledby="t-sensori">
+    <h2 id="t-sensori">Sensori</h2>
+    <!-- v0.4.41 (design 23.4) · shown only when at least one sensor has a zone; the same state as the switch of «Grafici», remembered in this browser -->
+    <p class="zona-comando" id="zona-comando-letture" hidden><label class="zona-interruttore" for="raggruppa-letture"><input type="checkbox" role="switch" id="raggruppa-letture"> Raggruppa per zona</label></p>
+    <div class="scorri" role="region" aria-label="Elenco dei sensori con l'ultima lettura" tabindex="0">
+      <table id="tabella">
+        <caption class="solo-lettori">Ultima lettura di ogni sensore. Il nome del sensore apre il grafico delle ultime 24 ore.</caption>
+        <thead><tr><th scope="col">Sensore</th><th scope="col">Stato</th><th scope="col">Ultimo valore</th><th scope="col">Rilevato il</th><th scope="col">Qualità</th><th scope="col" id="th-persone">Persone presenti</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p id="vuoto" class="piccolo" hidden>Nessun sensore ancora: aprire «Primi passi» per aggiungere il primo.</p>
+  </section>
+  <section aria-labelledby="t-grafico">
+    <h2 id="t-grafico">Ultime 24 ore</h2>
+    <p id="titolo-grafico" class="piccolo">Scegliere un sensore nella tabella.</p>
+    <div id="grafico"></div>
+  </section>
+  <p class="piccolo" id="aggiornato"></p>
+</div>
+<!-- v0.4.40 (design 22.1) · the view «Grafici»: one small chart for every sensor, the same time axis, updated every few seconds -->
+<div id="vista-grafici" hidden>
+  <section aria-labelledby="t-grafici">
+    <h2 id="t-grafici" tabindex="-1">Grafici</h2>
+    <p class="piccolo">Un grafico per ogni sensore, tutti sullo stesso asse del tempo. Il nome di un sensore ingrandisce il suo grafico. I triangoli sono letture da verificare; la linea si interrompe dove mancano le letture.</p>
+    <div role="group" aria-label="Periodo dei grafici" class="periodi" id="grafici-periodi">
+      <button type="button" class="periodo" data-finestra="15m" aria-pressed="false">15 minuti</button>
+      <button type="button" class="periodo" data-finestra="1h" aria-pressed="true">1 ora</button>
+      <button type="button" class="periodo" data-finestra="6h" aria-pressed="false">6 ore</button>
+      <button type="button" class="periodo" data-finestra="24h" aria-pressed="false">24 ore</button>
+      <button type="button" class="periodo" data-finestra="7g" aria-pressed="false">7 giorni</button>
+    </div>
+    <div class="grafici-comandi">
+      <button type="button" class="periodo" id="grafici-ferma" aria-pressed="false">Ferma l'aggiornamento</button>
+      <p class="piccolo" id="grafici-aggiornato">Caricamento…</p>
+    </div>
+    <p class="zona-comando" id="zona-comando-grafici" hidden><label class="zona-interruttore" for="raggruppa-grafici"><input type="checkbox" role="switch" id="raggruppa-grafici"> Raggruppa per zona</label></p>
+    <p class="errore-analisi" id="grafici-errore" role="status" hidden></p>
+    <p class="piccolo" id="grafici-stato"></p>
+    <p class="solo-lettori" id="grafici-annuncio" role="status" aria-live="polite"></p>
+    <div class="grafici-griglia" id="grafici-griglia"></div>
+    <section id="grafici-dettaglio" aria-labelledby="dettaglio-titolo" hidden>
+      <h3 id="dettaglio-titolo" tabindex="-1"></h3>
+      <button type="button" class="periodo" id="dettaglio-chiudi">Chiudi il grafico ingrandito</button>
+      <p class="tessera-riga"><span class="tessera-valore" id="dettaglio-valore"></span><span class="tessera-stato" id="dettaglio-stato"></span></p>
+      <p class="piccolo" id="dettaglio-nota" hidden></p>
+      <div id="dettaglio-disegno" tabindex="0" role="group" aria-label="Grafico ingrandito"></div>
+      <p id="dettaglio-punto" role="status" aria-live="polite"></p>
+      <div id="dettaglio-legenda"></div>
+      <p class="piccolo" id="dettaglio-testo"></p>
+      <p class="piccolo" id="dettaglio-ridotto" hidden></p>
+      <div id="dettaglio-statistiche"></div>
+      <div id="dettaglio-copertura"></div>
+      <div id="dettaglio-confronto"></div>
+      <div id="dettaglio-bilancio"></div>
+      <p><button type="button" class="collegamento" id="dettaglio-qualita">Apri «Qualità dei dati» per questo sensore</button></p>
+      <details id="dettaglio-dettagli"><summary>Tabella dei punti disegnati</summary><div id="dettaglio-tabella"></div></details>
+    </section>
+  </section>
+</div>
+<div id="vista-analisi" hidden>
+  <section aria-labelledby="t-analisi">
+    <h2 id="t-analisi">Qualità dei dati</h2>
+    <p class="piccolo"><span class="famiglia fam-certi">Famiglia: dati certi</span> Contano solo le letture valide. Quelle da verificare o rifiutate sono contate a parte e non entrano in nessun calcolo. Se i dati sono troppo pochi, il risultato è «non calcolabile»: non si mostra mai uno zero al suo posto. Sotto ogni sensore il «raffronto» (famiglia raffronto) mostra gli stessi calcoli con tutte le letture; le letture escluse hanno una vista propria.</p>
+    <div role="group" aria-label="Periodo da analizzare" class="periodi" id="periodi">
+      <button type="button" class="periodo" data-periodo="oggi" aria-pressed="false">Oggi</button>
+      <button type="button" class="periodo" data-periodo="ieri" aria-pressed="false">Ieri</button>
+      <button type="button" class="periodo" data-periodo="7" aria-pressed="true">Ultimi 7 giorni</button>
+      <button type="button" class="periodo" data-periodo="30" aria-pressed="false">Ultimi 30 giorni</button>
+      <button type="button" class="periodo aggiorna" id="aggiorna-analisi">Aggiorna</button>
+    </div>
+    <p class="piccolo" id="analisi-periodo"></p>
+    <p class="piccolo" id="analisi-stato" role="status" aria-live="polite">Caricamento…</p>
+    <div id="analisi-corpo"></div>
+  </section>
+</div>
+<div id="vista-escluse" hidden>
+  <section aria-labelledby="t-escluse">
+    <h2 id="t-escluse">Letture scartate</h2>
+    <p class="piccolo"><span class="famiglia fam-escluse">Famiglia: letture escluse</span> Qui si contano solo le letture da verificare o rifiutate, con il motivo per cui sono state escluse, e i messaggi che non sono diventati letture. Non entrano mai nei dati certi. Le letture scritte prima della versione 0.4.33 hanno «motivo non registrato».</p>
+    <div role="group" aria-label="Periodo da analizzare" class="periodi">
+      <button type="button" class="periodo" data-periodo="oggi" aria-pressed="false">Oggi</button>
+      <button type="button" class="periodo" data-periodo="ieri" aria-pressed="false">Ieri</button>
+      <button type="button" class="periodo" data-periodo="7" aria-pressed="true">Ultimi 7 giorni</button>
+      <button type="button" class="periodo" data-periodo="30" aria-pressed="false">Ultimi 30 giorni</button>
+      <button type="button" class="periodo aggiorna" id="aggiorna-escluse">Aggiorna</button>
+    </div>
+    <p class="piccolo" id="escluse-periodo"></p>
+    <p class="piccolo" id="escluse-stato" role="status" aria-live="polite">Caricamento…</p>
+    <div id="escluse-corpo"></div>
+  </section>
+</div>
+<div id="vista-confronto" hidden>
+  <section aria-labelledby="t-confronto">
+    <h2 id="t-confronto">Misurato e previsto</h2>
+    <p class="piccolo"><span class="famiglia fam-raffronto">Famiglia: raffronto</span> L'energia misurata si confronta con quella di un modello orario (CityEnergyAnalyst) nelle stesse ore, due volte: con le sole letture valide e con tutte le letture. Lo scarto è una differenza da spiegare, non un errore.</p>
+    <div role="group" aria-label="Periodo da analizzare" class="periodi">
+      <button type="button" class="periodo" data-periodo="oggi" aria-pressed="false">Oggi</button>
+      <button type="button" class="periodo" data-periodo="ieri" aria-pressed="false">Ieri</button>
+      <button type="button" class="periodo" data-periodo="7" aria-pressed="true">Ultimi 7 giorni</button>
+      <button type="button" class="periodo" data-periodo="30" aria-pressed="false">Ultimi 30 giorni</button>
+      <button type="button" class="periodo aggiorna" id="aggiorna-confronto">Aggiorna</button>
+    </div>
+    <div role="group" aria-label="Modello da confrontare" class="periodi" id="confronto-scelta"></div>
+    <p class="piccolo" id="confronto-periodo"></p>
+    <p class="piccolo" id="confronto-stato" role="status" aria-live="polite">Caricamento…</p>
+    <div id="confronto-corpo"></div>
+  </section>
+</div>
+<!-- v0.4.42 (design 24.6) · «Misure contro modello»: the verdict «verdetto v1» (family raffronto) of a model on a period; drawn by verdetto.js -->
+<div id="vista-verdetto" hidden>
+  <section aria-labelledby="t-verdetto">
+    <h2 id="t-verdetto" tabindex="-1">Misure contro modello</h2>
+    <p class="piccolo"><span class="famiglia fam-raffronto">Famiglia: raffronto</span> Le misure di energia e il modello di simulazione dicono la stessa cosa? Il programma lo giudica sui totali dei mesi (o, se i mesi non bastano, dei giorni) con le sole letture valide, nelle stesse ore. Se i dati non bastano il verdetto è «non calcolabile» e dice perché.</p>
+    <div role="group" aria-label="Modello da giudicare" class="periodi" id="verdetto-modelli"></div>
+    <div role="group" aria-label="Periodo da giudicare" class="periodi" id="verdetto-periodi">
+      <button type="button" class="periodo" data-intervallo="30g" aria-pressed="false">Ultimi 30 giorni</button>
+      <button type="button" class="periodo" data-intervallo="12m" aria-pressed="true">Ultimi 12 mesi</button>
+      <button type="button" class="periodo" data-intervallo="anno" aria-pressed="false">Anno civile scorso</button>
+      <button type="button" class="periodo" data-intervallo="libero" aria-pressed="false">Personalizzato</button>
+    </div>
+    <div id="verdetto-libero" class="verdetto-libero" hidden>
+      <label for="verdetto-dal">Dal</label> <input type="date" id="verdetto-dal">
+      <label for="verdetto-al">Al (compreso)</label> <input type="date" id="verdetto-al">
+      <button type="button" class="periodo" id="verdetto-calcola">Calcola</button>
+    </div>
+    <p class="piccolo" id="verdetto-periodo"></p>
+    <p class="piccolo" id="verdetto-stato" role="status" aria-live="polite">Caricamento…</p>
+    <div id="verdetto-corpo"></div>
+  </section>
+</div>
+<div id="vista-impostazioni" hidden>
+  <section aria-labelledby="t-impostazioni">
+    <h2 id="t-impostazioni" tabindex="-1">Impostazioni</h2>
+    <p id="imp-stato" class="piccolo" role="status" aria-live="polite">Caricamento…</p>
+    <div id="imp-corpo"></div>
+    <!-- v0.4.40 (design 22.3, rules 1 and 6) · the invented sensors: started and removed only from here (and removed from the banner) -->
+    <section aria-labelledby="t-finti" id="sez-finti" class="finti-riquadro">
+      <h3 id="t-finti">Sensori di prova (finti)</h3>
+      <p id="finti-testo"></p>
+      <button type="button" class="principale" id="finti-avvia">Prova con sensori finti</button>
+      <button type="button" id="finti-togli" hidden>Togli i sensori finti</button>
+      <div id="finti-conferma" class="conferma-finti" hidden></div>
+      <p><a id="finti-rapporto" href="/pagina/rapporto?finti=si" download hidden>Scarica il rapporto dei sensori finti (ieri e oggi)</a></p>
+      <p class="piccolo" id="finti-esito" role="status" aria-live="polite"></p>
+    </section>
+  </section>
+</div>
+</main>
+<script src="/assets/pagina.js"></script>
+<script src="/assets/impostazioni.js"></script>
+<script src="/assets/grafici.js"></script>
+<script src="/assets/finti.js"></script>
+<script src="/assets/zone.js"></script>
+<script src="/assets/collegare.js"></script>
+<script src="/assets/analisi.js"></script>
+<script src="/assets/verdetto.js"></script>
+</body>
+</html>

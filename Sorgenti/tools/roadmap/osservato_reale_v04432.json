@@ -1,0 +1,579 @@
+{
+ "nota": "Che cosa la baseline VERA della 0.4.43.2 ha stampato: per ogni id, quali passi ne hanno stampato una riga e con quale stato (PASS, NOT_RUN; null = solo un marcatore non-esito come LIMITE_NOTO). Letto dal log vero dell'evidenza consegnata (rel04432/SwissFM_Geo_v0.4.43.2_EVIDENZE), nessun valore inventato. Serve SOLO ai test (tools/test_ci_v04433.py): la baseline sintetica dei test riproduce quello che i passi stampano davvero invece di una baseline idealizzata, cosi' un registro dei passi che chiede cio' che nessun passo stampa (un blocco permanente) fa fallire QUA-012.",
+ "origine": {
+  "log": "evidence/linux/log/log.txt della consegna rel04432 (corsa su Linux, 21 skip, senza Windows, senza GitHub)",
+  "versione": "0.4.43.2"
+ },
+ "tabella": {
+  "CI-001": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-002": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-003": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-004": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-005": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-006": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-007": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-008": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-009": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-010": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-011": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-012": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-013": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-014": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-015": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-016": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-017": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-018": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-019": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "CI-020": {
+   "Puro test_ci_v04432": "PASS"
+  },
+  "DB-001": {
+   "ContractChecks": "PASS"
+  },
+  "DB-002": {
+   "ContractChecks": "PASS"
+  },
+  "DB-003": {
+   "Python test_sqlite_v04431": "PASS"
+  },
+  "DB-004": {
+   "Python test_regressioni_v04431": "PASS",
+   "Python test_sqlite_v04431": "PASS"
+  },
+  "DB-005": {
+   "Python test_sqlite_v04431": "PASS"
+  },
+  "DB-006": {
+   "ContractChecks": "PASS",
+   "Python test_riserve_v04431": null,
+   "Python test_sqlite_v04431": "PASS"
+  },
+  "DB-007": {
+   "ContractChecks": "PASS",
+   "Python test_sqlite_v04431": "PASS"
+  },
+  "DB-008": {
+   "Python test_sqlite_v04431": "PASS"
+  },
+  "DB-009": {
+   "Python test_sqlite_v04431": "PASS"
+  },
+  "DB-010": {
+   "ContractChecks": "PASS"
+  },
+  "DB-011": {
+   "ContractChecks": "PASS"
+  },
+  "DB-012": {
+   "ContractChecks": "PASS"
+  },
+  "DB-013": {
+   "ContractChecks": "PASS"
+  },
+  "DB-014": {
+   "ContractChecks": "PASS"
+  },
+  "DB-015": {
+   "ContractChecks": "PASS",
+   "Python test_regressioni_v04431": "PASS"
+  },
+  "DB-016": {
+   "ContractChecks": "PASS"
+  },
+  "DB-017": {
+   "ContractChecks": "PASS"
+  },
+  "DB-018": {
+   "ContractChecks": "PASS"
+  },
+  "DB-019": {
+   "Python test_sqlite_v04431": "NOT_RUN"
+  },
+  "DB-020": {
+   "ContractChecks": "PASS"
+  },
+  "DET-001": {
+   "ContractChecks": "PASS"
+  },
+  "DET-002": {
+   "ContractChecks": "PASS",
+   "Python test_regressioni_v04431": "PASS"
+  },
+  "DET-003": {
+   "ContractChecks": "PASS",
+   "Python test_regressioni_v04431": "PASS"
+  },
+  "DET-004": {
+   "ContractChecks": "PASS"
+  },
+  "DET-005": {
+   "ContractChecks": "PASS"
+  },
+  "DET-006": {
+   "ContractChecks": "PASS"
+  },
+  "DET-007": {
+   "ContractChecks": "PASS"
+  },
+  "DET-008": {
+   "ContractChecks": "PASS"
+  },
+  "DET-009": {
+   "ContractChecks": "PASS"
+  },
+  "DET-010": {
+   "ContractChecks": "PASS"
+  },
+  "DET-011": {
+   "ContractChecks": "PASS",
+   "Python test_regressioni_v04431": "PASS"
+  },
+  "DET-012": {
+   "ContractChecks": "PASS"
+  },
+  "DET-013": {
+   "ContractChecks": "PASS",
+   "Python test_regressioni_v04431": "PASS"
+  },
+  "DET-014": {
+   "ContractChecks": "PASS"
+  },
+  "DET-015": {
+   "ContractChecks": "PASS"
+  },
+  "ENG-001": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "ENG-002": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "ENG-003": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "ENG-004": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "ENG-005": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "ENG-006": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "ENG-007": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "ENG-008": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "ENG-009": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "ENG-010": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "ENG-011": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "ENG-012": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "EVD-001": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-002": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-003": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-004": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-005": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-006": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-007": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-008": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-009": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-010": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-011": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-012": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-013": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-014": {
+   "Puro test_evidenze_v04432": "NOT_RUN"
+  },
+  "EVD-015": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-016": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-017": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-018": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-019": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "EVD-020": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "MAT-001": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-002": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-003": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-004": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-005": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-006": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-007": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-008": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-009": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-010": {
+   "ContractChecks": "PASS"
+  },
+  "MAT-011": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-012": {
+   "ContractChecks": "PASS"
+  },
+  "MAT-013": {
+   "ContractChecks": "PASS"
+  },
+  "MAT-014": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-015": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-016": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-017": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-018": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-019": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "MAT-020": {
+   "ContractChecks": "PASS",
+   "Python test_matematica_v04432": "PASS"
+  },
+  "REG-001": {
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-002": {
+   "Python test_compat_v04432": "PASS",
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-003": {
+   "Python test_compat_v04432": "PASS",
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-004": {
+   "Python test_compat_v04432": "PASS",
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-005": {
+   "Python test_compat_v04432": "PASS",
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-006": {
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-007": {
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-008": {
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-009": {
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-010": {
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-011": {
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-012": {
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-013": {
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-014": {
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-015": {
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-016": {
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-017": {
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-018": {
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-019": {
+   "Python test_regressioni_v04432": "PASS"
+  },
+  "REG-020": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "REG-021": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "REG-022": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "REG-023": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "REG-024": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "REG-025": {
+   "Puro test_evidenze_v04432": "PASS"
+  },
+  "RES-001": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "RES-002": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "RES-003": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "RES-004": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "RES-005": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "RES-006": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "RES-007": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "RES-008": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "RES-009": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "RES-010": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "RES-011": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "RES-012": {
+   "Puro test_verifica_roadmap": "PASS"
+  },
+  "SEC-001": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-002": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-003": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-004": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-005": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-006": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-007": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-008": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-009": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-010": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-011": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-012": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-013": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-014": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-015": {
+   "Python test_cybersecurity_v04432": "NOT_RUN"
+  },
+  "SEC-016": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-017": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-018": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-019": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "SEC-020": {
+   "Python test_cybersecurity_v04432": "PASS"
+  },
+  "VIS-001": {
+   "Browser browser_visiva_v04432": "PASS"
+  },
+  "VIS-002": {
+   "Browser browser_visiva_v04432": "PASS"
+  },
+  "VIS-003": {
+   "Browser browser_visiva_v04432": "PASS"
+  },
+  "VIS-004": {
+   "Browser browser_visiva_v04432": "PASS"
+  },
+  "VIS-005": {
+   "Browser browser_visiva_v04432": "PASS"
+  },
+  "VIS-006": {
+   "Browser browser_visiva_v04432": "PASS"
+  },
+  "VIS-007": {
+   "Browser browser_visiva_v04432": "PASS"
+  },
+  "VIS-008": {
+   "Browser browser_visiva_v04432": "PASS"
+  },
+  "VIS-009": {
+   "Browser browser_visiva_v04432": "PASS"
+  },
+  "VIS-010": {
+   "Browser browser_visiva_v04432": "PASS"
+  },
+  "VIS-011": {
+   "Browser browser_visiva_v04432": "PASS"
+  },
+  "VIS-012": {
+   "Browser browser_visiva_v04432": "PASS"
+  },
+  "VIS-013": {
+   "Browser browser_visiva_v04432": "PASS"
+  },
+  "VIS-014": {
+   "Browser browser_visiva_v04432": "PASS"
+  },
+  "VIS-015": {
+   "Browser browser_visiva_v04432": "PASS"
+  },
+  "VIS-016": {
+   "Browser browser_visiva_v04432": "PASS"
+  }
+ }
+}

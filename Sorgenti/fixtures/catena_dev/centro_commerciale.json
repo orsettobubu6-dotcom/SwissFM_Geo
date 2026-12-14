@@ -1,0 +1,114 @@
+{
+  "unita": "kWh",
+  "da_utc": "2026-12-01T00:00:00Z",
+  "a_utc": "2026-12-02T00:00:00Z",
+  "riferimento": 1000,
+  "rami": [
+    {
+      "id": "a",
+      "uso": "HVAC",
+      "energia": 400,
+      "origine": "misurato",
+      "evidenza": "DEMO-A"
+    },
+    {
+      "id": "b",
+      "uso": "LIGHT",
+      "energia": 100,
+      "origine": "stimato",
+      "evidenza": "DEMO-B"
+    },
+    {
+      "id": "c",
+      "uso": "WATER",
+      "energia": 300,
+      "origine": "stimato",
+      "evidenza": "DEMO-C"
+    },
+    {
+      "id": "d",
+      "uso": "OTHER",
+      "energia": 200,
+      "origine": "stimato",
+      "evidenza": "DEMO-D"
+    }
+  ],
+  "modello": "radiale_consumo_v1",
+  "flussi_bidirezionali": false,
+  "accumulo": false,
+  "generazione": false,
+  "nodi": [
+    {
+      "id": "POD",
+      "parent": null
+    },
+    {
+      "id": "Q1",
+      "parent": "POD"
+    },
+    {
+      "id": "a",
+      "parent": "Q1"
+    },
+    {
+      "id": "b",
+      "parent": "Q1"
+    },
+    {
+      "id": "c",
+      "parent": "POD"
+    },
+    {
+      "id": "d",
+      "parent": "POD"
+    }
+  ],
+  "misuratori": [
+    {
+      "id": "M1",
+      "node": "Q1",
+      "evidenza": "DEMO"
+    }
+  ],
+  "candidati": [
+    {
+      "id": "M2",
+      "node": "c",
+      "evidenza": "DEMO-IPOTESI",
+      "costo_rappen": 45000
+    },
+    {
+      "id": "M3",
+      "node": "d",
+      "evidenza": "DEMO-IPOTESI",
+      "costo_rappen": 35000
+    }
+  ],
+  "budget_rappen": 50000,
+  "bilancio": {
+    "principale": {
+      "id": "POD-M",
+      "node": "POD",
+      "energia": 1000,
+      "limite_errore": 10,
+      "unita": "kWh",
+      "da_utc": "2026-12-01T00:00:00Z",
+      "a_utc": "2026-12-02T00:00:00Z",
+      "completo": true,
+      "evidenza": "DEMO"
+    },
+    "figli": [
+      {
+        "id": "M1",
+        "node": "Q1",
+        "energia": 500,
+        "limite_errore": 5,
+        "unita": "kWh",
+        "da_utc": "2026-12-01T00:00:00Z",
+        "a_utc": "2026-12-02T00:00:00Z",
+        "completo": true,
+        "evidenza": "DEMO"
+      }
+    ]
+  }
+}

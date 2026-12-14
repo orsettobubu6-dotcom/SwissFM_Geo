@@ -1,0 +1,22 @@
+SwissFM Geo C# v0.1.5 — FASCICOLO TECNICO EDIFICIO
+Base: SwissFM Geo C# v0.1.4
+
+Nuovo:
+  src/SwissFm.Geo/BuildingDossierService.cs
+  web/src/building-dossier.ts
+  docs/BUILDING_DOSSIER_V015.md
+  tools/test_building_dossier_v015.py
+  tools/smoke_dossier_windows.ps1
+Modificato:
+  src/SwissFm.Api/Program.cs
+  tests/SwissFm.ContractChecks/Program.cs
+  web/src/main.ts
+  web/src/style.css
+  web/index.html
+  README.md
+
+GeoPackage originale: data/gestionale_fm_ticino.gpkg
+  SHA256: 463df697c87552ed6bb1e8a5e4f0aceea6431be6cb58d1f3e778c93500cb71d8
+Indice v0.1.3: data/geo_search_v013.sqlite (solo pacchetto completo)
+
+Limite: .NET 10 non disponibile nell'ambiente di sviluppo; compilazione Windows e test browser live pendenti.

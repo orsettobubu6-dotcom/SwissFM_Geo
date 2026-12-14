@@ -1,0 +1,2 @@
+# Needed only to (re)generate the synthetic test fixture from the bundled Python baseline (tools/ensure_fixture.py).
+pyproj==3.7.2

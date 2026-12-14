@@ -1,0 +1,2982 @@
+{
+ "schema": "swissfm-supplementari-v04432/1",
+ "nota": "DATI uniti dal verificatore alla roadmap (tools/roadmap/roadmap.json) quando la legge: il grafo dei gate, le dipendenze e i criteri ufficiali NON cambiano. Contiene i controlli supplementari della specifica 0.4.43.2 (EVD, RES, CI, SEC, e i testi nuovi di MAT e REG, che sostituiscono quelli della 0.4.43.1 con lo stesso id) e la MAPPA di OGNI controllo supplementare (anche ENG, DET, DB) sul criterio G00 pertinente, o la dichiarazione motivata di «trasversale». Un supplementare non sostituisce mai G00-C01..C08. Dalla correzione della raccolta: VIS-001...VIS-016 (regressione visiva, tools/browser_visiva_v04432.mjs, mappati su G00-C07) e la chiave `non_obbligatori` (id stampati dalle suite e mai richiesti). v0.4.43.3: + QUA-001...QUA-012 (derivazione dinamica della conformita' CI, tools/test_ci_v04433.py), UX-001...UX-012 (stati dell'interfaccia delle impostazioni, tools/browser_impostazioni_v04433.mjs, mappati su G00-C07), registro dei passi allineato a cio' che le suite STAMPANO (MAT-010/012/013 e i DB della ContractChecks, SEC-015 dei test degli strumenti), `id_windows` (i controlli che il job Windows prova) e `prerequisiti_esterni` (i dati del testo di decisione).",
+ "supplementari": [
+  {
+   "id": "EVD-001",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Pacchetto trasferito su un'altra macchina",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-002",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Estrazione in una cartella differente",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-003",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Percorsi contenenti spazi",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-004",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Percorsi contenenti caratteri Unicode",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-005",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Rifiuto di percorsi assoluti come riferimenti operativi",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-006",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Rifiuto di path traversal",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-007",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Rifiuto di log mancanti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-008",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Rifiuto di log alterati",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-009",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Rifiuto di hash non corrispondenti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-010",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Rifiuto di evidenze di versioni precedenti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-011",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Rifiuto di identificativi duplicati",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-012",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Rifiuto di riferimenti circolari",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-013",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Gestione sicura dei link simbolici",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-014",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Verifica Windows",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-015",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Verifica Linux",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-016",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Verifica offline",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-017",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Verifica senza accesso all'ambiente originario",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-018",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Verifica indipendente del pacchetto finale",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-019",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Evidenze incomplete non approvate",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "EVD-020",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "Distinzione tra integrita' e autenticita'",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "RES-001",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "TEST_PASS con REQUIREMENT_FAIL",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "RES-002",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "TEST_PASS con REQUIREMENT_UNKNOWN",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "RES-003",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "TEST_FAIL con requisito non valutabile",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "RES-004",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "NOT_RUN senza PASS",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "RES-005",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "SKIP critico bloccante",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "RES-006",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "NOT_APPLICABLE motivato",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "RES-007",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "Difetto noto non dichiarato risolto",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "RES-008",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "Evidenza sperimentale separata dalla conformita'",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "RES-009",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "Propagazione della non conformita' al gate competente",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "RES-010",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "Regressione di requisito precedentemente approvato",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "RES-011",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "Rifiuto degli stati contraddittori",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "RES-012",
+   "gate": "G00",
+   "fase": "C",
+   "testo": "Decisione GO/NO-GO coerente",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-001",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "checkout pulito",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-002",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "dipendenze riproducibili",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-003",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "SDK identificato",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-004",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "compilazione con warnaserror",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-005",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "errori non nascosti da pipe o tee",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-006",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "corretta propagazione degli exit code",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-007",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "pubblicazione dei log anche in caso di errore",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-008",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "timeout controllati",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-009",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "verifica dei test saltati",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-010",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "raccolta delle evidenze Linux",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-011",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "raccolta delle evidenze Windows",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-012",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "verifica della corrispondenza del commit",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-013",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "aggregazione delle evidenze",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-014",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "blocco della release in caso di NO-GO",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-015",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "rifiuto delle evidenze di altre versioni",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-016",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "protezione delle credenziali",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-017",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "permessi minimi della pipeline",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-018",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "verifica del pacchetto prodotto",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-019",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "tracciabilita' della sessione CI",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "CI-020",
+   "gate": "G00",
+   "fase": "D",
+   "testo": "esecuzione da ambiente pulito",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-001",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Autenticazione",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-002",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Autorizzazioni",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-003",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Isolamento dei portafogli",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-004",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Accesso a risorse di altri utenti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-005",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Scadenza delle sessioni",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-006",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Revoca delle sessioni",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-007",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Protezioni CSRF",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-008",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "SQL injection",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-009",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Path traversal",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-010",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "XSS",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-011",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Validazione degli input",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-012",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Richieste eccessivamente grandi",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-013",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Esposizione di credenziali",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-014",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Accesso non autorizzato ai backup",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-015",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Manipolazione dei manifest",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-016",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Accesso ai log",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-017",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Vulnerabilita' delle dipendenze",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-018",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Permessi dei processi",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-019",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Gestione delle eccezioni",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "SEC-020",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Isolamento delle reti tecniche",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-001",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "copertura nulla",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-002",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "copertura del 25%",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-003",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "copertura del 49,99%",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-004",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "copertura del 50%",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-005",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "copertura dell'80%",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-006",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "copertura del 95%",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-007",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "copertura completa",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-008",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "mesi con coperture differenti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-009",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "lacune concentrate",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-010",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "lacune distribuite",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-011",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "intervalli temporali incompatibili",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-012",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "osservazioni insufficienti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-013",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "media nulla",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-014",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "denominatore nullo",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-015",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "valori non finiti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-016",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "confronto con calcolo indipendente",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-017",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "compatibilita' del metodo V1",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-018",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "riproducibilita' del metodo V2",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-019",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "cambio dell'ora legale",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "MAT-020",
+   "gate": "G00",
+   "fase": "H",
+   "testo": "anno climatico reale rispetto all'anno tipico",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-001",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Installazione pulita",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-002",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Aggiornamento dalla v0.4.41",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-003",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Aggiornamento dalla v0.4.42",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-004",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Aggiornamento dalla v0.4.43",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-005",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Aggiornamento dalla v0.4.43.1",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-006",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Acquisizione durante un rapporto",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-007",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Arresto improvviso",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-008",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Riavvio dopo crash",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-009",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Database bloccato",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-010",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Disco pieno",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-011",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Backup con WAL attivo",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-012",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Ripristino di una copia precedente",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-013",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Modifica della configurazione",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-014",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Modifica di un modello energetico",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-015",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Passaggio ora legale",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-016",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Dati incompleti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-017",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Compatibilita' API",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-018",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Riproduzione dei rapporti precedenti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-019",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Indisponibilita' CEA",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-020",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Verifica da una seconda macchina",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-021",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Evidenze alterate",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-022",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Evidenze mancanti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-023",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Build Windows assente",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-024",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Test critico saltato",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "REG-025",
+   "gate": "G00",
+   "fase": "K",
+   "testo": "Pacchetto sorgente modificato",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-001",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "le sette viste esistono e si aprono, senza errori",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-002",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "grafici nel tempo: uno per sensore, con una linea, un nome accessibile, una dimensione",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-003",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "l'elenco dei sensori: nome, ultimo valore e unita'",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-004",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "tabelle: intestazioni, una cella per colonna visibile",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-005",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "stato del collegamento: forma e frase, non solo colore",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-006",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "qualita' in parole, nei grafici un triangolo per il valore sospetto",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-007",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "buchi: la tabella della copertura dice la classe e la fascia",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-008",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "il verdetto si calcola su un periodo fisso e mostra NMBE e CV(RMSE)",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-009",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "esportazione CSV del verdetto",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-010",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "esportazione ZIP del rapporto",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-011",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "unita' accanto ai numeri",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-012",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "separatore decimale: il punto",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-013",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "ridimensionamento a 1280, 900, 390 e 320 px: nessuna barra orizzontale",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-014",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "nessun errore JavaScript, nessuna finestra di dialogo, nessuna richiesta fuori da questo computer",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-015",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "caricamento senza dati (archivio vuoto)",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "VIS-016",
+   "gate": "G00",
+   "fase": "L",
+   "testo": "confronto delle immagini con i riferimenti (12 immagini)",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "QUA-001",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "evidenza reale conforme",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "QUA-002",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "assenza di evidenza",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "QUA-003",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "evidenza appartenente a un altro commit",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "QUA-004",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "evidenza appartenente a un'altra release",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "QUA-005",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "workflow fallito",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "QUA-006",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "workflow annullato",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "QUA-007",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "job Windows mancante",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "QUA-008",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "job Linux mancante",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "QUA-009",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "evidenza alterata",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "QUA-010",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "requisito statico correttamente rivalutato",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "QUA-011",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "invalidazione dopo modifica dei sorgenti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "QUA-012",
+   "gate": "G00",
+   "fase": "B",
+   "testo": "assenza di blocchi permanenti artificiali",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "UX-001",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Apertura con rete lenta",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "UX-002",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Modifica durante caricamento",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "UX-003",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Due richieste concorrenti",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "UX-004",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Risposte ricevute fuori sequenza",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "UX-005",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Salvataggio durante aggiornamento",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "UX-006",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Doppio clic sul salvataggio",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "UX-007",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Errore API",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "UX-008",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Timeout",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "UX-009",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Disconnessione",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "UX-010",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Chiusura con modifiche non salvate",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "UX-011",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Configurazione modificata da un'altra sessione",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  },
+  {
+   "id": "UX-012",
+   "gate": "G00",
+   "fase": "G",
+   "testo": "Nessuna perdita silenziosa dei dati",
+   "obbligatorio": false,
+   "supplementare": true,
+   "bloccante_se_fail": true
+  }
+ ],
+ "mappa_criteri_g00": {
+  "EVD-001": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-002": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-003": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-004": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-005": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-006": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-007": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-008": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-009": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-010": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-011": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-012": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-013": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-014": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-015": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-016": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-017": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-018": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-019": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "EVD-020": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "RES-001": {
+   "criteri": [],
+   "trasversale": "riguarda il verificatore e la semantica delle evidenze, che valgono per ogni criterio: nessun criterio G00 in particolare"
+  },
+  "RES-002": {
+   "criteri": [],
+   "trasversale": "riguarda il verificatore e la semantica delle evidenze, che valgono per ogni criterio: nessun criterio G00 in particolare"
+  },
+  "RES-003": {
+   "criteri": [],
+   "trasversale": "riguarda il verificatore e la semantica delle evidenze, che valgono per ogni criterio: nessun criterio G00 in particolare"
+  },
+  "RES-004": {
+   "criteri": [],
+   "trasversale": "riguarda il verificatore e la semantica delle evidenze, che valgono per ogni criterio: nessun criterio G00 in particolare"
+  },
+  "RES-005": {
+   "criteri": [
+    "G00-C04",
+    "G00-C07"
+   ]
+  },
+  "RES-006": {
+   "criteri": [],
+   "trasversale": "riguarda il verificatore e la semantica delle evidenze, che valgono per ogni criterio: nessun criterio G00 in particolare"
+  },
+  "RES-007": {
+   "criteri": [],
+   "trasversale": "riguarda il verificatore e la semantica delle evidenze, che valgono per ogni criterio: nessun criterio G00 in particolare"
+  },
+  "RES-008": {
+   "criteri": [],
+   "trasversale": "riguarda il verificatore e la semantica delle evidenze, che valgono per ogni criterio: nessun criterio G00 in particolare"
+  },
+  "RES-009": {
+   "criteri": [],
+   "trasversale": "riguarda il verificatore e la semantica delle evidenze, che valgono per ogni criterio: nessun criterio G00 in particolare"
+  },
+  "RES-010": {
+   "criteri": [],
+   "trasversale": "riguarda il verificatore e la semantica delle evidenze, che valgono per ogni criterio: nessun criterio G00 in particolare"
+  },
+  "RES-011": {
+   "criteri": [],
+   "trasversale": "riguarda il verificatore e la semantica delle evidenze, che valgono per ogni criterio: nessun criterio G00 in particolare"
+  },
+  "RES-012": {
+   "criteri": [],
+   "trasversale": "riguarda il verificatore e la semantica delle evidenze, che valgono per ogni criterio: nessun criterio G00 in particolare"
+  },
+  "CI-001": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "CI-002": {
+   "criteri": [
+    "G00-C02"
+   ]
+  },
+  "CI-003": {
+   "criteri": [
+    "G00-C02"
+   ]
+  },
+  "CI-004": {
+   "criteri": [
+    "G00-C02"
+   ]
+  },
+  "CI-005": {
+   "criteri": [],
+   "trasversale": "proprieta' della pipeline (errori, timeout, permessi, credenziali, log): vale per ogni criterio che la pipeline produce"
+  },
+  "CI-006": {
+   "criteri": [],
+   "trasversale": "proprieta' della pipeline (errori, timeout, permessi, credenziali, log): vale per ogni criterio che la pipeline produce"
+  },
+  "CI-007": {
+   "criteri": [],
+   "trasversale": "proprieta' della pipeline (errori, timeout, permessi, credenziali, log): vale per ogni criterio che la pipeline produce"
+  },
+  "CI-008": {
+   "criteri": [],
+   "trasversale": "proprieta' della pipeline (errori, timeout, permessi, credenziali, log): vale per ogni criterio che la pipeline produce"
+  },
+  "CI-009": {
+   "criteri": [
+    "G00-C04",
+    "G00-C07"
+   ]
+  },
+  "CI-010": {
+   "criteri": [
+    "G00-C03",
+    "G00-C04",
+    "G00-C05",
+    "G00-C07",
+    "G00-C08"
+   ]
+  },
+  "CI-011": {
+   "criteri": [
+    "G00-C02",
+    "G00-C06"
+   ]
+  },
+  "CI-012": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "CI-013": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "CI-014": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "CI-015": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "CI-016": {
+   "criteri": [],
+   "trasversale": "proprieta' della pipeline (errori, timeout, permessi, credenziali, log): vale per ogni criterio che la pipeline produce"
+  },
+  "CI-017": {
+   "criteri": [],
+   "trasversale": "proprieta' della pipeline (errori, timeout, permessi, credenziali, log): vale per ogni criterio che la pipeline produce"
+  },
+  "CI-018": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "CI-019": {
+   "criteri": [],
+   "trasversale": "proprieta' della pipeline (errori, timeout, permessi, credenziali, log): vale per ogni criterio che la pipeline produce"
+  },
+  "CI-020": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "SEC-001": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-002": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-003": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-004": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-005": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-006": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-007": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-008": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-009": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-010": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-011": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-012": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-013": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-014": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-015": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-016": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-017": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-018": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-019": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "SEC-020": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "MAT-001": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-002": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-003": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-004": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-005": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-006": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-007": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-008": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-009": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-010": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-011": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-012": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-013": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-014": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-015": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-016": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "MAT-017": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-018": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "MAT-019": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "MAT-020": {
+   "criteri": [],
+   "trasversale": "qualita' matematica del Verdetto: nessun criterio G00 la richiede (la roadmap non ha un criterio sul Verdetto)"
+  },
+  "REG-001": {
+   "criteri": [
+    "G00-C06"
+   ]
+  },
+  "REG-002": {
+   "criteri": [
+    "G00-C06"
+   ]
+  },
+  "REG-003": {
+   "criteri": [
+    "G00-C06"
+   ]
+  },
+  "REG-004": {
+   "criteri": [
+    "G00-C06"
+   ]
+  },
+  "REG-005": {
+   "criteri": [
+    "G00-C06"
+   ]
+  },
+  "REG-006": {
+   "criteri": [],
+   "trasversale": "scenario di regressione del prodotto senza un criterio G00 proprio (i guasti dell'acquisizione sono di G02)"
+  },
+  "REG-007": {
+   "criteri": [],
+   "trasversale": "scenario di regressione del prodotto senza un criterio G00 proprio (i guasti dell'acquisizione sono di G02)"
+  },
+  "REG-008": {
+   "criteri": [],
+   "trasversale": "scenario di regressione del prodotto senza un criterio G00 proprio (i guasti dell'acquisizione sono di G02)"
+  },
+  "REG-009": {
+   "criteri": [],
+   "trasversale": "scenario di regressione del prodotto senza un criterio G00 proprio (i guasti dell'acquisizione sono di G02)"
+  },
+  "REG-010": {
+   "criteri": [],
+   "trasversale": "scenario di regressione del prodotto senza un criterio G00 proprio (i guasti dell'acquisizione sono di G02)"
+  },
+  "REG-011": {
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  "REG-012": {
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  "REG-013": {
+   "criteri": [],
+   "trasversale": "scenario di regressione del prodotto senza un criterio G00 proprio (i guasti dell'acquisizione sono di G02)"
+  },
+  "REG-014": {
+   "criteri": [],
+   "trasversale": "scenario di regressione del prodotto senza un criterio G00 proprio (i guasti dell'acquisizione sono di G02)"
+  },
+  "REG-015": {
+   "criteri": [],
+   "trasversale": "scenario di regressione del prodotto senza un criterio G00 proprio (i guasti dell'acquisizione sono di G02)"
+  },
+  "REG-016": {
+   "criteri": [],
+   "trasversale": "scenario di regressione del prodotto senza un criterio G00 proprio (i guasti dell'acquisizione sono di G02)"
+  },
+  "REG-017": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "REG-018": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "REG-019": {
+   "criteri": [],
+   "trasversale": "scenario di regressione del prodotto senza un criterio G00 proprio (i guasti dell'acquisizione sono di G02)"
+  },
+  "REG-020": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "REG-021": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "REG-022": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "REG-023": {
+   "criteri": [
+    "G00-C02"
+   ]
+  },
+  "REG-024": {
+   "criteri": [
+    "G00-C04"
+   ]
+  },
+  "REG-025": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "ENG-001": {
+   "criteri": [],
+   "trasversale": "controllo del motore del verificatore (grafo, dipendenze, stati): nessun criterio G00 in particolare"
+  },
+  "ENG-002": {
+   "criteri": [],
+   "trasversale": "controllo del motore del verificatore (grafo, dipendenze, stati): nessun criterio G00 in particolare"
+  },
+  "ENG-003": {
+   "criteri": [],
+   "trasversale": "controllo del motore del verificatore (grafo, dipendenze, stati): nessun criterio G00 in particolare"
+  },
+  "ENG-004": {
+   "criteri": [],
+   "trasversale": "controllo del motore del verificatore (grafo, dipendenze, stati): nessun criterio G00 in particolare"
+  },
+  "ENG-005": {
+   "criteri": [],
+   "trasversale": "controllo del motore del verificatore (grafo, dipendenze, stati): nessun criterio G00 in particolare"
+  },
+  "ENG-006": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "ENG-007": {
+   "criteri": [],
+   "trasversale": "controllo del motore del verificatore (grafo, dipendenze, stati): nessun criterio G00 in particolare"
+  },
+  "ENG-008": {
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  "ENG-009": {
+   "criteri": [],
+   "trasversale": "controllo del motore del verificatore (grafo, dipendenze, stati): nessun criterio G00 in particolare"
+  },
+  "ENG-010": {
+   "criteri": [],
+   "trasversale": "controllo del motore del verificatore (grafo, dipendenze, stati): nessun criterio G00 in particolare"
+  },
+  "ENG-011": {
+   "criteri": [],
+   "trasversale": "controllo del motore del verificatore (grafo, dipendenze, stati): nessun criterio G00 in particolare"
+  },
+  "ENG-012": {
+   "criteri": [],
+   "trasversale": "controllo del motore del verificatore (grafo, dipendenze, stati): nessun criterio G00 in particolare"
+  },
+  "DET-001": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "DET-002": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "DET-003": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "DET-004": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "DET-005": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "DET-006": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "DET-007": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "DET-008": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "DET-009": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "DET-010": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "DET-011": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "DET-012": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "DET-013": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "DET-014": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "DET-015": {
+   "criteri": [
+    "G00-C05"
+   ]
+  },
+  "DB-001": {
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  "DB-002": {
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  "DB-003": {
+   "criteri": [],
+   "trasversale": "robustezza dell'archivio sotto blocchi e disco pieno: criteri di G02, non di G00"
+  },
+  "DB-004": {
+   "criteri": [],
+   "trasversale": "robustezza dell'archivio sotto blocchi e disco pieno: criteri di G02, non di G00"
+  },
+  "DB-005": {
+   "criteri": [],
+   "trasversale": "robustezza dell'archivio sotto blocchi e disco pieno: criteri di G02, non di G00"
+  },
+  "DB-006": {
+   "criteri": [],
+   "trasversale": "robustezza dell'archivio sotto blocchi e disco pieno: criteri di G02, non di G00"
+  },
+  "DB-007": {
+   "criteri": [],
+   "trasversale": "robustezza dell'archivio sotto blocchi e disco pieno: criteri di G02, non di G00"
+  },
+  "DB-008": {
+   "criteri": [],
+   "trasversale": "robustezza dell'archivio sotto blocchi e disco pieno: criteri di G02, non di G00"
+  },
+  "DB-009": {
+   "criteri": [],
+   "trasversale": "robustezza dell'archivio sotto blocchi e disco pieno: criteri di G02, non di G00"
+  },
+  "DB-010": {
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  "DB-011": {
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  "DB-012": {
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  "DB-013": {
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  "DB-014": {
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  "DB-015": {
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  "DB-016": {
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  "DB-017": {
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  "DB-018": {
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  "DB-019": {
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  "DB-020": {
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  "VIS-001": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "VIS-002": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "VIS-003": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "VIS-004": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "VIS-005": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "VIS-006": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "VIS-007": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "VIS-008": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "VIS-009": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "VIS-010": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "VIS-011": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "VIS-012": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "VIS-013": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "VIS-014": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "VIS-015": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "VIS-016": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "QUA-001": {
+   "criteri": [],
+   "trasversale": "riguarda la derivazione dinamica della conformita' dei requisiti CI dal record di provenienza di una corsa vera (tools/evidenze_portabili.py, valuta_ci) e l'assenza di blocchi permanenti nella qualificazione: vale per ogni criterio, nessun criterio G00 in particolare"
+  },
+  "QUA-002": {
+   "criteri": [],
+   "trasversale": "riguarda la derivazione dinamica della conformita' dei requisiti CI dal record di provenienza di una corsa vera (tools/evidenze_portabili.py, valuta_ci) e l'assenza di blocchi permanenti nella qualificazione: vale per ogni criterio, nessun criterio G00 in particolare"
+  },
+  "QUA-003": {
+   "criteri": [],
+   "trasversale": "riguarda la derivazione dinamica della conformita' dei requisiti CI dal record di provenienza di una corsa vera (tools/evidenze_portabili.py, valuta_ci) e l'assenza di blocchi permanenti nella qualificazione: vale per ogni criterio, nessun criterio G00 in particolare"
+  },
+  "QUA-004": {
+   "criteri": [],
+   "trasversale": "riguarda la derivazione dinamica della conformita' dei requisiti CI dal record di provenienza di una corsa vera (tools/evidenze_portabili.py, valuta_ci) e l'assenza di blocchi permanenti nella qualificazione: vale per ogni criterio, nessun criterio G00 in particolare"
+  },
+  "QUA-005": {
+   "criteri": [],
+   "trasversale": "riguarda la derivazione dinamica della conformita' dei requisiti CI dal record di provenienza di una corsa vera (tools/evidenze_portabili.py, valuta_ci) e l'assenza di blocchi permanenti nella qualificazione: vale per ogni criterio, nessun criterio G00 in particolare"
+  },
+  "QUA-006": {
+   "criteri": [],
+   "trasversale": "riguarda la derivazione dinamica della conformita' dei requisiti CI dal record di provenienza di una corsa vera (tools/evidenze_portabili.py, valuta_ci) e l'assenza di blocchi permanenti nella qualificazione: vale per ogni criterio, nessun criterio G00 in particolare"
+  },
+  "QUA-007": {
+   "criteri": [],
+   "trasversale": "riguarda la derivazione dinamica della conformita' dei requisiti CI dal record di provenienza di una corsa vera (tools/evidenze_portabili.py, valuta_ci) e l'assenza di blocchi permanenti nella qualificazione: vale per ogni criterio, nessun criterio G00 in particolare"
+  },
+  "QUA-008": {
+   "criteri": [],
+   "trasversale": "riguarda la derivazione dinamica della conformita' dei requisiti CI dal record di provenienza di una corsa vera (tools/evidenze_portabili.py, valuta_ci) e l'assenza di blocchi permanenti nella qualificazione: vale per ogni criterio, nessun criterio G00 in particolare"
+  },
+  "QUA-009": {
+   "criteri": [],
+   "trasversale": "riguarda la derivazione dinamica della conformita' dei requisiti CI dal record di provenienza di una corsa vera (tools/evidenze_portabili.py, valuta_ci) e l'assenza di blocchi permanenti nella qualificazione: vale per ogni criterio, nessun criterio G00 in particolare"
+  },
+  "QUA-010": {
+   "criteri": [],
+   "trasversale": "riguarda la derivazione dinamica della conformita' dei requisiti CI dal record di provenienza di una corsa vera (tools/evidenze_portabili.py, valuta_ci) e l'assenza di blocchi permanenti nella qualificazione: vale per ogni criterio, nessun criterio G00 in particolare"
+  },
+  "QUA-011": {
+   "criteri": [],
+   "trasversale": "riguarda la derivazione dinamica della conformita' dei requisiti CI dal record di provenienza di una corsa vera (tools/evidenze_portabili.py, valuta_ci) e l'assenza di blocchi permanenti nella qualificazione: vale per ogni criterio, nessun criterio G00 in particolare"
+  },
+  "QUA-012": {
+   "criteri": [],
+   "trasversale": "riguarda la derivazione dinamica della conformita' dei requisiti CI dal record di provenienza di una corsa vera (tools/evidenze_portabili.py, valuta_ci) e l'assenza di blocchi permanenti nella qualificazione: vale per ogni criterio, nessun criterio G00 in particolare"
+  },
+  "UX-001": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "UX-002": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "UX-003": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "UX-004": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "UX-005": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "UX-006": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "UX-007": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "UX-008": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "UX-009": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "UX-010": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "UX-011": {
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  "UX-012": {
+   "criteri": [
+    "G00-C07"
+   ]
+  }
+ },
+ "comandi_registrati": {
+  "EVD-*": [
+   "python3 tools/test_evidenze_v04432\\.py",
+   "python3 tools/test_evidenze_v04432\\.py --solo-windows"
+  ],
+  "RES-*": [
+   "python3 tools/test_(verifica_roadmap|strumenti_v04431|strumenti_v04432|evidenze_v04432)\\.py"
+  ],
+  "CI-*": [
+   "python3 tools/test_ci_v04432\\.py"
+  ],
+  "SEC-*": [
+   "python3 tools/test_[a-z0-9_]+\\.py <copia pulita> <cartella di lavoro>",
+   "python3 tools/test_api_security_v0443\\.py.*",
+   "dotnet run -c Release --no-build --project tests/SwissFm\\.ContractChecks",
+   "python3 tools/test_evidenze_v04432\\.py"
+  ],
+  "VIS-*": [
+   "node tools/browser_visiva_v04432\\.mjs"
+  ],
+  "QUA-*": [
+   "python3 tools/test_ci_v04433\\.py"
+  ],
+  "UX-*": [
+   "node tools/browser_[a-z0-9_]+\\.mjs"
+  ],
+  "DB-*": [
+   "python3 tools/windows_ntfs_sonda\\.py <cartella di lavoro>",
+   "python3 tools/test_evidenze_v04432\\.py --solo-windows"
+  ]
+ },
+ "non_obbligatori": {
+  "nota": "Id che le suite stampano ma che NON sono controlli obbligatori della roadmap: tenuti, riportati nell'evidenza (limitazioni), mai richiesti e mai conteggiati per l'id obbligatorio che somiglia (REG-018b NON vale per REG-018; REG431-nnn e MAT431-nnn sono i controlli della 0.4.43.1 rimasti con il loro numero). Letti da tools/derivazione_log.py (stato_id, ids_non_obbligatori). v0.4.43.3: PRE-nnn (tools/test_precondizione_v04433.py: la precondizione X-Impronta-Configurazione del PRODOTTO; sono prove del lato prodotto di G00-C07, il cui passo e' obbligatorio, ma i singoli PRE-nnn non sono controlli della roadmap: tenuti e riportati nelle limitazioni, mai richiesti).",
+  "id_esatti": [
+   "REG-018b"
+  ],
+  "prefissi": [
+   "REG431-",
+   "MAT431-",
+   "PRE-"
+  ]
+ },
+ "registro_passi_nota": "v0.4.43.2 correzione 1 (G-8, G-11) · UN ID NON SIGNIFICA MAI DUE COSE. Per ogni id di controllo (i criteri ufficiali G00-C01..C08 e ogni supplementare) i passi della baseline le cui righe di log lo possono provare (`passi`) e quelli che DEVONO esserci, eseguiti e con una riga che nomina l'id (`obbligatori`). Una riga `PASS REG-010 ...` stampata da un passo non registrato per REG-010 non e' evidenza di REG-010; una baseline ridotta che manca un passo obbligatorio lascia il controllo NOT_RUN, mai PASS. Le espressioni valgono per l'intero id e per l'intero nome del passo (nomi di tools/baseline_g00.sh). Un test (tools/test_strumenti_v04432.py) tiene questo elenco uguale alle liste di baseline_g00.sh. Lo stesso id puo' avere piu' voci (per esempio G00-C07: suite Python e Geo in regression_checks.json, script del browser in browser_checks.json): una voce vale per un record quando il record cita almeno uno dei suoi passi.",
+ "registro_passi": [
+  {
+   "id": "MAT-0(?:10|12|13)",
+   "piattaforma": "linux",
+   "passi": [
+    "ContractChecks",
+    "Python\\ test_matematica_v04432",
+    "Python\\ test_matematica_v04433"
+   ],
+   "obbligatori": [
+    "ContractChecks"
+   ]
+  },
+  {
+   "id": "DB-0(?:01|02|1[0-8]|20)",
+   "piattaforma": "linux",
+   "passi": [
+    "ContractChecks",
+    "Python\\ test_sqlite_v04431",
+    "Python\\ test_riserve_v04431",
+    "Python\\ test_regressioni_v04432",
+    "Python\\ test_regressioni_v04431"
+   ],
+   "obbligatori": [
+    "ContractChecks"
+   ]
+  },
+  {
+   "id": "DB-019",
+   "piattaforma": "linux",
+   "passi": [
+    "Python\\ test_sqlite_v04431"
+   ],
+   "obbligatori": []
+  },
+  {
+   "id": "EVD-014",
+   "piattaforma": "linux",
+   "passi": [
+    "Puro\\ test_evidenze_v04432"
+   ],
+   "obbligatori": []
+  },
+  {
+   "id": "SEC-015",
+   "piattaforma": "linux",
+   "passi": [
+    "Puro\\ test_evidenze_v04432"
+   ],
+   "obbligatori": [
+    "Puro\\ test_evidenze_v04432"
+   ]
+  },
+  {
+   "id": "QUA-\\d{3}",
+   "piattaforma": "linux",
+   "passi": [
+    "Puro\\ test_ci_v04433"
+   ],
+   "obbligatori": [
+    "Puro\\ test_ci_v04433"
+   ]
+  },
+  {
+   "id": "UX-\\d{3}",
+   "piattaforma": "linux",
+   "passi": [
+    "Browser\\ browser_impostazioni_v04433"
+   ],
+   "obbligatori": [
+    "Browser\\ browser_impostazioni_v04433"
+   ]
+  },
+  {
+   "id": "PRE-\\d{3}",
+   "piattaforma": "linux",
+   "passi": [
+    "Python\\ test_precondizione_v04433"
+   ],
+   "obbligatori": []
+  },
+  {
+   "id": "G00-C01",
+   "piattaforma": "linux",
+   "passi": [
+    "verifica_pacchetto"
+   ],
+   "obbligatori": [
+    "verifica_pacchetto"
+   ]
+  },
+  {
+   "id": "G00-C02",
+   "piattaforma": "linux",
+   "passi": [
+    "build\\ Debug\\ \\-warnaserror",
+    "build\\ Release\\ \\-warnaserror"
+   ],
+   "obbligatori": [
+    "build\\ Debug\\ \\-warnaserror",
+    "build\\ Release\\ \\-warnaserror"
+   ]
+  },
+  {
+   "id": "G00-C03",
+   "piattaforma": "linux",
+   "passi": [
+    "SQL\\ test_fm_v030_sql",
+    "SQL\\ test_telemetry_v031_sql",
+    "SQL\\ test_alarm_energy_v033_sql"
+   ],
+   "obbligatori": [
+    "SQL\\ test_fm_v030_sql",
+    "SQL\\ test_telemetry_v031_sql",
+    "SQL\\ test_alarm_energy_v033_sql"
+   ]
+  },
+  {
+   "id": "G00-C04",
+   "piattaforma": "linux",
+   "passi": [
+    "ContractChecks",
+    "inventario\\ dei\\ controlli\\ saltati"
+   ],
+   "obbligatori": [
+    "ContractChecks",
+    "inventario\\ dei\\ controlli\\ saltati"
+   ]
+  },
+  {
+   "id": "G00-C05",
+   "piattaforma": "linux",
+   "passi": [
+    "Python\\ test_correzioni_v0443",
+    "Python\\ test_analisi_v0439"
+   ],
+   "obbligatori": [
+    "Python\\ test_correzioni_v0443",
+    "Python\\ test_analisi_v0439"
+   ]
+  },
+  {
+   "id": "G00-C06",
+   "piattaforma": "linux",
+   "passi": [
+    "Smoke\\ Linux\\ \\(file\\ pubblicato\\)"
+   ],
+   "obbligatori": [
+    "Smoke\\ Linux\\ \\(file\\ pubblicato\\)"
+   ]
+  },
+  {
+   "id": "G00-C07",
+   "piattaforma": "linux",
+   "passi": [
+    "Python\\ test_base_v0443",
+    "Python\\ test_correzioni_v0443",
+    "Python\\ test_verdetto_v04431",
+    "Python\\ test_matematica_v04433",
+    "Python\\ test_precondizione_v04433",
+    "Python\\ test_matematica_v04432",
+    "Python\\ test_sqlite_v04431",
+    "Python\\ test_riserve_v04431",
+    "Python\\ test_cybersecurity_v04431",
+    "Python\\ test_cybersecurity_v04432",
+    "Python\\ test_compat_v04431",
+    "Python\\ test_compat_v04432",
+    "Python\\ test_compat_v04433",
+    "Python\\ test_regressioni_v04431",
+    "Python\\ test_regressioni_v04432",
+    "Python\\ test_verdetto_v0442",
+    "Python\\ test_collegare_v0441",
+    "Python\\ test_grafici_v0440",
+    "Python\\ test_analisi_v0439",
+    "Python\\ test_uso_v0438",
+    "Python\\ test_correzioni_v0437",
+    "Python\\ test_uso_v0436",
+    "Python\\ test_uso_v0435",
+    "Python\\ test_correzioni_v0434",
+    "Python\\ test_analisi_v0433",
+    "Python\\ test_analisi_v0432",
+    "Python\\ test_raccoglitore_v0431",
+    "Geo\\ \\+\\ archivio\\ ripristinato\\ \\(spazio\\ di\\ rete\\ privato\\)"
+   ],
+   "obbligatori": [
+    "Python\\ test_base_v0443",
+    "Python\\ test_correzioni_v0443",
+    "Python\\ test_verdetto_v04431",
+    "Python\\ test_matematica_v04433",
+    "Python\\ test_precondizione_v04433",
+    "Python\\ test_matematica_v04432",
+    "Python\\ test_sqlite_v04431",
+    "Python\\ test_riserve_v04431",
+    "Python\\ test_cybersecurity_v04431",
+    "Python\\ test_cybersecurity_v04432",
+    "Python\\ test_compat_v04431",
+    "Python\\ test_compat_v04432",
+    "Python\\ test_compat_v04433",
+    "Python\\ test_regressioni_v04431",
+    "Python\\ test_regressioni_v04432",
+    "Python\\ test_verdetto_v0442",
+    "Python\\ test_collegare_v0441",
+    "Python\\ test_grafici_v0440",
+    "Python\\ test_analisi_v0439",
+    "Python\\ test_uso_v0438",
+    "Python\\ test_correzioni_v0437",
+    "Python\\ test_uso_v0436",
+    "Python\\ test_uso_v0435",
+    "Python\\ test_correzioni_v0434",
+    "Python\\ test_analisi_v0433",
+    "Python\\ test_analisi_v0432",
+    "Python\\ test_raccoglitore_v0431",
+    "Geo\\ \\+\\ archivio\\ ripristinato\\ \\(spazio\\ di\\ rete\\ privato\\)"
+   ]
+  },
+  {
+   "id": "G00-C07",
+   "piattaforma": "linux",
+   "passi": [
+    "Browser\\ browser_impostazioni_v04433",
+    "Browser\\ browser_visiva_v04432",
+    "Browser\\ browser_verdetto_v0442",
+    "Browser\\ browser_collegare_v0441",
+    "Browser\\ browser_grafici_v0440",
+    "Browser\\ browser_analisi_v0439",
+    "Browser\\ browser_uso_v0438",
+    "Browser\\ browser_correzioni_v0437",
+    "Browser\\ browser_uso_v0436",
+    "Browser\\ browser_uso_v0435",
+    "Browser\\ browser_raccoglitore_v0434"
+   ],
+   "obbligatori": [
+    "Browser\\ browser_impostazioni_v04433",
+    "Browser\\ browser_visiva_v04432",
+    "Browser\\ browser_verdetto_v0442",
+    "Browser\\ browser_collegare_v0441",
+    "Browser\\ browser_grafici_v0440",
+    "Browser\\ browser_analisi_v0439",
+    "Browser\\ browser_uso_v0438",
+    "Browser\\ browser_correzioni_v0437",
+    "Browser\\ browser_uso_v0436",
+    "Browser\\ browser_uso_v0435",
+    "Browser\\ browser_raccoglitore_v0434"
+   ]
+  },
+  {
+   "id": "G00-C08",
+   "piattaforma": "linux",
+   "passi": [
+    "Python\\ test_base_v0443",
+    "Python\\ test_correzioni_v0443",
+    "Python\\ test_riserve_v04431",
+    "Geo\\ \\+\\ archivio\\ ripristinato\\ \\(spazio\\ di\\ rete\\ privato\\)",
+    "Smoke\\ Linux\\ \\(file\\ pubblicato\\)"
+   ],
+   "obbligatori": [
+    "Python\\ test_base_v0443",
+    "Python\\ test_correzioni_v0443",
+    "Python\\ test_riserve_v04431",
+    "Geo\\ \\+\\ archivio\\ ripristinato\\ \\(spazio\\ di\\ rete\\ privato\\)",
+    "Smoke\\ Linux\\ \\(file\\ pubblicato\\)"
+   ]
+  },
+  {
+   "id": "ENG-\\d{3}",
+   "piattaforma": "linux",
+   "passi": [
+    "Puro\\ test_verifica_roadmap"
+   ],
+   "obbligatori": [
+    "Puro\\ test_verifica_roadmap"
+   ]
+  },
+  {
+   "id": "DET-\\d{3}",
+   "piattaforma": "linux",
+   "passi": [
+    "ContractChecks",
+    "Python\\ test_regressioni_v04432",
+    "Python\\ test_regressioni_v04431"
+   ],
+   "obbligatori": [
+    "ContractChecks"
+   ]
+  },
+  {
+   "id": "MAT-\\d{3}",
+   "piattaforma": "linux",
+   "passi": [
+    "ContractChecks",
+    "Python\\ test_matematica_v04432",
+    "Python\\ test_matematica_v04433"
+   ],
+   "obbligatori": [
+    "Python\\ test_matematica_v04432"
+   ]
+  },
+  {
+   "id": "DB-\\d{3}",
+   "piattaforma": "linux",
+   "passi": [
+    "ContractChecks",
+    "Python\\ test_sqlite_v04431",
+    "Python\\ test_riserve_v04431",
+    "Python\\ test_regressioni_v04432",
+    "Python\\ test_regressioni_v04431"
+   ],
+   "obbligatori": [
+    "Python\\ test_sqlite_v04431"
+   ]
+  },
+  {
+   "id": "REG-0(?:0[1-9]|1[0-9])",
+   "piattaforma": "linux",
+   "passi": [
+    "Python\\ test_regressioni_v04432",
+    "Python\\ test_compat_v04432",
+    "Python\\ test_compat_v04433"
+   ],
+   "obbligatori": [
+    "Python\\ test_regressioni_v04432"
+   ]
+  },
+  {
+   "id": "REG-02[0-5]",
+   "piattaforma": "linux",
+   "passi": [
+    "Puro\\ test_evidenze_v04432",
+    "Puro\\ test_verifica_roadmap",
+    "Puro\\ test_strumenti_v04432"
+   ],
+   "obbligatori": [
+    "Puro\\ test_evidenze_v04432"
+   ]
+  },
+  {
+   "id": "EVD-\\d{3}",
+   "piattaforma": "linux",
+   "passi": [
+    "Puro\\ test_evidenze_v04432"
+   ],
+   "obbligatori": [
+    "Puro\\ test_evidenze_v04432"
+   ]
+  },
+  {
+   "id": "RES-\\d{3}",
+   "piattaforma": "linux",
+   "passi": [
+    "Puro\\ test_verifica_roadmap",
+    "Puro\\ test_strumenti_v04432",
+    "Puro\\ test_evidenze_v04432"
+   ],
+   "obbligatori": [
+    "Puro\\ test_verifica_roadmap"
+   ]
+  },
+  {
+   "id": "CI-\\d{3}",
+   "piattaforma": "linux",
+   "passi": [
+    "Puro\\ test_ci_v04432"
+   ],
+   "obbligatori": [
+    "Puro\\ test_ci_v04432"
+   ]
+  },
+  {
+   "id": "SEC-\\d{3}",
+   "piattaforma": "linux",
+   "passi": [
+    "Python\\ test_cybersecurity_v04432"
+   ],
+   "obbligatori": [
+    "Python\\ test_cybersecurity_v04432"
+   ]
+  },
+  {
+   "id": "VIS-\\d{3}",
+   "piattaforma": "linux",
+   "passi": [
+    "Browser\\ browser_visiva_v04432"
+   ],
+   "obbligatori": [
+    "Browser\\ browser_visiva_v04432"
+   ]
+  }
+ ],
+ "record_attesi_nota": "v0.4.43.2 correzione 2 (H-1) · I RECORD CHE UN ALBERO DI EVIDENZE DEVE AVERE, per criterio e per piattaforma. Il collettore li scrive sempre tutti (con NOT_RUN dove la prova manca); un albero senza uno di questi file e' INCOMPLETO (evidenza mancante: errore dell'albero, il criterio che il record serviva e' NOT_RUN, mai «non richiesto»). Gli obblighi di `registro_passi` si valutano sull'UNIONE dei record di un criterio: un record tolto non toglie i passi che esigeva. `esiti_baseline` e' il file dei codici di uscita della baseline COPIATO nell'albero: deve esserci (e il suo sha256 e' nel manifest); ogni passo obbligatorio di `registro_passi` deve comparirvi, altrimenti il controllo che lo esige e' NOT_RUN. Un test (tools/test_strumenti_v04432.py) controlla che questi record siano quelli che il collettore produce davvero.",
+ "passi_non_bloccanti_nota": "v0.4.43.3 correzione 1 (H-2) · Un passo della baseline con uscita diversa da 0 e da 2 (2 = NOT_RUN per convenzione) e' FALLITO: rende FAIL ogni controllo i cui passi registrati lo includono, e un passo fallito che nessuna voce di `registro_passi` reclama rende la corsa «con passi falliti» (G00 mai GO). Solo un passo elencato qui sotto, CON il motivo, e' diagnostico e non blocca (resta scritto nel rapporto). Elenco vuoto: nessun passo lo e'.",
+ "passi_non_bloccanti": [],
+ "esiti_baseline": "linux/log/esiti.tsv",
+ "record_attesi": [
+  {
+   "file": "roadmap/pacchetto.json",
+   "piattaforma": "linux",
+   "criteri": [
+    "G00-C01"
+   ]
+  },
+  {
+   "file": "linux/build_linux.json",
+   "piattaforma": "linux",
+   "criteri": [
+    "G00-C02",
+    "G00-C06"
+   ]
+  },
+  {
+   "file": "windows/build_windows.json",
+   "piattaforma": "windows",
+   "criteri": [
+    "G00-C02",
+    "G00-C06"
+   ]
+  },
+  {
+   "file": "sql_checks/sql_checks.json",
+   "piattaforma": "linux",
+   "criteri": [
+    "G00-C03"
+   ]
+  },
+  {
+   "file": "contract_checks/contract_checks.json",
+   "piattaforma": "linux",
+   "criteri": [
+    "G00-C04"
+   ]
+  },
+  {
+   "file": "regression_checks/regression_checks.json",
+   "piattaforma": "linux",
+   "criteri": [
+    "G00-C05",
+    "G00-C07"
+   ]
+  },
+  {
+   "file": "api_security/api_security.json",
+   "piattaforma": "linux",
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  {
+   "file": "browser_checks/browser_checks.json",
+   "piattaforma": "linux",
+   "criteri": [
+    "G00-C07"
+   ]
+  },
+  {
+   "file": "backup_restore/backup_restore.json",
+   "piattaforma": "linux",
+   "criteri": [
+    "G00-C08"
+   ]
+  },
+  {
+   "file": "stress_tests/stress_tests.json",
+   "piattaforma": "linux",
+   "criteri": []
+  },
+  {
+   "file": "api_security/supplementari_api_security.json",
+   "piattaforma": "linux",
+   "criteri": []
+  },
+  {
+   "file": "backup_restore/supplementari_backup_restore.json",
+   "piattaforma": "linux",
+   "criteri": []
+  },
+  {
+   "file": "browser_checks/supplementari_browser_checks.json",
+   "piattaforma": "linux",
+   "criteri": []
+  },
+  {
+   "file": "mathematical_checks/supplementari_mathematical_checks.json",
+   "piattaforma": "linux",
+   "criteri": []
+  },
+  {
+   "file": "regression_checks/supplementari_regression_checks.json",
+   "piattaforma": "linux",
+   "criteri": []
+  },
+  {
+   "file": "roadmap/supplementari_roadmap.json",
+   "piattaforma": "linux",
+   "criteri": []
+  }
+ ],
+ "id_windows": [
+  "DB-018",
+  "DB-019",
+  "EVD-014"
+ ],
+ "prerequisiti_esterni": [
+  {
+   "id": "EXT-CORSA",
+   "titolo": "Una corsa completa della baseline sulla macchina dell'esecutore (locale su Linux, oppure in CI) e il pacchetto dei sorgenti",
+   "perche_esterno": "dipende dall'ambiente di chi esegue, non dal codice, e NON richiede GitHub: i criteri ufficiali G00-C01, G00-C07 e G00-C08 sono giudicati sull'evidenza della corsa QUALUNQUE ne sia l'origine (locale o CI). Restano NOT_RUN solo se la corsa non c'e' o e' ridotta: senza pacchetto dei sorgenti (C01), senza Chrome e `SWISSFM_PUPPETEER` o senza `SWISSFM_REL_BASE` (C07), senza `dotnet`, senza root o `sudo -n` per lo spazio di rete privato (C07, C08); i controlli supplementari che quei passi stampano (VIS, UX dal browser; SEC dallo spazio di rete privato) restano NOT_RUN con loro. Un criterio che FALLISCE non e' mai attribuito a questo prerequisito: e' un difetto da correggere",
+   "id_bloccati": [
+    "G00-C01",
+    "G00-C07",
+    "G00-C08",
+    "VIS-\\d{3}",
+    "UX-\\d{3}",
+    "SEC-\\d{3}"
+   ],
+   "come_si_risolve": "il coordinatore esegue i comandi della corsa locale (baseline, pacchetto con `python3 -B tools/verifica_pacchetto.py --crea`, raccolta con `--pacchetto`) con `dotnet` 10, Chrome, `SWISSFM_PUPPETEER`, `SWISSFM_REL_BASE` e root o `sudo -n` (docs/RAPPORTO_EVIDENZE.md, sezioni 10 e 11), oppure il flusso su GitHub (docs/RAPPORTO_CI.md)"
+  },
+  {
+   "id": "EXT-GITHUB",
+   "titolo": "La provenienza di una corsa vera del flusso di lavoro su GitHub Actions (ci/ci_run.json) per i soli requisiti CI-006 ... CI-020 dinamici",
+   "perche_esterno": "questo ambiente non ha GitHub: i dodici requisiti CI-nnn dinamici (CI-006, 007, 009 ... 015, 018 ... 020) si provano solo dalla provenienza di una corsa vera (job, artefatti, righe di prova) e nessuno strumento puo' fingerla (la provenienza sintetica e' rifiutata da tutti i programmi). Questo prerequisito NON blocca i criteri ufficiali G00-C01 ... C08: quelli si giudicano sull'evidenza della corsa, locale o CI",
+   "id_bloccati": [
+    "CI-0(?:06|07|09|10|11|12|13|14|15|18|19|20)"
+   ],
+   "come_si_risolve": "il proprietario esegue il flusso (docs/RAPPORTO_CI.md, «Come eseguire la qualificazione»): il job qualifica-finale scrive l'albero delle evidenze con ci/ci_run.json"
+  },
+  {
+   "id": "EXT-ALTRA-MACCHINA",
+   "titolo": "Una seconda macchina: il pacchetto e le evidenze raccolti e verificati su un computer diverso da quello della baseline (o il job verifica-indipendente della CI)",
+   "perche_esterno": "EVD-001 e REG-020 («pacchetto trasferito su un'altra macchina», «verifica da una seconda macchina») sono ricalcolati dall'impronta dei due computer scritta nella provenienza (baseline e raccolta): con lo stesso computer restano REQUIREMENT_UNKNOWN. Non serve GitHub: basta un secondo computer, oppure il job verifica-indipendente di una corsa CI",
+   "id_bloccati": [
+    "EVD-001",
+    "REG-020"
+   ],
+   "come_si_risolve": "si esegue la raccolta (`tools/raccogli_evidenze.py`) su un computer diverso da quello che ha eseguito la baseline, oppure si usa il job verifica-indipendente del flusso (docs/RAPPORTO_CI.md)"
+  },
+  {
+   "id": "EXT-WINDOWS",
+   "titolo": "Un runner Windows (job qualifica-windows): build, smoke del Collector, NTFS, verifica delle evidenze su Windows",
+   "perche_esterno": "questo ambiente e' Linux: i controlli G00-C02/C06 su Windows, DB-019 (NTFS) ed EVD-014 si provano solo su Windows e non si simulano",
+   "id_bloccati": [
+    "G00-C02",
+    "G00-C06",
+    "DB-018",
+    "DB-019",
+    "EVD-014"
+   ],
+   "come_si_risolve": "lo stesso flusso, job qualifica-windows (runner windows-latest)"
+  },
+  {
+   "id": "EXT-GEOPACKAGE",
+   "titolo": "Il file data/gestionale_fm_ticino.gpkg (GeoPackage del gestionale)",
+   "perche_esterno": "il file non e' nel repository ne' nei documenti raggiungibili: i 21 controlli saltati (20 critici) di G00-C04 che lo richiedono restano saltati finche' non c'e'; nessuno strumento li approva",
+   "id_bloccati": [
+    "G00-C04"
+   ],
+   "come_si_risolve": "il proprietario controlla il file con `python3 tools/verifica_geopackage.py data/gestionale_fm_ticino.gpkg` (docs/RAPPORTO_EVIDENZE.md, «GeoPackage: i sei punti»), lo carica come asset `gestionale_fm_ticino.gpkg` (e, se vuole, `gestionale_fm_ticino.gpkg.sha256`) della release `gpkg-base` (docs/RAPPORTO_CI.md, «Come eseguire la qualificazione») e riesegue il flusso"
+  },
+  {
+   "id": "EXT-REL-BASE",
+   "titolo": "Le sorgenti consegnate delle release precedenti (0.4.41, 0.4.42, 0.4.43, 0.4.43.1, 0.4.43.2): una cartella locale `SWISSFM_REL_BASE`, oppure la release `rel-base` di GitHub",
+   "perche_esterno": "le prove di aggiornamento (REG-002 ... REG-006, REG-017, REG-018 in test_compat_* e test_regressioni_*) leggono i pacchetti delle release precedenti, che non sono nel repository: senza `SWISSFM_REL_BASE` le suite test_compat_v04431/v04432/v04433 e test_regressioni_v04431/v04432 escono NOT_RUN (mai approvate: con loro non partono nemmeno gli altri scenari REG-001 ... REG-019) e, essendo passi obbligatori di G00-C07, lasciano NOT_RUN anche G00-C07 (che nel testo di decisione e' attribuito a EXT-CORSA: la sua causa puo' essere anche un altro passo mancante). G00-C05 NON dipende da questo prerequisito (i suoi passi sono test_correzioni_v0443 e test_analisi_v0439, che non leggono le release precedenti). Non serve GitHub: bastano gli zip in una cartella locale",
+   "id_bloccati": [
+    "REG-0(?:0[1-9]|1[0-9])"
+   ],
+   "come_si_risolve": "si mettono gli zip SwissFM_Geo_v0.4.41/.42/.43/.43.1/.43.2_SORGENTI.zip nella struttura di docs/RAPPORTO_EVIDENZE.md e si imposta `SWISSFM_REL_BASE`; oppure il proprietario crea la release `rel-base` con i cinque asset (docs/RAPPORTO_CI.md, «Come eseguire la qualificazione») e riesegue il flusso"
+  }
+ ]
+}

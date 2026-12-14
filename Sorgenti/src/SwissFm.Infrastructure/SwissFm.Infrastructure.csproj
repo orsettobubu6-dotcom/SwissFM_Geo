@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><PackageReference Include="Microsoft.Data.Sqlite" /><PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" /><ProjectReference Include="../SwissFm.Domain/SwissFm.Domain.csproj" /></ItemGroup></Project>

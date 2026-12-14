@@ -1,0 +1,678 @@
+name: SwissFM Geo CI and Release Qualification
+
+# v0.4.43.2 (phase D). TWO different things live here and they are not mixed:
+#
+#   ORDINARY CI              on every push and pull request (and by hand): fast checks that a clean checkout compiles and that the suites that need nothing outside the repository pass.
+#                            Jobs: strumenti, autonomous, windows, collector-linux, collector-windows (and geodata, by hand only).
+#                            A green ordinary CI does NOT qualify a release.
+#
+#   RELEASE QUALIFICATION    only when asked: by hand (workflow_dispatch with qualifica=true) or by pushing a tag v*. It produces the PORTABLE EVIDENCE of gate G00 from real logs and decides with the strict verifier:
+#                            qualifica-linux  (tools/baseline_g00.sh on a clean copy)  +  qualifica-windows (logs written by tools/windows_log.py)
+#                            -> qualifica-evidenze (source package, collector, offline check of the tree, STRICT verifier)  -> rilascio-candidato (runs only if the verifier says GO).
+#                            The strict verifier is the gate: exit 0 only when every requested gate is GO. Windows has never run here; the first real run of qualifica-windows is the first Windows evidence.
+#
+# This file has NEVER been executed on GitHub by its author (no GitHub Actions here). It is checked statically (tools/test_ci_v04432.py: the YAML parses and the rules CI-001..CI-020 hold in its text) and
+# described in docs/RAPPORTO_CI.md. No step publishes a release, a package or a tag: the last job only keeps the candidate files as an artifact.
+#
+# Rules kept everywhere (and tested): every step of every job runs under `bash -eo pipefail` (a pipe or `tee` never hides a failure); no `|| true`, no `continue-on-error`; every job has a timeout; permissions are
+# read-only; the checkout keeps no credentials; logs are uploaded with `if: always()`; no secret is printed (the owner's key, if the repository has it, is written to a private file and only its PATH is exported).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      qualifica:
+        description: 'Run the RELEASE QUALIFICATION (portable evidence of G00 and the strict verifier). Without it only the ordinary CI runs.'
+        type: boolean
+        default: false
+      stress:
+        description: 'Qualification only: also run the stress profiles (tools/stress_v04431.py, about 20 minutes). Without it the stress record stays NOT_RUN.'
+        type: boolean
+        default: false
+      geodata:
+        description: 'Run the baseline regression that needs the trusted GeoPackage (must be provided by the runner)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash   # explicit: GitHub then runs `bash --noprofile --norc -eo pipefail {0}` (without it: `bash -e {0}`, no pipefail)
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+  NO_PROXY: '*'
+
+jobs:
+  # ------------------------------------------------------------------------------------------------------------------------------ ORDINARY CI
+  strumenti:
+    name: Tooling tests (pure Python, no port, no program)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2
+        with:
+          persist-credentials: false
+          clean: true
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5 · GitHub API 2026-12-14
+        with: {python-version: '3.13'}
+      - name: Dependencies of the static CI tests (pinned)
+        run: python -m pip install --no-input -r tools/requirements-ci.txt
+      - name: Roadmap is valid
+        run: python3 -I tools/verifica_roadmap.py --solo-roadmap
+      - name: Tests of the verifier, the tools, the portable evidence and this workflow
+        timeout-minutes: 15
+        run: |
+          python3 -I tools/test_verifica_roadmap.py
+          python3 -I tools/test_strumenti_v04432.py
+          python3 -I tools/test_evidenze_v04432.py
+          python3 -I tools/test_ci_v04432.py
+          python3 -I tools/test_ci_v04433.py
+
+  autonomous:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2
+        with:
+          persist-credentials: false
+          clean: true
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5 · GitHub API 2026-12-14
+        with: {python-version: '3.13'}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4.4.0
+        with: {node-version: '24.22.3'}
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9   # v4.3.1
+        with: {global-json-file: global.json}
+      - name: Toolchain in the log
+        run: dotnet --info
+      - name: Generate the synthetic fixture (deterministic; must reproduce the committed golden files)
+        run: |
+          python -m pip install --no-input -r tools/requirements-fixture.txt
+          python tools/ensure_fixture.py
+          git diff --exit-code -- fixtures
+      - name: SQL regressions on the synthetic fixture
+        run: |
+          python tools/test_fm_v030_sql.py
+          python tools/test_telemetry_v031_sql.py
+          python tools/test_alarm_energy_v033_sql.py
+      - name: Interface dependencies, audit, type check and build
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npm audit --omit=dev --audit-level=high
+          npm run build
+      - name: Model tests (every tools/test_*.mjs; the browser test skips itself without a running program)
+        run: |
+          for t in tools/test_*.mjs; do echo "== $t"; node --experimental-strip-types "$t"; done
+      - name: Compile with analyzers
+        run: dotnet build SwissFm.sln -c Release -warnaserror
+      - name: Contract checks
+        run: dotnet run -c Release --no-build --project tests/SwissFm.ContractChecks
+      - name: New installation, second user, four-eyes approval (HTTP, no GeoPackage)
+        run: |
+          mkdir -p "$RUNNER_TEMP/users"
+          python tools/test_users_four_eyes_v0321.py "$PWD" "$RUNNER_TEMP/no-geopackage.gpkg" "$RUNNER_TEMP/users"
+      - name: API security - authentication, sessions, CSRF, roles, isolation between portfolios, hostile requests
+        run: python tools/test_api_security_v0443.py "$PWD" "$RUNNER_TEMP/security"
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - name: Keep line endings as committed (the source hash must be the one of Linux)
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2
+        with:
+          persist-credentials: false
+          clean: true
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5 · GitHub API 2026-12-14
+        with: {python-version: '3.13'}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4.4.0
+        with: {node-version: '24.22.3'}
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9   # v4.3.1
+        with: {global-json-file: global.json}
+      - name: Generate the synthetic fixture
+        run: |
+          python -m pip install --no-input -r tools/requirements-fixture.txt
+          python tools/ensure_fixture.py
+      - name: Interface build
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: .NET restore
+        run: dotnet restore SwissFm.sln
+      - name: Verify resolved native SQLite dependency
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File tools/verify_dependencies.ps1
+      - name: Compile with analyzers
+        run: dotnet build SwissFm.sln -c Release --no-restore -warnaserror
+      - name: Contract checks
+        run: dotnet run -c Release --no-build --project tests/SwissFm.ContractChecks
+      - name: Publish the single-file program
+        run: dotnet publish src/SwissFm.Api -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish
+      - name: Start-up smoke test of the published program on Windows
+        shell: pwsh
+        run: pwsh -File tools/smoke_package_windows.ps1 -Exe publish/SwissFm.Api.exe
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
+        with:
+          name: SwissFm.Api-win-x64
+          path: publish/SwissFm.Api.exe
+
+  collector-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2
+        with:
+          persist-credentials: false
+          clean: true
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5 · GitHub API 2026-12-14
+        with: {python-version: '3.13'}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4.4.0
+        with: {node-version: '24.22.3'}
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9   # v4.3.1
+        with: {global-json-file: global.json}
+      - name: Toolchain in the log
+        run: dotnet --info
+      - name: Compile (Release, warnings are errors)
+        run: dotnet build SwissFm.sln -c Release -warnaserror
+      - name: Contract checks, then the inventory of the skipped ones (none may be silent; none may be critical)
+        run: |
+          dotnet run -c Release --no-build --project tests/SwissFm.ContractChecks | tee "$RUNNER_TEMP/contract.txt"
+          python3 tools/inventario_skip.py "$RUNNER_TEMP/contract.txt" "$RUNNER_TEMP/INVENTARIO_SKIP_G00.md"
+      - name: Python suites of the Collector (real program, real broker)
+        run: |
+          python -m pip install --no-input -r tools/requirements-collector.txt
+          fail=0
+          for t in test_raccoglitore_v0431 test_analisi_v0432 test_analisi_v0433 test_correzioni_v0434 test_uso_v0435 test_uso_v0436 test_correzioni_v0437 test_uso_v0438 test_analisi_v0439 test_grafici_v0440 test_collegare_v0441 test_verdetto_v0442 test_base_v0443 test_correzioni_v0443; do
+            echo "== $t"
+            python3 "tools/$t.py" "$PWD" "$RUNNER_TEMP/w_$t" || { echo "::error title=$t::the suite failed"; fail=1; }
+            rm -rf "$RUNNER_TEMP/w_$t"
+          done
+          exit $fail
+      - name: Browser scripts of the Collector (Chrome of the runner)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/puppeteer" puppeteer-core --no-audit --no-fund
+          export SWISSFM_PUPPETEER="$RUNNER_TEMP/puppeteer/node_modules/puppeteer-core"
+          fail=0
+          for t in browser_raccoglitore_v0434 browser_uso_v0435 browser_uso_v0436 browser_correzioni_v0437 browser_uso_v0438 browser_analisi_v0439 browser_grafici_v0440 browser_collegare_v0441 browser_verdetto_v0442; do
+            echo "== $t"
+            mkdir -p "$RUNNER_TEMP/shots_$t"
+            SWISSFM_SHOTS="$RUNNER_TEMP/shots_$t" SWISSFM_WORK="$RUNNER_TEMP/bw_$t" node "tools/$t.mjs" || { echo "::error title=$t::the browser script failed"; fail=1; }
+            rm -rf "$RUNNER_TEMP/bw_$t"
+          done
+          exit $fail
+      - name: Real SwissFM program against the restored-archive scenario (private network namespace, root)
+        run: sudo -n -E env "PATH=$PATH" "DOTNET_ROOT=$DOTNET_ROOT" python3 tools/test_geo_ripristino_v0443.py "$PWD" "$RUNNER_TEMP/geo_ripristino"
+      - name: Published program (self-contained, single file) started and stopped on Linux
+        run: bash tools/smoke_collector_linux.sh "$PWD" "$RUNNER_TEMP/smoke"
+      - name: Source package - CRC, manifest and source hash
+        run: |
+          python3 tools/verifica_pacchetto.py --crea . "$RUNNER_TEMP/sorgenti.zip"
+          python3 tools/verifica_pacchetto.py "$RUNNER_TEMP/sorgenti.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
+        if: always()
+        with:
+          name: collector-linux-evidence
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/contract.txt
+            ${{ runner.temp }}/INVENTARIO_SKIP_G00.md
+
+  collector-windows:
+    # NOT RUN by the author (no Windows available). The ordinary check; the evidence for the gate comes from qualifica-windows.
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2
+        with:
+          persist-credentials: false
+          clean: true
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9   # v4.3.1
+        with: {global-json-file: global.json}
+      - name: Compile the Collector with analyzers (Release, warnings are errors)
+        run: dotnet build src/SwissFm.Collector -c Release -warnaserror
+      - name: Publish the Collector (win-x64, self-contained, single file)
+        run: dotnet publish src/SwissFm.Collector -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish-collector
+      - name: Start-up smoke test of the published Collector on Windows
+        shell: pwsh
+        run: pwsh -File tools/smoke_collector_windows.ps1 -Exe publish-collector/SwissFm.Raccoglitore.exe
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
+        with:
+          name: SwissFm.Raccoglitore-win-x64
+          path: publish-collector/SwissFm.Raccoglitore.exe
+
+  geodata:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.geodata }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2
+        with:
+          persist-credentials: false
+          clean: true
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5 · GitHub API 2026-12-14
+        with: {python-version: '3.13'}
+      - name: Extract source baseline
+        run: unzip -q baseline/SwissFM_Geo_v0.9.3_SOLO_CODICE.zip -d /tmp/swissfm-baseline
+      - name: Install requirements + pytest
+        run: python -m pip install --no-input -r /tmp/swissfm-baseline/SwissFM_Geo_v0.9.3/requirements.txt pytest
+      - name: Check trusted geodata prerequisite (fail closed)
+        working-directory: /tmp/swissfm-baseline/SwissFM_Geo_v0.9.3
+        run: |
+          if [ ! -f data/gestionale_fm_ticino.gpkg ]; then
+            echo '::error title=Missing GeoPackage::This job needs the original ~198 MB GeoPackage, which the repository does not bundle. Provide it on the runner with a verified SHA-256.'
+            exit 1
+          fi
+      - name: Baseline regression
+        working-directory: /tmp/swissfm-baseline/SwissFM_Geo_v0.9.3
+        run: PYTHONPATH=. pytest -q tests
+
+  # ------------------------------------------------------------------------------------------------------------------------------ RELEASE QUALIFICATION
+  # Every job of the qualification writes, besides its logs, THE PROVENANCE OF ITSELF (tools/ci_provenienza.py): the proof lines `CI_PROVA <id> <job> PASS|FAIL` for what this runner really did, and ci_job/ci_job.json
+  # (run, attempt, commit, runner, conclusion, digest of the artifact). qualifica-finale assembles them (ci/ci_run.json) and the strict verifier DERIVES CI-006 ... CI-020 and «another machine» from them.
+  qualifica-linux:
+    name: Qualification - Linux logs (tools/baseline_g00.sh)
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.qualifica) || startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2 (SHA verified against the GitHub API, 2026-12-08)
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5 · GitHub API 2026-12-14
+        with: {python-version: '3.13'}
+      - name: The checkout is the commit that triggered the run and is clean (CI-012, CI-020 proofs; before any build)
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo "::error::HEAD $(git rev-parse HEAD) is not GITHUB_SHA $GITHUB_SHA"; exit 1; }
+          git status --porcelain --untracked-files=no | { ! grep . ; }
+          version="$(sed -n 's:.*<VersionPrefix>\(.*\)</VersionPrefix>.*:\1:p' src/SwissFm.Collector/SwissFm.Collector.csproj | head -n 1)"
+          test -n "$version"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/artefatto/ci_job"
+          python3 -I tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" commit --job qualifica-linux --versione "$version" --radice .
+          python3 -I tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" pulito --job qualifica-linux --versione "$version" --radice .
+          python3 -I tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" sessione --job qualifica-linux --versione "$version"
+          python3 -I tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" canarino --job qualifica-linux --versione "$version"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4.4.0 (SHA verified, 2026-12-08)
+        with: {node-version: '24.22.3'}
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9   # v4.3.1 (SHA verified, 2026-12-08)
+        with: {global-json-file: global.json}
+      - name: Toolchain in the log (CI-003)
+        run: |
+          dotnet --info
+          python3 --version
+          node --version
+      - name: Dependencies (pinned versions)
+        run: |
+          python -m pip install --no-input -r tools/requirements-fixture.txt -r tools/requirements-collector.txt -r tools/requirements-ci.txt
+          npm install --prefix "$RUNNER_TEMP/puppeteer" puppeteer-core --no-audit --no-fund
+      - name: Sources of the six earlier releases for upgrades and changelog checks (SWISSFM_REL_BASE; assets of the GitHub release «rel-base», see docs/RAPPORTO_CI.md)
+        env:
+          GH_TOKEN: ${{ github.token }}   # read-only (permissions: contents: read); never printed
+        run: |
+          rel="$RUNNER_TEMP/rel_base"
+          zips="$RUNNER_TEMP/rel_base_zip"
+          mkdir -p "$rel/rel0441" "$rel/rel0442" "$rel/rel0443" "$rel/rel04431" "$rel/rel04432" "$rel/rel04433" "$zips"
+          if gh release download rel-base --repo "$GITHUB_REPOSITORY" --dir "$zips" --pattern 'SwissFM_Geo_v0.4.4*_SORGENTI.zip'; then
+            unzip -q "$zips/SwissFM_Geo_v0.4.41_SORGENTI.zip" -d "$rel/rel0441"
+            unzip -q "$zips/SwissFM_Geo_v0.4.42_SORGENTI.zip" -d "$rel/rel0442"
+            unzip -q "$zips/SwissFM_Geo_v0.4.43_SORGENTI.zip" -d "$rel/rel0443"
+            cp "$zips/SwissFM_Geo_v0.4.43.1_SORGENTI.zip" "$rel/rel04431/"
+            cp "$zips/SwissFM_Geo_v0.4.43.2_SORGENTI.zip" "$rel/rel04432/"   # v0.4.43.3: test_compat_v04433 (REG-006) needs the delivered 0.4.43.2 as well
+            cp "$zips/SwissFM_Geo_v0.4.43.3_SORGENTI.zip" "$rel/rel04433/"   # H-4 checks the delivered 0.4.43.3 changelog.
+            echo "SWISSFM_REL_BASE=$rel" >> "$GITHUB_ENV"
+          else
+            echo "::warning title=SWISSFM_REL_BASE::the release 'rel-base' with the six earlier source zips was not found: the upgrade tests (REG-002 ... REG-006, REG-017, REG-018) will be NOT_RUN and G00 will stay NO-GO. See docs/RAPPORTO_CI.md, section 'Come eseguire la qualificazione'."
+          fi
+      - name: The trusted GeoPackage (assets of the GitHub release «gpkg-base»; checked with tools/verifica_geopackage.py; SWISSFM_GPKG; see docs/RAPPORTO_CI.md)
+        env:
+          GH_TOKEN: ${{ github.token }}   # read-only (permissions: contents: read); never printed
+        run: |
+          gp="$RUNNER_TEMP/gpkg"
+          mkdir -p "$gp"
+          if gh release download gpkg-base --repo "$GITHUB_REPOSITORY" --dir "$gp" --pattern 'gestionale_fm_ticino.gpkg*'; then
+            sha_arg=()
+            if [ -f "$gp/gestionale_fm_ticino.gpkg.sha256" ]; then sha_arg=(--sha256 "$(cut -d' ' -f1 "$gp/gestionale_fm_ticino.gpkg.sha256" | tr -d '\r\n')"); fi
+            python3 -B tools/verifica_geopackage.py "$gp/gestionale_fm_ticino.gpkg" "${sha_arg[@]}"   # exit 1 = the file is not the expected one: this step (and the job) fail on purpose
+            echo "SWISSFM_GPKG=$gp/gestionale_fm_ticino.gpkg" >> "$GITHUB_ENV"
+          else
+            echo "::warning title=SWISSFM_GPKG::the release 'gpkg-base' with gestionale_fm_ticino.gpkg was not found: the 21 GeoPackage checks stay SKIPPED and G00 stays NO-GO (EXT-GEOPACKAGE). See docs/RAPPORTO_CI.md, section 'Come eseguire la qualificazione'."
+          fi
+      - name: Baseline G00 from a clean copy (log.txt, esiti.tsv, platform, tree.hash; the network-namespace steps use sudo -n -E)
+        timeout-minutes: 150
+        run: |
+          export SWISSFM_PUPPETEER="$RUNNER_TEMP/puppeteer/node_modules/puppeteer-core"
+          # H-3: the identity of this run is written by the baseline itself in EVERY section of log.txt (the line CI_ENV) and by the next step in the trace file of the session; the verifier compares both with ci/ci_run.json
+          export GITHUB_RUN_ID GITHUB_RUN_ATTEMPT GITHUB_SHA GITHUB_WORKFLOW_REF RUNNER_OS RUNNER_NAME
+          mkdir -p "$RUNNER_TEMP/g00"
+          sudo -n true   # the hosted runner has passwordless sudo: the Geo tests need root (`unshare -n`); the baseline prints a PREREQUISITO line either way
+          rc=0
+          bash tools/baseline_g00.sh "$PWD" "$RUNNER_TEMP/g00" || rc=$?
+          echo "baseline_g00.sh exit code: $rc" | tee "$RUNNER_TEMP/baseline_rc.txt"
+          # the exit code is kept and PROPAGATED: the next steps run with `if: always()` (trace, logs), then this job is red; the failing step is also in log.txt and esiti.tsv, which the verifier reads
+          exit "$rc"
+      - name: Trace of this CI session (CI-019), written inside the folder the collector copies
+        if: ${{ always() }}
+        run: |
+          d="$(ls -d "$RUNNER_TEMP"/g00/g00_* | head -n 1)"
+          {
+            echo "ci_sessione=ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            echo "repository=${GITHUB_REPOSITORY}"
+            echo "workflow=${GITHUB_WORKFLOW}"
+            echo "workflow_ref=${GITHUB_WORKFLOW_REF}"
+            echo "runner_name=${RUNNER_NAME// /_}"
+            echo "ref=${GITHUB_REF}"
+            echo "commit=${GITHUB_SHA}"
+            echo "runner_os=${RUNNER_OS}"
+            echo "runner_image=${ImageOS:-unknown}-${ImageVersion:-unknown}"
+            echo "baseline_exit_code=$(sed -n 's/.*: //p' "$RUNNER_TEMP/baseline_rc.txt" | head -n 1)"
+          } > "$d/ci_sessione.txt"
+          echo "$d" > "$RUNNER_TEMP/g00_dir.txt"
+      - name: Stress profiles (only when asked; tools/stress_v04431.py, minutes long)
+        if: ${{ !cancelled() && inputs.stress }}
+        timeout-minutes: 40
+        run: |
+          python -m pip install --no-input -r tools/requirements-collector.txt
+          dotnet build src/SwissFm.Collector -c Release -warnaserror
+          python3 tools/stress_v04431.py "$PWD" "$RUNNER_TEMP/stress_work" --cartella-log "$RUNNER_TEMP/stress_log" --evidence "$RUNNER_TEMP/stress_evidence.json"
+      - name: Stage the artifact (the logs, nothing else) and prove what the job did (CI-007, CI-009, CI-010)
+        if: ${{ always() }}
+        run: |
+          st="$RUNNER_TEMP/artefatto"
+          d="$(cat "$RUNNER_TEMP/g00_dir.txt")"
+          cp -a "$RUNNER_TEMP/g00" "$st/g00"
+          if [ -d "$RUNNER_TEMP/stress_log" ]; then cp -a "$RUNNER_TEMP/stress_log" "$st/stress_log"; fi
+          if [ -f "$RUNNER_TEMP/stress_evidence.json" ]; then cp "$RUNNER_TEMP/stress_evidence.json" "$st/stress_evidence.json"; fi
+          python3 -I tools/ci_provenienza.py prova "$st/ci_job" baseline --job qualifica-linux --versione "$VERSION" --cartella "$d" --hash-da "$d/tree.hash"
+          python3 -I tools/ci_provenienza.py prova "$st/ci_job" log-caricati --job qualifica-linux --versione "$VERSION" --hash-da "$d/tree.hash" --cartelle "$st/g00"
+      - name: Record of this job (conclusion, digest of the artifact)
+        if: ${{ always() }}
+        env:
+          STATO_JOB: ${{ job.status }}
+        run: |
+          st="$RUNNER_TEMP/artefatto"
+          python3 -I tools/ci_provenienza.py job "$st/ci_job" --job qualifica-linux --conclusione "$STATO_JOB" --artefatto qualifica-linux-log --base "$st" --radice . --radici g00 stress_log stress_evidence.json
+      - name: Upload the logs (always, also after a failure) (CI-007)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2 (SHA verified, 2026-12-08)
+        with:
+          name: qualifica-linux-log
+          if-no-files-found: error
+          path: ${{ runner.temp }}/artefatto/
+
+  qualifica-windows:
+    name: Qualification - Windows logs (tools/windows_log.py)
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.qualifica) || startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - name: Keep line endings as committed (the source hash must be the one of Linux)
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2 (SHA verified, 2026-12-08)
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5 · GitHub API 2026-12-14
+        with: {python-version: '3.13'}
+      - name: The checkout is the commit that triggered the run and is clean (CI-012, CI-020 proofs; before any build)
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo "::error::HEAD is not GITHUB_SHA"; exit 1; }
+          version="$(sed -n 's:.*<VersionPrefix>\(.*\)</VersionPrefix>.*:\1:p' src/SwissFm.Collector/SwissFm.Collector.csproj | head -n 1)"
+          test -n "$version"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/artefatto/ci_job"
+          python tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" commit --job qualifica-windows --versione "$version" --radice .
+          python tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" pulito --job qualifica-windows --versione "$version" --radice .
+          python tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" sessione --job qualifica-windows --versione "$version"
+          python tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" canarino --job qualifica-windows --versione "$version"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4.4.0 (SHA verified, 2026-12-08)
+        with: {node-version: '24.22.3'}
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9   # v4.3.1 (SHA verified, 2026-12-08)
+        with: {global-json-file: global.json}
+      - name: Run identifier, source hash (computed BEFORE any build) and platform section
+        run: |
+          mkdir -p "$RUNNER_TEMP/artefatto/win"
+          run_id="win_$(date -u +%Y%m%d_%H%M%S)_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}"
+          hash="$(python tools/manifest_sorgente.py . | tail -n 1 | tr -d '[:space:]')"
+          echo "RUN_ID_WIN=$run_id" >> "$GITHUB_ENV"
+          echo "HASH_WIN=$hash" >> "$GITHUB_ENV"
+          python tools/windows_log.py piattaforma "$RUNNER_TEMP/artefatto/win" --id-corsa "$run_id" --hash "$hash"
+      - name: Interface build and .NET restore
+        run: |
+          python -m pip install --no-input -r tools/requirements-fixture.txt -r tools/requirements-ci.txt
+          python tools/ensure_fixture.py
+          (cd web && npm ci --no-audit --no-fund && npm run build)
+          dotnet restore SwissFm.sln
+      - name: Compile Release with analyzers (G00-C02 on Windows)
+        run: python tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "build Release -warnaserror" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- dotnet build SwissFm.sln -c Release --no-restore -warnaserror
+      - name: Publish the Collector (win-x64, single file)
+        if: ${{ !cancelled() }}
+        run: python tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "publish Collector win-x64" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- dotnet publish src/SwissFm.Collector -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish-collector
+      - name: Start-up smoke test of the published Collector (G00-C06 on Windows)
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "$env:RUNNER_TEMP/ps1log" | Out-Null
+          pwsh -File tools/smoke_collector_windows.ps1 -Exe publish-collector/SwissFm.Raccoglitore.exe -LogDir "$env:RUNNER_TEMP/ps1log"
+          $rc = $LASTEXITCODE
+          python tools/windows_log.py aggiungi-ps1 "$env:RUNNER_TEMP/artefatto/win" "$env:RUNNER_TEMP/ps1log" --id-corsa $env:RUN_ID_WIN --hash $env:HASH_WIN
+          exit $rc
+      - name: NTFS probe (DB-018, DB-019)
+        if: ${{ !cancelled() }}
+        run: python tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "NTFS sonda" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- python tools/windows_ntfs_sonda.py "$RUNNER_TEMP/ntfs_work"
+      - name: Verification of the evidence on Windows (EVD-014, the real test)
+        if: ${{ !cancelled() }}
+        run: python tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "Evidenze Windows" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- python tools/test_evidenze_v04432.py --solo-windows
+      - name: Prove what the job did (CI-007, CI-011), then the record of this job
+        if: ${{ always() }}
+        env:
+          STATO_JOB: ${{ job.status }}
+        run: |
+          st="$RUNNER_TEMP/artefatto"
+          python tools/ci_provenienza.py prova "$st/ci_job" windows --job qualifica-windows --versione "$VERSION" --hash "$HASH_WIN" --cartella "$st/win"
+          python tools/ci_provenienza.py prova "$st/ci_job" log-caricati --job qualifica-windows --versione "$VERSION" --hash "$HASH_WIN" --cartelle "$st/win"
+          python tools/ci_provenienza.py job "$st/ci_job" --job qualifica-windows --conclusione "$STATO_JOB" --artefatto qualifica-windows-log --base "$st" --radice . --radici win
+      - name: Upload the logs (always, also after a failure) (CI-007)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2 (SHA verified, 2026-12-08)
+        with:
+          name: qualifica-windows-log
+          if-no-files-found: error
+          path: ${{ runner.temp }}/artefatto/
+
+  qualifica-evidenze:
+    name: Qualification - source package and portable evidence (the verdict is given by qualifica-finale)
+    needs: [qualifica-linux, qualifica-windows]
+    if: ${{ always() && (needs.qualifica-linux.result != 'skipped') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2 (SHA verified, 2026-12-08)
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5 · GitHub API 2026-12-14
+        with: {python-version: '3.13'}
+      - name: The checkout is the commit that triggered the run (CI-012), version, session (CI-019)
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo "::error::HEAD is not GITHUB_SHA"; exit 1; }
+          version="$(sed -n 's:.*<VersionPrefix>\(.*\)</VersionPrefix>.*:\1:p' src/SwissFm.Collector/SwissFm.Collector.csproj | head -n 1)"
+          test -n "$version"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then test "${GITHUB_REF#refs/tags/v}" = "$version" || { echo "::error::tag ${GITHUB_REF} does not match the version $version"; exit 1; }; fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "SESSIONE=ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/artefatto/ci_job" "$RUNNER_TEMP/artefatto/rilascio" "$RUNNER_TEMP/artefatto/evidence_zip"
+          python3 -I tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" commit --job qualifica-evidenze --versione "$version" --radice .
+          python3 -I tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" sessione --job qualifica-evidenze --versione "$version"
+      - name: 'Download the logs of the two platforms (a missing artifact fails the job - fail closed)'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4 · GitHub API 2026-12-14
+        with:
+          path: ${{ runner.temp }}/logs
+      - name: The source package made in this run (CI-018, CI-015)
+        run: |
+          python3 tools/verifica_pacchetto.py --crea . "$RUNNER_TEMP/artefatto/rilascio/SwissFM_Geo_v${VERSION}_SORGENTI.zip"
+          python3 tools/verifica_pacchetto.py "$RUNNER_TEMP/artefatto/rilascio/SwissFM_Geo_v${VERSION}_SORGENTI.zip" --versione "$VERSION"
+      - name: 'Collect the portable evidence tree (nothing is invented - a missing log is NOT_RUN)'
+        run: |
+          lin="$(find "$RUNNER_TEMP/logs/qualifica-linux-log/g00" -maxdepth 1 -type d -name 'g00_*' | head -n 1)"
+          test -n "$lin" || { echo "::error::no baseline folder g00_* in the Linux artifact"; exit 1; }
+          args=(--baseline "$lin" --windows "$RUNNER_TEMP/logs/qualifica-windows-log/win" --versione "$VERSION" --pacchetto "$RUNNER_TEMP/artefatto/rilascio/SwissFM_Geo_v${VERSION}_SORGENTI.zip" --git-commit "$GITHUB_SHA" --sessione "$SESSIONE" --out "$RUNNER_TEMP/artefatto/evidence")
+          sdir="$RUNNER_TEMP/logs/qualifica-linux-log/stress_log"
+          sjson="$RUNNER_TEMP/logs/qualifica-linux-log/stress_evidence.json"
+          if [ -d "$sdir" ] && [ -f "$sjson" ]; then
+            args+=(--stress "$sdir" --stress-evidenza "$sjson")
+          fi
+          python3 -I tools/raccogli_evidenze.py "${args[@]}"
+      - name: Proofs of this job (CI-013, CI-014, CI-015, CI-018) and the evidence zip for the independent job
+        env:
+          STATO_JOB: ${{ job.status }}
+        run: |
+          st="$RUNNER_TEMP/artefatto"
+          h="$(python3 -I -c 'import json,sys;print(json.load(open(sys.argv[1]))["hash_sorgente"])' "$st/evidence/provenance.json")"
+          zip="$st/rilascio/SwissFM_Geo_v${VERSION}_SORGENTI.zip"
+          python3 -I tools/ci_provenienza.py prova "$st/ci_job" aggregazione --job qualifica-evidenze --versione "$VERSION" --hash "$h" --artefatti "$RUNNER_TEMP/logs"
+          python3 -I tools/ci_provenienza.py prova "$st/ci_job" nogo --job qualifica-evidenze --versione "$VERSION" --hash "$h" --radice .
+          python3 -I tools/ci_provenienza.py prova "$st/ci_job" versione --job qualifica-evidenze --versione "$VERSION" --hash "$h" --albero "$st/evidence"
+          python3 -I tools/ci_provenienza.py prova "$st/ci_job" pacchetto --job qualifica-evidenze --versione "$VERSION" --hash "$h" --zip "$zip"
+          (cd "$st" && python3 -I -m zipfile -c evidence_zip/evidenze.zip evidence)
+          python3 -I tools/ci_provenienza.py job "$st/ci_job" --job qualifica-evidenze --conclusione "$STATO_JOB" --artefatto qualifica-evidenze-prove --base "$st" --radice . --radici evidence evidence_zip rilascio
+      - name: Upload the evidence tree before the CI provenance (the independent job verifies exactly this)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2 (SHA verified, 2026-12-08)
+        with:
+          name: qualifica-evidenze-prove
+          if-no-files-found: error
+          path: ${{ runner.temp }}/artefatto/
+
+  verifica-indipendente:
+    name: 'Independent verification (a fresh runner, the two zips are downloaded and verified from scratch)'
+    needs: [qualifica-evidenze]
+    if: ${{ always() && needs.qualifica-evidenze.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2 (SHA verified, 2026-12-08)
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5 · GitHub API 2026-12-14
+        with: {python-version: '3.13'}
+      - name: Download the source zip and the evidence zip of the job qualifica-evidenze
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4 · GitHub API 2026-12-14
+        with:
+          name: qualifica-evidenze-prove
+          path: ${{ runner.temp }}/ev
+      - name: Verify both zips from scratch and record the machine (the verdict of this job is the proof of «another machine»)
+        env:
+          STATO_JOB: ${{ job.status }}
+        run: |
+          version="$(sed -n 's:.*<VersionPrefix>\(.*\)</VersionPrefix>.*:\1:p' src/SwissFm.Collector/SwissFm.Collector.csproj | head -n 1)"
+          test -n "$version"
+          st="$RUNNER_TEMP/artefatto"
+          mkdir -p "$st/ci_job" "$st/verifica"
+          rc=0
+          python3 -I tools/ci_provenienza.py prova "$st/ci_job" indipendente --job verifica-indipendente --versione "$version" --zip "$RUNNER_TEMP/ev/rilascio/SwissFM_Geo_v${version}_SORGENTI.zip" --zip-evidenze "$RUNNER_TEMP/ev/evidence_zip/evidenze.zip" --log "$st/verifica/log.txt" | tee "$st/verifica/riepilogo.txt" || rc=$?
+          python3 -I tools/ci_provenienza.py job "$st/ci_job" --job verifica-indipendente --conclusione "$([ "$rc" -eq 0 ] && echo "$STATO_JOB" || echo failure)" --artefatto verifica-indipendente-log --base "$st" --radice . --radici verifica
+          exit "$rc"
+      - name: Upload the record of the independent verification
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2 (SHA verified, 2026-12-08)
+        with:
+          name: verifica-indipendente-log
+          if-no-files-found: error
+          path: ${{ runner.temp }}/artefatto/
+
+  qualifica-finale:
+    name: Qualification - CI provenance, strict verifier (G00 decides)
+    needs: [qualifica-linux, qualifica-windows, qualifica-evidenze, verifica-indipendente]
+    if: ${{ always() && needs.qualifica-evidenze.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2 (SHA verified, 2026-12-08)
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5 · GitHub API 2026-12-14
+        with: {python-version: '3.13'}
+      - name: 'Download every artifact (each in its own folder)'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4 · GitHub API 2026-12-14
+        with:
+          path: ${{ runner.temp }}/art
+      - name: Assemble the CI provenance into the evidence tree (ci/ci_run.json; the results are those GitHub reports for each job)
+        env:
+          R_LINUX: ${{ needs.qualifica-linux.result }}
+          R_WINDOWS: ${{ needs.qualifica-windows.result }}
+          R_EVIDENZE: ${{ needs.qualifica-evidenze.result }}
+          R_INDIPENDENTE: ${{ needs.verifica-indipendente.result }}
+        run: |
+          version="$(sed -n 's:.*<VersionPrefix>\(.*\)</VersionPrefix>.*:\1:p' src/SwissFm.Collector/SwissFm.Collector.csproj | head -n 1)"
+          test -n "$version"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          cp -a "$RUNNER_TEMP/art/qualifica-evidenze-prove/evidence" "$RUNNER_TEMP/evidence"
+          python3 -I tools/ci_provenienza.py assembla "$RUNNER_TEMP/evidence" --versione "$version" --artefatti "$RUNNER_TEMP/art" --radice . --esito "qualifica-linux=$R_LINUX" "qualifica-windows=$R_WINDOWS" "qualifica-evidenze=$R_EVIDENZE" "verifica-indipendente=$R_INDIPENDENTE"
+          mkdir -p "$RUNNER_TEMP/rilascio"
+          cp "$RUNNER_TEMP/art/qualifica-evidenze-prove/rilascio/"*.zip "$RUNNER_TEMP/rilascio/"
+      - name: Owner key (only if the repository has the secret; only its PATH is exported, the value is never printed)
+        env:
+          CHIAVE: ${{ secrets.SWISSFM_CHIAVE_PROPRIETARIO }}
+        run: |
+          if [ -n "$CHIAVE" ]; then
+            umask 077
+            printf '%s' "$CHIAVE" > "$RUNNER_TEMP/chiave_proprietario"
+            echo "SWISSFM_CHIAVE_PROPRIETARIO=$RUNNER_TEMP/chiave_proprietario" >> "$GITHUB_ENV"
+          fi
+      - name: Gate G00, strict (the extra argument --evidenze points to the tree assembled above; the default is evidence/)
+        # Exit codes of the VERIFIER (always these): 0 ok (every requested gate GO); 2 strict: at least one gate NO-GO; 3 roadmap invalid; 4 evidence invalid; 5 source hash not determinable; 64 usage.
+        # The job is green only if G00 is GO; otherwise it FAILS and the release candidate job does not run. docs/GATE_G00_DECISION.md says what is missing and which prerequisite is external.
+        run: python3 -I tools/verifica_roadmap.py --strict --gate G00 --versione "$VERSION" --evidenze "$RUNNER_TEMP/evidence"
+      - name: Publish the evidence and the status (always)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2 (SHA verified, 2026-12-08)
+        with:
+          name: evidenze-qualifica
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/evidence/
+            ${{ runner.temp }}/docs/STATO_ROADMAP.md
+            ${{ runner.temp }}/docs/GATE_G00_DECISION.md
+            ${{ runner.temp }}/docs/MATRICE_TRACCIABILITA.md
+            ${{ runner.temp }}/rilascio/
+      - name: Summary
+        if: ${{ always() }}
+        run: |
+          {
+            echo "### Release qualification ${VERSION:-?} - session ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            echo "The strict verifier decides. This job is green only if gate G00 is GO. Integrity and consistency of the evidence are checked; authenticity is the CI run itself: verify it on GitHub (docs/RAPPORTO_CI.md, 'Come verificare che la corsa sia vera')."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  rilascio-candidato:
+    name: Release candidate files (runs only if the strict verifier said GO)
+    needs: [qualifica-finale]
+    if: ${{ needs.qualifica-finale.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4 · GitHub API 2026-12-14
+        with:
+          name: evidenze-qualifica
+          path: ${{ runner.temp }}/candidato
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2 (SHA verified, 2026-12-08)
+        with:
+          name: rilascio-candidato
+          path: ${{ runner.temp }}/candidato/

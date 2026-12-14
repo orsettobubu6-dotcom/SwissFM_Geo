@@ -1,0 +1,18 @@
+{
+  "note": "v0.4.24 · Cases shared by tools/test_format_v0424.mjs (web) and V0424Checks1 (server). int: swissInt(value) / SwissFormat.Integer(value); chf: value in rappen, chf(fromRappen(value), 2) / SwissFormat.Chf(value). webOnly: the server takes whole numbers only. Do not edit without changing both sides.",
+  "cases": [
+    {"kind": "int", "value": 0, "expected": "0"},
+    {"kind": "int", "value": 999, "expected": "999"},
+    {"kind": "int", "value": 1000, "expected": "1’000"},
+    {"kind": "int", "value": 1493, "expected": "1’493"},
+    {"kind": "int", "value": 1493000, "expected": "1’493’000"},
+    {"kind": "int", "value": -1493, "expected": "−1’493"},
+    {"kind": "int", "value": -0.4, "expected": "0", "webOnly": true},
+    {"kind": "int", "value": 12.6, "expected": "13", "webOnly": true},
+    {"kind": "chf", "value": 0, "expected": "CHF 0.00"},
+    {"kind": "chf", "value": 5, "expected": "CHF 0.05"},
+    {"kind": "chf", "value": 149300, "expected": "CHF 1’493.00"},
+    {"kind": "chf", "value": -1250, "expected": "−CHF 12.50"},
+    {"kind": "chf", "value": 123456789, "expected": "CHF 1’234’567.89"}
+  ]
+}

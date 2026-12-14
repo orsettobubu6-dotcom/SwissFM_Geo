@@ -1,0 +1,64 @@
+{
+ "schema": "swissfm-attivita-premature/1",
+ "nota": "Attivita' svolte in una versione PRIMA che il gate che le contiene fosse chiuso (le dipendenze della roadmap non erano soddisfatte). Elenco onesto, ricavato dai documenti delle versioni; non e' un'accusa e non invalida nulla: dice che quel lavoro non conta come evidenza del gate, che resta da qualificare quando le sue dipendenze saranno PASS.",
+ "attivita": [
+  {
+   "id": "AP-01",
+   "versione": "0.4.42",
+   "gate": "G10",
+   "criteri": [
+    "G10-C06",
+    "G10-C08"
+   ],
+   "descrizione": "«Misure contro modello» (verdetto v1): NMBE e CV(RMSE) su giorni e mesi, copertura minima, residui e bias, confronto di misure e modello (periodo comune e copertura minima = G10-C06; bias, errore = G10-C08). G10 dipende da G06 e G08.",
+   "fonte": "docs/VERIFICA_RACCOGLITORE_V0442.md",
+   "dipendenze_mancanti": [
+    "G06",
+    "G08"
+   ]
+  },
+  {
+   "id": "AP-02",
+   "versione": "0.4.43.1",
+   "gate": "G10",
+   "criteri": [
+    "G10-C06",
+    "G10-C08"
+   ],
+   "descrizione": "Verdetto v2 (numeri non arrotondati, CV(RMSE) con n-1, copertura complessiva minima del 50 %, tabella di copertura; il v1 resta con metodo=v1): estensione dello stesso confronto misure/modello di G10-C06 e G10-C08.",
+   "fonte": "docs/CHANGELOG_V04431.md",
+   "dipendenze_mancanti": [
+    "G06",
+    "G08"
+   ]
+  },
+  {
+   "id": "AP-03",
+   "versione": "0.4.43",
+   "gate": "G02",
+   "criteri": [
+    "G02-C08"
+   ],
+   "descrizione": "Istantanea dei rapporti con cutoff e identificativo stabile (snapshot): e' il contenuto di G02-C08. G02 dipende da G01 (non chiuso).",
+   "fonte": "docs/VERIFICA_RACCOGLITORE_V0443.md (istantanea unica per ogni rapporto), docs/CHANGELOG_V04431.md",
+   "dipendenze_mancanti": [
+    "G01"
+   ]
+  },
+  {
+   "id": "AP-04",
+   "versione": "0.4.41",
+   "gate": "G08",
+   "criteri": [
+    "G08-C02"
+   ],
+   "descrizione": "«Collegare i sensori»: guida per ruolo del sensore, prova del collegamento e anteprima (contenuto di G08-C02). G08 dipende da G04, G05, G07.",
+   "fonte": "docs/VERIFICA_RACCOGLITORE_V0441.md",
+   "dipendenze_mancanti": [
+    "G04",
+    "G05",
+    "G07"
+   ]
+  }
+ ]
+}

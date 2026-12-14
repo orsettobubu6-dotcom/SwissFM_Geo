@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk.Web"><PropertyGroup><AssemblyName>SwissFm.Api</AssemblyName><InvariantGlobalization>false</InvariantGlobalization><EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer></PropertyGroup>
+<ItemGroup><PackageReference Include="MQTTnet" /></ItemGroup>
+<ItemGroup><ProjectReference Include="../SwissFm.Application/SwissFm.Application.csproj" /><ProjectReference Include="../SwissFm.Geo/SwissFm.Geo.csproj" /></ItemGroup>
+</Project>

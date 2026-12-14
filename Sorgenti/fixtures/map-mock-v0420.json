@@ -1,0 +1,277 @@
+{
+ "as_of": "2026-11-27",
+ "year": 2026,
+ "themes": [
+  {
+   "key": "today",
+   "label": "Oggi",
+   "legend": {
+    "CRIT": "Allarme o ritardo",
+    "WARN": "In scadenza",
+    "OK": "Regolare"
+   }
+  },
+  {
+   "key": "orders",
+   "label": "Interventi",
+   "legend": {
+    "CRIT": "Almeno uno in ritardo",
+    "WARN": "Aperti, nessuno in ritardo",
+    "OK": "Nessuno aperto"
+   }
+  },
+  {
+   "key": "contracts",
+   "label": "Contratti",
+   "legend": {
+    "CRIT": "Termine entro 7 giorni",
+    "WARN": "Termine entro 90 giorni",
+    "OK": "Nessun termine vicino",
+    "NONE": "Senza contratti o con dati mancanti"
+   }
+  },
+  {
+   "key": "costs",
+   "label": "Costi",
+   "legend": {
+    "CRIT": "Budget superato",
+    "WARN": "Vicino al limite",
+    "OK": "Nei limiti",
+    "NONE": "Senza budget"
+   }
+  },
+  {
+   "key": "condition",
+   "label": "Stato",
+   "legend": {
+    "CRIT": "Grado 5: da risanare",
+    "WARN": "Grado 4: da tenere d'occhio",
+    "OK": "Gradi 1–3",
+    "NONE": "Non valutato"
+   }
+  },
+  {
+   "key": "alarms",
+   "label": "Allarmi",
+   "legend": {
+    "CRIT": "Allarme aperto",
+    "OK": "Nessun allarme aperto",
+    "NONE": "Nessuna regola d'allarme"
+   }
+  },
+  {
+   "key": "energy",
+   "label": "Energia",
+   "legend": {
+    "WARN": "Senza dati recenti",
+    "OK": "Letture recenti",
+    "NONE": "Nessun contatore né canale"
+   }
+  }
+ ],
+ "buildings": [
+  {
+   "id": 1,
+   "name": "Via Municipio 13 · Edificio Comunale",
+   "municipality": "Mendrisio",
+   "egid": 11158706,
+   "located": true,
+   "lat": 45.87164176425607,
+   "lon": 8.9864,
+   "e": 2720183.18,
+   "n": 1081187.02,
+   "position_source": "REA",
+   "themes": {
+    "today": {
+     "cls": "CRIT",
+     "count": 2,
+     "text": "1 allarme aperto · 1 intervento in ritardo"
+    },
+    "orders": {
+     "cls": "CRIT",
+     "count": 12,
+     "text": "12 interventi aperti, 1 in ritardo"
+    },
+    "contracts": {
+     "cls": "CRIT",
+     "count": 2,
+     "text": "2 termini entro 90 giorni: il più vicino il 30.11.2026"
+    },
+    "costs": {
+     "cls": "OK",
+     "count": null,
+     "text": "Speso CHF 1’234.50 su CHF 5’000.00 di budget"
+    },
+    "condition": {
+     "cls": "WARN",
+     "count": 3,
+     "text": "Stato di conservazione: grado 3 su 5"
+    },
+    "alarms": {
+     "cls": "CRIT",
+     "count": 1,
+     "text": "1 allarme aperto"
+    },
+    "energy": {
+     "cls": "OK",
+     "count": 0,
+     "text": "Letture aggiornate"
+    }
+   },
+   "shared_portfolios": 2
+  },
+  {
+   "id": 2,
+   "name": "Corso San Gottardo 20",
+   "municipality": "Chiasso",
+   "egid": 11156786,
+   "located": true,
+   "lat": 45.833371749821666,
+   "lon": 9.0316,
+   "e": 2723778.8,
+   "n": 1077004.0,
+   "position_source": "REA",
+   "themes": {
+    "today": {
+     "cls": "WARN",
+     "count": 1,
+     "text": "1 intervento in scadenza entro 7 giorni"
+    },
+    "orders": {
+     "cls": "WARN",
+     "count": 3,
+     "text": "3 interventi aperti, nessuno in ritardo"
+    },
+    "contracts": {
+     "cls": "OK",
+     "count": 0,
+     "text": "Nessun termine entro 90 giorni"
+    },
+    "costs": {
+     "cls": "CRIT",
+     "count": null,
+     "text": "Speso CHF 7’000.00 su CHF 5’000.00 di budget: oltre il budget"
+    },
+    "condition": {
+     "cls": "CRIT",
+     "count": 5,
+     "text": "Stato di conservazione: grado 5 su 5"
+    },
+    "alarms": {
+     "cls": "OK",
+     "count": 0,
+     "text": "Nessun allarme aperto"
+    },
+    "energy": {
+     "cls": "WARN",
+     "count": 1,
+     "text": "1 contatore senza letture da più di 45 giorni"
+    }
+   },
+   "shared_portfolios": 1
+  },
+  {
+   "id": 3,
+   "name": "Via Passeggiata 1 · Stabile amministrativo",
+   "municipality": "Balerna",
+   "egid": 191384574,
+   "located": true,
+   "lat": 45.8388656473102,
+   "lon": 9.0029,
+   "e": 2721537.73,
+   "n": 1077570.0,
+   "position_source": "manual",
+   "themes": {
+    "today": {
+     "cls": "OK",
+     "count": 0,
+     "text": "Nessuna urgenza"
+    },
+    "orders": {
+     "cls": "OK",
+     "count": 0,
+     "text": "Nessun intervento aperto"
+    },
+    "contracts": {
+     "cls": "WARN",
+     "count": 1,
+     "text": "1 termine entro 90 giorni: 31.12.2026"
+    },
+    "costs": {
+     "cls": "WARN",
+     "count": null,
+     "text": "Speso CHF 300.00 senza un budget approvato"
+    },
+    "condition": {
+     "cls": "NONE",
+     "count": null,
+     "text": "Stato di conservazione non valutato"
+    },
+    "alarms": {
+     "cls": "NONE",
+     "count": null,
+     "text": "Nessuna regola d'allarme"
+    },
+    "energy": {
+     "cls": "NONE",
+     "count": null,
+     "text": "Nessun contatore"
+    }
+   },
+   "shared_portfolios": 0
+  },
+  {
+   "id": 5,
+   "name": "Deposito comunale (senza posizione)",
+   "municipality": "Stabio",
+   "egid": null,
+   "located": false,
+   "lat": null,
+   "lon": null,
+   "e": null,
+   "n": null,
+   "position_source": null,
+   "themes": {
+    "today": {
+     "cls": "OK",
+     "count": 0,
+     "text": "Nessuna urgenza"
+    },
+    "orders": {
+     "cls": "OK",
+     "count": 0,
+     "text": "Nessun intervento aperto"
+    },
+    "contracts": {
+     "cls": "NONE",
+     "count": null,
+     "text": "Nessun contratto"
+    },
+    "costs": {
+     "cls": "NONE",
+     "count": null,
+     "text": "Né spesa né budget"
+    },
+    "condition": {
+     "cls": "NONE",
+     "count": null,
+     "text": "Stato di conservazione non valutato"
+    },
+    "alarms": {
+     "cls": "NONE",
+     "count": null,
+     "text": "Nessuna regola d'allarme"
+    },
+    "energy": {
+     "cls": "NONE",
+     "count": null,
+     "text": "Nessun contatore"
+    }
+   },
+   "shared_portfolios": 0
+  }
+ ],
+ "unlocated": [
+  5
+ ]
+}

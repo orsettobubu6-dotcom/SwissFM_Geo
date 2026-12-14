@@ -1,0 +1,9 @@
+# SUPERATA nella v0.4.43.2. Questo file era la proposta della 0.4.43.1 (correzione 1): NON va applicata.
+# I passi che proponeva (test degli strumenti, baseline, evidenze, gate G00 in modo severo, pubblicazione dello stato) sono ora nel workflow reale .github/workflows/build-net10.yml,
+# separati in CI ordinaria e QUALIFICAZIONE DI RILASCIO (job qualifica-linux, qualifica-windows, qualifica-evidenze, rilascio-candidato). Vedi docs/RAPPORTO_CI.md.
+# Il workflow non e' mai stato eseguito su GitHub: e' controllato solo in modo statico da tools/test_ci_v04432.py.
+#
+# Codici di uscita del VERIFICATORE (invariati; sono quelli del programma):
+#   0 ok (con --strict: ogni gate richiesto e' GO)   2 --strict: almeno un gate NO-GO
+#   3 roadmap non valida   4 evidenza non valida
+#   5 hash dei sorgenti non determinabile o diverso da --hash-sorgente   64 uso

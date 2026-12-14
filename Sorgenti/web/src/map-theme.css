@@ -1,0 +1,125 @@
+/* v0.4.20 · Theme map: legend, list of buildings, hover label, pointing strip. Colours come from the shell variables (light and dark). */
+#map-wrap{--fml-pad-top:0px;--fml-pad-right:0px;--fml-pad-bottom:0px;--fml-pad-left:0px}
+/* controls follow the free part of the map when a panel covers a side */
+#map-wrap[data-fml-pad] .maplibregl-ctrl-bottom-right{right:var(--fml-pad-right);bottom:var(--fml-pad-bottom)}
+#map-wrap[data-fml-pad] .maplibregl-ctrl-bottom-left{left:var(--fml-pad-left);bottom:var(--fml-pad-bottom)}
+#map-wrap[data-fml-pad] .maplibregl-ctrl-top-right{right:var(--fml-pad-right);top:var(--fml-pad-top)}
+#map-wrap[data-fml-pad] .maplibregl-ctrl-top-left{left:var(--fml-pad-left);top:var(--fml-pad-top)}
+
+/* The legend: a compact row at the bottom left of the free part (theme, four classes as shape + number, «Dettagli»); the details open above the row.
+   Never wider than the free part, never taller than half of it (it scrolls inside), lifted over the scale and the readouts by map-theme.ts (--fml-lift),
+   beside the left panel only when that panel is really visible (--fml-side, measured). */
+#fm-legend.fml{position:absolute;z-index:5;display:flex;flex-direction:column-reverse;gap:0;padding:0;box-sizing:border-box;
+  --fml-side:0px;left:calc(var(--fml-pad-left) + var(--fml-side) + var(--sh-gap,12px));bottom:var(--fml-lift,calc(var(--fml-pad-bottom) + 154px));
+  --fml-free:calc(100% - var(--fml-pad-left) - var(--fml-pad-right) - var(--fml-side) - 2*var(--sh-gap,12px));
+  width:max-content;min-width:0;max-width:min(520px,var(--fml-free));
+  max-height:calc((100% - var(--fml-pad-top) - var(--fml-pad-bottom))/2);
+  background:var(--sh-solid);color:var(--sh-text);border:1px solid var(--sh-border);border-radius:14px;box-shadow:var(--sh-shadow);
+  font-size:14px;line-height:1.35;overflow:hidden}
+#fm-legend.fml[hidden]{display:none}
+#fm-legend.fml[data-open]{width:min(360px,var(--fml-free))}
+body.fml-picking #fm-legend.fml{display:none}
+body.fml-picking :is(#sidebar,#details){display:none!important}
+#fm-legend .fml-head{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:4px 6px}
+#fm-legend .fml-select{flex:1 1 128px;width:128px;min-width:0;max-width:200px;min-height:40px;padding:0 6px;border:1px solid #78918d;border-radius:10px;background:var(--sh-solid);color:var(--sh-text);font:inherit;font-weight:700;text-overflow:ellipsis}
+#fm-legend .fml-chips{display:flex;gap:2px;flex:none}
+#fm-legend .fml-chip{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:40px;min-height:40px;padding:0 7px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--sh-text);font:inherit;cursor:pointer}
+@media (hover:hover) and (pointer:fine){#fm-legend .fml-chip:hover,#fm-legend .fml-class:hover,#fm-legend .fml-row:hover,#fm-legend .fml-more:hover{background:var(--sh-neutral-bg)}}
+#fm-legend .fml-chip[aria-pressed="false"]{opacity:.5}
+#fm-legend .fml-chip[aria-pressed="false"] .fml-count{text-decoration:line-through}
+#fm-legend .fml-chip svg{flex:none}
+#fm-legend .fml-more{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 8px 0 10px;border:1px solid var(--sh-border);border-radius:10px;background:transparent;color:var(--sh-text);font:inherit;font-weight:600;cursor:pointer}
+#fm-legend .fml-chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(225deg);margin-top:3px;transition:transform .15s}
+#fm-legend .fml-more[aria-expanded="true"] .fml-chev{transform:rotate(45deg);margin-top:-4px}
+#fm-legend .fml-body{display:flex;flex-direction:column;min-height:0;border-bottom:1px solid var(--sh-border)}
+#fm-legend .fml-body[hidden]{display:none}
+#fm-legend .fml-scroll{display:grid;gap:6px;padding:8px 10px 10px;max-height:min(60vh,420px);overflow-y:auto;overscroll-behavior:contain;min-height:0}
+/* v0.4.20 (M9): a sign that the area scrolls: a soft shadow at the edge that still has more behind it (it goes away at the end of the scroll) */
+#fm-legend :is(.fml-scroll,.fml-rows){background:
+  linear-gradient(var(--sh-solid) 30%,rgba(255,255,255,0)) center top/100% 28px no-repeat local,
+  linear-gradient(rgba(255,255,255,0),var(--sh-solid) 70%) center bottom/100% 28px no-repeat local,
+  radial-gradient(farthest-side at 50% 0,rgba(10,40,44,.42),rgba(10,40,44,0)) center top/100% 12px no-repeat scroll,
+  radial-gradient(farthest-side at 50% 100%,rgba(10,40,44,.42),rgba(10,40,44,0)) center bottom/100% 12px no-repeat scroll}
+
+#fm-legend .fml-classes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+#fm-legend .fml-class{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 8px;font-size:13.5px;line-height:1.2;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--sh-text);font:inherit;text-align:left;cursor:pointer}
+#fm-legend .fml-class[aria-pressed="false"]{opacity:.55}
+#fm-legend .fml-class[aria-pressed="false"] .fml-class-label{text-decoration:line-through}
+#fm-legend .fml-class-label{flex:1;min-width:0;overflow-wrap:anywhere}
+#fm-legend .fml-count{font-variant-numeric:tabular-nums}
+#fm-legend .fml-unloc{display:flex;align-items:center;min-height:40px;margin:0;padding:0 10px;border:1px solid var(--sh-border);border-radius:10px;background:transparent;color:var(--sh-text);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+@media (hover:hover) and (pointer:fine){#fm-legend .fml-unloc:hover{background:var(--sh-neutral-bg)}}
+#fm-legend .fml-unloc[aria-pressed="true"]{background:var(--sh-accent);border-color:var(--sh-accent);color:var(--sh-on-accent)}
+#fm-legend .fml-note,#fm-legend .fml-msg{margin:0;padding:0 6px;font-size:12.5px;color:var(--sh-muted)}
+#fm-legend .fml-head .fml-msg{padding:6px 8px;font-size:13.5px}
+#fm-legend .fml-err{color:var(--sh-crit)}
+#fm-legend .fml-actions{display:flex;flex-wrap:wrap;gap:6px}
+#fm-legend .fml-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid var(--sh-border);border-radius:10px;background:var(--sh-solid);color:var(--sh-text);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+@media (hover:hover) and (pointer:fine){#fm-legend .fml-btn:hover{background:var(--sh-neutral-bg)}}
+#fm-legend .fml-btn:disabled{opacity:.5;cursor:default}
+#fm-legend .fml-small{min-height:40px;margin:2px 0 4px;font-size:13px}
+#fm-legend .fml-link{color:var(--sh-accent);text-decoration:underline}
+#fm-legend .fml-list summary{display:flex;align-items:center;min-height:44px;padding:0 10px;font-weight:700;cursor:pointer;border-radius:10px}
+@media (hover:hover) and (pointer:fine){#fm-legend .fml-list summary:hover{background:var(--sh-neutral-bg)}}
+#fm-legend .fml-rows{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#fm-legend .fml-row{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--sh-text);font:inherit;text-align:left;cursor:pointer}
+#fm-legend .fml-row svg{flex:none}
+#fm-legend .fml-row-text{display:grid;gap:1px;min-width:0}
+#fm-legend .fml-row-text strong{font-size:13.5px;overflow-wrap:anywhere}
+#fm-legend .fml-row-text span{font-size:12.5px;color:var(--sh-muted);overflow-wrap:anywhere}
+#fm-legend .fml-row-text .fml-row-act{color:var(--sh-accent);font-weight:700}
+#fm-legend .fml-offline{flex:none;margin:0;padding:6px 12px 8px;border-top:1px solid var(--sh-border);font-size:12px;color:var(--sh-muted)}
+#fm-legend .fml-offline-line{flex:none;margin:0;padding:5px 12px 0;border-bottom:0;font-size:12.5px;font-weight:600;color:var(--sh-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fm-legend :is(button,select,summary,a):focus-visible{outline:3px solid var(--focus-ring,#0a5c5a);outline-offset:1px}
+:root[data-theme="dark"] #fm-legend :is(button,select,summary,a):focus-visible{outline-color:#8fe3d6}
+:root[data-theme="dark"] #fm-legend :is(.fml-select,.fml-btn){background:var(--sh-solid);color:var(--sh-text);border-color:var(--sh-border)}
+:root[data-theme="dark"] #fm-legend .fml-select{border-color:#6a8d92}
+:root[data-theme="dark"] #fm-legend .fml-unloc[aria-pressed="true"]{background:var(--sh-accent);color:var(--sh-on-accent)}
+
+/* phone: the legend stays closed, same compact row, and leaves the corner of the zoom buttons free */
+@media (max-width:760px){
+  #fm-legend.fml{left:calc(var(--fml-pad-left) + 8px);--fml-free:calc(100% - var(--fml-pad-left) - var(--fml-pad-right) - 64px);max-width:var(--fml-free);bottom:var(--fml-lift,calc(var(--fml-pad-bottom) + 70px))}
+  #fm-legend.fml[data-open]{width:var(--fml-free)}
+  #fm-legend .fml-note{display:none}
+}
+/* two ordered rows: theme + «Dettagli» above, the class signs below (phone, and any width where one row does not fit; map-theme.ts sets data-stacked) */
+@media (max-width:760px){
+  #fm-legend .fml-select{max-width:none;order:1}
+  #fm-legend .fml-more{order:2}
+  #fm-legend .fml-chips{order:3;flex:1 1 100%;justify-content:space-between}
+}
+#fm-legend[data-stacked] .fml-select{max-width:none;order:1}
+#fm-legend[data-stacked] .fml-more{order:2}
+#fm-legend[data-stacked] .fml-chips{order:3;flex:1 1 100%;justify-content:space-between}
+/* v0.4.20 (M10): up to 400 px the compact row is ONE row that scrolls sideways (never two or more rows over the buildings) */
+@media (max-width:400px){
+  #fm-legend:is([data-stacked],:not([data-stacked])) .fml-head{flex-wrap:nowrap;width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+  /* the class signs come first (they always fit and are what is clicked); the theme and «Dettagli» follow and scroll if needed */
+  #fm-legend:is([data-stacked],:not([data-stacked])) .fml-chips{order:0;flex:none}
+  #fm-legend:is([data-stacked],:not([data-stacked])) .fml-select{order:1;flex:0 0 112px;width:112px;min-width:112px}
+  /* «Dettagli» stays in sight at the right end while the rest scrolls under it */
+  #fm-legend:is([data-stacked],:not([data-stacked])) .fml-more{order:2;position:sticky;right:0;z-index:1;background:var(--sh-solid,#fff);box-shadow:-8px 0 8px -4px var(--sh-solid,#fff)}
+}
+
+.fml-tip{position:absolute;z-index:6;display:grid;gap:2px;width:max-content;max-width:260px;padding:9px 12px;pointer-events:none;
+  background:#10282c;color:#ffffff;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35);font-size:13px}
+.fml-tip[hidden]{display:none}
+.fml-tip strong{font-size:14px}
+.fml-tip[data-cls="CRIT"] span{color:#ffb3ab}
+.fml-tip[data-cls="WARN"] span{color:#ffd58a}
+.fml-tip[data-cls="OK"] span{color:#8fe3b3}
+.fml-tip[data-cls="NONE"] span{color:#cfdadc}
+
+.fml-pick{position:absolute;z-index:7;top:calc(var(--fml-pad-top) + var(--sh-top,72px) + 4px);left:calc(var(--fml-pad-left) + 12px);right:calc(var(--fml-pad-right) + 12px);
+  display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 8px 6px 14px;border-radius:12px;background:#10282c;color:#ffffff;box-shadow:0 6px 18px rgba(0,0,0,.35);font-weight:600}
+.fml-pick .fml-btn{min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.5);border-radius:10px;background:transparent;color:#ffffff;font:inherit;font-weight:700;cursor:pointer}
+@media (hover:hover) and (pointer:fine){.fml-pick .fml-btn:hover{background:rgba(255,255,255,.14)}}
+.fml-pick .fml-btn:focus-visible{outline:3px solid #8fe3d6;outline-offset:2px}
+@media (pointer:coarse),(max-width:760px){#fm-legend :is(.fml-class,.fml-chip,.fml-more,.fml-select,.fml-unloc){min-height:44px}#fm-legend .fml-chip{min-width:44px}}
+@media (prefers-reduced-motion:reduce){#fm-legend .fml-chev{transition:none}}
+
+/* v0.4.20 (M10): the zoom and compass buttons are 44 x 44 on touch screens and on a narrow window */
+@media (pointer:coarse){#map-wrap .maplibregl-ctrl-group button{width:44px;height:44px}}
+body[data-split-narrow] #map-wrap .maplibregl-ctrl-group button{width:44px;height:44px}
+/* «Solo elenco»: the work covers the map, so the scale of the map must not stick out below it */
+body[data-split="list"][data-split-open] #map-wrap .maplibregl-ctrl-bottom-left{display:none}

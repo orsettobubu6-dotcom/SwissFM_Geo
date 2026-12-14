@@ -1,0 +1,500 @@
+RACCOGLITORE DEI SENSORI - versione 0.4.44.24 (Windows x64)
+
+A COSA SERVE
+Il Raccoglitore resta acceso giorno e notte e raccoglie le letture dei sensori (CO2, temperatura,
+contatori...) da un punto di raccolta (broker MQTT, per esempio Mosquitto o il gateway
+dell'impianto). Le conserva in un suo file (data\sensori.sqlite), le mostra in una pagina sul
+proprio computer e le mette a disposizione di SwissFM Geo.
+Funziona anche senza SwissFM Geo: SwissFM Geo puo' essere chiuso o spento, le letture si raccolgono lo stesso.
+Il Raccoglitore si collega al punto di raccolta e ascolta soltanto: non invia mai nulla ai sensori
+e non e' lui il punto di raccolta (non va installato nessun broker da questo programma).
+
+COME SI AVVIA (dalla versione 0.4.35: niente da scrivere a mano)
+  1. Copiare questa cartella dove si vuole (non dentro Programmi, perche' scrive nella cartella data).
+  2. Fare doppio clic su Avvia_Raccoglitore.cmd. Il programma parte anche senza nessun file di
+     configurazione (stato "Da configurare": non cerca di collegarsi a nulla) e apre da solo il browser
+     sulla pagina "Primi passi". Se il browser non si apre, scrivere nel browser  http://localhost:8766/
+  3. Nella pagina, tre passi (si vede aperto solo il passo in corso; gli altri sono una riga ciascuno):
+       1 - Punto di raccolta: l'indirizzo "localhost" e la porta 1883 sono gia' scritti (vanno bene se il
+           punto di raccolta e' su questo computer; altrimenti scrivere quelli giusti). Premere "Prova e
+           salva": il programma prova il collegamento e salva solo se la prova riesce. Se non riesce dice
+           perche' e offre "Salva lo stesso".
+       2 - Primo sensore: premere "Ascolta tutto per 30 secondi": il programma ascolta tutti gli indirizzi
+           e mostra quelli che hanno trasmesso. Scegliere l'indirizzo del sensore. Se il messaggio contiene
+           piu' numeri (per esempio co2 e temperatura) si puo' sceglierne uno, oppure premere "Registra
+           entrambi": il programma prepara un sensore per ogni numero, con nome, misura e codice gia'
+           scritti (si possono cambiare), e li salva tutti insieme con "Salva". Il nome del sensore e'
+           proposto dal programma. Chi conosce gia' l'indirizzo puo' scriverlo e premere "Prova questo
+           indirizzo" (ascolta solo quello).
+       3 - Prima lettura: la prima lettura compare in "Adesso" senza ricaricare la pagina.
+     Ogni cambiamento vale subito, senza riavviare il programma. I passi spariscono quando la prima lettura
+     e' arrivata; la vista si chiama allora "Impostazioni" e li si aggiungono, modificano o tolgono altri sensori.
+  4. Le correzioni sono scritte in italiano accanto al campo sbagliato. Un cambiamento non valido non viene scritto.
+  PER PROVARE SUBITO, SENZA SENSORI E SENZA PUNTO DI RACCOLTA (dalla versione 0.4.40): nella pagina
+  "Primi passi", sotto i tre passi, premere "Prova con sensori finti". Il programma crea quattro sensori
+  inventati (CO2, temperatura, potenza, contatore di energia con il suo modello), ne genera le letture da
+  solo e apre la vista "Grafici", dove i grafici si muovono. In alto resta scritto "DATI INVENTATI" finche'
+  non si preme "Togli i sensori finti". Le letture finte stanno in file separati (data\prova.json,
+  data\prova.sqlite, data\prova_modello.csv): sensori.json e l'archivio vero non vengono toccati.
+Per fermarlo: chiudere la finestra nera, oppure premere Ctrl+C.
+Il file data\sensori.json lo scrive la pagina; si puo' ancora cambiare a mano con il Blocco note: il
+programma lo rilegge da solo entro pochi secondi. Se il file fatto a mano non e' valido, resta in vigore la
+configurazione di prima e la pagina scrive l'errore in alto.
+Prima di ogni cambiamento fatto dalla pagina una copia datata del file si conserva in data\copie (le ultime 20);
+ogni cambiamento lascia una riga nel registro delle modifiche (senza password e senza chiave).
+Il browser non si apre da solo con l'opzione --senza-browser (o la variabile RACCOGLITORE_SENZA_BROWSER=1) e mai
+su un computer senza schermo.
+
+AVVIO AUTOMATICO (Windows) - due strade, che fanno la stessa cosa
+  Dalla pagina (dalla versione 0.4.38): in "Impostazioni", "Avvio automatico (Windows)", l'interruttore
+  "Avviare il Raccoglitore quando si accede a Windows". Acceso, il programma scrive il file
+  "Raccoglitore dei sensori.cmd" nella cartella Esecuzione automatica dell'utente; spento, lo cancella (e
+  toglie anche il collegamento messo da Avvio_automatico_SI.cmd). La pagina dice sempre lo stato vero, anche
+  se l'avvio automatico e' stato messo con il file qui sotto. Se la cartella del programma viene spostata,
+  spegnere e riaccendere. Se il nome della cartella contiene lettere accentate la pagina lo dice e resta
+  la strada dei due file.
+  Attenzione: l'avvio automatico acceso dalla pagina si spegne dalla pagina. Avvio_automatico_NO.cmd toglie
+  solo il collegamento messo da Avvio_automatico_SI.cmd, non il file scritto dalla pagina.
+  Con i due file, senza la pagina:
+  - Avvio_automatico_SI.cmd: fa partire il Raccoglitore da solo quando questo utente accede a Windows
+    (mette un collegamento "Raccoglitore dei sensori" nella cartella Esecuzione automatica dell'utente; la
+    finestra parte ridotta a icona e il browser non si apre). Non serve essere amministratore.
+  - Avvio_automatico_NO.cmd: toglie il collegamento.
+  Attenzione: NON e' un servizio di Windows. Il programma parte quando l'utente accede, non quando il computer
+  e' acceso ma nessuno ha ancora fatto l'accesso; se l'utente esce da Windows, il programma si ferma.
+  Nulla di tutto questo e' mai stato provato su Windows (vedere piu' sotto).
+
+COME SI CONFIGURA A MANO (data\sensori.json; la pagina fa lo stesso per le parti che puo' cambiare)
+  punto_di_raccolta  indirizzo e porta del broker (di solito localhost e 1883), utente e password se
+                     servono, "tls": true se il broker lo accetta. "nome_cliente" puo' restare vuoto.
+                     Se la password e' scritta in chiaro, tenere il file in una cartella non condivisa.
+  ascolto            dove il Raccoglitore risponde. "localhost" (consigliato): solo questo computer.
+                     Un altro indirizzo (per esempio 0.0.0.0, tutta la rete) e' ammesso solo con una
+                     "chiave" di almeno 24 caratteri: senza, il programma non parte.
+  sensori            un blocco per sensore:
+                       codice     nome breve e unico (lettere, cifre, - _ . : /)
+                       nome       il nome che si legge nella pagina
+                       indirizzo  l'argomento esatto su cui il sensore pubblica (senza spazi, senza + e #)
+                       valore     vuoto se il messaggio e' solo un numero; se e' un testo JSON, il nome
+                                  del campo (per esempio co2, oppure dati.co2)
+                       unita      kWh, kW, W, m3, L, L/h, m3/h, C, K, Pa, ppm, pct, h, count, bool, mm, degdays
+                       tipo       INSTANT (valore del momento), CUMULATIVE (contatore che sale), STATE (0 o 1)
+                       intervallo_minimo_secondi  due letture piu' vicine di cosi' contano una volta sola
+  stime_occupanti    facoltativo: per un sensore di CO2 (ppm, INSTANT) il volume del locale in m3 e i
+                     ricambi d'aria all'ora. Il numero di persone che ne esce e' una STIMA, non un conteggio.
+Un messaggio puo' essere un numero (812.5) oppure {"value": 812.5, "ts": "2026-11-30T10:00:00+01:00"}.
+Il campo "ts" (ora del sensore) e' consigliato. Senza, vale l'ora di arrivo.
+Un sensore tolto dal file (o con "Togli" nella pagina) smette di ricevere; le sue letture restano nell'archivio.
+Dalla pagina NON si cambiano: l'ascolto in rete, la chiave, i due consensi "in chiaro" e i modelli: restano nel file.
+
+COME SI COLLEGA SWISSFM GEO
+Nel file  data\sensori.cmd  della cartella di SwissFM aggiungere queste righe:
+    set "SWISSFM_COLLECTOR_URL=http://localhost:8766"
+    set "SWISSFM_COLLECTOR_KEY=la-chiave-scelta-nel-file"
+La seconda riga serve solo se in data\sensori.json la "chiave" non e' vuota.
+Poi riavviare SwissFM Geo (dalla versione 0.4.32). In SwissFM i canali vanno collegati agli stessi
+indirizzi dei sensori scritti in data\sensori.json (Telemetria, "Sensori in diretta"). A ogni apertura
+SwissFM recupera le letture dell'ultima settimana che non ha ancora.
+Per portare le letture in SwissFM anche a mano: aprire un prompt dei comandi in questa cartella e scrivere
+    SwissFm.Raccoglitore.exe --esporta esportazione
+Nella cartella "esportazione" c'e' un file CSV per sensore (al massimo 500 righe per file) nel formato
+d'importazione di SwissFM Geo.
+
+ALTRE OPZIONI (da prompt dei comandi)
+    SwissFm.Raccoglitore.exe --senza-browser  avvia senza aprire il browser
+    SwissFm.Raccoglitore.exe --controlla    controlla il file e dice quanti sensori ha letto
+    SwissFm.Raccoglitore.exe --esempio      scrive un file d'esempio se non esiste
+    SwissFm.Raccoglitore.exe --aiuto
+
+LIMITI
+  - Serve un punto di raccolta (broker MQTT) gestito da altri. Il Raccoglitore non lo installa e non lo protegge.
+  - Le letture inviate a Raccoglitore spento si conservano solo se il punto di raccolta le tiene
+    (sessione persistente, QoS 1): e' una proprieta' del punto di raccolta.
+  - Se l'archivio non si lascia scrivere, al massimo 10'000 letture aspettano in memoria; se il programma
+    viene chiuso in quel momento, vanno perse.
+  - Un messaggio trattenuto dal punto di raccolta e senza ora del sensore non viene scritto (non si distingue da uno vecchio).
+  - Un solo Raccoglitore per archivio e per porta. Per due punti di raccolta servono due cartelle e due porte.
+  - Le copie "prima-del-ripristino" e ".guasto" si accumulano accanto all'archivio: le cancella a mano chi gestisce il computer.
+  - La pagina non ha accesso con nome e password. Le sole scritture (la configurazione) si fanno solo da questo
+    computer, con l'indirizzo localhost, anche se il programma ascolta in rete; la chiave non permette di scrivere.
+  - La pagina non si vede da un altro computer per cambiare la configurazione: per quello si cambia il file a mano.
+  - Il collegamento al punto di raccolta senza TLS invia la password in chiaro.
+
+MAI AVVIATO SU WINDOWS
+Questo pacchetto e' stato costruito e provato su Linux (programma, punto di raccolta di prova, pagina, browser).
+I file Avvia_Raccoglitore.cmd, Avvio_automatico_SI.cmd e Avvio_automatico_NO.cmd, l'apertura del browser con
+"cmd /c start", il collegamento in Esecuzione automatica e l'eseguibile per Windows non sono mai stati avviati su Windows.
+Se qualcosa non funziona, scrivere a chi ha consegnato il pacchetto il testo esatto che appare nella finestra nera.
+
+CONTENUTO
+  SwissFm.Raccoglitore.exe    il programma (un solo file)
+  Avvia_Raccoglitore.cmd      avvia il programma e apre la pagina (senza file di configurazione parte lo stesso)
+  Avvio_automatico_SI.cmd     fa partire il programma da solo all'accesso dell'utente (non e' un servizio)
+  Avvio_automatico_NO.cmd     toglie l'avvio automatico
+  LEGGIMI.txt                 questo testo
+  data\                       creata al primo avvio: sensori.json (configurazione, scritta dalla pagina), sensori.sqlite
+                              (archivio) e copie\ (le ultime 20 copie datate della configurazione)
+
+ANALISI (dalla versione 0.4.32)
+Nella pagina, il pulsante "Analisi" mostra per ogni sensore quanto bene ha trasmesso (copertura, buchi,
+sensore muto) e, per ogni soglia, il tempo oltre soglia e gli episodi. Contano solo le letture valide;
+con meno del 50 % di dati il risultato e' "non calcolabile". In data\sensori.json, per ogni sensore,
+si possono aggiungere (tutti facoltativi): "locale", "in_servizio_dal" (aaaa-mm-gg),
+"intervallo_atteso_secondi" (da 10 a 86400, di solito 300) e "soglie": un elenco di
+{ "codice", "nome", "confronto": "sopra" o "sotto", "valore", "durata_minima_minuti" }.
+Un file della 0.4.31 funziona senza modifiche. Rapporto in CSV (senza avviare il servizio):
+    SwissFm.Raccoglitore.exe --rapporto rapporto --da 2026-11-01 --a 2026-11-30
+scrive copertura.csv e superamenti.csv nella cartella indicata (giorni interi, ora svizzera).
+
+LETTURE ESCLUSE E CONFRONTO CON IL MODELLO (dalla versione 0.4.33)
+Letture escluse: il pulsante "Letture escluse" dice quante letture sono state scartate perche' non valide
+(valore impossibile, contatore negativo, contatore che torna indietro, contatore fuori ordine), quando,
+quali sono le piu' lunghe di fila e quanti messaggi non sono stati nemmeno scritti (illeggibili, doppioni,
+troppo vicini, ripetuti, indirizzo senza sensore). Il testo dei messaggi scartati si legge solo con la chiave,
+da /api/analisi/scarti/elenco (al massimo 200 per volta, 200 caratteri ciascuno). Le letture della 0.4.32
+restano com'erano: il motivo non c'e' e si legge "motivo non registrato".
+Il registro dei messaggi scartati tiene al massimo 200'000 righe (le piu' recenti).
+Le pagine distinguono tre famiglie a parole: "dati certi" (solo letture valide), "raffronto" (valide e
+tutte le letture una accanto all'altra) e "letture escluse".
+Confronto con il modello: in data\sensori.json si aggiunge "modelli", un elenco di
+{ "codice", "nome", "file", "colonna", "ora_del_modello": "solare" o "legale", "sensori": [codici] }.
+"file" e' relativo alla cartella di sensori.json. Il file e' un CSV (separatore , o ;, al massimo 20 MiB)
+con una riga di intestazione, una colonna DATE (o timestamp) e la colonna indicata: 8760 ore di un anno
+non bisestile. Tutti i sensori di un modello sono contatori in kWh oppure potenze in kW o W.
+Il file e' letto all'avvio e riletto solo se cambia sul disco; se non e' valido il programma non parte e
+scrive il perche'. Il programma d'esempio (--esempio) lascia "modelli" vuoto e contiene un esempio in
+commento: togliere le due barre davanti alle righe e controllare con --controlla.
+ATTENZIONE: fixtures\cea_demand_esempio.csv (nel codice sorgente) e' un file INVENTATO per provare il
+formato. NON e' un risultato di CEA e non va usato come tale. Con un file prodotto da CEA il confronto
+non e' mai stato provato.
+Limiti del confronto, scritti anche nella pagina e nel rapporto: il modello e' un anno tipo, non quello
+reale; non conosce guasti, ferie e occupazione reale; lo scarto e' una differenza da spiegare, non un
+errore. Il rapporto aggiunge escluse.csv, raffronto.csv e confronto_<codice>.csv (uno per modello).
+
+NOVITA DELLA VERSIONE 0.4.34 (correzioni dopo le revisioni)
+  - Ora del sensore: se un sensore non manda la sua ora, la lettura ha l'ora di arrivo. Se arriva nei primi
+    30 secondi dopo il collegamento (puo' essere un arretrato), e' "da verificare" con il motivo "ora incerta".
+  - Una seconda lettura rifiutata troppo vicina alla prima non si scrive piu' (compare fra i messaggi scartati
+    come "troppo vicina"). Vale anche in SwissFM Geo.
+  - Limiti: un'analisi pesante alla volta (al massimo 8 in attesa; poi la pagina dice di riprovare fra qualche
+    secondo), al massimo 2'000'000 letture per analisi (altrimenti scegliere un periodo piu' corto), registro dei
+    messaggi scartati potato ogni 5'000 righe nuove.
+  - Password in chiaro: se utente e password andrebbero in chiaro verso un altro computer (senza "tls": true) il
+    programma non parte, a meno di scrivere in sensori.json, fuori dai blocchi, "consenti_password_in_chiaro": true.
+    Lo stesso per l'ascolto sulla rete (indirizzo diverso da localhost): "consenti_ascolto_in_chiaro": true.
+    --controlla dice quale campo cambiare. Con ascolto sulla rete la pagina si apre solo da questo computer.
+  - Porta occupata: il programma lo dice con una frase ed esce con il codice 4, senza collegarsi al punto di
+    raccolta (la copia gia' avviata resta collegata).
+  - I file CSV del rapporto dicono, in testa, la famiglia e la regola di quel file. Le celle di testo che
+    cominciano con = + - @ hanno un apostrofo davanti. I nomi dei file scritti da --esporta e --rapporto
+    hanno solo lettere, cifre, _ - e . (niente nomi riservati di Windows come CON o NUL).
+  - La pagina: i tempi negativi hanno il segno, la tastiera non perde il punto in cui si e', il telefono mostra
+    una scheda per sensore, le zone che scorrono hanno un nome, un solo decimale a schermo. La pagina non chiede
+    niente al programma se la scheda e' nascosta o se non e' aperta la vista "Ultime letture".
+  - Limite che resta: un messaggio MQTT enorme viene ricevuto per intero prima del controllo dei 4096 byte. Il
+    limite va messo nel punto di raccolta (per esempio message_size_limit in Mosquitto).
+
+NOVITA DELLA VERSIONE 0.4.35 (uso semplice)
+  - Il programma parte senza file di configurazione ("Da configurare") e apre il browser sui "Primi passi".
+  - La pagina scrive la configurazione: punto di raccolta con "Prova il collegamento", sensori (aggiungi,
+    modifica, togli con conferma: le letture restano), soglie e stima degli occupanti. Le scelte sono in italiano
+    ("valore del momento", "contatore che sale", "acceso/spento"). "Prova" ascolta un indirizzo al massimo 30
+    secondi, non scrive nulla nell'archivio e propone i nomi dei valori trovati nel messaggio.
+  - La password salvata non si rilegge mai (la pagina sa solo se c'e'): si sostituisce o si toglie.
+  - In cima a ogni vista una riga dice quanti sensori trasmettono, quanti sono muti (e da quando) e quanti non
+    hanno mai trasmesso ("controllare l'indirizzo"). L'avviso del punto di raccolta dice da quanti minuti non risponde
+    e che cosa controllare.
+  - Viste: "Adesso", "Qualita' dei dati", "Letture scartate", "Misurato e previsto", "Impostazioni". "Scarica il
+    rapporto" produce in un file zip gli stessi CSV del comando --rapporto.
+  - Avvio automatico all'accesso dell'utente (non e' un servizio) con i due file .cmd.
+
+NOVITA DELLA VERSIONE 0.4.43.3 (qualificazione finale e Impostazioni senza perdite)
+- Impostazioni (RR-27): la vista non sovrascrive piu quello che si sta scrivendo. Mentre la
+  configurazione si legge i campi sono fermi ("Caricamento..."); una risposta che arriva in ritardo
+  non cancella una modifica non salvata; due richieste uguali non si sommano; se la richiesta non
+  risponde entro 15 secondi la pagina lo dice e il valore scritto resta. Il programma ricorda
+  un'impronta della configurazione: se un'altra pagina (o il file) l'ha cambiata, la pagina mostra
+  le due versioni e fa scegliere (ricaricare, salvare lo stesso sovrascrivendo, continuare a
+  modificare). Uscendo dalla vista con modifiche non salvate la pagina avvisa. Le vecchie pagine
+  e gli script che non mandano l'impronta funzionano come prima.
+- Qualificazione della copertura (regola G-16): un mese di meno di meta' nel periodo non fa piu
+  scendere la classe da solo (prima bastavano 24 ore vuote, con 23 no); un mese del periodo con
+  meno del 50 per cento delle ore misurate abbassa la classe a "parziale, con riserva" anche se
+  non e' "contato". E' una proposta DA CONFERMARE DAL PROPRIETARIO: con il parametro
+  "qualificazione=v1" si ha la regola della 0.4.43.2. Il verdetto (numeri e parole) non cambia.
+- Non corretti e dichiarati: perdita di letture se il programma muore, modello energetico mancante
+  all'avvio, limite di 2000 sensori.
+
+NOVITA DELLA VERSIONE 0.4.43.2 (qualificazione ingegneristica)
+- Verdetto: i numeri e le parole di "verdetto v1" e "verdetto v2" non cambiano. Accanto al verdetto
+  la pagina, il JSON e il CSV dicono la classe di copertura (alta, buona, parziale con riserva,
+  insufficiente: proposta di progetto, non una norma, DA CONFERMARE DAL PROPRIETARIO), la copertura
+  di ogni mese e di ogni coppia sensore-modello, i buchi per lunghezza, e RMSE, MAE e scarto medio.
+  Un mese contato con meno del 50 per cento delle ore misurate abbassa la classe a "parziale, con riserva".
+- Il programma non cambia per il resto. Non corretti e dichiarati: perdita di letture se il programma
+  muore, modello energetico mancante all'avvio, limite di 2000 sensori.
+
+NOVITA DELLA VERSIONE 0.4.43.1 (fondamenta, affidabilita, chiusura del G00)
+- Rapporto riproducibile: ogni rapporto ha il file istantanea.json (e una riga
+  "Identita dell'istantanea" in ogni CSV). Con la stessa istantanea i CSV e
+  istantanea.json sono uguali byte per byte; lo zip no (contiene le date dei file).
+  --istantanea accetta ancora il testo della 0.4.43 e anche il percorso di un
+  istantanea.json. Il programma non legge piu l'ora in punti diversi dello stesso rapporto.
+- Verdetto v2 (predefinito; "metodo=v1" da' il verdetto della 0.4.42 con gli stessi numeri):
+  soglie sui numeri non arrotondati, CV(RMSE) con n-1, copertura oraria complessiva minima
+  del 50 per cento (DA CONFERMARE DAL PROPRIETARIO) e una tabella "Copertura dei dati".
+- Archivio e ripristino: il secondo programma sullo stesso archivio si ferma in pochi secondi
+  (prima poteva sembrare avviato per 30 secondi); il ripristino tiene una copia byte per byte
+  prima di toccare l'archivio e, se qualcosa va male, riporta tutto com'era; la verifica di una
+  copia controlla anche le chiavi esterne; copie e riferimenti sono leggibili solo dal proprietario (Linux).
+- Costo: durante il ripristino serve altro spazio su disco pari all'archivio (la copia di partenza).
+- Non provato: Windows (NTFS compreso), contatori veri, archivi di molti GB.
+
+NOVITA DELLA VERSIONE 0.4.43 (base sicura: un solo rapporto per istante, copia di sicurezza)
+  - Un rapporto, una istantanea. Prima il rapporto (il file zip della pagina "Scarica il rapporto" e il
+    comando --rapporto) leggeva l'archivio in momenti diversi e usava piu' di un "adesso": il mese in corso
+    (che dipende dall'ora) poteva dare numeri un po' diversi fra lo zip e il comando. Ora ogni rapporto fissa
+    UN solo istante e le letture arrivate fino a quel momento, e lo scrive in ogni file (riga "# Istantanea:").
+    Letture che arrivano mentre il rapporto si fa non ne cambiano il contenuto.
+  - Per confrontare zip e comando sulla stessa istantanea: copiare la riga "# Istantanea:" di un rapporto e
+    darla all'altro (--istantanea "..." al comando; ?istantanea=... alla pagina). Se l'archivio e' un altro o ha
+    meno letture, si rifiuta con una frase.
+  - Copia di sicurezza, anche a programma acceso: --copia-sicurezza <file> (la copia e' un solo file, coerente,
+    senza i file -wal e -shm). Scrive accanto <file>.verifica.json con il numero di righe di ogni tabella e
+    una impronta logica (SHA-256 delle righe, definita nel disegno, sezione 25.3). Non sovrascrive un file che
+    esiste, a meno di --sovrascrivi. Il file sensori.json non si tocca mai. I sensori finti (prova.sqlite) non
+    entrano nella copia.
+  - --verifica-copia <file>: controlla integrita', righe e impronta di una copia e dice se e' buona.
+  - --ripristina <file>: rimette una copia al posto dell'archivio, solo a programma spento (altrimenti
+    uscita 4). Se l'archivio c'e' gia' si rifiuta, a meno di --sovrascrivi; in quel caso prima se ne tiene una
+    copia ("...prima-del-ripristino-..."). Il ripristino non tocca sensori.json. Per tutto quello che
+    succede (identita' nuova, file di riferimento, rifiuti, file lasciati accanto) vedere "COPIA, VERIFICA E
+    RIPRISTINO: COSA SUCCEDE" qui sotto.
+  - Dopo la creazione dei sensori finti il loro archivio si "chiude" (checkpoint): il file occupa il suo dato
+    e non piu' il doppio.
+  - Nella vista "Misure contro modello" i sensori finti dicono che il verdetto dimostrativo puo' risultare
+    "coerente" o "da rivedere" a seconda del giorno in cui sono stati creati: sono dati inventati.
+  - Strumenti per chi ha i sorgenti (non fanno parte di questo pacchetto): tools/verifica_pacchetto.py
+    (controlla CRC e SHA-256 di un pacchetto e stampa l'hash dei sorgenti), tools/inventario_skip.py e le
+    prove in CI (Linux). Su Windows il Raccoglitore resta NON PROVATO: la CI ha un lavoro Windows (costruzione,
+    pubblicazione, avvio) che qui NON e' stato eseguito.
+
+COPIA, VERIFICA E RIPRISTINO: COSA SUCCEDE (versione 0.4.43)
+  File di riferimento OBBLIGATORIO. Ogni copia fatta con --copia-sicurezza ha accanto <file>.verifica.json: dice
+  che cosa la copia deve contenere. Senza quel file (o con un file di riferimento che non e' quello di questo
+  programma) la copia si RIFIUTA, sia da --verifica-copia sia da --ripristina, anche con --sovrascrivi. Quando
+  si sposta una copia, spostare sempre insieme i due file. Il riferimento protegge da un incidente (copia
+  troncata, disco, file sbagliato); NON protegge da chi cambia la copia e il riferimento insieme: non c'e' firma.
+  Che cosa si rifiuta (con una frase e uscita 1, senza toccare nulla): una copia vuota, che non e' un archivio del
+  Raccoglitore, alterata, o con letture di sensori finti; come destinazione di una copia, anche con --sovrascrivi:
+  sensori.json, i file prova.*, l'archivio in uso e i suoi file di servizio, una cartella, un file che esiste e non
+  e' una copia fatta da questo programma. --ripristina rifiuta anche un archivio che e' un collegamento a un altro
+  file (scrivere il percorso del file vero).
+  IDENTITA' NUOVA dopo il ripristino. Ogni ripristino da' all'archivio un'identita' nuova (un codice nuovo,
+  scritto anche nel registro dei ripristini dell'archivio). Serve perche' dopo un ripristino i numeri delle
+  letture si riusano: senza identita' nuova SwissFM Geo non vedrebbe mai le letture nuove. Quindi, dopo un
+  ripristino, SwissFM Geo se ne accorge, scrive un avviso e rilegge l'ultima settimana di letture (vedra' piu'
+  avvisi "righe saltate"). Limiti: le letture che SwissFM Geo aveva gia' e che la copia non ha restano in SwissFM
+  Geo (non le cancella mai); una lettura nuova con l'istante piu' vecchio di 7 giorni che SwissFM Geo non ha mai
+  ricevuto non arriva. Anche le istantanee dei rapporti fatte prima del ripristino non valgono piu' (la pagina o il
+  comando lo dicono: 409, oppure uscita 2).
+  Il file .lock. Accanto all'archivio c'e' il file sensori.sqlite.lock: il programma lo tiene aperto per tutto il
+  tempo che e' acceso, cosi' un secondo programma sullo stesso archivio (anche con un'altra porta o un'altra
+  configurazione) e un ripristino a programma acceso vengono rifiutati con uscita 4. NON cancellarlo e non
+  spostarlo: se resta li' a programma spento e' normale. Il programma controlla anche se un altro processo tiene
+  aperto l'archivio, perche' un .lock cancellato a mano mentre il programma gira non basti a far partire un secondo.
+  Su Windows questo non e' mai stato provato.
+  Se l'archivio che c'e' e' guasto. Se --ripristina --sovrascrivi trova un archivio che non si legge (disco
+  rovinato, mancanza di corrente), vuoto o senza identita', non puo' tenerne una copia verificata: lo mette da parte
+  COM'E', senza cambiarlo, come sensori.sqlite.guasto-<data> (con i suoi file -wal e -shm, se c'erano), lo dice
+  nominando l'archivio, e il ripristino va avanti. Se invece e' la COPIA a non essere leggibile, il ripristino si
+  rifiuta e la frase nomina la copia.
+  File che restano accanto all'archivio, e chi li cancella. Ogni ripristino lascia una copia completa
+  sensori.sqlite.prima-del-ripristino-<data> con il suo .verifica.json, ed eventualmente un file ...guasto-<data>.
+  Dopo ogni ripristino il programma scrive quante sono e quanto spazio occupano. NON le cancella mai da solo: chi
+  gestisce il computer le cancella a mano (ogni copia insieme al suo .verifica.json) quando non servono piu'.
+  Un ripristino interrotto (per esempio il computer si spegne) puo' lasciare un file sensori.sqlite.ripristino-<codice
+  lungo>: l'archivio e' sempre intero; il programma lo toglie da solo all'avvio e al ripristino successivo.
+  Istantanea del rapporto. L'istantanea lega l'archivio, la configurazione dei sensori (solo i campi che entrano
+  in un rapporto: non l'indirizzo MQTT, il nome del campo del valore e l'intervallo minimo) e i file dei modelli
+  (nome e contenuto). Se uno di questi cambia dopo l'istantanea, il rapporto con quella istantanea non si rifa':
+  409 dalla pagina, uscita 2 dal comando, con la frase che dice che cosa e' cambiato. Anche il registro degli
+  scarti accorciato (potatura) rende vecchie le istantanee piu' vecchie degli scarti tolti. Se la configurazione o
+  un file di modello cambia MENTRE il rapporto si fa, il comando esce con 1 e la pagina riprova una volta.
+  Uscite dei comandi: 0 fatto; 1 rifiutato o non riuscito (c'e' una frase); 2 uso sbagliato o istantanea
+  rifiutata; 4 archivio o porta in uso.
+
+NOVITA DELLA VERSIONE 0.4.42 (misure contro modello: il verdetto)
+  - Nuova vista "Misure contro modello": dice se l'energia misurata e il modello di simulazione
+    (file orario di CityEnergyAnalyst o di EnergyPlus/OpenStudio, campo "modelli" in sensori.json)
+    vanno d'accordo, con le sole letture valide. Si sceglie il modello e il periodo (ultimi 30 giorni,
+    ultimi 12 mesi, anno civile scorso, personalizzato).
+  - Il verdetto e' in tre parole: "coerente", "da rivedere" oppure "non calcolabile" (con il motivo).
+    Si giudica sui totali dei mesi (servono almeno 3 mesi contati; un mese conta se almeno la meta'
+    dei suoi giorni conta) e, se i mesi non bastano, sui totali dei giorni (servono almeno 14 giorni
+    contati; un giorno conta se almeno la meta' delle sue ore ha un consumo certo). Misurato e modello
+    sono sempre sommati sulle stesse ore.
+  - Le due misure sono NMBE (scarto medio, positivo se le misure stanno sopra il modello) e CV(RMSE)
+    (dispersione). Limiti di ASHRAE Guideline 14: mesi NMBE fra -5 % e +5 % e CV(RMSE) al piu' 15 %;
+    giorni 10 % e 30 % (provvisori: la Guideline li da' per i dati orari).
+  - Indizi, che non cambiano il verdetto: possibile unita' sbagliata (per esempio misure in Wh invece
+    di kWh), possibile spostamento d'ora (ora legale, fuso, fine dell'intervallo), segno dello scarto
+    in inverno e in estate.
+  - Nella vista: il verdetto in grande, le due misure contro i limiti, un grafico dei mesi (misurato
+    linea piena, modello a tratti corti), la tabella con "Scarica la tabella (CSV)", gli indizi, i
+    limiti. Il file verdetto.csv non entra nel rapporto.
+  - Con i sensori finti il verdetto funziona con il loro modello; il loro archivio ha gli ultimi 21 giorni
+    prima dell'avvio, quindi il verdetto sui giorni e' subito calcolabile (quello sui mesi no: servono 3
+    mesi contati).
+  - CESAR-P (EMPA): il formato del suo file orario non e' documentato pubblicamente, quindi non c'e' un
+    lettore. Per aggiungerlo serve un file orario vero di un edificio (vedi la documentazione).
+  - NON PROVATO: Windows; contatori veri; file prodotti davvero da CityEnergyAnalyst, EnergyPlus o
+    CESAR-P.
+
+NOVITA DELLA VERSIONE 0.4.41 (collegare i sensori: albero dei contatori, bilancio, coerenza, zone)
+  - Contatore principale: un contatore che sale puo' indicare il suo contatore principale (campo "padre"
+    in sensori.json; nel modulo, "Altre impostazioni", "Contatore principale": sono elencati solo i
+    contatori con la stessa unita' che possono esserlo). Niente cicli, al piu' 4 livelli.
+  - Bilancio: consumo certo del principale meno la somma dei sottocontatori diretti = "resto" (non
+    attribuito), con la sua quota del principale, per giorno e per mese. Se il principale o anche un solo
+    sottocontatore non e' calcolabile nel periodo il bilancio e' "non calcolabile" e dice quale ne e' la
+    causa: il resto non si calcola mai da dati parziali e un totale mancante non vale mai zero.
+    Un resto negativo oltre la tolleranza (0.5 unita' piu' il 2 % del principale) e' il rilievo
+    "i sottocontatori superano il principale" e resta scritto negativo, mai portato a zero.
+    Tutti i contatori di un bilancio devono coprire lo STESSO periodo intero: un contatore che comincia
+    a meta' giornata (prima lettura piu' di due volte l'intervallo atteso dopo l'inizio) rende quel
+    periodo "non calcolabile" e la frase dice quale contatore e da che ora ha letture.
+    "Resto massimo atteso (%)" (campo "resto_massimo_percento") segnala un "resto alto"; se manca, solo
+    il numero.
+  - Coerenza potenza-contatore: una potenza in kW o W puo' indicare il contatore di energia dello stesso
+    circuito (campo "contatore_associato"). Per giorno e per mese il programma confronta l'energia
+    ricavata dalla potenza (potenza per tempo fra una lettura valida e la seguente; un buco non si
+    attraversa) con il consumo certo del contatore: "coerenti", "da controllare" oppure "non
+    calcolabile" (potenza sotto il 50 % di copertura, contatore non calcolabile, contatore che comincia
+    a meta' periodo o che copre meno del 95 %). E' un rilievo: non cambia la qualita' di nessuna lettura.
+  - Dove si vedono: vista "Qualita' dei dati", in alto, "Albero dei contatori" e "Coerenza
+    potenza-contatore" (solo se ci sono legami); nel grafico ingrandito di un contatore principale il
+    resto dell'ultimo giorno intero. Nel rapporto, solo se ci sono legami: bilancio.csv,
+    bilancio_raffronto.csv, coerenza.csv.
+  - Zone: ogni sensore puo' avere una zona (campo "zona", testo libero, per esempio "Piano 2"). In
+    "Adesso" e in "Grafici" l'interruttore "Raggruppa per zona" (ricordato nel browser) mette i sensori
+    sotto la loro zona, con una riga: quanti sensori, quanti aggiornati, in ritardo, fermi. Nessuna
+    analisi per zona. "Senza zona" e' il nome del gruppo dei sensori senza zona: non si puo' scrivere
+    come zona.
+  - Le energie in "Albero dei contatori", nel bilancio e nella coerenza hanno tre decimali sotto 10 e un
+    decimale da 10 in su (le righe tornano a vista); i file CSV hanno il numero intero.
+  - Sensori di prova (finti): ora sono sette, un piccolo ufficio (circa 173 kWh al giorno, metodo
+    "sensori finti v4", 21 giorni di passato): contatore principale, tre
+    sottocontatori (clima, luci, prese; il principale e' la loro somma piu' il 5 %), la potenza associata
+    al principale, tre zone. Stranezze volute in piu': ogni giorno dalle 13 alle 16 (ora solare) il
+    sottocontatore del clima segna il 12 % in meno; nei giorni pari, dalle 10 alle 11, la potenza segna
+    il 60 % in piu'. Circa 53'900 letture al giorno (prima 53'000); alla creazione circa 138'700 letture. I sensori finti di una versione
+    precedente vengono rifatti all'avvio (solo il loro archivio data\prova.sqlite: l'archivio vero
+    data\sensori.sqlite e sensori.json non vengono mai toccati).
+  - Un sensore usato come contatore principale o come contatore dello stesso circuito non si puo'
+    togliere finche' il legame c'e': prima si toglie il legame.
+  - Tutti i campi nuovi sono facoltativi: un sensori.json di prima resta valido. GET /api/letture non
+    cambia. Il programma NON manda notifiche.
+  - NON PROVATO: Windows; contatori veri; un albero con molti contatori e mesi di letture.
+
+NOVITA DELLA VERSIONE 0.4.40 (grafici in tempo reale, curva del modello, sensori di prova)
+  - Vista "Grafici": un grafico piccolo per ogni sensore, tutti sullo stesso asse del tempo (15 minuti,
+    1 ora, 6 ore, 24 ore, 7 giorni; all'apertura 1 ora). Si aggiorna da sola ogni 5 secondi senza
+    ricaricare la pagina; "Ferma l'aggiornamento" / "Riprendi l'aggiornamento". Se il programma non
+    risponde lo dice e resta l'ultimo disegno. Il nome di un sensore ingrandisce il suo grafico: punto
+    sotto il puntatore o con le frecce sinistra e destra, minimo, media e massimo, copertura, tabella
+    dei punti disegnati.
+  - Un contatore che sale e' disegnato come consumo all'ora (gradini fra una lettura e la seguente), non
+    come indice che sale. Dove manca una lettura il disegno ha un vuoto: nulla e' inventato.
+  - Curva del modello sopra le misure: per un sensore che e' l'unico del suo modello ("modelli" in
+    sensori.json, come prima) la linea a tratti "Previsto dal modello (anno tipo)". E' un raffronto: non
+    cambia nessuna lettura e nessun dato certo.
+  - Il file del modello puo' essere anche un CSV orario di EnergyPlus / OpenStudio (colonna del tempo
+    "Date/Time", ora di fine intervallo, unita' nel nome della colonna: [J], [kJ], [MJ], [GJ], [Wh],
+    [kWh], [MWh]). I file di CityEnergyAnalyst si leggono come prima. Servono sempre 8760 ore.
+    Mai provato con un file prodotto davvero da EnergyPlus: solo con file costruiti in quel formato.
+  - Sensori di prova (finti): "Prova con sensori finti" in "Primi passi" / "Impostazioni". Le letture
+    sono inventate dal programma e stanno in file separati; in alto resta "DATI INVENTATI", ogni sensore
+    finto ha "(finto)" nel nome. SwissFM Geo non le riceve mai (GET /api/letture legge solo l'archivio
+    vero); il rapporto e l'esportazione non le contengono (c'e' un rapporto a parte, con il nome
+    "SENSORI-FINTI" e i file "FINTO_..."). "Togli i sensori finti" cancella quei file e solo quelli:
+    le letture vere non vengono toccate. I codici che cominciano con "PROVA-" sono riservati: un sensore
+    vero non puo' averli.
+  - Sul telefono la tabella "Totali per giorno e per mese" e' una scheda per riga, senza scorrere di lato.
+  - Questo programma NON manda notifiche e non prevede valori: mostra cio' che e' stato misurato.
+
+NOVITA DELLA VERSIONE 0.4.39 (contatori, totali, freschezza, soglie con pausa, grafici)
+  - Contatori che salgono (tipo CUMULATIVE): il consumo e' la differenza fra due letture valide una dopo
+    l'altra. Se il contatore torna indietro (azzeramento o sostituzione) non si aggiunge nulla e lo si
+    dice. Le letture nell'archivio non vengono mai cambiate.
+  - Limite fisico di un contatore, facoltativo: "limite_orario_min" e "limite_orario_max" (consumo
+    plausibile in un'ora). Un aumento fuori dai limiti non conta come consumo certo: e' elencato a parte,
+    con il motivo.
+  - Totali per giorno e per mese (ora svizzera, con il cambio dell'ora: un giorno puo' durare 23 o 25
+    ore), calcolati quando si leggono e mai conservati. Per i contatori il consumo; per gli altri sensori
+    minimo, media e massimo. Con meno del 50 % di copertura il risultato e' "non calcolabile". Nella
+    pagina: "Qualita' dei dati", sotto ogni sensore, "Totali per giorno e per mese".
+  - "Adesso": per ogni sensore lo stato "aggiornato", "in ritardo", "molto in ritardo", "fermo" oppure
+    "ora nel futuro", con forma e parola, e quanto tempo fa e' arrivata l'ultima lettura.
+  - Soglie: campo facoltativo "pausa_minuti". I superamenti piu' vicini della pausa al precedente sono un
+    solo evento. Silenzi: "nessuna lettura valida da N minuti" ("silenzio_minuti" del sensore; se manca,
+    12 volte l'intervallo atteso). Sono risultati a schermo e nel rapporto: il programma NON manda
+    e-mail ne' notifiche.
+  - Il grafico delle ultime 24 ore mostra al piu' 500 punti: se le letture sono di piu' ne tiene il primo,
+    l'ultimo e i picchi e lo scrive ("Grafico ridotto a N punti su M"). La linea si interrompe dove
+    mancano le letture. Le esportazioni non sono mai ridotte.
+  - I campi nuovi di sensori.json sono tutti facoltativi: un file di prima resta valido. Si impostano
+    anche dalla pagina, in "Altre impostazioni" del sensore e in ogni soglia.
+  - Il rapporto (--rapporto e "Scarica il rapporto") ha quattro file in piu': totali.csv,
+    totali_esclusi.csv, totali_raffronto.csv, eventi.csv.
+  - Limite da conoscere: dopo un azzeramento vero di un contatore, le letture restano "da verificare"
+    finche' il contatore non supera il valore che aveva prima (regola dell'arrivo delle versioni
+    precedenti, non cambiata). Fino ad allora i consumi si vedono solo nel raffronto "tutte le letture".
+  - Mai provato su Windows.
+
+NOVITA DELLA VERSIONE 0.4.38 (uso semplice, terzo giro)
+  - "Registra entrambi": se il messaggio di un sensore contiene piu' numeri (fino a 8), una sola azione
+    prepara un sensore per ciascuno; prima di salvare si vedono nome, misura e codice e si possono cambiare
+    o togliere. Si salvano tutti insieme, con una scrittura sola: tutti o nessuno.
+  - Nel modulo del sensore: prima l'indirizzo, poi il valore, poi il nome, gia' scritto dal programma.
+    "Ascolta tutto per 30 secondi" e' il pulsante in evidenza; l'altro si chiama "Prova questo indirizzo".
+  - Il risultato dell'ascolto e' in parole ("Il sensore manda 2 numeri: co2 = 812, temperatura = 21,5.
+    Quale registrare?"); il messaggio cosi' come e' arrivato sta sotto "Dettagli".
+  - Al primo avvio la pagina mostra solo il titolo e i "Primi passi"; il riepilogo e le viste compaiono con
+    il primo sensore, il riquadro "Collegamento" appena il punto di raccolta e' impostato. Un guasto non e'
+    mai nascosto.
+  - Su uno schermo stretto le viste stanno su una riga sola che scorre di lato.
+  - Sotto "Indirizzo del sensore" una riga sola di aiuto; le regole compaiono solo se l'indirizzo scritto
+    le infrange.
+  - Una prova che non riesce dice prima una frase corta ("Nessuna risposta su questa porta."), poi
+    "Cosa fare" con la spiegazione intera.
+  - In "Adesso": "Persone presenti" solo per i sensori che hanno la stima degli occupanti; il motivo di una
+    lettura "da verificare" su una riga sua.
+  - "Avvia con Windows": un interruttore in "Impostazioni" (vedere AVVIO AUTOMATICO). Mai provato su Windows.
+
+NOVITA DELLA VERSIONE 0.4.37 (correzioni dopo la revisione del 03.12.2026)
+  - "Prova" dell'indirizzo e "Ascolta tutto" durano al massimo 30 secondi IN TUTTO, collegamento compreso
+    (prima il tempo del collegamento si aggiungeva: fino a circa 40 secondi con un punto di raccolta lento).
+  - "Prova e salva" salva esattamente i dati provati, anche se un campo viene cambiato mentre la prova e'
+    in corso (prima poteva salvare il valore cambiato e dire "Collegato e salvato").
+  - "Ascolta tutto": dopo il 200esimo indirizzo, un indirizzo non utilizzabile e' contato fra gli ignorati
+    e non fa piu' dire "ce ne sono altri".
+
+NOVITA DELLA VERSIONE 0.4.36 (uso semplice, secondo giro)
+  - "Ascolta tutto per 30 secondi" nel modulo del sensore: il programma ascolta tutti gli indirizzi del punto di
+    raccolta salvato e mostra quelli che hanno trasmesso (indirizzo, numero di messaggi, ultimo messaggio).
+    Scegliendone uno l'indirizzo e' scritto nel campo e si prosegue come dopo "Prova". Non scrive nulla
+    nell'archivio ne' nella configurazione. Limiti: 30 secondi, al massimo 200 indirizzi (poi dice che ce ne
+    sono altri), indirizzi di sistema ignorati, un ascolto alla volta, si puo' annullare.
+  - Indirizzo e porta del punto di raccolta gia' scritti: localhost e 1883. Nulla e' salvato finche' non si salva.
+  - Un solo pulsante "Prova e salva" per il punto di raccolta: salva solo se la prova riesce; altrimenti dice
+    perche' e offre "Salva lo stesso".
+  - Se su questo computer nessun punto di raccolta risponde a quella porta, la pagina lo dice e ricorda che
+    bisogna installarne e avviarne uno (un broker MQTT, per esempio Mosquitto). Il Raccoglitore non lo installa.
+  - Il terzo passo si chiama "Prima lettura: in attesa" e poi "Prima lettura: arrivata". I passi dicono come
+    stanno davvero le cose (nella 0.4.35 restavano a schermo con "da fare" anche con un sensore presente).
+  - "Da fare" e "in attesa" hanno un cerchio vuoto grigio; il triangolo ambra resta solo per guasti e avvisi.
+  - In "Adesso", sotto una lettura "da verificare", il motivo in parole (per esempio "ora incerta: arrivata
+    subito dopo il collegamento; le prossime saranno valide").
+  - Passi compatti: si vede aperto solo il passo in corso; un passo fatto si riapre con "Modifica".
+  - Con una sola lettura, al posto del grafico: "Una sola lettura: il grafico compare dalla seconda."

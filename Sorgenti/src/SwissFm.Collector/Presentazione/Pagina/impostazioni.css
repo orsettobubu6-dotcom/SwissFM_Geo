@@ -1,0 +1,95 @@
+/* v0.4.35 - top block (summary, warnings), the view «Impostazioni» / «Primi passi», the short «Base» line. Same colour variables as pagina.css (light and dark). */
+/* v0.4.36 - compact steps and the list of «Ascolta tutto» (see .passi and .indirizzi-sentiti below). */
+:root{--errore:#8a2b00;--errore-sf:#fff1ea}
+@media (prefers-color-scheme:dark){:root{--errore:#ffb592;--errore-sf:#3a1f14}}
+.alto{max-width:64rem;margin:0 auto;padding:0 1rem}
+.riepilogo{margin:.75rem 0 .25rem;font-weight:600}
+.avviso-alto{margin:.5rem 0;padding:.6rem .9rem;border:1px solid var(--attenzione);border-left-width:6px;border-radius:.4rem;background:var(--pannello);overflow-wrap:anywhere}
+.avviso-alto[hidden]{display:none}
+.base{margin:.25rem 0}
+details.base-dettagli{display:inline-block;vertical-align:top;margin-left:.5rem}
+details.base-dettagli summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--accento);text-decoration:underline}
+#imp-corpo{max-width:46rem}
+.imp-sezione{margin:1.5rem 0;padding:1rem;border:1px solid var(--riga);border-radius:.5rem;background:var(--pannello)}
+.imp-sezione h3{margin:0 0 .5rem;font-size:1.1rem}
+.imp-sezione h4{margin:1.25rem 0 .5rem;font-size:1rem}
+/* v0.4.36 (design 18.8) - the three steps, compact: one line each; only the step in progress is open, with its form inside it */
+.passi{list-style:none;margin:.5rem 0 1rem;padding:0;display:grid;gap:.35rem}
+.passi>li{padding:0 .75rem;border:1px solid var(--riga);border-radius:.5rem;background:var(--pannello)}
+.passo-riga{display:flex;align-items:center;gap:.5rem;min-height:44px;flex-wrap:wrap}
+.passo-riga strong{flex:1 1 auto}
+.passo-forma{display:inline-flex;flex:none}
+.passo-corpo{padding:0 0 .5rem}
+.passo-corpo>p{margin:0 0 .25rem}
+.passi .imp-sezione{margin:0;padding:0;border:0;background:none}
+.passi .imp-sezione>p.piccolo:first-of-type{margin-top:0}
+.elenco-ascolto{margin:.5rem 0}
+.indirizzi-sentiti{list-style:none;margin:0;padding:0;max-height:22rem;overflow-y:auto;border:1px solid var(--riga);border-radius:.4rem}
+.indirizzi-sentiti li{display:flex;flex-direction:column;gap:.25rem;padding:.5rem .6rem;border-bottom:1px solid var(--riga)}
+.indirizzi-sentiti li:last-child{border-bottom:0}
+.indirizzi-sentiti button.azione{align-self:flex-start;text-align:left;overflow-wrap:anywhere;max-width:100%;font-weight:600}
+.campo{margin:.75rem 0;display:flex;flex-direction:column;gap:.2rem}
+.campo[hidden]{display:none}
+.campo label{font-weight:600}
+.campo label.casella{display:flex;align-items:center;gap:.6rem;font-weight:400;min-height:44px}
+.campo input[type=checkbox]{width:1.5rem;height:1.5rem;flex:none}
+.campo input:not([type=checkbox]),.campo select{font:inherit;color:var(--testo);background:var(--sfondo);border:1px solid var(--tenue);border-radius:.4rem;min-height:44px;padding:.35rem .6rem;width:100%;max-width:100%}
+.campo input[aria-invalid=true],.campo select[aria-invalid=true]{border:2px solid var(--errore)}
+.aiuto{color:var(--tenue);font-size:.9rem}
+.errore-campo{color:var(--errore);font-weight:600;overflow-wrap:anywhere}
+.errore-campo:empty{display:none}
+.errore-form{color:var(--errore);background:var(--errore-sf);border:1px solid var(--errore);border-radius:.4rem;padding:.5rem .75rem;font-weight:600;overflow-wrap:anywhere}
+.errore-form[hidden]{display:none}
+.motivo{color:var(--tenue);font-size:.9rem;margin:.4rem 0}
+.motivo:empty{display:none}
+.esito{margin:.5rem 0;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;overflow-wrap:anywhere}
+div.esito{display:block}
+.esito:empty{display:none}
+.esito p{margin:.25rem 0}
+p.esito>span{flex:1 1 12rem;min-width:0}   /* v0.4.36: a long sentence stays next to its shape instead of going under it */
+/* v0.4.38 (design 20.H, 20.D, 20.A) - the short sentence of a result with its shape; «Cosa fare» and «Dettagli» are native disclosures; the compact list of «Registra entrambi» */
+.esito-riga{display:flex;align-items:center;gap:.5rem;margin:.25rem 0}
+.esito-riga>span{flex:1 1 12rem;min-width:0}
+.esito details{margin:.25rem 0}
+.esito p.resta{font-weight:600}
+.esito details>summary{font-weight:400;color:var(--accento);text-decoration:underline}
+.insieme{margin:.75rem 0;padding:.5rem .75rem;border-left:4px solid var(--accento)}
+.insieme>p{margin:.25rem 0}
+fieldset.insieme-riga{border:1px solid var(--riga);border-radius:.4rem;margin:.6rem 0;padding:.25rem .75rem}
+fieldset.insieme-riga legend{font-weight:600;overflow-wrap:anywhere}
+fieldset.insieme-riga .campo{margin:.4rem 0}
+@media (min-width:700px){fieldset.insieme-riga{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}fieldset.insieme-riga .campo:first-of-type{grid-column:1 / -1}}
+code.messaggio{display:block;padding:.4rem .6rem;background:var(--sfondo);border:1px solid var(--riga);border-radius:.3rem;overflow-wrap:anywhere;white-space:pre-wrap}
+.azioni-form,.azioni-voce,.scelte{display:flex;flex-wrap:wrap;gap:.6rem;margin:.75rem 0}
+button.azione{font:inherit;color:var(--testo);background:var(--sfondo);border:1px solid var(--tenue);border-radius:.4rem;min-height:44px;min-width:44px;padding:.35rem .9rem;cursor:pointer}
+button.azione.primario{background:var(--accento);color:var(--sfondo);border-color:var(--accento);font-weight:600}
+button.azione.pericolo{border:2px solid var(--errore);font-weight:600}
+button.azione[aria-pressed=true]{border:2px solid var(--accento);font-weight:700}
+button.azione:disabled{opacity:1;color:var(--tenue);background:transparent;border-style:dashed;cursor:not-allowed}
+button.azione[hidden]{display:none}
+details{margin:.75rem 0}
+details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+fieldset.soglia-riga{border:1px solid var(--riga);border-radius:.4rem;margin:.6rem 0;padding:.25rem .75rem}
+.lista-sensori{list-style:none;margin:.5rem 0;padding:0}
+.voce{padding:.6rem 0;border-bottom:1px solid var(--riga)}
+.voce-testa{overflow-wrap:anywhere}
+.pannello{margin:.5rem 0;padding:.5rem .75rem;border-left:4px solid var(--accento)}
+.pannello[hidden]{display:none}
+.conferma{margin:.5rem 0;padding:.6rem .9rem;border:2px solid var(--errore);border-radius:.4rem;background:var(--errore-sf)}
+.conferma[hidden]{display:none}
+@media (max-width:600px){.imp-sezione{padding:.75rem}.alto,#imp-corpo{max-width:100%}details.base-dettagli{display:block;margin-left:0}}
+
+/* v0.4.40 - the line under the three steps that points to the invented sensors; gone when the steps are gone */
+.invito-finti{margin:.25rem 0 1rem}
+.invito-finti button{font:inherit;color:var(--accento);background:none;border:1px solid var(--accento);border-radius:.4rem;min-height:44px;padding:0 .75rem;cursor:pointer}
+.passi[hidden]+.invito-finti{display:none}
+
+/* v0.4.43.3 (RR-27) - the state of the view: a line of words (never colour alone), the panel of a conflict (the look of «conferma»), save buttons that wait while a save is in progress */
+#imp-vista[data-stato=ERROR],#imp-vista[data-stato=CONFLICT],#imp-vista[data-stato=DIRTY]{font-weight:600}
+#imp-vista[hidden]{display:none}
+#imp-corpo[inert]{opacity:.6}
+.conflitto{margin:.5rem 0;padding:.6rem .9rem;border:2px solid var(--errore);border-radius:.4rem;background:var(--errore-sf)}
+.conflitto[hidden]{display:none}
+.conflitto-titolo{font-weight:700;margin:0 0 .25rem}
+.conflitto-elenco{margin:.25rem 0;padding-left:1.25rem;overflow-wrap:anywhere}
+button.azione[aria-disabled=true]{opacity:1;color:var(--tenue);background:transparent;border-style:dashed;cursor:not-allowed}

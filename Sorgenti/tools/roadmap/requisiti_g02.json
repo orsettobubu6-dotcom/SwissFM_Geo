@@ -1,0 +1,399 @@
+{
+ "schema": "swissfm-requisiti-g02/1",
+ "nota": "Requisiti SUPPLEMENTARI del futuro G02 (specifica 0.4.43.2, fase I). Non sostituiscono G02-C01..G02-C10 della roadmap originale, non cambiano il suo grafo, NON sono implementati. `stato_attuale` e' lo stato proposto allo stato dei fatti noti della 0.4.43.1; il verificatore lo ricalcola dai log (requisiti_diagnostici.json) e usa il peggiore.",
+ "gate": "G02",
+ "requisiti": [
+  {
+   "id": "G02-P01",
+   "testo": "Persistenza prima della conferma applicabile al protocollo",
+   "rischio_origine": "RR-01",
+   "criteri_g02_collegati": [
+    "G02-C02"
+   ],
+   "prove_esistenti": [
+    "tools/test_regressioni_v04432.py: REG-007 (kill -9, 4 casi), REG-009b (coda volatile, kill -9)",
+    "tools/test_raccoglitore_v0431.py (suite del Collector)"
+   ],
+   "fixture_esistenti": [
+    "archivi e configurazioni creati dalle prove nella cartella di lavoro (nessun file in fixtures/)"
+   ],
+   "dipendenze": {
+    "gate_predecessori": [
+     "G01"
+    ],
+    "criteri_predecessori": [
+     "G01-C07",
+     "G01-C08"
+    ],
+    "altri_gate": [],
+    "nota": "QoS 1: ACK solo dopo persistenza durevole; QoS 0 best effort dichiarato. Richiede il timestamp osservato/ricevuto distinto (G01-C07)."
+   },
+   "stato_attuale": "REQUIREMENT_FAIL",
+   "note": "Misurato: da 37 a 570 messaggi confermati non persistiti al carico massimo (REG-007); non risolto."
+  },
+  {
+   "id": "G02-P02",
+   "testo": "Recupero dopo arresto improvviso",
+   "rischio_origine": "RR-01",
+   "criteri_g02_collegati": [
+    "G02-C03"
+   ],
+   "prove_esistenti": [
+    "tools/test_regressioni_v04432.py: REG-007, REG-008 (riavvio dopo arresto anomalo)"
+   ],
+   "fixture_esistenti": [
+    "come G02-P01"
+   ],
+   "dipendenze": {
+    "gate_predecessori": [
+     "G01"
+    ],
+    "criteri_predecessori": [
+     "G01-C09"
+    ],
+    "altri_gate": [],
+    "nota": "Il replay con effetto unico richiede la chiave naturale e l'identificativo di evento (G02-C10)."
+   },
+   "stato_attuale": "REQUIREMENT_FAIL",
+   "note": "REG-008 prova che l'archivio e' integro e il programma riparte; la perdita delle letture in coda resta."
+  },
+  {
+   "id": "G02-P03",
+   "testo": "Deduplicazione idempotente",
+   "rischio_origine": "RR-03",
+   "criteri_g02_collegati": [
+    "G02-C04"
+   ],
+   "prove_esistenti": [
+    "tools/test_sqlite_v04431.py: GEO-5 (duplicati dopo il ripristino)",
+    "ContractChecks: UNIQUE(codice, osservata_utc) (V04431Checks*.cs)"
+   ],
+   "fixture_esistenti": [
+    "archivio di prova creato dalla prova (append)"
+   ],
+   "dipendenze": {
+    "gate_predecessori": [
+     "G01"
+    ],
+    "criteri_predecessori": [
+     "G01-C07"
+    ],
+    "altri_gate": [],
+    "nota": "Duplicato discordante in quarantena: oggi la seconda lettura e' rifiutata, non messa in quarantena."
+   },
+   "stato_attuale": "REQUIREMENT_FAIL",
+   "note": "GEO-5 documenta i duplicati (expected-current)."
+  },
+  {
+   "id": "G02-P04",
+   "testo": "Coda persistente",
+   "rischio_origine": "RR-01",
+   "criteri_g02_collegati": [
+    "G02-C01"
+   ],
+   "prove_esistenti": [
+    "tools/test_regressioni_v04432.py: REG-009b (MaxPending 10000, 300 contate come perse)"
+   ],
+   "fixture_esistenti": [
+    "come G02-P01"
+   ],
+   "dipendenze": {
+    "gate_predecessori": [
+     "G01"
+    ],
+    "criteri_predecessori": [],
+    "altri_gate": [],
+    "nota": "Spool durevole con limite in byte (non in numero di messaggi): decisione di architettura da prendere in G02."
+   },
+   "stato_attuale": "REQUIREMENT_FAIL",
+   "note": "Misurato: 10300 confermati, 0 persistiti con l'archivio bloccato."
+  },
+  {
+   "id": "G02-P05",
+   "testo": "Gestione del database bloccato",
+   "rischio_origine": "RR-05",
+   "criteri_g02_collegati": [
+    "G02-C05"
+   ],
+   "prove_esistenti": [
+    "tools/test_regressioni_v04432.py: REG-009 (blocco di 8 s)",
+    "tools/test_riserve_v04431.py: R-2, R-2b, R-2c (LIMITE_NOTO)",
+    "DB-003..DB-007 (supplementari G00)"
+   ],
+   "fixture_esistenti": [
+    "archivi con -wal/-shm/-journal creati dalle prove"
+   ],
+   "dipendenze": {
+    "gate_predecessori": [
+     "G01"
+    ],
+    "criteri_predecessori": [],
+    "altri_gate": [],
+    "nota": "Backpressure e allarme visibile: oggi nessun allarme specifico."
+   },
+   "stato_attuale": "REQUIREMENT_FAIL",
+   "note": "R-2c e' un limite noto non risolto."
+  },
+  {
+   "id": "G02-P06",
+   "testo": "Gestione del disco pieno",
+   "rischio_origine": "RR-12",
+   "criteri_g02_collegati": [
+    "G02-C05"
+   ],
+   "prove_esistenti": [
+    "tools/test_correzioni_v0443.py (tmpfs piccolo, servono root e mount): copia e ripristino su disco pieno",
+    "DB-009 (supplementare G00, serve root)"
+   ],
+   "fixture_esistenti": [
+    "tmpfs piccolo montato dalla prova"
+   ],
+   "dipendenze": {
+    "gate_predecessori": [
+     "G01"
+    ],
+    "criteri_predecessori": [],
+    "altri_gate": [
+     "G09"
+    ],
+    "nota": "Saturazione con allarme anticipato e politica esplicita e' anche G09-C08."
+   },
+   "stato_attuale": "REQUIREMENT_UNKNOWN",
+   "note": "La prova copre copia e ripristino; il disco pieno DURANTE l'acquisizione non e' provato."
+  },
+  {
+   "id": "G02-P07",
+   "testo": "Riconsegna MQTT",
+   "rischio_origine": "RR-11",
+   "criteri_g02_collegati": [
+    "G02-C02",
+    "G02-C03"
+   ],
+   "prove_esistenti": [
+    "tools/test_regressioni_v04432.py: REG-007 caso d (messaggi pubblicati mentre il programma e' spento: amqtt non accoda)"
+   ],
+   "fixture_esistenti": [
+    "broker di prova amqtt (non riconsegna)"
+   ],
+   "dipendenze": {
+    "gate_predecessori": [
+     "G01"
+    ],
+    "criteri_predecessori": [],
+    "altri_gate": [
+     "G05"
+    ],
+    "nota": "La riconsegna dipende dalla sessione durevole del broker vero: G05-C02."
+   },
+   "stato_attuale": "REQUIREMENT_FAIL",
+   "note": "Con amqtt i messaggi pubblicati a programma spento non sono recuperati."
+  },
+  {
+   "id": "G02-P08",
+   "testo": "Collaudo Mosquitto",
+   "rischio_origine": "RR-11",
+   "criteri_g02_collegati": [
+    "G02-C02"
+   ],
+   "prove_esistenti": [],
+   "fixture_esistenti": [],
+   "dipendenze": {
+    "gate_predecessori": [
+     "G01"
+    ],
+    "criteri_predecessori": [],
+    "altri_gate": [
+     "G05"
+    ],
+    "nota": "Nella roadmap il collaudo con Mosquitto e' G05-C02 (G05 dipende da G02): anticiparlo in G02 richiede una decisione esplicita del proprietario sull'ordine della roadmap. Non implementato."
+   },
+   "stato_attuale": "REQUIREMENT_UNKNOWN",
+   "note": "Nessuna prova con Mosquitto reale: NOT_RUN."
+  },
+  {
+   "id": "G02-P09",
+   "testo": "Reset dei contatori",
+   "rischio_origine": "RR-02",
+   "criteri_g02_collegati": [
+    "G02-C06"
+   ],
+   "prove_esistenti": [
+    "tools/test_analisi_v0439.py: «21.1 l'arrivo: il salto e' una lettura valida; dopo l'azzeramento le letture sono da verificare»"
+   ],
+   "fixture_esistenti": [
+    "serie di prova create dalla prova"
+   ],
+   "dipendenze": {
+    "gate_predecessori": [
+     "G01"
+    ],
+    "criteri_predecessori": [
+     "G01-C05",
+     "G01-C07"
+    ],
+    "altri_gate": [
+     "G03"
+    ],
+    "nota": "Segmenti separati e nessun delta fittizio (E03 della roadmap)."
+   },
+   "stato_attuale": "REQUIREMENT_UNKNOWN",
+   "note": "La regola della 0.4.30 non e' stata toccata; non esiste una prova che dica che il requisito e' soddisfatto."
+  },
+  {
+   "id": "G02-P10",
+   "testo": "Sostituzione dei contatori",
+   "rischio_origine": "RR-02",
+   "criteri_g02_collegati": [
+    "G02-C06"
+   ],
+   "prove_esistenti": [],
+   "fixture_esistenti": [],
+   "dipendenze": {
+    "gate_predecessori": [
+     "G01"
+    ],
+    "criteri_predecessori": [
+     "G01-C01"
+    ],
+    "altri_gate": [
+     "G03"
+    ],
+    "nota": "Serve l'identita' del dispositivo/punto distinta dal codice sensore (G03-C03)."
+   },
+   "stato_attuale": "REQUIREMENT_UNKNOWN",
+   "note": "Nessuna prova dedicata."
+  },
+  {
+   "id": "G02-P11",
+   "testo": "Letture fuori sequenza",
+   "rischio_origine": "RR-03",
+   "criteri_g02_collegati": [
+    "G02-C07"
+   ],
+   "prove_esistenti": [
+    "tools/test_sqlite_v04431.py: GEO-2 (lettura tardiva)",
+    "tools/test_geo_ripristino_v0443.py (lettura di 10 giorni fa non entra in Geo)"
+   ],
+   "fixture_esistenti": [
+    "archivio di prova creato dalla prova"
+   ],
+   "dipendenze": {
+    "gate_predecessori": [
+     "G01"
+    ],
+    "criteri_predecessori": [
+     "G01-C07",
+     "G01-C08"
+    ],
+    "altri_gate": [],
+    "nota": "Classificazione esplicita tardiva / fuori ordine / orologio guasto."
+   },
+   "stato_attuale": "REQUIREMENT_FAIL",
+   "note": "GEO-2 documenta lo stato attuale (expected-current)."
+  },
+  {
+   "id": "G02-P12",
+   "testo": "Letture fantasma dopo ripristino",
+   "rischio_origine": "RR-03",
+   "criteri_g02_collegati": [
+    "G02-C09"
+   ],
+   "prove_esistenti": [
+    "tools/test_sqlite_v04431.py: GEO-1, GEO-1b",
+    "tools/test_geo_ripristino_v0443.py (spazio di rete privato, serve root)"
+   ],
+   "fixture_esistenti": [
+    "archivio ripristinato creato dalla prova"
+   ],
+   "dipendenze": {
+    "gate_predecessori": [
+     "G01"
+    ],
+    "criteri_predecessori": [],
+    "altri_gate": [],
+    "nota": "L'archivio_id nuovo non basta: gli id si riusano."
+   },
+   "stato_attuale": "REQUIREMENT_FAIL",
+   "note": "GEO-1 e GEOR-1: letture fantasma documentate."
+  },
+  {
+   "id": "G02-P13",
+   "testo": "Correzioni con timestamp identico",
+   "rischio_origine": "RR-03",
+   "criteri_g02_collegati": [
+    "G02-C04"
+   ],
+   "prove_esistenti": [
+    "tools/test_sqlite_v04431.py: GEO-3"
+   ],
+   "fixture_esistenti": [
+    "archivio di prova creato dalla prova"
+   ],
+   "dipendenze": {
+    "gate_predecessori": [
+     "G01"
+    ],
+    "criteri_predecessori": [
+     "G01-C07"
+    ],
+    "altri_gate": [],
+    "nota": "Oggi UNIQUE(codice, osservata_utc) rifiuta la correzione."
+   },
+   "stato_attuale": "REQUIREMENT_FAIL",
+   "note": "GEO-3 documenta lo stato attuale."
+  },
+  {
+   "id": "G02-P14",
+   "testo": "Acquisizione indipendente da CEA",
+   "rischio_origine": "RR-09",
+   "criteri_g02_collegati": [
+    "G02-C05"
+   ],
+   "prove_esistenti": [
+    "tools/test_regressioni_v04432.py: REG-019 (modello mancante: il programma non parte)"
+   ],
+   "fixture_esistenti": [
+    "file del modello creato dalla prova"
+   ],
+   "dipendenze": {
+    "gate_predecessori": [
+     "G01"
+    ],
+    "criteri_predecessori": [],
+    "altri_gate": [
+     "G10"
+    ],
+    "nota": "G10-C09 chiede lo stesso (motore CEA indisponibile non blocca acquisizione o costi)."
+   },
+   "stato_attuale": "REQUIREMENT_FAIL",
+   "note": "REG-019: all'avvio senza il modello il programma esce con 2."
+  },
+  {
+   "id": "G02-P15",
+   "testo": "Riconciliazione dei conteggi",
+   "rischio_origine": "RR-01",
+   "criteri_g02_collegati": [
+    "G02-C03",
+    "G02-C08"
+   ],
+   "prove_esistenti": [
+    "tools/test_regressioni_v04432.py: REG-007 e REG-009b (confermati = persistiti + non persistiti)"
+   ],
+   "fixture_esistenti": [
+    "come G02-P01"
+   ],
+   "dipendenze": {
+    "gate_predecessori": [
+     "G01"
+    ],
+    "criteri_predecessori": [
+     "G01-C08"
+    ],
+    "altri_gate": [],
+    "nota": "La riconciliazione c'e' (e quadra); non impedisce la perdita."
+   },
+   "stato_attuale": "REQUIREMENT_UNKNOWN",
+   "note": "La prova riconcilia i conteggi ma documenta anche la perdita: il requisito di conteggio e' provato solo come diagnostica."
+  }
+ ]
+}

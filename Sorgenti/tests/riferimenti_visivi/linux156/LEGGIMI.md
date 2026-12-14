@@ -1,0 +1,5 @@
+# Profilo Linux con Chromium 156.0.8078.79
+
+Il confronto usa il layout e il programma di riferimento 0.4.43.3, archivio SHA-256 b18846b32cf892ed215f499156135390b5a4cd0285e322033d41df5515655bad. Le risorse della pagina e il comparatore originale sono identici a quelli del candidato prima delle aggiunte QA. L'unica modifica temporanea alla pagina di riferimento è il testo nel campo versione, dopo aver verificato il valore storico. Il programma sotto prova usa la propria versione reale. La sua etichetta viene controllata anche come stringa. Le immagini della directory superiore sono conservate intatte.
+
+Per la ripetizione impostare SWISSFM_QA_VISIVO=linux156 con Chromium 156 e i tipi di carattere del banco Debian 13. Il file fonts.conf è selezionato dal test. Ogni immagine viene confrontata con la geometria, il numero di maschere e il digest dichiarati. Restano le tolleranze e le maschere della suite originale. Senza variabile si esegue il profilo storico. Un risultato su un profilo non sostituisce quello dell'altro.

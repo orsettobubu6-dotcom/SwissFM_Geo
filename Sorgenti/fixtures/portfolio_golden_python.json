@@ -1,0 +1,77 @@
+{
+  "filters": {
+    "mode": "PORTFOLIO",
+    "portfolio_id": 1,
+    "region": "TI",
+    "building_type": "ALL",
+    "metric": "COST",
+    "year": 2025,
+    "cohort": "MEMBERSHIP_ON_31_DEC"
+  },
+  "buildings_count": 1,
+  "reconciled_count": 1,
+  "incomplete_count": 0,
+  "portfolio_total_chf": 100.0,
+  "reconciled_subset_chf": 100.0,
+  "verified_entries_partial_chf": 100.0,
+  "portfolio_chf_per_gf_m2": 1.0,
+  "area_m2": 100.0,
+  "data_state": "COMPLETE",
+  "buildings": [
+    {
+      "id": 1,
+      "egid": 1234567,
+      "name": "EDIFICIO TEST",
+      "municipality": "Mendrisio",
+      "canton": "TI",
+      "lat": null,
+      "lon": null,
+      "lv95_e": null,
+      "lv95_n": null,
+      "source": "manual",
+      "status": "RECONCILED",
+      "actual_chf": 100.0,
+      "verified_partial_chf": 100.0,
+      "area_gf_m2": 100.0,
+      "document_count": 1,
+      "issues": [
+        "MAP_COORDINATES_MISSING"
+      ]
+    }
+  ],
+  "categories_reconciled_only": [
+    {
+      "service_code": "ADM",
+      "service_name": "Amministrazione e gestione",
+      "amount_rappen": 10000,
+      "entry_count": 1,
+      "actual_chf": 100.0
+    }
+  ],
+  "quality_issues": [
+    {
+      "building_id": 1,
+      "egid": 1234567,
+      "code": "MAP_COORDINATES_MISSING"
+    }
+  ],
+  "provenance": {
+    "financial": "Solo OPEX anno selezionato e libro mastro riconciliato",
+    "surface": "Solo SIA416_GF verificata (se disponibile)",
+    "geography": "REA GeoPackage: fotografia dell’archivio, non storico certificato del periodo",
+    "estimates_included": false
+  },
+  "operations": {
+    "asset_count": 0,
+    "inspected_assets": 0,
+    "contracts_active": 0,
+    "controls_recorded": 0,
+    "controls_due_as_of": 0,
+    "meters_registered": 0,
+    "document_count_reconciled": 1,
+    "controls_due_note": "Scadenze registrate anteriori alla data di riferimento; la data di inserimento può essere successiva. Non sono accertamenti di violazione",
+    "year_end": "2025-12-31",
+    "as_of": "2025-12-31",
+    "asset_meter_scope": "Inventario attualmente registrato per immobili della coorte, non uno snapshot storico"
+  }
+}

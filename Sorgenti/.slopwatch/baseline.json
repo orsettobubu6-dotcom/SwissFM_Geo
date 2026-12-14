@@ -1,0 +1,71 @@
+{
+  "version": 2,
+  "createdAt": "2026-11-29T11:18:10.6078339+00:00",
+  "updatedAt": "2026-11-29T11:26:43.0989756+00:00",
+  "description": "Initial baseline created by 'slopwatch init' on 2026-11-29 11:18:10 UTC",
+  "entries": [
+    {
+      "hash": "1081e76a1ff08edc",
+      "ruleId": "SW003",
+      "filePath": "src/SwissFm.Application/MapService.cs",
+      "lineNumber": 445,
+      "codeSnippet": "catch(Exception ex) when(ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException){}",
+      "message": "Empty catch block swallows exceptions without handling",
+      "baselinedAt": "2026-11-29T11:18:10.6103356+00:00"
+    },
+    {
+      "hash": "1e7348f6bad20ae3",
+      "ruleId": "SW003",
+      "filePath": "src/SwissFm.Infrastructure/Database.cs",
+      "lineNumber": 285,
+      "codeSnippet": "catch(Exception){}",
+      "message": "Empty catch block swallows exceptions without handling",
+      "baselinedAt": "2026-11-29T11:18:10.6103473+00:00"
+    },
+    {
+      "hash": "6e0b45746c95155f",
+      "ruleId": "SW003",
+      "filePath": "src/SwissFm.Infrastructure/Database.cs",
+      "lineNumber": 292,
+      "codeSnippet": "catch(Exception e)when(e is IOException or UnauthorizedAccessException){}",
+      "message": "Empty catch block swallows exceptions without handling",
+      "baselinedAt": "2026-11-29T11:18:10.6103613+00:00"
+    },
+    {
+      "hash": "988651d046f2c6c6",
+      "ruleId": "SW003",
+      "filePath": "src/SwissFm.Infrastructure/Database.cs",
+      "lineNumber": 301,
+      "codeSnippet": "catch(SqliteException){/* busy, or not a database: the other checks say it */}",
+      "message": "Empty catch block swallows exceptions without handling",
+      "baselinedAt": "2026-11-29T11:18:10.6103751+00:00"
+    },
+    {
+      "hash": "06b4e1f2e59854d6",
+      "ruleId": "SW003",
+      "filePath": "src/SwissFm.Infrastructure/Database.cs",
+      "lineNumber": 421,
+      "codeSnippet": "catch(Exception){}",
+      "message": "Empty catch block swallows exceptions without handling",
+      "baselinedAt": "2026-11-29T11:18:10.6103842+00:00"
+    },
+    {
+      "hash": "9e5bb092b3300767",
+      "ruleId": "SW003",
+      "filePath": "tests/SwissFm.ContractChecks/DiagnosticsChecks.cs",
+      "lineNumber": 811,
+      "codeSnippet": "catch{}",
+      "message": "Empty catch block swallows exceptions without handling",
+      "baselinedAt": "2026-11-29T11:18:10.6103959+00:00"
+    },
+    {
+      "hash": "db8cad73c23cf2e0",
+      "ruleId": "SW003",
+      "filePath": "src/SwissFm.Application/DiagnosticsService.cs",
+      "lineNumber": 47,
+      "codeSnippet": "catch(TimeZoneNotFoundException){}",
+      "message": "Empty catch block swallows exceptions without handling",
+      "baselinedAt": "2026-11-29T11:26:43.0989182+00:00"
+    }
+  ]
+}

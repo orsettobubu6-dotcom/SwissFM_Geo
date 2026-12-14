@@ -1,0 +1,35 @@
+/* v0.4.41 (design 23.4, 23.6) - grouping by zone, the tree of the counters, the balance and the coherence: no external fonts, scripts or images; light and dark theme;
+   visible focus; nothing moves; the tables are cards on a phone (class «schede», grafici.css). Verdicts and findings always have a shape and a word, never colour alone. */
+.zona-comando{margin:.25rem 0}
+.zona-interruttore{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;cursor:pointer;font-weight:600}
+.zona-interruttore input{width:1.4rem;height:1.4rem;margin:0;accent-color:var(--accento)}
+.zona-interruttore input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+tr.zona-riga th.zona-titolo{text-align:left;background:var(--pannello);border-top:2px solid var(--testo);padding:.45rem .5rem}
+.zona-nome{font-weight:700}
+th.zona-titolo .zona-nome::after{content:" · ";font-weight:400}
+.zona-riepilogo{color:var(--testo);font-weight:400}
+.zona-testata{grid-column:1/-1;border-top:2px solid var(--testo);padding-top:.35rem;margin-top:.35rem}
+.zona-testata h3.zona-nome{font-size:1.05rem;margin:0}
+.zona-testata p.zona-riepilogo{margin:.1rem 0 0}
+@media (max-width:600px){tr.zona-riga,tr.zona-riga th.zona-titolo{display:block;width:100%;box-sizing:border-box}th.zona-titolo .zona-nome{display:block}th.zona-titolo .zona-nome::after{content:""}}
+/* the sections of the links in «Qualità dei dati» */
+.collegare{border:1px solid var(--riga);border-radius:.5rem;padding:.25rem 1rem 1rem;margin:1rem 0;background:var(--sfondo)}
+.collegare h3{font-size:1.1rem;margin:.75rem 0 .25rem}
+.collegare h4{font-size:1rem;margin:1rem 0 .25rem}
+.collegare h5{font-size:.95rem;margin:.75rem 0 .2rem}
+.albero-uno{border-top:1px solid var(--riga);margin-top:.75rem}
+ul.albero,ul.albero ul{list-style:none;margin:.2rem 0;padding:0}
+ul.albero ul{margin-left:1.4rem;border-left:2px solid var(--riga);padding-left:.7rem}
+ul.albero li{margin:.25rem 0}
+.albero-voce{display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:baseline}
+.albero-nome{font-weight:600}
+.albero-numero{font-variant-numeric:tabular-nums}
+li.albero-resto>.albero-voce{border-top:1px dashed var(--testo);padding-top:.25rem}
+td.voce-figlio{padding-left:1.5rem}
+td.voce-resto{font-weight:600}
+.esito{display:inline-flex;align-items:center;gap:.4rem;font-weight:600}
+.rilievo{display:flex;gap:.45rem;align-items:flex-start;font-weight:600;margin:.3rem 0}
+.rilievo svg,.esito svg{flex:none}
+p.nota-bilancio{margin:.25rem 0;color:var(--tenue)}
+#dettaglio-bilancio p{margin:.4rem 0}
+@media (max-width:600px){td.voce-figlio{padding-left:0}}

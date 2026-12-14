@@ -1,0 +1,30 @@
+/* v0.4.20 · Pages <-> map: the switch «Solo edifici nella mappa», the label of the building filter and the line that says what is shown.
+   Colours come from the workspace variables, so that the two themes (light and dark) follow. */
+#maint-view .pm-toggle{align-self:flex-end;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+#maint-view .pm-toggle::before{content:"";width:14px;height:14px;border:2px solid currentColor;border-radius:4px;box-sizing:border-box;flex:none}
+#maint-view .pm-toggle[aria-pressed="true"]{background:var(--mt-chip-on,#10383c);border-color:var(--mt-chip-on,#10383c);color:#fff}
+#maint-view .pm-toggle[aria-pressed="true"]::before{background:#fff;border-color:#fff;
+  clip-path:polygon(14% 52%,0 66%,38% 100%,100% 22%,86% 8%,38% 72%);border-radius:0}
+#maint-view .pm-toggle[aria-disabled="true"]{border-style:dashed;cursor:help}
+:root[data-theme="dark"] #maint-view .pm-toggle[aria-pressed="true"]{background:#17635f;border-color:#8fe8da;color:#fff}
+#maint-view .pm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0}
+/* v0.4.20 M6: with nothing to say the line takes no place (an empty block still added the 16 px gap of the page) */
+#maint-view .pm-bar:not([data-active]){display:none}
+#maint-view .pm-bar[data-active]{margin:0 0 12px}
+#maint-view .pm-chip{display:inline-flex;align-items:center;gap:10px;min-height:44px;max-width:100%;padding:0 14px;border:2px solid var(--mt-accent,#0a5c5a);border-radius:999px;
+  background:var(--mt-surface,#fff);color:var(--mt-text,#10383c);font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:left}
+#maint-view .pm-chip[hidden]{display:none}
+#maint-view .pm-chip-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#maint-view .pm-chip-x{flex:none;font-size:16px;line-height:1}
+@media (hover:hover) and (pointer:fine){#maint-view .pm-chip:hover{background:var(--mt-row,#e6efed)}}
+#maint-view .pm-note,.pm-line .pm-note{margin:0;font-size:13px;line-height:1.4;color:var(--mt-muted,#4d6366)}
+#maint-view .pm-note:empty,.pm-line .pm-note:empty{display:none}
+#maint-view .pm-all[hidden],.pm-line .pm-all[hidden]{display:none}
+.pm-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 16px 0}
+.pm-line:not([data-active]){padding:0}
+.pm-line .pm-all{min-height:36px;padding:0 12px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#maint-view .pm-scope-note{margin:8px 2px 0;font-size:12px;line-height:1.4;color:var(--mt-muted,#4d6366)}
+@media (max-width:760px){#maint-view .pm-toggle{min-height:44px}}
+/* v0.4.20 (M9): the line «Solo «nome»: 3 di 13» of «Oggi» and the note under the strip of numbers of a building */
+#maint-view .mt-today-building-line{flex-basis:100%;margin:2px 0 0;font-weight:700;color:var(--mt-text,#10383c)}
+#maint-view .mt-kpi-note{flex:1 1 100%;margin:0;font-size:13px;line-height:1.4;color:var(--mt-muted,#4d6366)}

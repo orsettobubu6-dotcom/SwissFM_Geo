@@ -1,0 +1,18 @@
+{
+  "fixture": "SYNTHETIC_ONLY",
+  "version": "python-v0.9.3",
+  "portfolio_id": 1,
+  "building_id": 1,
+  "document_id": 1,
+  "reconciliation_year": 2025,
+  "expected_signature_sha256": "d96487e00ef063857662f6e7c311d7001972e725f569aea382a6cf6eab29a097",
+  "expected_portfolio_total_chf": 100.0,
+  "expected_area_gf_m2": 100.0,
+  "expected_chf_per_gf_m2": 1.0,
+  "expected_reconciled_count": 1,
+  "expected_data_state": "COMPLETE",
+  "expected_conformance": {
+    "supplier_identity": "müller sa",
+    "reference_key": "f-2025-1"
+  }
+}
