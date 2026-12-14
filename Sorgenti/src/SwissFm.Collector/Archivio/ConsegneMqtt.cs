@@ -17,7 +17,11 @@ public sealed partial class Archivio
     private const string Slot="mqtt.v1.slot.";
     private const string Evento="mqtt.v1.evento.";
     private const string Anomalia="mqtt.v1.quarantena.";
-    private const int LimiteRicevute=100000;
+    /// <summary>REV5 · Producer IDs the ordinary ledger may hold; beyond, new identified events stay unacknowledged (no automatic expiry).</summary>
+    public const int LimiteRicevuteOrdinarie=100000;
+    private const int LimiteRicevute=LimiteRicevuteOrdinarie;
+    /// <summary>REV6 · From this share of the limit the page warns in advance (G02-C05, G09-C08), long before acknowledgements stop.</summary>
+    public const int SogliaAllertaRicevutePercento=80;
 
     private static string Impronta(params string[] parts)=>
         Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(parts)));
@@ -124,6 +128,18 @@ public sealed partial class Archivio
     {
         IncrementaQuota(c,tx,"mqtt.v1.ricevute",1,LimiteRicevute);
         ScriviMeta(c,tx,key,sha);
+    }
+
+    /// <summary>REV6 · Use of the ordinary receipt ledger. Read only: on an archive that never used it, nothing is created.</summary>
+    public readonly record struct StatoRicevute(long Usate,long Limite,bool Allerta);
+    public StatoRicevute StatoRicevuteMqtt()
+    {
+        lock(gate)
+        {
+            using var q=Cmd(Writer(),null,"SELECT valore FROM archivio_meta WHERE chiave='mqtt.v1.ricevute'");
+            long used=q.ExecuteScalar() is string saved&&long.TryParse(saved,System.Globalization.NumberStyles.None,Inv,out long n)?n:0;
+            return new StatoRicevute(used,LimiteRicevute,used*100>=(long)LimiteRicevute*SogliaAllertaRicevutePercento);
+        }
     }
 
     internal EsitoMessaggio RegistraQos1(string topic,byte[] bytes,DateTime received,ConsegnaMqtt m,

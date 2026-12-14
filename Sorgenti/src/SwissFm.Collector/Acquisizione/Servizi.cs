@@ -241,6 +241,7 @@ public sealed class ServizioMqtt(ConfigurazioneViva viva,Archivio archive,StatoC
                     }
                     if(refused.Count>0)log.LogWarning("The broker refuses {Count} subscription(s), first: {Topic}",refused.Count,refused[0]);
                     status.Problema(refused.Count==0?"":"Collegato, ma il punto di raccolta rifiuta "+(refused.Count==1?"un indirizzo":refused.Count.ToString(System.Globalization.CultureInfo.InvariantCulture)+" indirizzi")+" dei sensori: controllare i permessi dell'utente del collegamento.");
+                    AggiornaAvvisoRicevute();
                     backoff=TimeSpan.FromSeconds(1);
                     wait=refused.Count>0||!pending.IsEmpty?RetryEvery:CheckEvery;
                     if(durevole&&spoolInAttesa)wait=RetryEvery;
@@ -275,7 +276,7 @@ public sealed class ServizioMqtt(ConfigurazioneViva viva,Archivio archive,StatoC
     private async Task RegistraPrimaDiConfermareAsync(string topic,byte[] bytes,DateTime received,ConsegnaMqtt delivery,
         string? note,DateTime? connectedUtc,int generazione,CancellationToken stop)
     {
-        bool sospesa=false;
+        bool sospesa=false,pieno=false;
         try
         {
             while(Volatile.Read(ref sessione)==generazione)
@@ -297,13 +298,21 @@ public sealed class ServizioMqtt(ConfigurazioneViva viva,Archivio archive,StatoC
                             // SQLITE_BUSY, LOCKED, IOERR or FULL: keep the same arrival time on retry.
                             if(!sospesa)log.LogWarning("MQTT QoS 1 waiting for SQLite ({Code}); PUBACK withheld",ex.SqliteErrorCode);
                         }
+                        catch(SpoolSaturoException)
+                        {
+                            // REV6 · The ordinary receipt ledger (or its quarantine) is full. Backpressure in place, as for a full disk:
+                            // no PUBACK, no reconnection storm, an explicit sentence. Nothing expires by itself.
+                            if(!sospesa)log.LogError("MQTT receipt ledger full; PUBACK withheld for new identified events");
+                            if(!sospesa)status.ProblemaSpool(FraseRegistroPieno);
+                            pieno=true;
+                        }
                     }
                     if(!sospesa)
                     {
                         sospesa=true;
                         scrittureSospese++;
                         status.InAttesa(pending.Count+scrittureSospese);
-                        status.ProblemaSpool("Scrittura in attesa. Conferma MQTT sospesa. Verificare archivio e spazio disco.");
+                        if(!pieno)status.ProblemaSpool("Scrittura in attesa. Conferma MQTT sospesa. Verificare archivio e spazio disco.");
                     }
                 }
                 await Task.Delay(RetryEvery,stop);
@@ -320,6 +329,23 @@ public sealed class ServizioMqtt(ConfigurazioneViva viva,Archivio archive,StatoC
                 }
             }
         }
+    }
+    /// <summary>REV6 · The sentence when the ordinary receipt ledger is full (CODING_STANDARDS 12: plain Italian, no internal names).</summary>
+    public const string FraseRegistroPieno="Il registro delle consegne MQTT è pieno: i nuovi eventi con identità non vengono confermati e restano presso il punto di raccolta. "+
+        "Le letture già salvate non sono toccate. Serve un archivio nuovo oppure una regola di conservazione approvata.";
+    /// <summary>REV6 · The early warning (pure), before the ledger is full.</summary>
+    public static string FraseRegistroQuasiPieno(long used,long limit)=>
+        "Il registro delle consegne MQTT è quasi pieno ("+Swiss(used)+" su "+Swiss(limit)+"). Al limite i nuovi eventi con identità non saranno più confermati: preparare un archivio nuovo.";
+    private static string Swiss(long n)=>n.ToString("#,0",System.Globalization.CultureInfo.InvariantCulture).Replace(",","’");
+    private void AggiornaAvvisoRicevute()
+    {
+        if(durevole)return;
+        try
+        {
+            var r=archive.StatoRicevuteMqtt();
+            status.AvvisoRicevute(r.Allerta?FraseRegistroQuasiPieno(r.Usate,r.Limite):"");
+        }
+        catch(Exception ex){log.LogWarning("The use of the MQTT receipt ledger could not be read ({Reason})",ex.Message);}
     }
     /// <summary>QoS 0 only. Older messages in this bounded, non-durable queue go first.</summary>
     private void ReceiveBestEffort(string topic,byte[] bytes,DateTime received,bool repeat,string? note,DateTime? connectedUtc)

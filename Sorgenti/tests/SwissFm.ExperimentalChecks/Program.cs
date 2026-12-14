@@ -177,5 +177,7 @@ try
         dupArchive.AccodaDurevoleCore("test/1",retained,now.AddSeconds(3),true,null,null,false);
         Check(dupArchive.ElaboraPrimoSpool()?.Ripetute==1,"v044424 retained message without clock remains conservative");
     }
+    // REV6 · ordinary MQTT receipt ledger (REV5), offline.
+    RicevuteOrdinarieRev6.Esegui((ok,name)=>Check(ok,name),dir);
 }
 finally{Directory.Delete(dir,true);}

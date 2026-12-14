@@ -9,6 +9,8 @@
     <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
   </PropertyGroup>
   <ItemGroup><PackageReference Include="MQTTnet" /></ItemGroup>
+  <!-- REV6 · the offline checks of the ordinary MQTT receipt ledger call RegistraQos1/ApriSessioneMqtt directly (no broker). -->
+  <ItemGroup><InternalsVisibleTo Include="SwissFm.ExperimentalChecks" /></ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../SwissFm.Application/SwissFm.Application.csproj" />
     <ProjectReference Include="../SwissFm.Analisi/SwissFm.Analisi.csproj" />

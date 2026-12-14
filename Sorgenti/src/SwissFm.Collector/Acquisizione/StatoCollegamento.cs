@@ -13,6 +13,7 @@ public sealed class StatoCollegamento
     private bool unconfigured;      // v0.4.35 (design 17) · the collection point is not set: no attempt is made
     private string problem="";
     private string spoolProblem="";
+    private string receiptWarning="";   // REV6 · the ordinary MQTT receipt ledger is close to its limit (shown only when nothing more urgent is)
     private string failure="";      // v0.4.35 · the category of the last failed attempt (see ProveCollegamento.Categoria*), never the text of an error
     private long received,written,duplicate,tooClose,unreadable,repeated,pending,lost;
     private DateTime? connectedSince;   // v0.4.34 · when the latest (re)connection to the broker was made: the Acquisizione knows it (design 15.1)
@@ -29,6 +30,8 @@ public sealed class StatoCollegamento
     public void Scollegato(){lock(gate){if(connected)notAnsweringSince=Orologio();connected=false;}}
     public void Problema(string sentence){lock(gate)problem=sentence;}
     public void ProblemaSpool(string sentence){lock(gate)spoolProblem=sentence;}
+    /// <summary>REV6 · Early warning about the ordinary MQTT receipt ledger; empty clears it.</summary>
+    public void AvvisoRicevute(string sentence){lock(gate)receiptWarning=sentence;}
     /// <summary>v0.4.35 · The last attempt failed for this reason (a category from <c>EsitoProva</c>: unreachable, refused, certificate, timeout, other).</summary>
     public void Fallimento(string category){lock(gate)failure=category;}
     /// <summary>v0.4.35 (design 17) · True: no collection point is set (nothing is tried). False when it is set (the time of not answering starts now).</summary>
@@ -96,6 +99,7 @@ public sealed class StatoCollegamento
                 ?FraseNonRisponde(Orologio()-notAnsweringSince,failure)
                 :problem.Length>0?problem
                 :pending>0?"Collegato, ma l'archivio non si lascia scrivere: "+pending.ToString("#,0",CultureInfo.InvariantCulture).Replace(",","’")+" letture aspettano e vengono scritte appena possibile."
+                :receiptWarning.Length>0?receiptWarning
                 :"Collegato al punto di raccolta dei sensori: le letture arrivano da sole.";
             return new{state,sentence,da_configurare=unconfigured,
                 counters=new{ricevute=received,scritte=written,doppioni=duplicate,troppo_vicine=tooClose,illeggibili=unreadable,ripetute=repeated,in_attesa=pending,perse=lost}};
