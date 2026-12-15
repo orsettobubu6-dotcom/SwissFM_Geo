@@ -21,12 +21,12 @@ NOT_RUN: le tre `test_compat_*` e le due `test_regressioni_*` (mancano i sorgent
 | La suite cancella un file ancora aperto | `test_sqlite_v04431` | della suite, si interrompe subito |
 | L'SQLite del Python di Windows non ha la tabella `dbstat` | `test_riserve_v04431` | dell'ambiente |
 | Prove degli strumenti di qualifica | `test_evidenze_v04432` (4 su 77), `test_verifica_roadmap` (2 su 54) | da analizzare |
-| **Annullare un ascolto chiudendo la richiesta: il posto si libera dopo 30,0 s invece che subito** | `test_uso_v0436` (1 su 96, punto 18.4) | **possibile differenza del prodotto su Windows, non confermata** |
+| **Annullare un ascolto chiudendo la richiesta: il posto si libera dopo 30,0 s invece che subito** | `test_uso_v0436` (1 su 96, punto 18.4) | della suite: la sonda mirata `SONDA_18_4.md` mostra che su Windows il prodotto libera il posto subito |
 
 ## Cosa dice e cosa no
 
 - Dove le suite arrivano in fondo, il prodotto su Windows si comporta come su Linux in 1'522 controlli su 1'535; i 13 che falliscono sono 12 attese valide solo su Linux e il punto 18.4.
-- Il punto 18.4 va riprodotto a mano: se confermato, su Windows chiudere la pagina durante un ascolto non lo annulla e il posto resta occupato fino alla scadenza.
+- Il punto 18.4 è stato riprodotto con una sonda mirata (`SONDA_18_4.md`): su Windows il prodotto annulla l'ascolto subito, come su Linux. Nessuno dei 13 controlli falliti indica quindi un difetto del prodotto.
 - Otto suite si interrompono prima di provare il prodotto: su Windows quelle parti restano non provate.
 - Rendere le suite eseguibili su Windows significa cambiare suite storiche: è una decisione del titolare.
 

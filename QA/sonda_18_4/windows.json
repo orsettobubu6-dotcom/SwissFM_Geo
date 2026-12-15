@@ -1,0 +1,39 @@
+{
+ "kind": "development probe, not gate evidence",
+ "point": "18.4",
+ "platform": "Windows-2022Server-10.0.20348-SP0",
+ "python": "3.13.17",
+ "collector_version": "0.4.44.24",
+ "rows": [
+  {
+   "request": "ascolta-tutto",
+   "end": "close",
+   "taken_while_open": true,
+   "freed_after_s": 1.76
+  },
+  {
+   "request": "ascolta-tutto",
+   "end": "fin",
+   "taken_while_open": true,
+   "freed_after_s": 1.5
+  },
+  {
+   "request": "ascolta-tutto",
+   "end": "rst",
+   "taken_while_open": true,
+   "freed_after_s": 1.51
+  },
+  {
+   "request": "ascolta-tutto",
+   "end": "close",
+   "taken_while_open": true,
+   "freed_after_s": 1.5
+  },
+  {
+   "request": "ascolta-tutto",
+   "end": "aperta",
+   "taken_while_open": true,
+   "freed_after_s": 29.64
+  }
+ ]
+}
