@@ -12,7 +12,7 @@ command, the program is started again, and every reading is reconciled individua
   R5  the same as R4 without producer ID
 Only synthetic events, in a fresh folder outside the source tree.
 """
-import argparse, hashlib, json, pathlib, random, shutil, signal, subprocess, sys, time
+import argparse, hashlib, json, pathlib, random, shutil, subprocess, sys, time
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import sonda_mqtt_ordinaria_rev7 as sonda
@@ -20,7 +20,7 @@ from sonda_mqtt_ordinaria_rev7 import Bench, events, require
 
 
 def cli(b, *args):
-    r = subprocess.run([shutil.which('dotnet'), str(b.dll), *args], env=b.env, cwd=b.out, capture_output=True, text=True, timeout=300)
+    r = subprocess.run([shutil.which('dotnet'), str(b.dll), *args], env=b.env, cwd=b.out, capture_output=True, encoding='utf-8', errors='replace', timeout=300)
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
@@ -99,7 +99,7 @@ def in_flight_then_restore(b, with_id):
     b.start_broker(); b.start_collector()
     a = events(1, 200, with_id); b.send(payloads(a)); b.drain(200)
     copy = backup(b, 'copia.sqlite')
-    b.collector.send_signal(signal.SIGSTOP)                     # frozen: what the broker sends now stays unacknowledged
+    b.freeze_collector()                     # frozen: what the broker sends now stays unacknowledged
     held = events(201, 250, with_id); b.send(payloads(held)); time.sleep(2)
     b.kill_collector()
     restore(b, copy)
@@ -132,7 +132,7 @@ def main():
     require(not out.exists() and root not in out.parents, 'output folder must be new and outside the sources')
     out.mkdir(parents=True)
     dll = root / 'src/SwissFm.Collector/bin/Release/net10.0/SwissFm.Raccoglitore.dll'
-    report = {'kind': 'development probe, not gate evidence', 'roadmap': 'B07', 'mode': 'ordinary MQTT (no experimental switch)',
+    report = {'kind': 'development probe, not gate evidence', 'roadmap': 'B07', 'mode': 'ordinary MQTT (no experimental switch)', 'platform': sys.platform,
               'broker': subprocess.run(['mosquitto', '-h'], capture_output=True, text=True).stdout.splitlines()[0],
               'source_tree_sha256': subprocess.check_output([sys.executable, '-B', '-I', 'tools/manifest_sorgente.py', '.'], cwd=root, text=True, timeout=60).strip(),
               'collector_dll_sha256': hashlib.sha256(dll.read_bytes()).hexdigest(), 'seed': a.seed, 'scenarios': []}

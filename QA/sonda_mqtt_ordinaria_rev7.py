@@ -5,6 +5,7 @@ Only synthetic events, in a fresh folder outside the source tree. Every expected
 is reconciled individually; a matching count alone is never a PASS.
 """
 import argparse, datetime as dt, hashlib, http.client, json, os, pathlib, random, re, shutil
+import ctypes
 import signal, socket, sqlite3, subprocess, sys, threading, time
 from contextlib import closing
 sys.dont_write_bytecode = True
@@ -40,6 +41,9 @@ def free_ports():
         return a.getsockname()[1], b.getsockname()[1]
 
 
+WINDOWS = os.name == 'nt'
+
+
 class Bench:
     """One isolated broker + Collector + archive."""
 
@@ -61,7 +65,13 @@ class Bench:
             (out / 'broker-data').mkdir()
             # Started as root, Mosquitto switches to its own user: the folder must be writable for it.
             os.chmod(out / 'broker-data', 0o777)
-            lines += ['persistence true', f'persistence_location {out}/broker-data/'] + (['user root'] if os.geteuid() == 0 else [])
+            lines += ['persistence true', f'persistence_location {out.as_posix()}/broker-data/']
+            if WINDOWS:
+                # No graceful stop from another process on Windows: the broker saves every second and
+                # stop_broker waits for a save before it ends the process.
+                lines += ['autosave_interval 1']
+            elif os.geteuid() == 0:
+                lines += ['user root']
         else:
             lines += ['persistence false']
         self.broker_cfg.write_text('\n'.join(lines) + '\n', encoding='ascii')
@@ -91,6 +101,8 @@ class Bench:
         wait_for(listening, 30, 'broker listening')
 
     def stop_broker(self, force=False):
+        if WINDOWS and not force:
+            time.sleep(4)
         (self.broker.kill if force else self.broker.terminate)(); self.broker.wait(20); self.broker = None
 
     def subscribed(self, offset):
@@ -105,6 +117,19 @@ class Bench:
         f = log.open('wb'); self.handles.append(f)
         self.collector = subprocess.Popen([shutil.which('dotnet'), str(self.dll), '--senza-browser'], env=self.env, cwd=self.out, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
         wait_for(lambda: self.subscribed(offset), 120, 'Collector subscription')
+
+    def freeze_collector(self):
+        """The process stays alive with its connection open but runs no code: nothing gets acknowledged."""
+        if WINDOWS:
+            require(ctypes.windll.ntdll.NtSuspendProcess(ctypes.c_void_p(int(self.collector._handle))) == 0, 'NtSuspendProcess failed')
+        else:
+            self.collector.send_signal(signal.SIGSTOP)
+
+    def resume_collector(self):
+        if WINDOWS:
+            require(ctypes.windll.ntdll.NtResumeProcess(ctypes.c_void_p(int(self.collector._handle))) == 0, 'NtResumeProcess failed')
+        else:
+            self.collector.send_signal(signal.SIGCONT)
 
     def kill_collector(self):
         self.collector.kill(); self.collector.wait(20); self.collector = None; self.kills += 1
@@ -126,7 +151,7 @@ class Bench:
             p.disconnect(); p.loop_stop()
 
     def ro(self):
-        c = sqlite3.connect(f'file:{self.db}?mode=ro', uri=True, timeout=10)
+        c = sqlite3.connect(self.db.as_uri() + '?mode=ro', uri=True, timeout=10)
         return c
 
     def count(self):
@@ -247,10 +272,10 @@ def s4_broker_restart_with_session(b, rng):
     persistence file, Collector resumed: the broker redelivers with DUP."""
     b.start_broker(); b.start_collector()
     first = events(1, 50); b.send([x[1] for x in first]); b.drain(50)
-    b.collector.send_signal(signal.SIGSTOP)
+    b.freeze_collector()
     held = events(51, 300); b.send([x[1] for x in held])
     b.stop_broker(); b.start_broker()
-    b.collector.send_signal(signal.SIGCONT)
+    b.resume_collector()
     b.drain(350)
     after = events(351, 50); b.send([x[1] for x in after]); b.drain(400)
     return [x[0] for x in first + held + after], {}
@@ -323,7 +348,7 @@ def main():
     require(not out.exists() and root not in out.parents, 'output folder must be new and outside the sources')
     out.mkdir(parents=True)
     dll = root / 'src/SwissFm.Collector/bin/Release/net10.0/SwissFm.Raccoglitore.dll'
-    report = {'kind': 'development probe, not gate evidence', 'mode': 'ordinary MQTT (no experimental switch)',
+    report = {'kind': 'development probe, not gate evidence', 'mode': 'ordinary MQTT (no experimental switch)', 'platform': sys.platform,
               'broker': subprocess.run(['mosquitto', '-h'], capture_output=True, text=True).stdout.splitlines()[0],
               'source_tree_sha256': subprocess.check_output([sys.executable, '-B', '-I', 'tools/manifest_sorgente.py', '.'], cwd=root, text=True, timeout=60).strip(),
               'collector_dll_sha256': hashlib.sha256(dll.read_bytes()).hexdigest(), 'seed': a.seed, 'scenarios': []}
