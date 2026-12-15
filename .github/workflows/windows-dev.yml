@@ -114,3 +114,92 @@ jobs:
       - name: Start-up smoke test of the published Collector on Windows
         shell: pwsh
         run: pwsh -File tools/smoke_collector_windows.ps1 -Exe publish-collector/SwissFm.Raccoglitore.exe
+
+  # The job «qualifica-windows» of Sorgenti/.github/workflows/build-net10.yml, with the same commands. Only the checkout, the
+  # folder (Sorgenti) and the SourceLink switch differ. It is a development run: the gate needs the whole qualification chain.
+  qualifica-windows:
+    name: Qualification job of the kit on Windows (logs and portable evidence; development run)
+    runs-on: windows-2022
+    timeout-minutes: 90
+    env:
+      EnableSourceControlManagerQueries: 'false'   # read by MSBuild as a property: SourceLink rejects SHA-256 commit ids; .git stays for the provenance proofs
+    steps:
+      - name: Keep line endings as committed (the source hash must be the one of Linux)
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.autocrlf false
+      - name: Checkout (plain git; this repository uses SHA-256 objects, which actions/checkout v4.2.2 cannot fetch)
+        working-directory: ${{ github.workspace }}
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch --depth 1 origin "$GITHUB_REF"
+          git checkout --detach FETCH_HEAD
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5 · GitHub API 2026-12-14
+        with: {python-version: '3.13'}
+      - name: The checkout is the commit that triggered the run and is clean (CI-012, CI-020 proofs; before any build)
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo "::error::HEAD is not GITHUB_SHA"; exit 1; }
+          version="$(sed -n 's:.*<VersionPrefix>\(.*\)</VersionPrefix>.*:\1:p' src/SwissFm.Collector/SwissFm.Collector.csproj | head -n 1)"
+          test -n "$version"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/artefatto/ci_job"
+          python tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" commit --job qualifica-windows --versione "$version" --radice .
+          python tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" pulito --job qualifica-windows --versione "$version" --radice .
+          python tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" sessione --job qualifica-windows --versione "$version"
+          python tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" canarino --job qualifica-windows --versione "$version"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4.4.0 (SHA verified, 2026-12-08)
+        with: {node-version: '24.22.3'}
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9   # v4.3.1 (SHA verified, 2026-12-08)
+        with: {global-json-file: Sorgenti/global.json}
+      - name: Run identifier, source hash (computed BEFORE any build) and platform section
+        run: |
+          mkdir -p "$RUNNER_TEMP/artefatto/win"
+          run_id="win_$(date -u +%Y%m%d_%H%M%S)_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}"
+          hash="$(python tools/manifest_sorgente.py . | tail -n 1 | tr -d '[:space:]')"
+          echo "RUN_ID_WIN=$run_id" >> "$GITHUB_ENV"
+          echo "HASH_WIN=$hash" >> "$GITHUB_ENV"
+          python tools/windows_log.py piattaforma "$RUNNER_TEMP/artefatto/win" --id-corsa "$run_id" --hash "$hash"
+      - name: Interface build and .NET restore
+        run: |
+          python -m pip install --no-input -r tools/requirements-fixture.txt -r tools/requirements-ci.txt
+          python tools/ensure_fixture.py
+          (cd web && npm ci --no-audit --no-fund && npm run build)
+          dotnet restore SwissFm.sln
+      - name: Compile Release with analyzers (G00-C02 on Windows)
+        run: python tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "build Release -warnaserror" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- dotnet build SwissFm.sln -c Release --no-restore -warnaserror
+      - name: Publish the Collector (win-x64, single file)
+        if: ${{ !cancelled() }}
+        run: python tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "publish Collector win-x64" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- dotnet publish src/SwissFm.Collector -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish-collector
+      - name: Start-up smoke test of the published Collector (G00-C06 on Windows)
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "$env:RUNNER_TEMP/ps1log" | Out-Null
+          pwsh -File tools/smoke_collector_windows.ps1 -Exe publish-collector/SwissFm.Raccoglitore.exe -LogDir "$env:RUNNER_TEMP/ps1log"
+          $rc = $LASTEXITCODE
+          python tools/windows_log.py aggiungi-ps1 "$env:RUNNER_TEMP/artefatto/win" "$env:RUNNER_TEMP/ps1log" --id-corsa $env:RUN_ID_WIN --hash $env:HASH_WIN
+          exit $rc
+      - name: NTFS probe (DB-018, DB-019)
+        if: ${{ !cancelled() }}
+        run: python tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "NTFS sonda" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- python tools/windows_ntfs_sonda.py "$RUNNER_TEMP/ntfs_work"
+      - name: Verification of the evidence on Windows (EVD-014, the real test)
+        if: ${{ !cancelled() }}
+        run: python tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "Evidenze Windows" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- python tools/test_evidenze_v04432.py --solo-windows
+      - name: Prove what the job did (CI-007, CI-011), then the record of this job
+        if: ${{ always() }}
+        env:
+          STATO_JOB: ${{ job.status }}
+        run: |
+          st="$RUNNER_TEMP/artefatto"
+          python tools/ci_provenienza.py prova "$st/ci_job" windows --job qualifica-windows --versione "$VERSION" --hash "$HASH_WIN" --cartella "$st/win"
+          python tools/ci_provenienza.py prova "$st/ci_job" log-caricati --job qualifica-windows --versione "$VERSION" --hash "$HASH_WIN" --cartelle "$st/win"
+          python tools/ci_provenienza.py job "$st/ci_job" --job qualifica-windows --conclusione "$STATO_JOB" --artefatto qualifica-windows-log --base "$st" --radice . --radici win
+      - name: Upload the logs (always, also after a failure) (CI-007)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2 (SHA verified, 2026-12-08)
+        with:
+          name: qualifica-windows-log
+          if-no-files-found: error
+          path: ${{ runner.temp }}/artefatto/
