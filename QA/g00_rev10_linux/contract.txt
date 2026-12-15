@@ -1,0 +1,553 @@
+PASS Money 100.00 => 10000 rappen
+PASS Money CHF separators
+PASS Money rejects milli-rappen
+PASS Money rejects negative unless credit
+PASS Money handles credit notes
+PASS Unicode MÜLLER=Müller
+PASS Unicode Straße=STRASSE
+PASS Unicode fullwidth NFKC
+PASS Unicode golden cases
+PASS Certified ledger signature byte parity
+PASS Portfolio overview null-vs-zero and certified 100 CHF
+PASS Cross-portfolio access denied by membership
+PASS Cartography LV95 entry accepts Swiss digit-grouping
+PASS Cartography WGS84 supports both input orders
+PASS Cartography invalid and ambiguous coordinates rejected
+SKIP Cartography bbox category totals conserve REA point population: trusted GeoPackage absent (source-only build)
+PASS REA map filter validation rejects inconsistent numeric ranges
+SKIP REA viewport filter count matches area summary after construction/SUP/category filtering: trusted GeoPackage absent (source-only build)
+SKIP REA points include real construction year and null-safe SUP metadata: trusted GeoPackage absent (source-only build)
+PASS Swiss map approximation for sample LV95
+PASS SQLite busy lock and concurrent meter insert
+PASS Existing Python scrypt password is NOT silently accepted
+SKIP GeoPackage read-only status / 197857 buildings: trusted GeoPackage absent (source-only build)
+SKIP Geo viewport GRID covers all visible buildings: trusted GeoPackage absent (source-only build)
+SKIP Geo viewport and area summary use identical WGS84 membership: trusted GeoPackage absent (source-only build)
+SKIP Small cluster limit never hides visible REA buildings: trusted GeoPackage absent (source-only build)
+SKIP Geo viewport BUILDINGS returns EGIDs at high zoom: trusted GeoPackage absent (source-only build)
+PASS REA civic key normalizes suffix and punctuation
+SKIP REA professional search Via Casoro 14 -> EGID 728736: trusted GeoPackage absent (source-only build)
+SKIP REA professional search Via Campagna 15 Camorino: trusted GeoPackage absent (source-only build)
+SKIP REA EGID exact search returns street and house number: trusted GeoPackage absent (source-only build)
+SKIP REA fuzzy Lugao proposes Lugano: trusted GeoPackage absent (source-only build)
+SKIP REA address pagination and count invariants: trusted GeoPackage absent (source-only build)
+PASS REA search rejects invalid page and blank request
+PASS Geo viewport rejects invalid coordinates
+PASS Fresh installation: admin bootstrap + session + second bootstrap denied
+PASS Same building in two portfolios never shares private document scope
+  runtime sqlite_version()=3.54.0
+PASS Native SQLite runtime >= 3.50.2
+PASS Login limiter stops concurrent bursts per user
+PASS Password reset revokes .NET sessions, including previous valid token
+PASS Invoice: scope, rappen, four eyes, idempotency and review
+SKIP Building dossier: EGID, official Casoro 14 and municipal identity: trusted GeoPackage absent (source-only build)
+SKIP Building dossier: category/status translated from official REA codes: trusted GeoPackage absent (source-only build)
+SKIP Building dossier: estimated SUP/SP and registered SAB are not certified: trusted GeoPackage absent (source-only build)
+SKIP Building dossier: dwelling aggregation does not expose unit identities: trusted GeoPackage absent (source-only build)
+SKIP Building dossier: energy codes, origin and date: trusted GeoPackage absent (source-only build)
+SKIP Building dossier: data quality, geometry and source provenance: trusted GeoPackage absent (source-only build)
+SKIP Building dossier: idempotent GET and coherent address membership: trusted GeoPackage absent (source-only build)
+PASS Building dossier: bad EGID rejected
+SKIP Building dossier: missing EGID rejected: trusted GeoPackage absent (source-only build)
+PASS FM 0.3.0 maintenance state machine, idempotency, 4-eyes and ACL
+PASS FM 0.3.0 separate budget approvals and evidence integrity
+PASS FM 0.3.0 asset specs, contract terms and meter indexes
+PASS FM 0.3.0 completed controls are not overdue
+PASS FM 0.3.1 telemetry integration: devices, channels, samples, ACL, UTC and consumption
+PASS FM 0.3.2 approved alarms, rising edges, four eyes and work orders
+PASS FM 0.3.3 15-minute load profiles, incomplete coverage and comparability
+  ledger equivalence compared 1 accepted postings
+PASS FM 0.3.5 portfolio orders, detail, timeline, alarms, plans, controls and ACL
+PASS FM 0.3.6 display_name migration, validation, me endpoint and ACL
+PASS Swiss format CHF grouping, dates and CSV formula injection
+PASS FM 0.3.15 costs board: totals match confirmed OPEX, ACL non-member/analyst/anonymous
+PASS FM 0.4.0 energy overview: totals match SQL, ACL non-member/analyst/anonymous
+     scarto massimo LV95→WGS84: 0.015 m (Angolo nord-est)
+PASS GEO LV95→WGS84: 14 reference points within 5 cm of swisstopo REFRAME
+     scarto massimo WGS84→LV95: 0.016 m (Angolo nord-est)
+PASS GEO WGS84→LV95: 14 reference points within 5 cm of swisstopo REFRAME
+     scarto massimo andata e ritorno: 1.3 mm
+PASS GEO round trip LV95→WGS84→LV95 stays within 5 mm on a 25 km grid over Switzerland
+PASS GEO coordinate input: accepted forms give the same point, with the method declared
+PASS GEO coordinate input: everything else is refused with a sentence, never guessed
+PASS GEO EGID: invalid numbers never reach the register
+PASS GEO EGID: a building is read as the register gives it
+PASS GEO EGID: not in the register → not found (null / 404), and a longer EGID that only contains the digits is ignored
+PASS GEO duplicates: several entrances of one EGID are one building with its official address
+PASS GEO duplicates: one EGID is one row in the database, shared by portfolios, never twice in the same one
+PASS GEO anomalies: unusable building point → entrance point, declared; both unusable → no position at all
+PASS GEO anomalies: impossible attributes are dropped, not repaired; missing ones stay missing
+PASS GEO service down: every failure is an explicit error, never 'not found' and never data
+PASS GEO service down: search and sheet fail the same way; a short query asks nothing
+PASS GEO service limits: the 16th request in a minute is refused locally (429); repeated questions cost nothing
+PASS GEO search: addresses are read exactly; the postal locality is never presented as the municipality
+PASS GEO search: what counts as an EGID
+PASS DIAG statistics: median, robust spread and Theil–Sen trend give the textbook values
+PASS DIAG empty portfolio: every rule says 'insufficient data' with its reason, and nothing is reported
+PASS DIAG meters: a jump is reported with value, median and threshold; normal variation and short history are not
+PASS DIAG missing readings: late meters, holes between periods, silent channels and thin coverage
+PASS DIAG unusual expenses: an invoice far above its own history, and a budget overrun; ordinary invoices and investments are not
+PASS DIAG repeated maintenance: three corrective orders on one asset or with one title in twelve months
+PASS DIAG deadlines: overdue open orders per building, punctuality below 80%, orders open far longer than usual; drafts are not counted
+PASS DIAG spending against use: cost up and use flat is reported; cost and use moving together is not; a half-read year gives no result
+PASS DIAG outside working hours: night and weekend load compared with working hours, in Swiss time
+PASS DIAG slow drift: a steady rise of a few percent a period is found although no single period stands out
+PASS DIAG billing: double entry, total against lines, over-allocation, future date, late invoice, same period twice, unverified
+PASS DIAG scope: one building, another portfolio, read-only users and private channels
+PASS DIAG volume: at most 40 findings per rule are listed, the total is still declared
+PASS REA compare: identical data gives no difference; values never recorded are proposed as new, not as errors
+PASS REA compare: each kind of change is found, with the right default and severity
+PASS REA compare: what the register does not give is never proposed, and never erases a stored value
+PASS REA service: check, apply, keep, history — and every refusal
+PASS INVOICE reject: a colleague rejects with a reason, the author withdraws; nothing is deleted and the number is free again
+PASS INVOICE window: suppliers and contracts are proposed only from this portfolio and this building
+PASS INVOICE duplicates: the warning finds the same number and the same amount nearby, only inside the user's portfolio
+PASS CONTRACT notice date: tacit renewal, term by term
+PASS CONTRACT notice date: notice effective at the end of a month, a quarter or a year
+PASS CONTRACT notice date: contracts that end, that must be renewed, that have expired
+PASS CONTRACT notice date: when a piece of data is missing nothing is computed, and the missing piece is named
+PASS CONTRACT list and editing: three groups, nothing disappears; roles and portfolios are respected
+PASS CONTRACT reminders: steps at 90, 30 and 7 days, exact at the boundaries
+PASS CONTRACT reminders in the list: counted by step; incomplete contracts counted apart; each user sees only their portfolio
+PASS CONTRACT decision: renew, terminate, renegotiate; a sent notice ends the contract; nothing is overwritten
+PASS METER reading: a date after today is refused; today and the past are accepted
+PASS METER reading: one entered by mistake can be annulled; a meter blocked by an old future reading works again
+PASS CONTRACT one rule: the number at the top equals the reminders of the list; the invoice window proposes the contracts that run today
+PASS MESSAGES a refused request names the field in words; a missing thing names its kind and number, the same way in another portfolio
+PASS MESSAGES an empty database file counts as absent; a copy never overwrites a file, and says so in Italian
+PASS APPROVALS full list: pages add up to the total, in the order of Oggi, own portfolio only, bad parameters refused
+PASS CHOICES lists of the building sheet: only this building and this portfolio, own drafts marked, another portfolio refused
+PASS INPUT texts: no control characters, a line break only where a text has several lines, no text without a limit
+PASS INPUT dates and years: at most 30 years ahead, the end of a contract 100; a sent date fits its term; lengths and allocation method
+PASS INPUT sent date of a notice: within the running period or the one before, not years earlier
+PASS V0419-5 database state: absent, empty, damaged, no base tables, to upgrade, current
+PASS V0419-5 start-up refuses a file without the base tables (it used to return in silence and end in "ready")
+PASS V0419-5 a copy that cannot be written blames the destination, in Italian, and leaves nothing behind
+PASS CONTRACT v0.4.19 first period from the start: 29.02 and the 31st end on the last day of the month; ordinary days unchanged
+PASS CONTRACT v0.4.19 previous term and oldest sending date, computed by the same function as the terms, for the four rules
+PASS CONTRACT v0.4.19 oldest sending date: exact day before / day of, three renewal and notice combinations and the four rules
+PASS CONTRACT v0.4.19/v0.4.29 late notice: needs reception date and proof, a notice received after the last day is refused, it waits for a second person; ends on that term; can be taken back
+PASS CONTRACT v0.4.19/v0.4.29 late notice, the term before the last one passed: refused even with reception and proof, nothing changes; the last one passed is accepted (pending)
+PASS CONTRACT v0.4.19 words: one word for an ended contract; a decision to let renew says nothing about sending; running flag and not yet started
+PASS v0.4.19 telemetry: a period ending in the future is accepted and shows the reading of today
+PASS v0.4.19 telemetry: an inverted period has its own sentence; a reading in the future is still refused
+PASS v0.4.19 telemetry: readings and dates before 2000 are refused with a sentence
+PASS v0.4.19 telemetry: messages name fields in words, not with internal names
+PASS v0.4.19 energy: 31 Swiss calendar days with the change of time pass, 32 do not, also in the comparison
+PASS v0.4.19 energy: an analysis ending today is cut to now, not refused
+PASS V0419 INPUT a byte order mark is skipped and the body checked; another charset and a body that is not JSON are refused
+PASS V0419 INPUT the field of a text is the one of its own level: a text after an object with a description gets no line break
+PASS V0419 INPUT invisible characters are refused with their own sentence; joiners, accents, emoji and other scripts are not
+PASS V0419 INPUT an attachment in the MIME form (lines of 76 characters) is accepted; other control characters in it are not
+PASS V0419 INPUT a field without words of its own is not shown with its technical name
+PASS V0419 INVOICE the same invoice with an invisible character or another kind of space is a duplicate
+PASS V0419 DATES hours worked, an inspection and an installation cannot be in the future
+PASS METER v0.4.19: annul, enter the right value on the same day, annul again, three times; no number is used twice
+PASS METER v0.4.19: a database with the v0.4.12 table and a number already reused is fixed at the first annulment, without manual steps
+PASS HOURS and MATERIAL v0.4.19: accepted from assigned to done; the refusal gives the real rule
+PASS PLAN v0.4.19: a suspended or closed plan says so, for a new intervention and for moving forward; no 'verified' state
+PASS V0419-6 APPROVALS after the last line seen: 57 invoices and 57 budgets in pages of 20 give every line once, in the order of Oggi
+PASS V0419-6 APPROVALS: lines approved by someone else between two pages are not followed by skipped lines
+PASS V0419-6 APPROVALS: page keys not made by the server, made for another list, or given with a page number are refused in words
+PASS MAP v0.4.20: every theme gives each of its classes, with the sentence and the number of the page it comes from
+PASS MAP v0.4.20: the class of 'Oggi' is the one of the building status; contracts, costs and condition are those of their own pages
+PASS MAP v0.4.20: portfolios are separate, a read-only user reads but cannot write, a restricted channel is not counted for them
+PASS MAP v0.4.20: the GeoJSON file is valid for QGIS (Point, [lon,lat], flat properties, UTF-8, dot decimals) and leaves out what has no position
+PASS POSITION v0.4.20: set with E/N and with lat/lon, round trip within 1 m, origin «manual», journal with who, before, after and note
+PASS POSITION v0.4.20: every refusal has a sentence in Italian and writes nothing
+PASS MAP v0.4.20 (1) costs: the class is the state of the Costi page (OVER, NEAR, OK, NOBUDGET), the sentence says what is pending, and the rule of the server equals costs-model.ts
+PASS MAP v0.4.20 (2) condition: grade 5 red, 4 amber, 1–3 not alarming, not assessed grey; the sentence of the Stato page
+PASS MAP v0.4.20 (3) energy: a channel is «non aggiornato» by its own sampling interval (as the telemetry sheet says), a meter never read says «mai letto»
+PASS MAP v0.4.20 (4) contracts: running contracts with missing data are never «nessun termine vicino»; the sentence counts the urgent terms
+PASS POSITION v0.4.20 (6) a building shared by two portfolios: the number of the others on the map, the answer, and a line in the journal of each one (without names)
+PASS POSITION v0.4.20 (7) history: GET positions (latest first, «Prima» always complete, old text lines read), and a return to the previous position is an ordinary POST
+PASS POSITION v0.4.20 (8) the check is a rectangle and says so; a position far from the portfolio (20 km) or from the register (2 km) needs confirm_far (409)
+PASS POSITION v0.4.20 (9) minor points: GeoJSON origin in Italian, the same POST twice writes one line, the building sheet says «manual» after a manual position
+PASS MAP v0.4.20: 500 buildings are read in one pass
+PASS MAP v0.4.21 (1) energy: a channel whose last reading is SUSPECT or REJECTED is WARN, with a sentence and a legend that say so
+PASS MAP v0.4.21 (2) contracts: a near term and a contract with missing data say both; the class does not change
+PASS POSITION v0.4.21 (3) the far-position refusal is a PositionFarException with a code, the name of the field and the distance; the sentence is unchanged
+PASS POSITION v0.4.21 (4) «inside Switzerland» for a position is the rectangle of the web (position-model.ts), and the server refuses what the web refuses
+PASS MAP v0.4.21 (5) numbers from 1000 up are written with the Swiss apostrophe in every sentence of the map, also in the GeoJSON
+PASS ALARM v0.4.22 (1) the severity filter accepts exactly what the rules store: WARNING yes, LOW and NORMAL no
+PASS MAP v0.4.22 (2) accepting the coordinates of the register writes a line in the journal of positions (here and in the other portfolios)
+PASS FORMAT v0.4.24 (1) SwissFormat.Integer and Chf give the expected text of every shared case (tools/format-cases.json) that is not webOnly
+PASS FORMAT v0.4.24 (2) negatives use U+2212, never ASCII '-' nor the straight apostrophe, in Integer, Chf and Measure
+PASS FORMAT v0.4.24 (3) Measure writes the thousands with U+2019
+PASS FORMAT v0.4.24 (4) Amount (the Chf text without «CHF ») works for credits and charges, with the real minus
+PASS DIAGNOSI v0.4.25 (1) two CAPEX invoices without a service, same supplier and building, overlapping periods: the board does not throw and reports the overlap
+PASS ALLARMI v0.4.25 (2a) a rule that throws does not stop the following ones: it is counted and described in the result
+PASS ALLARMI v0.4.25 (2b) more than 500 active rules are all evaluated, in pages of 500, without an error
+PASS ALLARMI v0.4.25 (2c) the list of the rules is read with the read connection: with the write lock held elsewhere the run still returns, with the failure counted
+PASS ALLARMI v0.4.25 (2d) the membership of the building is judged on the local day passed in, not on the UTC day of SQLite
+PASS FATTURE v0.4.25 (3a) a null item in Lines is a validation error (ArgumentException, Italian), not a NullReferenceException
+PASS FATTURE v0.4.25 (3b) a null item in Allocations is a validation error (ArgumentException, Italian), not a NullReferenceException
+PASS FATTURE v0.4.25 (4) the amount typed in the duplicate warning is judged without throwing and catching: same answers, no first-chance exception
+PASS FATTURE v0.4.25 (5a) a duplicate of an old document without a row in the identity table is still refused, and so is an ordinary duplicate
+PASS FATTURE v0.4.25 (5b) the in-memory comparison looks only at documents without an identity row: a document that has one is not read again
+PASS DATE v0.4.25 (6a) with the Thai culture (Buddhist calendar) the invoice date is written in the Gregorian calendar
+PASS DATE v0.4.25 (6b) with the Thai culture memberships, areas and contracts keep Gregorian dates, and the checks against the start date still work
+PASS v0.4.25 journal: a current database left in rollback mode is put back in WAL at start-up, and the answer says so
+PASS v0.4.25 index: the journal index exists on a new database and is added to a v0.4.24 one without «aggiorna database»
+PASS v0.4.25 prune: expired sessions and idempotency rows older than 7 days go, the others stay
+PASS v0.4.25 transaction: when the rollback itself fails the caller still sees the original error
+PASS v0.4.26 known building: added to another portfolio with no register data, saved name and position kept, shared=true
+PASS v0.4.26 known building: the register's values never overwrite the saved ones, even when the caller has them
+PASS v0.4.26 new building: created from the register facts, shared=false; no Comune from the register: refused with the old sentence (502)
+PASS v0.4.26 AddNeedsRegistry: only an unknown EGID needs the register; a known one, or a repeated request, does not
+PASS v0.4.26 already in the portfolio: 409 sentence as today; after an exit (valid_to in the past) the building can come back
+PASS v0.4.26 shared: a membership of another portfolio closed in the past does not make the building shared
+PASS v0.4.26 entry date: tomorrow and dates before the floor refused with the SetMembershipStart sentences; today, 2000-01-01 and no date accepted
+PASS v0.4.26 idempotency: same key and body, same answer and one membership; same key, other body, refused; key per user; key length 16-96
+PASS v0.4.26 permissions (v0.4.29: the manager of the portfolio may): analyst and a user of another portfolio can neither add nor ask the status; a manager only on his own portfolio
+PASS v0.4.26 egid-status: in this portfolio, left (valid_to past), closing today, in another portfolio, unknown
+PASS v0.4.26 egid-status: at most 50 EGID, invalid or missing list 400, unknown portfolio 404; 50 accepted
+PASS v0.4.28 FederalReaClient: no answer in 8 s = 503, unreachable = 503, broken JSON = 502, wrong shape = 502, 600 KB = 502, HTTP 500 = 502
+PASS v0.4.28 FederalReaClient: the 16th lookup in a minute is 429 (RegistryException), the contact sentence names SWISSFM_CONTACT, a caller's cancel stays a cancel
+PASS v0.4.28 users: disable ends the sessions and the login at once, enable brings it back; the last active ADMIN cannot be disabled
+PASS v0.4.28 users: revoke-portfolio is the mirror of grant (a user sees nothing of it afterwards); an unknown portfolio or a repeat changes nothing
+PASS v0.4.28 command line: the Windows user and the machine are written to the event of each command that changes users
+PASS v0.4.28 security log: failed login, block and refusal are written once a minute per user/route, with the reason and no password
+PASS v0.4.29 add: the manager adds to his own portfolio (added_by is him); another portfolio and the analyst: refused (403) in add, AddNeedsRegistry and egid-status
+PASS v0.4.29 remove: the manager takes out a building he added (nothing tied): it leaves the lists, stays in the database; the same membership comes back on re-adding
+PASS v0.4.29 remove: a membership that began today is moved to yesterday as a zero-length period (never counted); re-adding reactivates it
+PASS v0.4.29 remove (manager): a building the administrator added, or an old one with no author: 409 REMOVE_NOT_ADDED_BY_YOU; the administrator may
+PASS v0.4.29 remove (manager): interventions or costs tied to the building: 409 with the count in the sentence; the administrator may remove anyway and history stays
+PASS v0.4.29 remove: idempotent per user and key (same answer, other body refused), a new key on a removed building: 409 BUILDING_NOT_IN_PORTFOLIO; rights and unknown ids
+PASS v0.4.29 schema: added_by, removed_at, removed_by are added by an idempotent step; rows without an author stay NULL
+PASS CONTRACT v0.4.29 late notice, the current term: an ordinary notice for the running term is decided at once, no confirmation, no reception date
+PASS CONTRACT v0.4.29 late notice, the last term passed: accepted AFTER the term, with reception date and proof, pending until a second person confirms
+PASS CONTRACT v0.4.29 late notice: the term before the last one passed stays closed; a notice received after the last day is refused with a clear sentence; nothing changes
+PASS CONTRACT v0.4.29 late notice, four eyes: the proposer cannot confirm, anyone with the right can reject (with a reason), it is taken back like any decision; analysts cannot act
+PASS CONTRACT v0.4.29 late notice: a request whose term is no longer the last one passed cannot be confirmed (only rejected)
+PASS CONTRACT v0.4.29 invoices after the term: once confirmed, the contract lists the invoices of its supplier on its building dated after the term, «da contestare o stornare»
+PASS CONTRACT v0.4.30 live schema: a new database has the tables, and the start-up step can be repeated
+PASS CONTRACT v0.4.30 a message: number, JSON, nested name, clock of the sensor; what is not a reading is refused
+PASS CONTRACT v0.4.30 a link: exact topic only, a sensor channel only, one per channel, with the right to write and a line in the journal
+PASS CONTRACT v0.4.30 arrival: stored once, a repeat is not a second reading, too close is left out, an unknown topic writes nothing
+PASS CONTRACT v0.4.30 arrival: a clock in the future or absent means the instant of arrival; an impossible value is kept as rejected; a meter that goes down is to verify
+PASS CONTRACT v0.4.30 arrival: one message feeds several channels; a building taken out of the portfolio and a retired link receive nothing
+PASS CONTRACT v0.4.30 the connection says its state in one sentence
+PASS CONTRACT v0.4.30 occupancy, the formula: exact over any step, never negative, null when it cannot be computed
+PASS CONTRACT v0.4.30 occupancy, the model: only on a CO2 channel, a calculated restricted channel, one per channel, journal, analysts do not see it
+PASS CONTRACT v0.4.30 occupancy, the estimate: ten people read every five minutes are ten people; nothing across a hole; repeating writes nothing twice
+PASS CONTRACT v0.4.30 occupancy: readings typed by hand are used too, readings not valid are not, and a retired model stops
+PASS CONTRACT v0.4.30 review: the address of a sensor belongs to one portfolio (nobody receives a copy of the readings of another portfolio)
+PASS CONTRACT v0.4.30 review: a message the broker kept or sent again, without the clock of the sensor, is not a new reading
+PASS CONTRACT v0.4.30 review: a wrong value next to a right one does not hide it; a meter reading that arrives late and too high is to verify; a backlog older than a week is not believed
+PASS CONTRACT v0.4.30 review: occupancy also for readings that arrive late or after a sensor with its clock ahead; it stops while the building is out of the portfolio
+PASS CONTRACT v0.4.30 review: who retired a link cannot be rewritten; the address of the broker and the text of an error are for the administrator only
+PASS CONTRACT v0.4.31 collector: IngestReading writes the same row as Ingest for the same message (value, instant, quality, proof)
+PASS CONTRACT v0.4.34 collector: ORA_INCERTA resta SUSPECT con il suo motivo; una qualità più grave non viene abbassata
+PASS CONTRACT v0.4.31 collector: the value name tells the channels apart; a name nobody uses writes nothing
+PASS CONTRACT v0.4.31 collector: repeat, too close, building out of the portfolio, too old (arrival instant), state channel, inactive channel
+PASS CONTRACT v0.4.31 collector: an inactive channel receives nothing; a meter that goes down is to verify, a late higher index too
+PASS CONTRACT v0.4.31 collector: the four combinations of MQTT and collector give the state and the sentence
+PASS CONTRACT v0.4.31 collector: the address and the error of the collector are shown only to the administrator, never to a manager
+PASS CONTRACT v0.4.32 copertura: a complete series is 100.0 % «buona», no hole, method and version in the result
+PASS CONTRACT v0.4.32 copertura: no reading at all is «non calcolabile» with a sentence, never a zero
+PASS CONTRACT v0.4.32 copertura: one exact hole (T=300, readings at 10:00 and 11:00: the hole goes from 10:10:00 to 11:00:00, 3000 s)
+PASS CONTRACT v0.4.32 copertura: the reading before the period covers its start; without it the start is a hole
+PASS CONTRACT v0.4.32 copertura: «in servizio dal» and the first reading ever shorten the useful period (the later of the three wins)
+PASS CONTRACT v0.4.32 copertura: a period in the future is cut at now; one that has not begun is «non calcolabile»
+PASS CONTRACT v0.4.32 copertura: a mute sensor and since when (last valid reading + 2·T); the limit instant is still covered
+PASS CONTRACT v0.4.32 copertura: exactly 2·T between two readings is NOT a hole, 2·T + 1 s is
+PASS CONTRACT v0.4.32 copertura: the three classes at their edges (95.0 and 50.0), the percentage is truncated never rounded up
+PASS CONTRACT v0.4.32 copertura: more than 20 holes → 20 returned (the longest, longest first), the number and total are those of all
+PASS CONTRACT v0.4.32 copertura: excluded readings are counted and their share is given; they do not enter the coverage
+PASS CONTRACT v0.4.32 copertura: same input, same result; the readings handed in are never modified
+PASS CONTRACT v0.4.32 superamenti: equal to the threshold is not over; a good coverage with no episode is 0 episodes and 0 s (a certain result)
+PASS CONTRACT v0.4.32 superamenti: an episode closed by a reading under the threshold ends at that reading; extreme and number of readings
+PASS CONTRACT v0.4.32 superamenti: an episode followed by a hole ends at the last reading over + T, marked «chiuso da un buco»
+PASS CONTRACT v0.4.32 superamenti: an episode still over at the end of the useful period is «in corso» and ends at the end
+PASS CONTRACT v0.4.32 superamenti: an episode that began before the period is cut on the period (start = start of the period)
+PASS CONTRACT v0.4.32 superamenti: the minimum duration (shorter episodes are only counted, 10 min exactly counts)
+PASS CONTRACT v0.4.32 superamenti: «sotto» with the lowest value as extreme; equal is not under
+PASS CONTRACT v0.4.32 superamenti: two distinct episodes, in time order; the total is the sum of the durations
+PASS CONTRACT v0.4.32 superamenti: coverage under 50 % → totals null (not zero) and the episodes found are «parziali»; exactly 50.0 % is computable
+PASS CONTRACT v0.4.32 superamenti: the basis (period, valid readings, coverage, method) is in the result; the input is not modified; same input, same result
+PASS CONTRACT v0.4.32 structure: SwissFm.Analisi has no PackageReference and no ProjectReference
+PASS CONTRACT v0.4.32 structure: no file of SwissFm.Analisi uses SQLite, the network or the clock
+PASS CONTRACT v0.4.33 escluse: per motivo, per giorno locale svizzero (a cavallo della mezzanotte), per ora, serie più lunga, minimo, massimo e mediana
+PASS CONTRACT v0.4.33 escluse: i giorni locali nel cambio dell'ora (29.03.2026 ha 23 ore, 25.10.2026 ne ha 25) e le ore del giorno
+PASS CONTRACT v0.4.33 escluse: la serie più lunga si spezza con una lettura valida, vince la prima fra pari; le fuori periodo non contano; zero escluse è un risultato certo
+PASS CONTRACT v0.4.33 scarti: numero per motivo e per giorno locale, sempre calcolabile, solo i messaggi del periodo
+PASS CONTRACT v0.4.33 raffronto: una lettura rifiutata che riempie un buco: copertura «tutte» maggiore, effetto positivo
+PASS CONTRACT v0.4.33 raffronto: una soglia superata solo da una lettura rifiutata: 0 episodi certi, 1 con tutte; uno dei due non calcolabile: effetto nullo
+PASS CONTRACT v0.4.33 modello: allineamento solare (UTC+1) e legale, in inverno e in estate, qualunque sia l'anno
+PASS CONTRACT v0.4.33 modello: il 29 febbraio usa il 28; un file di un anno bisestile vale come uno di un anno comune
+PASS CONTRACT v0.4.33 modello: meno di 8'760 ore valide è rifiutato con una frase; la stessa ora due volte pure; righe non leggibili non contano
+PASS CONTRACT v0.4.33 modello: la colonna si trova anche in minuscolo e il formato semplice «timestamp;…» si legge (lettura del file nel Collector)
+PASS CONTRACT v0.4.33 energia oraria da contatore: differenza esatta; lettura più vecchia di 2·T, mancante, stessa lettura o differenza negativa: non calcolabile
+PASS CONTRACT v0.4.33 energia oraria da potenza: media delle letture dell'ora, copertura dell'ora sotto il 50 % non calcolabile (50.0 % sì), W convertiti in kW
+PASS CONTRACT v0.4.33 confronto: il modello conta solo le ore usate; scarto in kWh e %, ore usate su ore del periodo, doppio calcolo, ore con escluse a parte
+PASS CONTRACT v0.4.33 confronto: sotto il 50 % delle ore il totale è nullo e ciò che si è trovato è «parziale»; senza ore usate niente; il modello a zero non dà percentuale
+PASS CONTRACT v0.4.33 confronto: per giorno locale svizzero a cavallo della mezzanotte, con la regola del 50 % sulle ore del giorno
+PASS CONTRACT v0.4.33 confronto: più sensori si sommano e un'ora conta solo se TUTTI i sensori sono calcolabili; percentili su una serie nota (rango più vicino)
+PASS CONTRACT v0.4.33 confronto: con il modello «legale» le ore del modello seguono l'ora svizzera in estate
+PASS CONTRACT v0.4.33 motivo: presente se e solo se la qualità non è VALID, su una griglia di casi; la qualità è quella di LiveTelemetryService.Quality
+PASS CONTRACT v0.4.33 motivi: i nomi dei motivi dell'esclusione e dello scarto sono fissi (l'archivio e le pagine li usano)
+PASS CONTRACT v0.4.33 structure: la libreria resta senza pacchetti, progetti, SQLite, rete, orologio e senza lettura di file
+PASS CONTRACT v0.4.34 Host: sulla porta 80 la porta implicita e quella esplicita sono equivalenti; sulle altre porte restano obbligatorie
+PASS CONTRACT v0.4.34 ora incerta (15.1): senza ora del sensore, entro 30 s dal collegamento; mai con l'ora del sensore, mai prima del collegamento, mai senza collegamento
+PASS CONTRACT v0.4.34 ora incerta: DecidiConOra rende SUSPECT / ORA_INCERTA solo per una lettura che sarebbe VALID; Decidi (5 argomenti) non cambia
+PASS CONTRACT v0.4.34 ora_fonte nella biblioteca: ContaOra conta le letture con l'ora di arrivo e quelle senza origine, nel periodo e per qualità
+PASS CONTRACT v0.4.34 ora incerta nell'archivio: il confronto usa gli istanti esatti (un messaggio del primo secondo dopo il collegamento non sembra anteriore al collegamento)
+PASS CONTRACT v0.4.34 identità dell'archivio: un GUID persistente sopravvive alla riapertura senza cambiare gli ID delle letture
+PASS CONTRACT v0.4.34 budget delle analisi: il contesto conta nel limite; mai budget negativo, sensore vuoto ammesso con residuo zero
+PASS CONTRACT v0.4.34 limite delle analisi (15.3): 1 in corso, 8 in attesa, la nona attesa e' rifiutata; chi abbandona lascia la coda; chi esce libera il primo
+PASS CONTRACT v0.4.34 consensi in chiaro (15.4): password verso un altro computer e ascolto sulla rete, due consensi diversi, default falso, nessun segreto nella frase
+PASS CONTRACT v0.4.34 nomi dei file (minacce B6) e celle (minacce B4): solo caratteri sicuri, nessun nome riservato di Windows, nessuna formula
+PASS CONTRACT v0.4.34 modello rotto (minacce B2): la frase per la pagina non ha nomi di colonna, ne' di file, ne' il testo di un errore di sistema
+PASS CONTRACT v0.4.34 servizio di ricezione fermato (aspnet 12): lo stato dice STOPPED con una frase, mai CONNECTED
+PASS CONTRACT v0.4.34 SwissFM Geo (15.2): una seconda lettura RIFIUTATA troppo vicina a una RIFIUTATA non si scrive (too_close), una valida vicina a una rifiutata si scrive
+PASS CONTRACT v0.4.35 unione: cambiare punto o sensore non perde i campi che la pagina non gestisce (ascolto, chiave, consensi, modelli, stime) e il file resta indentato
+PASS CONTRACT v0.4.35 password: «sostituisci» e «togli»; nel testo del registro non c'è mai la password; togliere un sensore toglie anche la sua stima e tiene le letture (lo dice)
+PASS CONTRACT v0.4.35 vista per la pagina: mai password né chiave, solo password_impostata / chiave_impostata; i sei tipi di misura in italiano
+PASS CONTRACT v0.4.35 codice proposto dal nome: maiuscolo, senza accenti, spazi e segni → «-», unico, mai vuoto
+PASS CONTRACT v0.4.35 validazione riusata: la stessa frase dal file scritto a mano e dal modulo; la frase arriva senza il nome tecnico del campo e col campo del modulo
+PASS CONTRACT v0.4.35 copie datate: nome che si ordina nel tempo; si tengono le ultime 20, si tolgono le più vecchie, si lasciano stare gli altri file
+PASS CONTRACT v0.4.35 rifiuto: Rifiuta decide per indirizzo non loopback, Host, Origin, Sec-Fetch-Site, gettone e Content-Type (anche dove la prova col programma non può simulare)
+PASS CONTRACT v0.4.35 apertura del browser: mai con --senza-browser o RACCOGLITORE_SENZA_BROWSER=1, mai su Linux senza schermo
+PASS CONTRACT v0.4.35 categoria di un collegamento fallito: raggiungibile / rifiutato / certificato / tempo massimo / altro; mai un segreto nella frase
+PASS CONTRACT v0.4.35 come verrebbe letto un messaggio: numero, JSON con i nomi proposti (al massimo 20, solo numeri e vero/falso), messaggio illeggibile
+PASS CONTRACT v0.4.35 stato di un sensore: trasmette (letture non rifiutate nelle ultime 2·T) / muto (da quando) / mai trasmesso
+PASS CONTRACT v0.4.35 punto di raccolta che non risponde: «da N minuti» e cosa controllare; mai indirizzo, utente o password
+PASS CONTRACT v0.4.35 avvio senza configurazione: configurazione vuota valida, punto non impostato, nessun sensore, stato «da configurare»
+PASS CONTRACT v0.4.35 versione del Raccoglitore e della biblioteca (0.4.43.2 dal 07.12.2026; la biblioteca a tre numeri è sempre 0.4.43); i nomi delle viste nel testo della pagina
+PASS CONTRACT v0.4.36 (18.10) i tre passi decisi in un solo posto: 1 punto impostato, 2 almeno un sensore, 3 almeno un sensore con una lettura; il passo in corso è il primo non fatto
+PASS CONTRACT v0.4.36 (18.4) «Ascolta tutto», elenco: conta i messaggi per indirizzo, tiene solo l'ultimo, ordine alfabetico, ultimo messaggio di al massimo 200 caratteri resi sicuri, letto con la regola di «Prova»
+PASS CONTRACT v0.4.36 (18.4) «Ascolta tutto», limiti: al massimo 200 indirizzi (poi dice che ce ne sono altri), indirizzi di sistema «$…» e indirizzi non utilizzabili ignorati e contati
+PASS CONTRACT v0.4.36 (18.4) tipo di misura proposto dal nome del valore o dall'indirizzo: solo parole intere note, mai un'invenzione; i tipi sono quelli del modulo
+PASS CONTRACT v0.4.36 (18.7) «su questo computer nessun punto di raccolta risponde»: solo per localhost / 127.0.0.1 / ::1 e solo se la connessione è rifiutata; dice Mosquitto, mai un collegamento esterno
+PASS CONTRACT v0.4.36 (18.4) la sesta rotta di scrittura: /pagina/configurazione/ascolta-tutto è una scrittura (solo POST, stesse protezioni), mai sotto /api; le altre cinque restano
+PASS CONTRACT v0.4.36 (18.1, 18.2, 18.9) testi e forme della pagina: «Prima lettura: in attesa / arrivata», mai «Fatto: da fare»; «da fare» è un cerchio vuoto; il triangolo solo per avvisi; grafico con una sola lettura
+PASS CONTRACT v0.4.36 (18.3) motivo di «da verificare» in «Adesso»: un solo vocabolario dei motivi per tutta la pagina; la frase di ORA_INCERTA; lo stato porta il motivo dell'ultima lettura
+PASS CONTRACT v0.4.36 (18.5, 18.6, 18.7, 18.8, 18.10) modulo del punto di raccolta e passi: localhost e 1883 come valori, un solo pulsante «Prova e salva», «Salva lo stesso», riga fissa «broker MQTT, per esempio Mosquitto», nascosto vuol dire nascosto
+PASS CONTRACT v0.4.36 versione 0.4.36 per il Raccoglitore e la biblioteca; SwissFM Geo resta 0.4.34; i file del pacchetto sono ASCII con CRLF e dicono 0.4.36
+PASS CONTRACT v0.4.37 (SP-1) un solo limite per tutta la prova di ascolto: mai oltre 30 secondi, il collegamento mai oltre il totale, all'ascolto resta solo il tempo non ancora speso
+PASS CONTRACT v0.4.37 (SP-3) «Ascolta tutto» dopo il 200° indirizzo: un indirizzo non utilizzabile (ogni forma) e' ignorato e contato, mai uno degli «altri»
+PASS CONTRACT v0.4.37 (SP-2) «Prova e salva»: alla rotta del salvataggio vanno i dati letti PRIMA della prova, non i campi di adesso (testo della pagina)
+PASS CONTRACT v0.4.37 versione del Raccoglitore e della biblioteca (0.4.43 dal 06.12.2026)
+PASS CONTRACT v0.4.38 (20.A) «Registra entrambi», aggiunta: un sensore per valore, stesso indirizzo, codice proposto dal nome, unità e tipo dalla misura scelta, UNA riga per il registro con i codici
+PASS CONTRACT v0.4.38 (20.A) «Registra entrambi», rifiuti con il campo della riga: codice doppio o già usato, coppia indirizzo+valore doppia o già configurata, valore vuoto, misura non scelta, 0 o 9 sensori
+PASS CONTRACT v0.4.38 (20.B) il nome proposto per un sensore: la parola della misura (o il nome del valore) e l'indirizzo; per un numero solo, la misura detta dall'indirizzo oppure l'indirizzo; al massimo 200 caratteri
+PASS CONTRACT v0.4.38 (20.D) le parole del risultato: «Il sensore manda N numeri: co2 = 812, temperatura = 21,5. Quale registrare?», virgola per i decimali, mai «JSON»; i casi di prima restano frasi semplici
+PASS CONTRACT v0.4.38 (20.E) che cosa si vede in alto, deciso in un solo posto: riepilogo e viste solo con un sensore; «Collegamento» con un sensore, o col punto impostato (qualunque stato), o col servizio fermo
+PASS CONTRACT v0.4.38 (20.H) guasti: una frase corta (al massimo 60 caratteri) accanto alla spiegazione intera, nello stesso posto; le risposte portano frase_breve; la pagina non riscrive i testi
+PASS CONTRACT v0.4.38 (20.J) «Avvia con Windows», funzioni pure: contenuto del file (ASCII, CRLF, percorsi fra virgolette, % raddoppiato, --senza-browser), percorsi, decisione dello stato, quando non è disponibile
+PASS CONTRACT v0.4.38 (20.J) «Avvia con Windows», file in una cartella temporanea: accendere scrive solo quel file, spegnere toglie il file e il collegamento di Avvio_automatico_SI.cmd e nient'altro; i guasti hanno una frase
+PASS CONTRACT v0.4.38 (20.A, 20.J) le due rotte di scrittura nuove (sensori, avvio-automatico): solo POST sotto /pagina/configurazione/, stesse protezioni, mai sotto /api; dalla richiesta dell'avvio arriva solo acceso/spento
+PASS CONTRACT v0.4.38 (20.B, 20.C, 20.D, 20.F, 20.G, 20.I, 20.J) i testi e le regole della pagina: ordine dei campi, pulsanti, aiuto di una riga, «Dettagli», una riga di viste che scorre, «Persone presenti», interruttore
+PASS CONTRACT v0.4.38 versione 0.4.38 per il Raccoglitore e la biblioteca; SwissFM Geo resta 0.4.34; LEGGIMI con le novità della 0.4.38 sopra quelle della 0.4.37, ASCII con CRLF
+PASS CONTRACT v0.4.39 (21.1) contatore v1, esempio A: ogni coppia di letture ha UNA classe (certo, calo, fuori limite); un calo non è mai un consumo negativo; le letture date non cambiano
+PASS CONTRACT v0.4.39 (21.2) limite orario: fuori se il ritmo è sotto il minimo o sopra il massimo, uguale al limite è dentro; solo numeri interi (aumento × 3600 contro limite × secondi)
+PASS CONTRACT v0.4.39 (21.3) totali v1, esempio A: con tutte le letture 42.0 kWh e copertura 91.6 %; con le sole valide «non calcolabile» (33.3 %), parziale 14.0 kWh, mai uno zero al posto del totale
+PASS CONTRACT v0.4.39 (21.3) totali v1, esempio B: un aumento su un buco a cavallo della mezzanotte non conta in nessuno dei due giorni, è riferito a parte per entrambi e conta nel mese
+PASS CONTRACT v0.4.39 (21.3) totali v1, esempio C: il 29.03.2026 dura 23 ore (23.0 kWh), il 25.10.2026 ne dura 25 (25.0 kWh); marzo 743 ore, ottobre 745; 11 ore su 23 «non calcolabile», 12 su 23 calcolabile
+PASS CONTRACT v0.4.39 (21.3) min-media-max v1, esempio D: minimo 400, massimo 1200, media 483.333 (aritmetica, arrotondata); sotto il 50 % di copertura «non calcolabile» con minimo e massimo trovati «parziali»
+PASS CONTRACT v0.4.39 (21.4) freschezza v1, esempio E: aggiornato entro 2·T, in ritardo entro 6·T, molto in ritardo entro 12·T, poi fermo; ora nel futuro oltre 60 secondi; accordo con «trasmette / muto / mai»
+PASS CONTRACT v0.4.39 (21.5) superamenti v2, esempio F: tre episodi, due eventi con pausa 30 minuti; il tempo oltre soglia resta 47 minuti; pausa 0 = ogni episodio è un evento; superamenti v1 non cambia
+PASS CONTRACT v0.4.39 (21.5) silenzio v1, esempio F: nessuna lettura valida da più di N; N = silenzio_minuti oppure 12·T; comincia N dopo l'ultima lettura valida; «in corso» alla fine del periodo utile
+PASS CONTRACT v0.4.39 (21.6) riduzione v1 (Largest-Triangle-Three-Buckets): al più N punti, primo e ultimo tenuti, un picco isolato resta, una serie più corta di N torna com'è, i buchi non sono scavalcati
+PASS CONTRACT v0.4.39 (21.7) campi nuovi di sensori.json, tutti facoltativi: limite_orario_min/max solo per un contatore, silenzio_minuti almeno 2·T, pausa_minuti da 0 a 1440; un file di prima resta valido
+PASS CONTRACT v0.4.39 (21.7) il modulo della pagina: la vista porta i campi nuovi; un campo mandato è scritto, vuoto è tolto, non mandato resta com'è; la validazione è quella del file
+PASS CONTRACT v0.4.39 (21.1, 21.2) un solo registro dei motivi: i codici degli aumenti sono in MotiviEsclusione ma non nell'elenco fisso dei motivi delle letture; le parole stanno in un solo posto della pagina
+PASS CONTRACT v0.4.39 (21.3–21.6) presentazione: rotte di sola lettura nuove sotto /api e /pagina, GET /api/letture intatta, quattro file del rapporto con la loro famiglia, la pagina dice freschezza, totali, eventi, silenzi e «grafico ridotto»
+PASS CONTRACT v0.4.39 versione del Raccoglitore e della biblioteca (0.4.43 dal 06.12.2026); SwissFM Geo resta 0.4.34; LEGGIMI con le novità della 0.4.39 sopra quelle della 0.4.38, ASCII con CRLF; i tre file .cmd dicono 0.4.42
+PASS CONTRACT v0.4.40 (22.2) EnergyPlus, esempio A: «01/21  14:00:00» è la FINE dell'intervallo, quindi l'ora 13 del 21 gennaio (chiave 493); «24:00:00» è l'ora 23 dello stesso giorno; l'anno non conta; solo ore intere
+PASS CONTRACT v0.4.40 (22.2) EnergyPlus: l'unità è nel nome della colonna e i valori vanno a kWh (J ÷ 3'600'000, kJ ÷ 3'600, MJ ÷ 3.6, GJ × 1000 ÷ 3.6, Wh ÷ 1000, MWh × 1000); senza unità nulla è indovinato
+PASS CONTRACT v0.4.40 (22.2) il file: un CSV orario di EnergyPlus è accettato come modello (formato riconosciuto dal file e dichiarato), un file di CityEnergyAnalyst si legge esattamente come prima; i rifiuti hanno una frase
+PASS CONTRACT v0.4.40 (22.1) gradini v1, esempio B: un contatore è disegnato come consumo all'ora fra due letture valide vicine; su un buco nessun gradino (contato); la riduzione unisce gradini consecutivi, mai attraverso il vuoto
+PASS CONTRACT v0.4.40 (22.1) tessera v1: minimo, media aritmetica (tre decimali) e massimo delle letture valide della finestra; i periodi e i limiti della vista sono dichiarati
+PASS CONTRACT v0.4.40 (22.2) curva del modello v1, esempio C: un gradino per ogni ora intera UTC che tocca la finestra; in W il valore è per mille; dove il modello non ha un valore resta vuoto (nessuna interpolazione)
+PASS CONTRACT v0.4.40 (22.3 regola 1) sensori finti v1, esempio D: il generatore è una funzione pura di seme, origine e istante; di notte CO₂ fra 405 e 435 ppm e il contatore sale di 3.0 kWh all'ora (v3: un piccolo ufficio); il modello inventato prevede il 10 % in meno
+PASS CONTRACT v0.4.40 (22.3 regole 1 e 2) le quattro stranezze volute e gli istanti: «da verificare» alle 03:17, «rifiutata» alle 04:42, buco della potenza 02:00–02:19, superamento della CO₂; passato di 21 giorni al minuto; dal vivo ogni 5 secondi
+PASS CONTRACT v0.4.40 (22.3 regola 3) il prefisso «PROVA-» è riservato: la validazione di sensori.json rifiuta un sensore o un modello vero con quel prefisso; il codice proposto dalla pagina non lo usa mai; i quattro sensori di prova lo hanno tutti
+PASS CONTRACT v0.4.40 (22.3 regole 3, 6, 7) file separati e rimozione: avviare crea prova.json, prova.sqlite e prova_modello.csv e nient'altro; un secondo avvio è rifiutato; il riavvio li ritrova; togliere cancella tutto; l'archivio vero non accetta letture generate
+PASS CONTRACT v0.4.40 (22.3 regola 9) due rotte di scrittura in più (dieci in tutto), solo sotto /pagina/configurazione/: dalla richiesta non arriva nulla che non sia la conferma
+PASS CONTRACT v0.4.40 (22.3 regola 5) GET /api/letture non cambia e legge solo l'archivio vero; le altre rotte vedono i sensori finti solo per la pagina o con «finti=si»; il rapporto dei sensori finti è un file a parte
+PASS CONTRACT v0.4.40 (22.1, 22.3, 22.4) la pagina: sei viste con «Grafici», periodi 15 minuti … 7 giorni con 1 ora scelta, fermo/ripresa, una sola zona annunciata nella vista, avviso «DATI INVENTATI», conferma scritta nella pagina, nessuna animazione, tabelle a schede sul telefono
+PASS CONTRACT v0.4.40 versione 0.4.40 per il Raccoglitore e la biblioteca; SwissFM Geo resta 0.4.34; LEGGIMI con le novità della 0.4.40 sopra quelle della 0.4.39 e «Prova con sensori finti» nei primi passi, ASCII con CRLF; disegno, sezione 22
+PASS CONTRACT v0.4.41 (23.1) albero v1, esempio G: nessun ciclo, al più 4 livelli, mai padre di sé stesso; i candidati validi escludono sé stesso, i discendenti e ciò che supererebbe i livelli
+PASS CONTRACT v0.4.41 (23.1, 23.3, 23.4, 23.7) i campi nuovi di sensori.json sono facoltativi e controllati in un solo posto: padre (contatore, stessa unità, niente cicli, 4 livelli, mai un PROVA-), resto massimo, contatore associato (kWh, una sola potenza), zona
+PASS CONTRACT v0.4.41 (23.2) bilancio v1, esempio A: principale 240.0, sottocontatori 96.0 + 72.0 + 60.0, resto 12.0 kWh = 5.0 % del principale; «resto alto» solo oltre il limite indicato (uguale è dentro)
+PASS CONTRACT v0.4.41 (23.2) bilancio v1, esempio B: un sottocontatore non calcolabile rende il bilancio «non calcolabile» e ne è la causa dichiarata; il resto non si calcola da dati parziali e il totale mancante non vale zero
+PASS CONTRACT v0.4.41 (23.2) bilancio v1, esempio C: resto negativo oltre la tolleranza (0.5 + 2 % del principale) = «i sottocontatori superano il principale», mai portato a zero; dentro la tolleranza resta negativo con una nota
+PASS CONTRACT v0.4.41 (23.2) bilancio v1, esempio D: ciascun contatore con la sua regola; la copertura più bassa è scritta nella riga; il gemello «tutte le letture» sta nel raffronto con l'effetto delle escluse
+PASS CONTRACT v0.4.41 (23.3) coerenza v1, esempio F: potenza tenuta ferma fra due letture, 34.300 kWh contro 34.500 del contatore: −0.200 kWh (−0.6 %), tolleranza 4.8 % + 0.2 kWh = 1.856: «coerenti»; con il contatore al 110 % «da controllare»; sotto il 50 % «non calcolabile»
+PASS CONTRACT v0.4.41 (23.3) coerenza v1: un buco non si attraversa e non è coperto; solo le letture valide; in W l'energia è mille volte più piccola; la tolleranza segue gli intervalli, il periodo e la copertura
+PASS CONTRACT v0.4.41 (23.4) zone: i tre gruppi del riepilogo vengono da freschezza v1, decisi nel programma; le zone usate sono proposte una volta sola, in ordine
+PASS CONTRACT v0.4.41 (23.5) sensori finti v3: sette sensori, tre sottocontatori ogni 5 minuti; principale = somma dei tre + 5 %; il clima segna il 12 % in meno dalle 13 alle 16; nei giorni pari la potenza segna il 60 % in più dalle 10 alle 11
+PASS CONTRACT v0.4.41 (23.5, 23.8 E e H) sensori finti v3, un giorno intero: il resto del bilancio segue la formula (5 % voluto + finestra del 12 %); la coerenza dice «coerenti» nel giorno dispari e «da controllare» nel giorno pari
+PASS CONTRACT v0.4.41 (23.6, 23.7) il modulo: i campi dei legami sono scritti, tolti se vuoti e lasciati se non mandati; i candidati sono decisi dal programma; un sensore usato da un altro non si toglie
+PASS CONTRACT v0.4.41 (23.6) presentazione: tre rotte di sola lettura in più sotto /api e /pagina; GET /api/letture intatta; nessuna rotta di scrittura nuova; tre file del rapporto solo se ci sono legami, ciascuno con la sua famiglia; la pagina ha le due sezioni e la riga della tessera
+PASS CONTRACT v0.4.41 versione 0.4.43 (dal 06.12.2026) per il Raccoglitore e la biblioteca; SwissFM Geo resta 0.4.34; LEGGIMI con le novità della 0.4.41 sopra quelle della 0.4.40, ASCII con CRLF; i tre file .cmd; disegno, sezione 23, scritta con le scelte non decise dal proprietario
+PASS CONTRACT v0.4.41 (23.10 punto 1, SP-1) bilancio e coerenza: tutti i sensori devono coprire lo STESSO periodo intero; un contatore che comincia tardi rende il periodo «non calcolabile» e la frase dice quale e da quando (le tre riproduzioni della revisione)
+PASS CONTRACT v0.4.41 (23.10 punto 2, SP-2) «resto alto» confronta la STESSA quota arrotondata che si mostra: 12.040 su 240.000 è 5.0 % e con limite 5 non è alto
+PASS CONTRACT v0.4.41 (23.10 punto 3, SP-3 e ST-1) un solo posto per «chi usa questo sensore»: codici confrontati dopo lo stesso Trim; TogliSensore lo usa e rifiuta anche con "padre": " G "
+PASS CONTRACT v0.4.41 (23.10 punto 4, SP-4) il rifacimento dell'archivio finto che fallisce lo dice (FALLITO e perché), non risulta attivo, non tocca l'archivio vero né sensori.json; riuscito, lo dice come prima
+PASS CONTRACT v0.4.41 (23.10 punto 5 e 10) la zona: «Senza zona» è riservato (maiuscole indifferenti), niente caratteri bidirezionali né separatori di riga; __proto__, constructor, toString sono nomi come gli altri
+PASS CONTRACT v0.4.41 (23.10 punto 6, SP-6) altezze e livelli una volta per richiesta: con 2'000 contatori i candidati di tutta la vista si calcolano in meno di 3 secondi e coincidono con quelli di ogni singolo sensore
+PASS CONTRACT v0.4.41 (23.10 punto 7) la tessera ingrandita: un archivio troppo grande per un'analisi dà la frase semplice, mai un errore; ogni altro errore non è nascosto
+PASS CONTRACT v0.4.41 (23.10 punto 8) la tolleranza del confine del contatore nel giorno in corso usa i secondi davvero confrontati, non quelli del giorno intero
+PASS CONTRACT v0.4.41 (23.10 punto 9) i giorni di 23 e di 25 ore: bilancio e coerenza con i numeri a mano (29.03.2026 e 25.10.2026)
+PASS CONTRACT v0.4.41 (23.10 punto 11) la pagina: le energie con tre decimali sotto 10 e uno da 10 in su (stesso testo in albero, bilancio, coerenza e tessera); il nome del principale una volta sola; il CSV a precisione piena
+PASS CONTRACT v0.4.42 (24.3) NMBE e CV(RMSE) calcolati a mano: segno misurato − modello, n e non n − 1 (p = 0), un decimale, il limite è dentro
+PASS CONTRACT v0.4.42 (24.4) campione minimo e media non positiva: «non calcolabile» con il motivo; le tre parole
+PASS CONTRACT v0.4.42 (24.2) giorni di 23 e 25 ore (29.03.2026, 25.10.2026): un giorno conta con almeno la metà delle SUE ore; un mese con almeno la metà dei suoi giorni
+PASS CONTRACT v0.4.42 (24.4, esempi E e F) verdetto complessivo: mesi se calcolabili, altrimenti giorni provvisori, altrimenti non calcolabile
+PASS CONTRACT v0.4.42 (24.5) indizi con serie costruite: fattore d'unità, spostamento d'ora, segno per stagione; non cambiano il verdetto
+PASS CONTRACT v0.4.42 (24.2, 24.9) «confronto v1» non cambia: l'esempio della 0.4.33 dà gli stessi numeri e le sue ore sono quelle che legge il verdetto
+PASS CONTRACT v0.4.42 (24.6) ancora dieci rotte di scrittura (conteggio vero nel codice); il CSV comincia con il titolo (con le righe dei dati inventati solo per il modello finto); le rotte, /api/letture e il rapporto sono provati sul programma vero (tools/test_verdetto_v0442.py)
+PASS CONTRACT v0.4.42 (24.6) la vista «Misure contro modello»: pulsante, sezione, script dopo analisi.js, nulla in linea né da fuori; forma e parola, tratti corti per il modello; schede sul telefono
+PASS CONTRACT v0.4.42 versione 0.4.42 per il Raccoglitore e la biblioteca; SwissFM Geo resta 0.4.34; LEGGIMI con le novità della 0.4.42 sopra quelle della 0.4.41, ASCII con CRLF; i tre file .cmd; disegno, sezione 24
+PASS CONTRACT v0.4.42 (ST-1) le righe «# …» del CSV del verdetto sono UNA cella sicura ciascuna: un nome di modello con «;=», «+», «-», «@», tabulazione o a capo non apre nessuna cella che cominci come una formula
+PASS CONTRACT v0.4.42 (SP-1, 23.10 punto 1) l'albero e il bilancio: un contatore che comincia più di 2·T dopo l'inizio del giorno è «non calcolabile» CON la frase, mai un numero con copertura 100 % (stesso esito nel JSON che legge la pagina)
+PASS CONTRACT v0.4.42 (SP-3) la parità dell'indizio di spostamento: vince |k| più piccolo, poi il k positivo; un profilo simmetrico dà «12 ore dopo»
+PASS CONTRACT v0.4.42 (ST-2, regola 13) il separatore svizzero nelle frasi degli indizi: «su 7’353 ore», non «7353»
+PASS CONTRACT v0.4.42 (24.3, 24.8 A e C) n e non n − 1; il limite si confronta con il numero ARROTONDATO: 5.04 → 5.0 «coerente», 5.05 → 5.1 «da rivedere»
+PASS CONTRACT v0.4.42 (punto 9) sensori finti v4: origine 21 giorni prima, passato di 21 giorni, somme prefisse = somma ora per ora; il verdetto sui giorni è calcolabile subito, quello sui mesi no
+  causa riprodotta: C1;Contatore;kWh;contatore;mese;2026-12;2026-11-30T23:00:00Z;2026-12-31T23:00:00Z;calcolabile;97.9;129;;;;129;0;0;  <>  C1;Contatore;kWh;contatore;mese;2026-12;2026-11-30T23:00:00Z;2026-12-31T23:00:00Z;calcolabile;97.8;129;;;;129;0;0;
+PASS CONTRACT v0.4.43 (G00-C05, T3) la causa dell'intermittente (riprodotta sulla 0.4.42 prima della correzione): lo stesso archivio fermo, due «adesso» a 7 secondi di distanza, dà due totali.csv diversi nel mese in corso; è per questo che serve UNA istantanea
+PASS CONTRACT v0.4.43 (G00-C05, E11) una sola istantanea: lo stesso testo dà gli stessi byte in ogni file anche se intanto arrivano letture (anche con l'orario dentro il passato), e un'istantanea nuova le vede
+PASS CONTRACT v0.4.43 (G00-C05) il registro degli scarti segue la stessa istantanea: gli scarti arrivati dopo il taglio non si contano
+PASS CONTRACT v0.4.43 (G00-C08) l'impronta logica v1: quella calcolata a mano dal testo della definizione, uguale dopo VACUUM e con le righe inserite in un altro ordine, diversa se cambia una cella
+PASS CONTRACT v0.4.43 (G00-C08, G02-C09) la copia di sicurezza è lo stato dell'archivio all'istante della lettura: righe scritte mentre si copia non entrano, conteggi e impronta uguali; ripristino con le stesse righe
+PASS CONTRACT v0.4.43 (O-2) la nota dei sensori finti dice che il verdetto dimostrativo puo' essere «coerente» o «da rivedere» secondo la data di creazione; il resto della nota non cambia
+PASS CONTRACT v0.4.43 (G00-C08) una copia rovinata si rifiuta (byte cambiato, troncata, riferimento illeggibile); i sensori finti e il loro nome si escludono; mai nell'archivio vero
+PASS CONTRACT v0.4.43 (SP-1) l'istantanea lega la configurazione e i file dei modelli: se cambiano (soglia, intervallo, sensore tolto o aggiunto, voce o file del modello) lo stesso rapporto non si rifà (409 con la frase che dice che cosa), se non cambiano si rifà identico
+PASS CONTRACT v0.4.43 (SP-1) la potatura degli scarti: il minimo id degli scarti sta nell'istantanea; se il registro è stato potato dopo, lo stesso rapporto non si rifà (409), mai un contenuto diverso
+PASS CONTRACT v0.4.43 (SP-4) un'istantanea con istante futuro, prima del 2000, o che non va d'accordo con gli id (prima dell'arrivo dell'ultima lettura o dopo l'arrivo della successiva) si rifiuta
+PASS CONTRACT v0.4.43 (SP-2) il ripristino dà una IDENTITÀ NUOVA: l'istantanea presa prima non vale più (409), le letture riusano gli id ma l'archivio_id è diverso, e il registro dei ripristini (solo in aggiunta) tiene l'id di prima e l'istante
+PASS CONTRACT v0.4.43 (SP-3) una copia senza riferimento, di 0 byte, estranea (un altro SQLite), con schema sbagliato, con riferimento che non torna o con le righe cambiate: --verifica-copia e --ripristina la rifiutano (uscita 1) con la frase; non entra nessun dato inventato
+PASS CONTRACT v0.4.43 (SP-6) come destinazione o sorgente si rifiutano sensori.json, prova.*, l'archivio vivo e i suoi -wal/-shm/-journal/.lock, una cartella, un file che esiste e non è una copia (anche con --sovrascrivi); si sostituisce solo una copia precedente (con il suo riferimento)
+PASS CONTRACT v0.4.43 (SP-7, SP-8) percorsi sbagliati (vuoto, NUL, sotto un file, troppo lungo, una cartella al posto del file) e file vuoti o estranei danno UNA frase (mai un'eccezione) e nessun provvisorio o -journal resta
+PASS CONTRACT v0.4.43 (SP-5) il blocco sull'archivio: chi lo tiene (il programma acceso, con qualunque configurazione o porta) impedisce il ripristino con uscita 4 e senza toccare nulla; anche un altro processo che ha l'archivio aperto, senza blocco, lo impedisce; a blocco libero il ripristino riesce
+PASS CONTRACT v0.4.43 (ciclo 2, N-3, N-4, N-5) l'impronta dei modelli: il NOME del file entra (è nel rapporto), il contenuto è quello dei byte LETTI (non quello del disco adesso), A poi B poi A si vede; indirizzo MQTT, chiave del valore e intervallo minimo NON entrano e il rapporto è identico byte per byte
+PASS CONTRACT v0.4.43 (ciclo 2, N-1) il ripristino sopra un archivio guasto (byte a caso), di 0 byte o senza identità riesce: il file guasto resta accanto, identico byte per byte, come «.guasto-…»; la frase nomina QUALE file (l'archivio, non la copia) ed è corretta; una copia illeggibile si rifiuta e nomina la copia
+PASS CONTRACT v0.4.43 (ciclo 2, N-6) blocco e controlli «stesso file» sul percorso VERO: un collegamento al file o alla cartella dà lo stesso blocco; il ripristino attraverso un collegamento al file è rifiutato con una frase (il file vero non cambia); attraverso una cartella-collegamento sostituisce il file vero; con il .lock cancellato un archivio aperto da un altro processo è comunque riconosciuto
+PASS CONTRACT v0.4.43 (ciclo 2, N-7) i file «.ripristino-…» di un ripristino interrotto si tolgono al ripristino successivo (solo il nome esatto, accanto all'archivio); dopo ogni ripristino la frase dice quante copie «prima-del-ripristino» ci sono e quanto spazio occupano e che le cancella chi gestisce il computer
+PASS CONTRACT v0.4.43 (ST-7) il campo R dell'impronta logica: testo decimale posizionale, il più corto che rilegge lo stesso numero, senza esponente, con punto e almeno una cifra per parte (esempi calcolati a mano)
+PASS CONTRACT v0.4.43.1 DET-001 stesso input e stessa istantanea danno lo stesso risultato logico: ogni file e istantanea.json uguali byte per byte, con l'orologio spostato di giorni fra le due prove
+PASS CONTRACT v0.4.43.1 DET-002 nuove misure (anche dentro il periodo e già nel passato) e nuovi scarti arrivati dopo l'istantanea non la alterano; un'istantanea nuova li vede
+PASS CONTRACT v0.4.43.1 DET-003 ripetizione dopo il riavvio: archivio riaperto, configurazione riletta dal testo e registro dei modelli nuovo, con la sola identità scritta nel file: stesso contenuto (il processo vero è provato da tools/test_analisi_v0439.py: --rapporto --istantanea di un altro processo)
+PASS CONTRACT v0.4.43.1 DET-004 passaggio della mezzanotte svizzera: l'istantanea presa alle 23:59:59 locali e rifatta dopo la mezzanotte è la stessa; una nuova dopo la mezzanotte porta il nuovo istante
+PASS CONTRACT v0.4.43.1 DET-005 cambio del mese: l'istantanea presa alle 22:59:59Z del 30.11 e quella nuova delle 23:00:01Z (mezzanotte locale del 01.12) hanno gli stessi mesi (i mesi sono quelli dei giorni chiesti, non dell'orologio); la stessa istantanea attraverso il cambio dà gli stessi byte
+PASS CONTRACT v0.4.43.1 DET-006 cambio dell'anno: i mesi (dicembre 2026 e gennaio 2027) sono quelli dei giorni chiesti, prima e dopo la mezzanotte locale del 01.01.2027; la stessa istantanea attraverso il cambio dà gli stessi byte
+PASS CONTRACT v0.4.43.1 DET-007 anno bisestile (29.02.2028): il giorno esiste (24 ore dal 28.02 23:00Z), febbraio ha 29 giorni, un'istantanea presa il 29.02 alle 12:00Z si rifà identica dopo il 01.03
+PASS CONTRACT v0.4.43.1 DET-008 giornata svizzera di 23 ore (28.03.2027): il giorno va da 27.03 23:00Z a 28.03 22:00Z, anche nelle ore del modello (23 ore del giorno); la stessa istantanea attraverso il cambio dell'ora dà gli stessi byte
+PASS CONTRACT v0.4.43.1 DET-009 giornata svizzera di 25 ore (31.10.2027): il giorno va da 30.10 22:00Z a 31.10 23:00Z; la stessa istantanea attraverso il cambio dell'ora dà gli stessi byte
+PASS CONTRACT v0.4.43.1 DET-010 configurazione cambiata durante l'elaborazione: con l'istantanea data è 409 con la frase (la configurazione dei sensori è cambiata); dentro la generazione è l'eccezione «istantanea cambiata» e nessun file; una soglia nuova dà un'istantanea nuova con un'impronta diversa
+PASS CONTRACT v0.4.43.1 DET-011 modello energetico cambiato: l'istantanea data dà 409 («Un file di modello è cambiato»), la nuova ha un'altra impronta dei modelli e un altro sha256 nell'identità, e il confronto cambia
+PASS CONTRACT v0.4.43.1 DET-012 algoritmo cambiato: l'identità dice le versioni usate; un rapporto fatto con altre versioni (copertura v2 al posto di v1) non si rifà come uguale (409 che le nomina), la sola versione del programma no (è una nota)
+PASS CONTRACT v0.4.43.1 DET-013 esportazioni concorrenti: otto rapporti insieme sulla stessa istantanea mentre un altro filo scrive letture e scarti: tutti uguali byte per byte, e uguali a quello fatto prima
+PASS CONTRACT v0.4.43.1 DET-014 snapshot riferito a un archivio ripristinato: dopo copia e ripristino l'archivio ha un'identità nuova e l'istantanea (e l'identità) di prima sono rifiutate con 409 e la frase, anche con le stesse righe; un rapporto nuovo sull'archivio ripristinato ha le stesse righe (impronta dei dati) ma un'altra identità
+PASS CONTRACT v0.4.43.1 DET-015 snapshot non più riproducibile, detto in modo esplicito: scarti potati, istante nel futuro, dati cambiati (impronta dei dati: solo con l'identità; con il solo testo NON si vede: limite dichiarato), formato sconosciuto
+PASS CONTRACT v0.4.43.1 DET-IDENT l'identità «istantanea v2»: ogni campo richiesto c'è (archivio, intervallo, ultima lettura inclusa, configurazione, modelli, algoritmi, schema dei dati, impronta dei dati, data UTC, programma), la riga è in OGNI file, il JSON si rilegge uguale, l'orologio di prova è dichiarato, e dice cosa NON è garantito (zip binario)
+PASS CONTRACT v0.4.43.1 MAT431-001 copertura effettiva del 25 %: febbraio 2026 (28 giorni, 672 ore), le ore locali pari di 14 giorni (12 ore su 24 ciascuno) → 168 ore su 672 = 25.0 %: v1 giudica sui giorni (14 giorni contati, il buco), v2 dice «non calcolabile» con la frase della copertura; lo stesso con tre mesi (552 su 2159 = 25.6 %)
+PASS CONTRACT v0.4.43.1 MAT431-002 copertura nulla: gennaio 2026 (744 ore) senza un'ora misurata → 0 ore comparabili, 0.0 %, un solo buco di 744 ore (100.0 % delle ore mancanti), 0 giorni su 31, 0 mesi su 1; v1 e v2 «non calcolabile», v2 con la frase della copertura
+PASS CONTRACT v0.4.43.1 MAT431-003 copertura completa: febbraio 2026 con tutte le 672 ore → 100.0 %, nessun buco (nessuna quota), 28 giorni su 28, 1 mese su 1, 672 osservazioni; v2 giudica (sui giorni: 1 solo mese) e con misure uguali al modello dice «coerente»
+PASS CONTRACT v0.4.43.1 MAT431-004 copertura esattamente sulla soglia: 14 giorni interi su 28 = 336 su 672 = 50.0 % → raggiunta (≥), v2 giudica; 14 giorni con 23 ore su 24 = 322 su 672 = 47.9 % → sotto, v1 giudica e v2 no; 1000 su 2000 sì, 999 su 2000 (49.95 %, mostrato 50.0) no
+PASS CONTRACT v0.4.43.1 MAT431-005 lacune concentrate: 48 ore con le 24 ore 12–35 mancanti di fila → copertura 50.0 %, 1 buco, il più lungo 24 ore, quota 100.0 % delle ore mancanti
+PASS CONTRACT v0.4.43.1 MAT431-006 lacune distribuite: le stesse 48 ore con le ore dispari mancanti → la stessa copertura (50.0 %), ma 24 buchi da 1 ora, il più lungo 1, quota 1/24 = 4.2 %; la soglia complessiva giudica la copertura, non la forma delle lacune (la distribuzione è mostrata, non decide)
+PASS CONTRACT v0.4.43.1 MAT431-007 media osservata nulla: tre mesi (0;5): Σm = 0, media 0 → né NMBE né CV(RMSE) (v1 e v2), la risoluzione è «non calcolabile» con «zero o negativa»; febbraio con tutte le ore misurate a 0.0 → «non calcolabile», nessun numero
+PASS CONTRACT v0.4.43.1 MAT431-008 denominatore nullo: n = 0 → niente; Σm = 0 con valori che si annullano (5;0) (−5;0) → nessuna NMBE; con n = 1 il divisore n−1 vale 0 → CV(RMSE) di v2 non calcolabile (null), la NMBE sì (+10.0), v1 dà |d|/media = 10.0
+PASS CONTRACT v0.4.43.1 MAT431-009 osservazioni insufficienti: due mesi contati → «non calcolabile» sui mesi (ne servono 3), 13 giorni → «non calcolabile» sui giorni (ne servono 14), anche con v2 e con la copertura piena; 14 giorni calcolabile; febbraio con 13 giorni interi → v2 non calcolabile con i due motivi
+PASS CONTRACT v0.4.43.1 MAT431-010 valori negativi, secondo la semantica della grandezza: l'energia consumata non è negativa (un contatore che cala è escluso a monte, non è un valore del verdetto); se la media del misurato è negativa il verdetto non si calcola; un valore negativo dentro una somma positiva conta col segno: (300;100) (−50;100) (300;100): d = 200, −150, 200, Σd = 250, Σm = 550 → NMBE 45.5; un modello negativo è un file rifiutato
+PASS CONTRACT v0.4.43.1 MAT431-011 NaN e infinito: una riga del modello con NaN, Infinity, −Infinity o 1e999 non è leggibile (mai uno zero in silenzio): con quella ora il file è rifiutato e la riga è contata; le metriche del verdetto non sono mai NaN né infinite: sono un numero decimale o null
+PASS CONTRACT v0.4.43.1 MAT431-012 overflow numerico: tre mesi (1e15;0) → d² = 1e30 supera il limite di 7.9e28 dell'aritmetica decimale: nessuna eccezione, le metriche sono «non calcolabili» con la frase «troppo grandi»; la somma delle misure oltre il limite lo stesso; con 1e13 (d² = 1e26) il calcolo riesce
+PASS CONTRACT v0.4.43.1 MAT431-013 valori subito sotto e sopra le soglie, sui numeri non arrotondati: NMBE 5.04 (v1 mostra 5.0 «coerente», v2 «da rivedere» con la frase dell'arrotondamento), 5.05 (entrambi «da rivedere», mostrato 5.1), 5.00 e −5.00 (dentro), CV(RMSE) 15.04 (v1 12.3 dentro, v2 mostrato 15.0 ma 15.04 oltre), giorni NMBE 10.04 (v1 dentro, v2 oltre)
+PASS CONTRACT v0.4.43.1 MAT431-014 differenze fra le convenzioni statistiche n, n−1, n−p: (100;90) (100;110) (100;100): Σd² = 200 → n: √(200/3) = 8.165 → 8.2; n−1: √(200/2) = 10.0; con n = 2: n 10.0, n−1 14.1; con p = 0 il divisore è n (v1), con p = 1 è n−1 (v2): lo scarto fra i due è √(n/(n−1)); NMBE uguale (n si semplifica); la versione e il divisore sono nel risultato
+PASS CONTRACT v0.4.43.1 MAT431-015 confronto con un calcolo indipendente: 40 serie (generatore con seme fisso) di 3–60 periodi: NMBE e CV(RMSE) di v1 e v2 uguali a quelli di una formula scritta qui in aritmetica double (due passate: media, poi scarti), scarto relativo < 1e-9 (decimale esatto contro double); il ricalcolo dal CSV del programma vero è in tools/test_verdetto_v04431.py
+PASS CONTRACT v0.4.43.1 MAT431-016 anni climatici differenti: un modello è un anno tipo e il suo anno scritto nel file non conta: lo stesso file con le righe datate 2001 o 2004 (bisestile, con le righe del 29.02 messe da parte) dà gli stessi 8760 valori; il 29.02.2028 usa il 28.02 (22.810 kWh alle 10 solari); due modelli diversi (1.0 e 1.1 kWh) danno verdetti diversi sulle stesse misure, ciascuno ripetibile
+PASS CONTRACT v0.4.43.1 MAT431-017 intervalli temporali non coincidenti: un periodo di febbraio (672 ore) con coppie solo per le prime 100 ore → le ore teoriche sono 672 (dall'intervallo, non dalle coppie) e le altre 572 sono un buco; un periodo che finisce a metà giorno (adesso = 12:00 locali del 1° febbraio) ha 12 ore teoriche e il giorno conta con 12 su 24 (la metà), con 11 ore (adesso = 11:00) no, e la frase dice che una parte del giorno non è ancora passata; il mese di 29.02.2028 ha 24 ore
+PASS CONTRACT v0.4.43.1 MAT431-018 valori estremi ma validi: energie di 1e12 kWh con scarto 1 kWh → NMBE ≈ 1e-10 % (mostrata 0.0), nessun errore; energie di 0.001 kWh con modello 0.002 → NMBE −100.0 %; una sola ora con un valore enorme fra ore normali non rompe il conteggio; 8760 coppie (un anno) si calcolano
+PASS CONTRACT v0.4.43.1 MAT431-019 riproducibilità dei risultati: lo stesso input dà la stessa frase, le stesse metriche, la stessa copertura e lo stesso elenco di periodi, anche con le coppie in un altro ordine e con otto calcoli in parallelo; verdetto v1 e v2 non si influenzano (nessuno stato condiviso). Il rapporto JSON/CSV/pagina sullo stesso input è provato in tools/test_verdetto_v04431.py
+PASS CONTRACT v0.4.43.1 MAT431-020 assenza di regressioni nelle analisi precedenti: l'esempio E di 24.8 con verdetto v1 dà ancora i numeri della 0.4.42 (modello 0.9 / 1.0 / 1.1 kWh all'ora in gen/feb/mar, misure 1.0: mesi NMBE 0.0, CV(RMSE) 8.4, «coerente»; giorni CV 8.3), con v2 solo il CV(RMSE) cambia (10.3, ×√(3/2)); i limiti, i minimi e il conteggio dei periodi sono quelli di prima; il resto (confronto, totali, copertura, superamenti) è nei test delle versioni precedenti, tutti nel giro completo
+PASS CONTRACT v0.4.43.1 F-6 frase di v2 sotto la soglia: 1079 ore misurate su 2160 sono 49.9537 %: arrotondate a un decimale darebbero «50.0 %», uguale alla soglia, e la frase sarebbe «50.0 %, sotto la soglia di 50 %»; si mostrano i decimali che servono (49.95 %), 1080 su 2160 (50 % esatto) e' sopra la soglia e non e' «non calcolabile»; PctCopertura mai uguale alla soglia quando e' sotto
+PASS CONTRACT v0.4.43.1 F-6 nessun frammento vuoto «Mesi:  Giorni: »: tre mesi calcolabili ma con il 25.6 % di copertura (552 ore su 2159) e giorni calcolabili: la frase di v2 non contiene «Mesi:» ne' «Giorni:»; se solo i mesi non bastano compare solo «Mesi: …» con la sua ragione; se nessuna risoluzione basta compaiono tutte e due con le loro ragioni
+PASS CONTRACT v0.4.43.1 DB-001 PRAGMA integrity_check a ogni passo: copia di sicurezza di un archivio con pagine rovinate rifiutata (nessun file, nessun residuo); verifica di una copia rovinata con il riferimento riscritto per dire sha e dimensione nuovi (resta solo l'integrità) rifiutata con «danneggiata»; il ripristino di quella copia rifiutato e l'archivio vivo com'era; le copie sane lo dicono
+PASS CONTRACT v0.4.43.1 DB-002 PRAGMA foreign_key_check: un archivio con una tabella in più che punta a una riga che non c'è (chiave esterna violata, integrity_check dice «ok») non si copia: la frase nomina la tabella; l'archivio senza violazioni sì
+PASS CONTRACT v0.4.43.1 DB-006 accesso concorrente di un processo esterno, in-process: un lettore con la transazione aperta su un archivio in modo DELETE ora si vede (BEGIN EXCLUSIVE non riesce: ripristino rifiutato con uscita 4, archivio com'era); un lettore con la connessione aperta ma ferma non si vede (limite dichiarato, il ripristino riesce); in modo WAL un lettore con la transazione aperta si vede (il passaggio a DELETE non riesce)
+PASS CONTRACT v0.4.43.1 DB-007 database occupato: un'altra connessione con il blocco esclusivo (modo DELETE) → la copia attende al più il tempo previsto (5 s), poi è rifiutata con una frase e non lascia nulla; con un scrittore in WAL con una transazione non conclusa la copia riesce e NON contiene la riga non confermata
+PASS CONTRACT v0.4.43.1 DB-010 backup con WAL attivo: l'archivio è aperto dal programma (modo WAL, file -wal con dati non ancora riportati nel file), la copia ha tutte le righe confermate, è un file solo (niente -wal), supera la verifica, e una riga scritta fra la lettura e la copia NON c'è
+PASS CONTRACT v0.4.43.1 DB-011 copia incompleta: copia tagliata a metà, a 100 byte, a 0 byte, senza file di riferimento, con il riferimento tagliato: la verifica la rifiuta ogni volta con una frase; il ripristino la rifiuta e l'archivio vivo resta identico
+PASS CONTRACT v0.4.43.1 DB-012 copia corrotta: un byte cambiato in una pagina → la verifica dice che non è più quella scritta (sha); con il riferimento riscritto → «danneggiata» (integrità); con un valore cambiato ma pagine sane e riferimento riscritto (le righe non sono quelle registrate) → conteggi o impronta diversi; il ripristino rifiuta tutte e tre, l'archivio vivo resta com'era
+PASS CONTRACT v0.4.43.1 DB-013 ripristino interrotto: un guasto provocato in ognuno dei 7 punti (preimmagine, dopo-verifica, dopo-temporaneo, dopo-copia-vecchio, dopo-sospensione, dopo-spostamento, dopo-verifica-finale), su un archivio sano e su uno guasto con il file -wal accanto: il ripristino fallisce (dal quarto punto in poi con la frase «rimesso com'era (controllato…)», i primi tre sono prima del primo tocco dell'archivio), l'archivio ha la stessa firma (righe, schema, identità) o gli stessi byte, il -wal e il -shm sono tornati, e non resta nessun file di questo ripristino; senza guasto il ripristino riesce
+PASS CONTRACT v0.4.43.1 DB-014 ripristino di una versione precedente: copie A (100 righe) e B (150 righe); ripristino di A sopra l'archivio di 200: righe di A, identità nuova, la versione di 200 righe si tiene in «prima-del-ripristino» e si verifica; poi il ripristino di B: righe di B, il registro dei ripristini ha due voci in ordine e conserva la prima; ogni ripristino cambia l'identità
+PASS CONTRACT v0.4.43.1 DB-015 conservazione delle configurazioni: sensori.json (e il file del modello) hanno gli stessi byte prima e dopo copia, verifica e ripristino; come destinazione della copia o come archivio da ripristinare il file di configurazione è rifiutato e resta com'è
+PASS CONTRACT v0.4.43.1 DB-016 confronto del numero di record: la copia e il ripristino dicono i conteggi per tabella e sono uguali a quelli dell'archivio (200 letture); una copia a cui è stata tolta una riga (riferimento riscritto per sha e dimensione) è rifiutata per i conteggi; il ripristino conta le righe e lo dice
+PASS CONTRACT v0.4.43.1 DB-017 confronto degli hash logici, non dei byte: dopo un VACUUM dell'archivio (pagine in un altro ordine, file di un'altra dimensione) la nuova copia ha un'altra impronta di file ma la STESSA impronta logica della prima; due copie con un solo valore diverso hanno impronte logiche diverse
+PASS CONTRACT v0.4.43.1 DB-018 percorsi con spazi e caratteri Unicode: cartella «con spazi è ü ñ 日本 d'arte» e archivio «arch ivio è ü.sqlite»: copia, verifica e ripristino riescono; i file di servizio (riferimento, prima-del-ripristino, .lock) hanno il nome dell'archivio; la frase riporta il percorso com'è
+PASS CONTRACT v0.4.43.1 DB-020 comportamento del filesystem Linux: i nomi che differiscono per le maiuscole sono archivi diversi (due .lock, due prese); la copia, il riferimento, la copia «prima-del-ripristino» e il file «.guasto» sono leggibili e scrivibili solo dal proprietario (0600); un archivio sostituito conserva il modo che aveva (0644 resta 0644); un collegamento all'archivio è rifiutato dal ripristino; un file di servizio con un nome simile non è toccato dalla pulizia
+PASS CONTRACT v0.4.43.1 R-1 un archivio guasto con -wal, -shm e -journal accanto è messo da parte BYTE PER BYTE: i file «.guasto-…» hanno lo stesso sha256 dell'archivio, del -wal, del -shm e del -journal com'erano prima del ripristino (copiati prima di ogni apertura di SQLite), l'archivio guasto non è stato aperto in lettura-scrittura (nessun file «-wal» creato da SQLite, il -journal «caldo» resta com'era), e il ripristino va avanti
+PASS CONTRACT v0.4.43.2 MAT-001 copertura nulla: gennaio 2026 (744 ore) senza un'ora misurata → classe «insufficiente», 0.0 %, un buco di 744 ore (fascia «oltre 168 ore»), nessun mese contato, nessun declassamento; v1 e v2 «non calcolabile»
+PASS CONTRACT v0.4.43.2 MAT-002 copertura del 25 %: febbraio 2026, ore pari dei primi 14 giorni (168 su 672 = 25.0 %) → «insufficiente»; il mese conta (14 giorni su 28) ma la sua copertura propria è sotto il 50 %: è nominato (2026-02); v2 «non calcolabile», v1 giudica sui giorni
+PASS CONTRACT v0.4.43.2 MAT-003 copertura del 49.99 %: 4999 ore su 10000 → «insufficiente» anche se mostrata come 50.0 % (la classe si decide sui numeri interi, mai sul numero arrotondato); 5000 su 10000 → «parziale»
+PASS CONTRACT v0.4.43.2 MAT-004 copertura del 50 %: 1 su 2, 5000 su 10000, 336 su 672 → «parziale, con riserva» (50 % compreso, ≥); 49 su 100 → «insufficiente»
+PASS CONTRACT v0.4.43.2 MAT-005 copertura dell'80 %: 80 su 100 e 1600 su 2000 → «buona» (80 % compreso); 7999 su 10000 (79.99 %) → «parziale»; gli intervalli non si sovrappongono: ogni percentuale intera da 0 a 100 ha UNA sola classe e le classi non calano mai al salire della copertura
+PASS CONTRACT v0.4.43.2 MAT-006 copertura del 95 %: 95 su 100 → «alta» (95 % compreso); 9499 su 10000 (94.99 %) → «buona»; 94 su 100 → «buona»
+PASS CONTRACT v0.4.43.2 MAT-007 copertura completa: febbraio 2026 con tutte le 672 ore → «alta», 100.0 %, nessun buco (tutte le fasce a 0), 24 ore del giorno al 100 %, 28 giorni «alta»; il verdetto è quello di sempre (coerente per misure uguali al modello)
+PASS CONTRACT v0.4.43.2 MAT-008 mesi con coperture differenti: gennaio e febbraio completi, marzo con 16 giorni e 20 ore su 24 (43.1 % delle sue ore): la copertura complessiva è 80.4 % («buona») ma marzo, che conta, è «insufficiente»: la qualificazione è declassata a «parziale, con riserva» e la frase nomina 2026-03; i numeri e la parola del verdetto sono quelli senza qualificazione
+PASS CONTRACT v0.4.43.2 MAT-009 lacune concentrate: 48 ore con le ore 12–35 mancanti di fila → 50.0 %, «parziale», un solo buco di 24 ore nella fascia «7-24 ore»
+PASS CONTRACT v0.4.43.2 MAT-010 lacune distribuite: le stesse 48 ore con le ore dispari mancanti → la stessa copertura e la stessa classe, ma 24 buchi nella fascia «1 ora»; la distribuzione è riportata, non decide la classe
+PASS CONTRACT v0.4.43.2 MAT-011 intervalli temporali incompatibili: periodo capovolto (da dopo a) e periodo nel futuro → 0 ore, classe «insufficiente», nessun mese, nessuna divisione per zero; coppie di un altro periodo (marzo per un periodo di febbraio) → 0 ore comparabili e un buco, mai ore «non del periodo»
+PASS CONTRACT v0.4.43.2 MAT-012 osservazioni insufficienti: due mesi contati → mesi «non calcolabili» (ne servono 3); un solo periodo con v2 → gradi di libertà 0, CV(RMSE) e RMSE assenti (mai un numero), MAE e scarto medio riportati; v1 con n = 1: gradi di libertà 1
+PASS CONTRACT v0.4.43.2 MAT-013 media nulla: tre mesi misurati a 0 → NMBE e CV(RMSE) assenti con la frase «zero o negativa» (v1 e v2); MAE, RMSE e scarto medio restano riportati (non dividono per la media); la classe di copertura descrive i dati, non la qualità del modello (100 % → «alta»)
+PASS CONTRACT v0.4.43.2 MAT-014 denominatore nullo: n = 0 → nessuna metrica e nessuna eccezione (gradi di libertà 0); Σm = 0 con valori che si annullano (5;0) (−5;0) → nessuna NMBE; 0 ore teoriche → 0.0 % senza divisione per zero e classe «insufficiente»
+PASS CONTRACT v0.4.43.2 MAT-015 valori non finiti: l'aritmetica decimale non ha NaN né infinito; dove i numeri sono troppo grandi (somma dei quadrati oltre 7.9e28: tre mesi (1e15;0)) NMBE, CV(RMSE), RMSE, MAE e scarto medio sono assenti con il motivo, nessuna eccezione, nessun numero inventato; il rifiuto di NaN e Infinity nel file del modello è provato da MAT431-011
+PASS CONTRACT v0.4.43.2 MAT-016 confronto con calcolo indipendente: 40 serie (seme fisso) di 3–60 periodi, RMSE, MAE e scarto medio uguali (a 0.001 kWh) a un calcolo in doppia precisione scritto qui senza il codice del programma, per v1 (n) e v2 (n−1); gradi di libertà e parametri stimati dichiarati. Il ricalcolo dalle LETTURE GREZZE è in tools/test_matematica_v04432.py
+PASS CONTRACT v0.4.43.2 MAT-017 compatibilità del metodo V1: (100;90) (100;110) (100;100): v1 ha NMBE 0.0 e CV(RMSE) con divisore n = √(200/3)/100 = 8.2 (8.165 non arrotondato), nomi, parole e testo dei limiti di «verdetto v1» identici a quelli della 0.4.43.1 (impronta sha256 del testo)
+PASS CONTRACT v0.4.43.2 MAT-018 riproducibilità del metodo V2: lo stesso input (anche in ordine diverso) dà lo stesso risultato campo per campo (serializzazione JSON identica) e la stessa qualificazione; i numeri di v2 non dipendono dalla qualificazione (stessi numeri con coppie a copertura piena)
+PASS CONTRACT v0.4.43.2 MAT-019 cambio dell'ora legale: periodo a cavallo del 29.03.2026 (giorno di 23 ore) e del 25.10.2026 (25 ore): i giorni hanno 23 e 25 ore, tutte comparabili (100 %, «alta»), le ore teoriche sono quelle del calendario (24·giorni ∓ 1), il mese di marzo ha 743 ore e quello di ottobre 745, l'ora locale 02 ha un'ora in meno nel giorno di marzo e due in ottobre
+LIMITE_NOTO MAT-020 NESSUNO {"anno":"tipo","verdetto_clima_reale":"da rivedere","verdetto_clima_tipico":"coerente"}
+PASS CONTRACT v0.4.43.2 MAT-020 anno climatico reale e anno tipo: il modello è un anno tipo; le misure di un anno più freddo (gennaio e febbraio +30 %) danno «da rivedere» contro lo stesso modello che con misure tipiche è «coerente», e la copertura è «alta» in entrambi i casi: il verdetto non sa separare il clima dal difetto del modello (LIMITE NOTO, scritto nei limiti del verdetto: «anno tipo con il suo clima, non il clima reale»)
+PASS CONTRACT v0.4.43.2 MAT431-REGRESSIONE le classi di copertura non cambiano nessun numero di v1 e di v2: su 6 serie diverse (coperture da 0 % a 100 %) il verdetto con la qualificazione ha le stesse parole, basi e metriche del calcolo dei soli numeri (Risoluzione su somme esatte)
+PASS CONTRACT v0.4.43.2 MAT-008 un mese senza nessuna misura declassa (G-16): 12 mesi del 2025, giugno vuoto e gli altri completi, copertura complessiva 91.8 % («buona»): la classe finale è «parziale, con riserva», giugno è nominato come «senza nessuna misura» (0.0 %) e non fra i mesi contati sotto il 50 %
+PASS CONTRACT v0.4.43.2 MAT-008 senza mesi vuoti la qualificazione e la frase restano quelle di prima (G-16 è additiva): 12 mesi completi → «alta», nessun elenco di mesi senza misure, nessuna parola nuova nella frase
+PASS CONTRACT v0.4.43.2 MAT-008 limiti della regola del mese vuoto (G-16): un mese di 24 ore senza misure (un giorno intero) declassa; di 23 ore no; con UNA sola ora misurata non è «senza misure»; un totale già «parziale» o «insufficiente» non cambia
+PASS CONTRACT v0.4.43.2 MAT-008 il verdetto non cambia per il mese vuoto (G-16): su 12 mesi con uno vuoto i numeri e la parola di v1 e di v2 sono quelli del calcolo dei soli mesi contati
+PASS CONTRACT v0.4.43.3 G16-001 la lunghezza vera dei mesi svizzeri (ore): 672, 696 (2028 bisestile), 720, 744, e 743 / 745 con il cambio dell'ora
+PASS CONTRACT v0.4.43.3 G16-002 il gradino a 24 ore: undici mesi completi e 23 / 24 / 25 / 48 ore vuote di dicembre (bordo del periodo): v1 declassa da 24 ore in su, v2 non declassa (il mese e' una scheggia) e la nomina
+PASS CONTRACT v0.4.43.3 G16-003 la soglia e' la meta' delle ore del mese: dicembre (744 ore) con 371 ore vuote non declassa, con 372 si (v2); v1 declassa in tutti e due i casi
+PASS CONTRACT v0.4.43.3 G16-004 il gradino fra 0 e 1 ora misurata sparisce: dicembre intero (372 ore del periodo) con 0 ore misurate e con 1 ora misurata dichiara lo stesso (v2); in v1 con 1 ora misurata non declassava
+PASS CONTRACT v0.4.43.3 G16-005 buchi concentrati e distribuiti: dicembre intero con 7 ore al giorno misurate (distribuito, nessun giorno conta, 30 %) declassa in v2 e non in v1; con i primi 20 giorni pieni e gli ultimi 11 vuoti (concentrato, 64 %, il mese conta) non declassa in nessuna
+PASS CONTRACT v0.4.43.3 G16-006 mesi parziali ai bordi del periodo e un dicembre che comincia a meta': il mese e' giudicato se almeno meta' delle sue ore e' nel periodo (2028, anno bisestile: febbraio 696 ore, soglia 348)
+PASS CONTRACT v0.4.43.3 G16-007 giorni di 23 e di 25 ore: marzo 2026 ha 743 ore (soglia 372), ottobre 2026 ne ha 745 (soglia 373); la soglia segue le ore vere del mese, non 24 · giorni
+PASS CONTRACT v0.4.43.3 G16-008 un intervallo stagionale (settembre-marzo) con tutti i mesi misurati non declassa in nessuna regola; con un mese morto in mezzo declassa in tutte e due; i mesi fuori dall'intervallo non esistono
+PASS CONTRACT v0.4.43.3 G16-009 senza una situazione nuova la frase di v2 e' quella di v1, parola per parola: anno completo, mese vuoto a meta' periodo, totale gia' parziale (senza mesi parziali non contati) e mese CONTATO sotto il 50 % (tutti uguali)
+PASS CONTRACT v0.4.43.3 G16-010 il verdetto non cambia con la regola: stessi numeri, stessa parola, stessa frase, stesse metriche, con v1 e con v2, su un anno con un dicembre per meta' vuoto
+PASS CONTRACT v0.4.43.3 G16-011 i quattro concetti restano separati: qualita' della copertura (classi), affidabilita' statistica (mesi contati e minimi), coerenza energetica (la parola del verdetto) e disponibilita' dei dati (mesi senza misure, ai margini) sono campi diversi; la regola non tocca ne' le classi dei mesi ne' i buchi
+PASS CONTRACT v0.4.43.3 PRE-L1 l'impronta della configurazione (testo del programma; la prova vera e' tools/test_precondizione_v04433.py): SHA-256 del testo, primi 32 caratteri esadecimali minuscoli, «vuota» senza file; controllata sotto lo stesso blocco della scrittura, dopo il controllo del file non valido; le scritture senza intestazione non cambiano
+PASS CONTRACT v0.4.43.3 PRE-L2 (H-8) la configurazione e l'impronta che una scrittura restituisce sono prese DENTRO la sezione critica della scrittura (EsitoModifica.Dopo), nel successo e nel conflitto; le rotte non rileggono l'impronta fuori dal blocco (testo del programma; la prova sul programma e' in tools/test_precondizione_v04433.py)
+PASS CONTRACT v0.4.43.3 UX-T1 la pagina delle impostazioni (testo): macchina a stati, numero di sequenza e AbortController delle letture, limite di 15 secondi, impronta, conflitto, beforeunload e nessuna perdita silenziosa
+PASS V044415 PAGE valid gaps
+PASS V044415 PAGE duplicate
+PASS V044415 PAGE reverse
+PASS V044415 PAGE old row
+PASS V044415 PAGE missing id
+PASS V044415 PAGE phantom cursor
+PASS V044415 PAGE empty jump
+PASS V044415 PAGE empty continuation
+PASS V044415 PAGE short continuation
+PASS V044415 PAGE oversize
+PASS V044415 PAGE empty stable
+PASS V044415 PAGE legacy rewind
+PASS V044415 PAGE identified rewind
+PASS V044415 PAGE fractional ID
+PASS V044416 fingerprint UTF-8 canonical test vector
+PASS V044416 checkpoint initialization and pin
+PASS V044416 preview does not pin an unverified source
+PASS V044416 initial 90 day bound
+PASS V044416 resume window stays pinned after long downtime
+PASS V044416 archive and anchor high-water contract
+PASS V044416 original historical timestamp with bound
+PASS V044416 real ingestion and checkpoint atomic on stale CAS
+PASS V044416 no retroactive link and unknown topic disposition
+PASS V044422 native batch commit and receipts
+PASS V044422 native batch rollback on second receipt failure
+PASS V044422 native batch pre-cancelled leaves archive untouched
+PASS V044422 native invalid later row rejects whole batch
+PASS V044422 native unmatched receipt is recorded
+TOTAL PASSED=524 FAILED=0 SKIPPED=21

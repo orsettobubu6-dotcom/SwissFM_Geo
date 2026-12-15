@@ -1,0 +1,172 @@
+﻿2026-12-15T17:48:24.3395063Z Current runner version: '2.338.2'
+2026-12-15T17:48:24.3418836Z ##[group]Runner Image Provisioner
+2026-12-15T17:48:24.3419624Z Hosted Compute Agent
+2026-12-15T17:48:24.3420168Z Version: 20261207.648
+2026-12-15T17:48:24.3420741Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-15T17:48:24.3421423Z Build Date: 2026-12-07T12:11:09Z
+2026-12-15T17:48:24.3422049Z Worker ID: {0a7dc9cb-3776-449e-b95f-c74eafd4db69}
+2026-12-15T17:48:24.3422703Z Region: westus2
+2026-12-15T17:48:24.3423235Z Cloud: Azure
+2026-12-15T17:48:24.3423704Z ##[endgroup]
+2026-12-15T17:48:24.3424960Z ##[group]Operating System
+2026-12-15T17:48:24.3425560Z Microsoft Windows Server 2022
+2026-12-15T17:48:24.3426111Z 10.0.20348
+2026-12-15T17:48:24.3426596Z Datacenter
+2026-12-15T17:48:24.3427089Z ##[endgroup]
+2026-12-15T17:48:24.3427565Z ##[group]Runner Image
+2026-12-15T17:48:24.3428098Z Image: windows-2022
+2026-12-15T17:48:24.3428598Z Version: 20261207.389.1
+2026-12-15T17:48:24.3429944Z Included Software: https://github.com/actions/runner-images/blob/win22/20261207.389/images/windows/Windows2022-Readme.md
+2026-12-15T17:48:24.3431481Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261207.389
+2026-12-15T17:48:24.3432380Z ##[endgroup]
+2026-12-15T17:48:24.3433379Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T17:48:24.3435107Z Contents: read
+2026-12-15T17:48:24.3435649Z Metadata: read
+2026-12-15T17:48:24.3436153Z ##[endgroup]
+2026-12-15T17:48:24.3438036Z Secret source: Actions
+2026-12-15T17:48:24.3438853Z Cache mode: write
+2026-12-15T17:48:24.3439507Z Prepare workflow directory
+2026-12-15T17:48:24.3831617Z Prepare all required actions
+2026-12-15T17:48:24.3900830Z Getting action download info
+2026-12-15T17:48:24.8609653Z Download action repository 'actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9' (SHA:67a3573c9a986a3f9c594539f4ab511d57bb3ce9)
+2026-12-15T17:48:25.2254631Z Complete job name: Collector on Windows (build, published program, start-up)
+2026-12-15T17:48:25.4355543Z ##[group]Run git config --global core.autocrlf false
+2026-12-15T17:48:25.4356788Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-15T17:48:25.4378832Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T17:48:25.4380073Z env:
+2026-12-15T17:48:25.4380583Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T17:48:25.4381210Z   DOTNET_NOLOGO: 1
+2026-12-15T17:48:25.4381695Z ##[endgroup]
+2026-12-15T17:48:26.9731207Z ##[group]Run git init --object-format=sha256 .
+2026-12-15T17:48:26.9731753Z [36;1mgit init --object-format=sha256 .[0m
+2026-12-15T17:48:26.9732354Z [36;1mgit remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"[0m
+2026-12-15T17:48:26.9733671Z [36;1mgit -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch --depth 1 origin "$GITHUB_REF"[0m
+2026-12-15T17:48:26.9734407Z [36;1mgit checkout --detach FETCH_HEAD[0m
+2026-12-15T17:48:26.9734797Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-15T17:48:26.9735444Z [36;1m# Build as from the delivered kit, which has no .git: the SDK SourceLink step rejects SHA-256 commit ids.[0m
+2026-12-15T17:48:26.9736014Z [36;1mrm -rf .git[0m
+2026-12-15T17:48:26.9750178Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T17:48:26.9750674Z env:
+2026-12-15T17:48:26.9750910Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T17:48:26.9751244Z   DOTNET_NOLOGO: 1
+2026-12-15T17:48:26.9753966Z   TOKEN: ***
+2026-12-15T17:48:26.9754201Z ##[endgroup]
+2026-12-15T17:48:27.1188275Z Initialized empty Git repository in D:/a/SwissFM_Geo/SwissFM_Geo/.git/
+2026-12-15T17:48:29.6927668Z From https://github.com/orsettobubu6-dotcom/SwissFM_Geo
+2026-12-15T17:48:29.6928388Z  * branch            claude/loving-keller-78k3xy -> FETCH_HEAD
+2026-12-15T17:48:29.6929066Z  * [new branch]      claude/loving-keller-78k3xy -> origin/claude/loving-keller-78k3xy
+2026-12-15T17:48:30.0490721Z HEAD is now at 107ce1b R0 REV10: changelog REV7-REV9 corretti dopo la rilettura contro il codice, glossario
+2026-12-15T17:48:30.1618981Z ##[group]Run actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+2026-12-15T17:48:30.1619656Z with:
+2026-12-15T17:48:30.1619998Z   global-json-file: Sorgenti/global.json
+2026-12-15T17:48:30.1620362Z   cache: false
+2026-12-15T17:48:30.1620624Z env:
+2026-12-15T17:48:30.1620860Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T17:48:30.1621179Z   DOTNET_NOLOGO: 1
+2026-12-15T17:48:30.1621431Z ##[endgroup]
+2026-12-15T17:48:30.3527703Z (node:6536) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T17:48:30.3529108Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T17:48:30.5001540Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\67a3573c9a986a3f9c594539f4ab511d57bb3ce9\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Runtime dotnet -Channel LTS
+2026-12-15T17:48:32.6113896Z dotnet-install: Downloaded file https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-win-x64.zip size is 36983775 bytes.
+2026-12-15T17:48:32.6116945Z dotnet-install: Either downloaded or local package size can not be measured. One of them may be corrupted.
+2026-12-15T17:48:32.6147152Z dotnet-install: Extracting the archive.
+2026-12-15T17:48:33.7632004Z dotnet-install: Note that the script does not ensure your Windows version is supported during the installation.
+2026-12-15T17:48:33.7638856Z dotnet-install: To check the list of supported versions, go to https://learn.microsoft.com/dotnet/core/install/windows#supported-versions
+2026-12-15T17:48:33.7645703Z dotnet-install: Installed version is 10.0.16
+2026-12-15T17:48:33.7652929Z dotnet-install: Installation finished
+2026-12-15T17:48:33.9190711Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\67a3573c9a986a3f9c594539f4ab511d57bb3ce9\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Channel 10.0
+2026-12-15T17:48:39.5391765Z dotnet-install: Downloaded file https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-win-x64.zip size is 303609984 bytes.
+2026-12-15T17:48:39.5398790Z dotnet-install: Either downloaded or local package size can not be measured. One of them may be corrupted.
+2026-12-15T17:48:39.5426196Z dotnet-install: Extracting the archive.
+2026-12-15T17:48:57.3643835Z dotnet-install: Note that the script does not ensure your Windows version is supported during the installation.
+2026-12-15T17:48:57.3649384Z dotnet-install: To check the list of supported versions, go to https://learn.microsoft.com/dotnet/core/install/windows#supported-versions
+2026-12-15T17:48:57.3655856Z dotnet-install: Installed version is 10.0.405
+2026-12-15T17:48:57.3662011Z dotnet-install: Installation finished
+2026-12-15T17:48:57.4365053Z ##[group]Run dotnet build src/SwissFm.Collector -c Release -warnaserror
+2026-12-15T17:48:57.4365818Z [36;1mdotnet build src/SwissFm.Collector -c Release -warnaserror[0m
+2026-12-15T17:48:57.4382530Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T17:48:57.4383088Z env:
+2026-12-15T17:48:57.4383345Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T17:48:57.4383684Z   DOTNET_NOLOGO: 1
+2026-12-15T17:48:57.4383969Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T17:48:57.4384291Z ##[endgroup]
+2026-12-15T17:49:00.8826533Z   Determining projects to restore...
+2026-12-15T17:49:02.2721026Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Analisi\SwissFm.Analisi.csproj (in 125 ms).
+2026-12-15T17:49:02.2742013Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Domain\SwissFm.Domain.csproj (in 125 ms).
+2026-12-15T17:49:04.1452497Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Infrastructure\SwissFm.Infrastructure.csproj (in 2.03 sec).
+2026-12-15T17:49:04.1463820Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Application\SwissFm.Application.csproj (in 1.86 sec).
+2026-12-15T17:49:04.1478567Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Collector\SwissFm.Collector.csproj (in 2.03 sec).
+2026-12-15T17:49:08.8963895Z   SwissFm.Domain -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Domain\bin\Release\net10.0\SwissFm.Domain.dll
+2026-12-15T17:49:09.3013334Z   SwissFm.Analisi -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Analisi\bin\Release\net10.0\SwissFm.Analisi.dll
+2026-12-15T17:49:09.4688262Z   SwissFm.Infrastructure -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Infrastructure\bin\Release\net10.0\SwissFm.Infrastructure.dll
+2026-12-15T17:49:14.2647695Z   SwissFm.Application -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Application\bin\Release\net10.0\SwissFm.Application.dll
+2026-12-15T17:49:47.9620694Z   SwissFm.Collector -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Collector\bin\Release\net10.0\SwissFm.Raccoglitore.dll
+2026-12-15T17:49:47.9835831Z 
+2026-12-15T17:49:47.9844929Z Build succeeded.
+2026-12-15T17:49:47.9845543Z     0 Warning(s)
+2026-12-15T17:49:47.9845893Z     0 Error(s)
+2026-12-15T17:49:47.9847938Z 
+2026-12-15T17:49:47.9848402Z Time Elapsed 00:00:49.01
+2026-12-15T17:49:48.0446346Z ##[group]Run dotnet publish src/SwissFm.Collector -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish-collector
+2026-12-15T17:49:48.0448262Z [36;1mdotnet publish src/SwissFm.Collector -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish-collector[0m
+2026-12-15T17:49:48.0462770Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T17:49:48.0463161Z env:
+2026-12-15T17:49:48.0463366Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T17:49:48.0463604Z   DOTNET_NOLOGO: 1
+2026-12-15T17:49:48.0463810Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T17:49:48.0464065Z ##[endgroup]
+2026-12-15T17:49:48.9685384Z   Determining projects to restore...
+2026-12-15T17:49:55.8820554Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Infrastructure\SwissFm.Infrastructure.csproj (in 6.31 sec).
+2026-12-15T17:49:55.8821970Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Domain\SwissFm.Domain.csproj (in 6.31 sec).
+2026-12-15T17:49:55.8823235Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Application\SwissFm.Application.csproj (in 6.31 sec).
+2026-12-15T17:49:55.8835604Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Collector\SwissFm.Collector.csproj (in 6.31 sec).
+2026-12-15T17:49:55.8911446Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Analisi\SwissFm.Analisi.csproj (in 4 ms).
+2026-12-15T17:49:57.8193077Z   SwissFm.Analisi -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Analisi\bin\Release\net10.0\SwissFm.Analisi.dll
+2026-12-15T17:49:58.1364410Z   SwissFm.Domain -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Domain\bin\Release\net10.0\SwissFm.Domain.dll
+2026-12-15T17:49:58.5050223Z   SwissFm.Infrastructure -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Infrastructure\bin\Release\net10.0\SwissFm.Infrastructure.dll
+2026-12-15T17:50:11.0393259Z   SwissFm.Application -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Application\bin\Release\net10.0\SwissFm.Application.dll
+2026-12-15T17:50:21.0030352Z   SwissFm.Collector -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Collector\bin\Release\net10.0\win-x64\SwissFm.Raccoglitore.dll
+2026-12-15T17:50:26.7477463Z   SwissFm.Collector -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\publish-collector\
+2026-12-15T17:50:26.8159948Z ##[group]Run pwsh -File tools/smoke_collector_windows.ps1 -Exe publish-collector/SwissFm.Raccoglitore.exe
+2026-12-15T17:50:26.8161111Z [36;1mpwsh -File tools/smoke_collector_windows.ps1 -Exe publish-collector/SwissFm.Raccoglitore.exe[0m
+2026-12-15T17:50:26.8264902Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-15T17:50:26.8265367Z env:
+2026-12-15T17:50:26.8265607Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T17:50:26.8265907Z   DOTNET_NOLOGO: 1
+2026-12-15T17:50:26.8266173Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T17:50:26.8266502Z ##[endgroup]
+2026-12-15T17:50:27.6994935Z == 17:50:27 piattaforma
+2026-12-15T17:50:27.7020828Z Microsoft Windows [Version 10.0.20348.5870]
+2026-12-15T17:50:27.7028657Z OS: Microsoft Windows 10.0.20348
+2026-12-15T17:50:27.7034671Z RID: win-x64
+2026-12-15T17:50:28.2439990Z PASS --aiuto dice la versione 0.4.44.24 e --copia-sicurezza
+2026-12-15T17:50:28.4098394Z PASS --controlla senza file: uscita 2 e la frase
+2026-12-15T17:50:29.6606983Z PASS il programma pubblicato parte e risponde su /pagina/stato
+2026-12-15T17:50:29.6760261Z PASS /pagina/stato dice la versione 0.4.44.24
+2026-12-15T17:50:29.8823808Z PASS una seconda copia e' rifiutata con una frase (uscita 4)
+2026-12-15T17:50:29.8913149Z PASS la prima copia e' ancora su dopo il rifiuto della seconda
+2026-12-15T17:50:30.2330688Z PASS --copia-sicurezza a programma acceso
+2026-12-15T17:50:30.5978339Z PASS --verifica-copia
+2026-12-15T17:50:30.9638843Z PASS --ripristina a programma acceso: rifiutato con uscita 4 (l'archivio e' tenuto dal programma)
+2026-12-15T17:50:30.9696585Z PASS --ripristina rifiutato: nessuna copia prima-del-ripristino e nessun file provvisorio
+2026-12-15T17:50:31.0268861Z PASS il file .lock e' tenuto aperto dal programma (un'altra apertura senza condivisione fallisce)
+2026-12-15T17:50:31.0564858Z PASS il programma si ferma (processo terminato)
+2026-12-15T17:50:34.0952071Z PASS dopo l'arresto la pagina non risponde piu'
+2026-12-15T17:50:34.5945871Z PASS dopo l'arresto l'archivio e' libero: lo stesso --ripristina che era rifiutato ora riesce (uscita 0)
+2026-12-15T17:50:34.9165859Z PASS --copia-sicurezza dopo il ripristino
+2026-12-15T17:50:35.2224940Z PASS --verifica-copia della copia fatta dopo l'arresto
+2026-12-15T17:50:35.4344399Z PASS --verifica-copia di una copia senza file di riferimento: rifiutata (uscita 1)
+2026-12-15T17:50:35.4498554Z TOTALE FALLITI=0
+2026-12-15T17:50:35.6285512Z Post job cleanup.
+2026-12-15T17:50:35.7739767Z (node:7188) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T17:50:35.7741275Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T17:50:35.7908373Z Cleaning up orphan processes
+2026-12-15T17:50:35.8190175Z Terminate orphan process: pid (2452) (dotnet)
+2026-12-15T17:50:35.8353328Z Terminate orphan process: pid (3568) (conhost)
+2026-12-15T17:50:35.8506545Z Terminate orphan process: pid (6708) (dotnet)
+2026-12-15T17:50:35.8731466Z Terminate orphan process: pid (2572) (conhost)
+2026-12-15T17:50:35.8893643Z Terminate orphan process: pid (1764) (dotnet)
+2026-12-15T17:50:35.9080214Z Terminate orphan process: pid (5108) (conhost)
+2026-12-15T17:50:35.9267390Z Terminate orphan process: pid (2872) (VBCSCompiler)
+2026-12-15T17:50:35.9485364Z Terminate orphan process: pid (2352) (conhost)
+2026-12-15T17:50:35.9568372Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
