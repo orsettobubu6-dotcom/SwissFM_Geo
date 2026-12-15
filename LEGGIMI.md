@@ -1,4 +1,4 @@
-# SwissFM Geo 0.4.44.24 DEV · R0 REV7
+# SwissFM Geo 0.4.44.24 DEV · R0 REV8
 
 Candidato di sviluppo separato per provare la correzione MQTT. La versione applicativa rimane 0.4.44.24 DEV. Nella modalità ordinaria la conferma QoS 1 segue il commit SQLite. La modalità con coda persistente resta sperimentale e disattivata. Usare soltanto archivi di prova e un broker di laboratorio con sessioni persistenti. G00 e G02 restano aperti. La sequenza Linux svolta sulla REV3 non qualifica questa copia.
 
@@ -7,6 +7,8 @@ Dalla REV5 le riconsegne sono trattate con una ricevuta nella transazione SQLite
 La REV6 aggiunge le prove offline del registro delle ricevute introdotto dalla REV5, un avviso all'80 % del limite e la contropressione senza riconnessioni quando il registro è pieno. Documenta come limite noto il caso di un messaggio senza ID identico al precedente sullo stesso numero di pacchetto. Dettagli in `Sorgenti/docs/CHANGELOG_R0_REV6.md`. Le prove offline non sostituiscono la sequenza nativa con Mosquitto.
 
 La REV7 sposta lo stato delle consegne MQTT dalla tabella dell'identità a una tabella propria, creata solo quando serve, e ripristina i testi storici dell'archivio occupato. Così le due suite storiche che la REV5 faceva fallire tornano verdi senza cambiare asserzioni. Gli archivi di prova REV5 e REV6 sono migrati alla prima sessione. Dettagli in `Sorgenti/docs/CHANGELOG_R0_REV7.md`.
+
+La REV8 nasce dalla prima esecuzione su Windows. Su Windows il ripristino rifiuta subito, senza toccare nulla, quando un altro programma tiene aperto l'archivio. Cinque controlli di contratto che fallivano solo su Windows per difetti dei controlli stessi sono corretti. Dettagli in `Sorgenti/docs/CHANGELOG_R0_REV8.md`.
 
 Usare copie distinte per modalità ordinaria e sperimentale. Una volta registrati i metadati MQTT della sessione ordinaria il passaggio allo spool sperimentale sullo stesso archivio è impedito. Non riutilizzare archivi di esercizio, non retrocedere a versioni precedenti sul database di questa prova e non usare due Collector per la stessa identità client.
 

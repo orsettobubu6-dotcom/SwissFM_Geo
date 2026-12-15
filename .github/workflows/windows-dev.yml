@@ -1,4 +1,4 @@
-name: R0 REV7 on Windows (development check, not gate evidence)
+name: R0 on Windows (development check, not gate evidence)
 
 # The kit keeps its own workflows under Sorgenti/.github, where GitHub does not run them.
 # This file runs the ordinary Windows jobs of Sorgenti/.github/workflows/build-net10.yml,
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/loving-keller-78k3xy']
-    paths: ['Sorgenti/**', '.github/workflows/windows-rev7.yml']
+    paths: ['Sorgenti/**', '.github/workflows/windows-dev.yml']
 
 permissions:
   contents: read
