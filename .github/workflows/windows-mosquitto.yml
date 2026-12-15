@@ -63,7 +63,6 @@ jobs:
           'C:\Program Files\mosquitto' | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - name: Python packages of the probes and the Collector, Release
         run: |
-          mosquitto -h | head -1
           python -B -I tools/manifest_sorgente.py .
           python -m pip install --no-input -r tools/requirements-collector.txt
           dotnet build src/SwissFm.Collector -c Release -warnaserror
