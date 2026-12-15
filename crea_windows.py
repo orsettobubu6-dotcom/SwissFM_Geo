@@ -12,8 +12,8 @@ import zipfile
 BASE = Path(__file__).resolve().parent
 SOURCE = BASE / 'Sorgenti'
 WIN = BASE / 'Windows'
-STEM = 'SwissFM_Geo_0.4.44.24_DEV_R0_REV9_Windows_x64'
-TREE = '839390502497b81a591f00fa7324f0faeb909eecd265bab6dd02b6e7c9d77bc8'
+STEM = 'SwissFM_Geo_0.4.44.24_DEV_R0_REV10_Windows_x64'
+TREE = 'da30039a8878edfd52fafb4fcb8cb674e542bb727d747ff07a75932d5e82aad4'
 
 def digest(path):
     with path.open('rb') as f:
@@ -47,7 +47,7 @@ def package(work, dest, makensis):
     with zipfile.ZipFile(portable,'x') as z:
         for f in sorted(root.rglob('*')):
             if f.is_file():
-                z.write(f,'SwissFM-Geo-0.4.44.24-DEV-R0-REV9/'+f.relative_to(root).as_posix(),
+                z.write(f,'SwissFM-Geo-0.4.44.24-DEV-R0-REV10/'+f.relative_to(root).as_posix(),
                         compress_type=zipfile.ZIP_STORED if f.suffix=='.exe' else zipfile.ZIP_DEFLATED)
     with zipfile.ZipFile(portable) as z:
         if z.testzip() is not None:raise ValueError('CRC ZIP non valido')
