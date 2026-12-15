@@ -150,6 +150,13 @@ public static class Copia
         using var f=File.OpenRead(path);
         return Hex(SHA256.HashData(f));
     }
+    /// <summary>Windows only: true when another handle to the file is open (the exclusive open is refused with a sharing violation). Elsewhere an exclusive open does not see SQLite connections: always false.</summary>
+    private static bool ApertoDaAltri(string path)
+    {
+        if(!OperatingSystem.IsWindows()||!File.Exists(path))return false;
+        try{using var f=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.None);return false;}
+        catch(IOException ex) when((ex.HResult&0xFFFF) is 32 or 33){return true;}   // ERROR_SHARING_VIOLATION, ERROR_LOCK_VIOLATION
+    }
     /// <summary>Makes the content of a file reach the disk (the file is flushed to the device, not only to the cache of the system).</summary>
     private static void Sincronizza(string path)
     {
@@ -612,6 +619,8 @@ public static class Copia
             // the lock on the archive, then the question to SQLite: nobody else may hold it (SP-5)
             block=BloccoArchivio.Prendi(dst);
             if(block is null)return Rifiuto("Un altro programma tiene aperto l'archivio ("+archivio+"): di solito è il Raccoglitore acceso. Fermarlo prima di ripristinare. Non è stato toccato nulla.",4);
+            // R0 REV8 · Windows: a connection that is open but idle holds no SQLite lock, yet Windows will not let the file be replaced. Ask the system now, before anything is touched.
+            if(ApertoDaAltri(dst))return Rifiuto("Un altro processo ha ancora aperto l'archivio ("+archivio+"): fermarlo prima di ripristinare. Non è stato toccato nulla.",4);
             int leftovers=TogliResidui(dst);   // v0.4.43 (cycle 2, N-7) · under the lock: the temporary archives of a restore that was killed
             string oldId="nessuno (l'archivio non c'era)";
             var history=new List<(long Id,string Quando,string Prima,string Dopo,string Copia,string Istantanea)>();

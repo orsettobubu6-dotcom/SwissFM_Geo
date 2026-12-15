@@ -151,8 +151,12 @@ static class V04431Checks3
                 {
                     idle.Open();
                     var r = Restore(root, copy, live, true);
-                    // Windows itself refuses to replace a file that somebody has open: there the limit does not exist and the archive must come back as it was.
-                    if (OperatingSystem.IsWindows() && !Ok(r)) Must(Sha(live) == sha && Says(r).Contains("rimesso com'era"), "Windows: an idle connection blocks the replacement; the archive is put back as it was: " + Says(r));
+                    // R0 REV8 · Windows refuses to replace a file that somebody has open: there the restore asks the system first and refuses at once (exit 4, nothing touched, nothing left).
+                    if (OperatingSystem.IsWindows())
+                    {
+                        Must(!Ok(r) && Code(r) == 4 && Says(r).Contains("ha ancora aperto l'archivio") && Sha(live) == sha, "Windows: an idle connection is seen: refused with 4, untouched: " + Says(r));
+                        Must(!Others(dir).Any(n => n.Contains(".ripristino-") || n.Contains(".preimmagine-") || n.Contains(".sospeso-") || n.Contains(".guasto-") || n.Contains("prima-del-ripristino")), "Windows: nothing left behind: " + string.Join(",", Others(dir)));
+                    }
                     else Must(Ok(r), "LIMIT (expected-current, design 26.4.3): an idle connection in DELETE mode holds no lock and is not seen; the restore goes on: " + Says(r));
                 }
             }
