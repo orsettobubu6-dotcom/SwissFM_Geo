@@ -16,7 +16,7 @@ copytree('web/dist',root/'web/dist',dirs_exist_ok=True)
 for name in ['SwissFm.Api.exe','appsettings.json','SwissFm.Api.staticwebassets.endpoints.json']:copy2(Path('publish-Api')/name,root/name)
 for name in ['SwissFm.Raccoglitore.exe','SwissFm.Raccoglitore.staticwebassets.endpoints.json']:copy2(Path('publish-Collector')/name,collector/name)
 doc(root/'0_INIZIA_QUI.txt',r'''
-SwissFM Geo 0.4.44.24 DEV · R0 REV6 · Windows x64
+SwissFM Geo 0.4.44.24 DEV · R0 REV7 · Windows x64
 =================================================
 
 Versione di collaudo. Usare solo dati di prova in una cartella locale nuova.
@@ -59,7 +59,7 @@ Windows è ancora da eseguire. I file non sono firmati digitalmente.
 G00 resta NO-GO. Non usare in produzione.
 Dalla REV5 le ricevute sono nella transazione SQLite prima della conferma.
 Con il registro delle ricevute all'80 % la pagina avvisa; se è pieno le
-conferme restano sospese senza riconnessioni (vedi CHANGELOG_R0_REV6).
+conferme restano sospese senza riconnessioni (vedi CHANGELOG_R0_REV6 e REV7).
 Usare sempre cartelle e archivi nuovi. Non cambiare modalità sullo stesso
 archivio. Limite ordinario di 100.000 identità, senza scadenza automatica.
 La riconsegna senza identificativo resta condizionata alla sessione del broker.
@@ -67,8 +67,8 @@ La coda persistente resta sperimentale e disattivata. Usare un broker di
 prova con sessione persistente e capienza adeguata. Non collegare impianti.
 Usare letture sintetiche con ora del sensore e identificativi univoci.
 
-Impronta SHA-256 dei sorgenti R0 REV6
-8b0f13615fb9db30693f5a8ab0c6ef7672f0c52a303bbe3b331a6788f263a23d
+Impronta SHA-256 dei sorgenti R0 REV7
+aa5745a4a1babe9ea08c37dfda13950673aa3199f9e56b7236cc23789831d660
 ''')
 doc(root/'data/LEGGIMI.txt',r'''SwissFM Geo · Archivio locale di prova
 

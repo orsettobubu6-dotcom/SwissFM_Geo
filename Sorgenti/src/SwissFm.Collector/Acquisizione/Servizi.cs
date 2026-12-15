@@ -276,7 +276,7 @@ public sealed class ServizioMqtt(ConfigurazioneViva viva,Archivio archive,StatoC
     private async Task RegistraPrimaDiConfermareAsync(string topic,byte[] bytes,DateTime received,ConsegnaMqtt delivery,
         string? note,DateTime? connectedUtc,int generazione,CancellationToken stop)
     {
-        bool sospesa=false,pieno=false;
+        bool sospesa=false;
         try
         {
             while(Volatile.Read(ref sessione)==generazione)
@@ -296,7 +296,8 @@ public sealed class ServizioMqtt(ConfigurazioneViva viva,Archivio archive,StatoC
                         catch(Microsoft.Data.Sqlite.SqliteException ex) when(ex.SqliteErrorCode is 5 or 6 or 10 or 13)
                         {
                             // SQLITE_BUSY, LOCKED, IOERR or FULL: keep the same arrival time on retry.
-                            if(!sospesa)log.LogWarning("MQTT QoS 1 waiting for SQLite ({Code}); PUBACK withheld",ex.SqliteErrorCode);
+                            // REV7 · the words of the register since v0.4.31 («could not be stored») are kept; the reading now waits at the broker, not in memory.
+                            if(!sospesa)log.LogError("A reading could not be stored (SQLite {Code}): the MQTT acknowledgement is withheld, it stays at the broker and is written again shortly; waiting now: {Count}",ex.SqliteErrorCode,pending.Count+scrittureSospese+1);
                         }
                         catch(SpoolSaturoException)
                         {
@@ -304,7 +305,6 @@ public sealed class ServizioMqtt(ConfigurazioneViva viva,Archivio archive,StatoC
                             // no PUBACK, no reconnection storm, an explicit sentence. Nothing expires by itself.
                             if(!sospesa)log.LogError("MQTT receipt ledger full; PUBACK withheld for new identified events");
                             if(!sospesa)status.ProblemaSpool(FraseRegistroPieno);
-                            pieno=true;
                         }
                     }
                     if(!sospesa)
@@ -312,7 +312,8 @@ public sealed class ServizioMqtt(ConfigurazioneViva viva,Archivio archive,StatoC
                         sospesa=true;
                         scrittureSospese++;
                         status.InAttesa(pending.Count+scrittureSospese);
-                        if(!pieno)status.ProblemaSpool("Scrittura in attesa. Conferma MQTT sospesa. Verificare archivio e spazio disco.");
+                        // REV7 · no sentence of its own for a busy archive: with «in attesa» above zero the page says, as since v0.4.31, that the archive
+                        // cannot be written and the readings wait. Only the full ledger has its own sentence (set above).
                     }
                 }
                 await Task.Delay(RetryEvery,stop);

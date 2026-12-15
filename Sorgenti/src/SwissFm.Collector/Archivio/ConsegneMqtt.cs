@@ -11,7 +11,6 @@ internal readonly record struct ConsegnaMqtt(ushort Numero,bool Dup,bool Retaine
 
 public sealed partial class Archivio
 {
-    // archivio_meta is already part of the logical backup, including unknown keys.
     // The ordinary path creates no DEV tables and never enables the experimental spool.
     private const string ChiaveSessione="mqtt.v1.sessione";
     private const string Slot="mqtt.v1.slot.";
@@ -26,13 +25,38 @@ public sealed partial class Archivio
     private static string Impronta(params string[] parts)=>
         Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(parts)));
 
+    // REV7 · The ordinary MQTT delivery state (session, packet slots, receipts, quarantine, counters) lives in its OWN table, not in
+    // archivio_meta: the logical backup v1 counts exactly one row of archivio_meta (the identity) and must keep doing so. The table is
+    // created only when an MQTT session is opened or a QoS 1 delivery is recorded, never by Apri(): the static schema is unchanged.
+    // It is not part of the logical hash v1 (like «ripristini»); the copy is a copy of the file, so it travels with it, consistent
+    // with the readings of the same snapshot.
+    internal const string TabellaConsegne="consegne_mqtt";
+    internal const string SchemaConsegne="CREATE TABLE IF NOT EXISTS consegne_mqtt(chiave TEXT PRIMARY KEY, valore TEXT NOT NULL) WITHOUT ROWID";
+    private SqliteConnection? consegnePronte;   // the connection on which the table was ensured (a new connection ensures again)
+    private void AssicuraConsegne(SqliteConnection c,SqliteTransaction tx)
+    {
+        if(ReferenceEquals(consegnePronte,c))return;
+        Exec(c,tx,SchemaConsegne);
+        // An archive written by REV5 or REV6 kept these keys in archivio_meta: moved once, in this same transaction.
+        if(Exists(c,tx,"SELECT 1 FROM archivio_meta WHERE chiave GLOB 'mqtt.v1.*' LIMIT 1"))
+        {
+            Exec(c,tx,"INSERT OR IGNORE INTO consegne_mqtt(chiave,valore) SELECT chiave,valore FROM archivio_meta WHERE chiave GLOB 'mqtt.v1.*'");
+            Exec(c,tx,"DELETE FROM archivio_meta WHERE chiave GLOB 'mqtt.v1.*'");
+        }
+        consegnePronte=c;
+    }
+    /// <summary>REV7 · True when the ordinary ledger holds anything, in its table or (REV5/REV6 archive not yet migrated) in archivio_meta.</summary>
+    private static bool HaConsegneOrdinarie(SqliteConnection c,SqliteTransaction? tx)=>
+        (HaTabella(c,TabellaConsegne,tx)&&Exists(c,tx,"SELECT 1 FROM consegne_mqtt LIMIT 1"))||
+        Exists(c,tx,"SELECT 1 FROM archivio_meta WHERE chiave GLOB 'mqtt.v1.*' LIMIT 1");
+
     private static string? Meta(SqliteConnection c,SqliteTransaction tx,string key)
     {
-        using var q=Cmd(c,tx,"SELECT valore FROM archivio_meta WHERE chiave=@p0",key);
+        using var q=Cmd(c,tx,"SELECT valore FROM consegne_mqtt WHERE chiave=@p0",key);
         return q.ExecuteScalar() as string;
     }
     private static void ScriviMeta(SqliteConnection c,SqliteTransaction tx,string key,string value)=>
-        Exec(c,tx,"INSERT INTO archivio_meta(chiave,valore) VALUES(@p0,@p1) ON CONFLICT(chiave) DO UPDATE SET valore=excluded.valore",key,value);
+        Exec(c,tx,"INSERT INTO consegne_mqtt(chiave,valore) VALUES(@p0,@p1) ON CONFLICT(chiave) DO UPDATE SET valore=excluded.valore",key,value);
 
     internal bool ApriSessioneMqtt(string host,int port,bool tls,string client,bool resumed)
     {
@@ -41,13 +65,14 @@ public sealed partial class Archivio
         {
             var c=Writer();
             using var tx=c.BeginTransaction(deferred:false);
+            AssicuraConsegne(c,tx);
             bool known=Meta(c,tx,ChiaveSessione)==scope;
             if(!resumed||!known)
             {
                 // The archive may have been restored, or the broker/client changed.
                 // A resumed session never observed from its start is not evidence
                 // that an anonymous message has not already been processed.
-                Exec(c,tx,"DELETE FROM archivio_meta WHERE chiave GLOB @p0",Slot+"*");
+                Exec(c,tx,"DELETE FROM consegne_mqtt WHERE chiave GLOB @p0",Slot+"*");
                 ScriviMeta(c,tx,ChiaveSessione,resumed?"sconosciuta":scope);
             }
             tx.Commit();
@@ -95,6 +120,7 @@ public sealed partial class Archivio
         string topic,byte[] bytes,string received,ref bool repeat,out (string Key,string Sha)? receipt)
     {
         receipt=null;
+        AssicuraConsegne(c,tx);
         (string Sorgente,string Id)? id;
         try{id=IdentitaProduttore(bytes);}
         catch(InvalidDataException)
@@ -136,7 +162,10 @@ public sealed partial class Archivio
     {
         lock(gate)
         {
-            using var q=Cmd(Writer(),null,"SELECT valore FROM archivio_meta WHERE chiave='mqtt.v1.ricevute'");
+            var c=Writer();
+            // Not migrated yet (REV5/REV6 archive before its first session): the counter is still in archivio_meta.
+            string from=HaTabella(c,TabellaConsegne)&&Exists(c,null,"SELECT 1 FROM consegne_mqtt WHERE chiave='mqtt.v1.ricevute'")?TabellaConsegne:"archivio_meta";
+            using var q=Cmd(c,null,"SELECT valore FROM "+from+" WHERE chiave='mqtt.v1.ricevute'");
             long used=q.ExecuteScalar() is string saved&&long.TryParse(saved,System.Globalization.NumberStyles.None,Inv,out long n)?n:0;
             return new StatoRicevute(used,LimiteRicevute,used*100>=(long)LimiteRicevute*SogliaAllertaRicevutePercento);
         }

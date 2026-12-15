@@ -85,8 +85,7 @@ public sealed partial class Archivio
     {
         // Do not switch an active ordinary ledger to a second, unrelated store.
         // This guard precedes DEV DDL and runs inside the admission transaction.
-        if(!Exists(c,tx,"SELECT 1 FROM archivio_meta WHERE chiave=@p0",ChiaveSpoolDurevole)&&
-           Exists(c,tx,"SELECT 1 FROM archivio_meta WHERE chiave GLOB 'mqtt.v1.*' LIMIT 1"))
+        if(!Exists(c,tx,"SELECT 1 FROM archivio_meta WHERE chiave=@p0",ChiaveSpoolDurevole)&&HaConsegneOrdinarie(c,tx))
             throw new InvalidOperationException("Ricevute MQTT ordinarie presenti. Per la modalità sperimentale serve un archivio separato.");
         foreach(var ddl in new[]{SchemaSpool,SchemaRicevute,SchemaConflittiIdentita,SchemaIdentitaNonValide,SchemaConflitti})Exec(c,tx,ddl);
     }
