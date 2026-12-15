@@ -181,5 +181,7 @@ try
     RicevuteOrdinarieRev6.Esegui((ok,name)=>Check(ok,name),dir);
     // R0 REV11 · the backup covers the ordinary MQTT delivery state («stato consegne v1»).
     ImprontaConsegneRev11.Esegui((ok,name)=>Check(ok,name),dir);
+    // R0 REV11 · retention of the receipts by age; visible count of the messages without identity and without time.
+    RicevuteRev11.Esegui((ok,name)=>Check(ok,name),dir);
 }
 finally{Directory.Delete(dir,true);}

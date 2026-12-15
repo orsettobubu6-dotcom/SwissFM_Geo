@@ -72,6 +72,8 @@ public sealed record Configurazione(PuntoDiRaccolta Punto,Ascolto Ascolto,IReadO
     bool ConsentiPasswordInChiaro=false,bool ConsentiAscoltoInChiaro=false)
 {
     public IReadOnlyList<Modello> ElencoModelli=>Modelli??Array.Empty<Modello>();
+    /// <summary>R0 REV11 · «conservazione_ricevute_giorni»: after how many days an MQTT delivery receipt may be removed (30 when the file does not say). A property: the constructor stays the one of v0.4.34.</summary>
+    public int ConservazioneRicevuteGiorni{get;init;}=SwissFm.Collector.ArchivioDati.Archivio.ConservazioneRicevutePredefinitaGiorni;
     /// <summary>
     /// v0.4.35 (design 17) · The empty configuration, valid: no sensor, collection point not set, listening on this computer only. It is what the program uses when there is no
     /// configuration file at all; the first change made from the page writes the file.
@@ -111,6 +113,9 @@ public static class LettoreConfigurazione
           // ascolta sulla rete (la chiave viaggia in chiaro, senza HTTPS), a meno di scrivere qui, fuori dai blocchi, uno o entrambi i consensi:
           // "consenti_password_in_chiaro": true,
           // "consenti_ascolto_in_chiaro": true,
+          // R0 REV11 · Dopo quanti giorni una ricevuta di consegna MQTT (eventi con identità) può essere tolta dal registro: da 1 a 3650, 30 se non è scritto.
+          // Deve essere più lungo del tempo per cui il punto di raccolta tiene i messaggi non confermati.
+          // "conservazione_ricevute_giorni": 30,
           // v0.4.33 · Modelli di riferimento (CityEnergyAnalyst). Vuoto di proposito: il file di un modello deve esistere, altrimenti il programma non parte.
           // Per aggiungerne uno togliere le due barre dalle righe qui sotto, scrivere il percorso del file (relativo a questa cartella) e i codici dei sensori.
           // Contatori cumulativi in kWh (tipo CUMULATIVE) oppure potenze in kW o W (tipo INSTANT), non mescolati. Vedere il LEGGIMI.
@@ -147,10 +152,12 @@ public static class LettoreConfigurazione
         using(doc)
         {
             var root=doc.RootElement;
-            if(!Obj(root,"il file",new[]{"punto_di_raccolta","ascolto","sensori","stime_occupanti","modelli","consenti_password_in_chiaro","consenti_ascolto_in_chiaro"},errors))return (null,errors);
+            if(!Obj(root,"il file",new[]{"punto_di_raccolta","ascolto","sensori","stime_occupanti","modelli","consenti_password_in_chiaro","consenti_ascolto_in_chiaro","conservazione_ricevute_giorni"},errors))return (null,errors);
             // v0.4.34 (design 15.4) · the two explicit consents (both false when absent)
             bool allowPassword=Bool(root,"consenti_password_in_chiaro","consenti_password_in_chiaro",false,errors);
             bool allowListening=Bool(root,"consenti_ascolto_in_chiaro","consenti_ascolto_in_chiaro",false,errors);
+            // R0 REV11 · retention of the MQTT delivery receipts, in days (absent = 30; below 1 or above 3650 is an error of the file)
+            int receiptDays=Int(root,"conservazione_ricevute_giorni","conservazione_ricevute_giorni",SwissFm.Collector.ArchivioDati.Archivio.ConservazioneRicevutePredefinitaGiorni,1,SwissFm.Collector.ArchivioDati.Archivio.ConservazioneRicevuteMassimaGiorni,errors);
 
             // --- punto_di_raccolta ---
             string host="",user="",password="",client="";int port=1883;bool tls=false;
@@ -398,7 +405,7 @@ public static class LettoreConfigurazione
                 }
             }
             if(errors.Count>0)return (null,errors);
-            return (new Configurazione(new PuntoDiRaccolta(host,port,user,password,tls,client),listening,sensors,estimates,models,allowPassword,allowListening),errors);
+            return (new Configurazione(new PuntoDiRaccolta(host,port,user,password,tls,client),listening,sensors,estimates,models,allowPassword,allowListening){ConservazioneRicevuteGiorni=receiptDays},errors);
         }
     }
 

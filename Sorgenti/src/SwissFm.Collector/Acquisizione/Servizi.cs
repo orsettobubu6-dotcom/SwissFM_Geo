@@ -57,6 +57,7 @@ public sealed class ServizioMqtt(ConfigurazioneViva viva,Archivio archive,StatoC
         if(!durevole&&archive.HaUsatoSpoolDurevole())throw new InvalidOperationException("Archivio durevole sperimentale: non è consentita la modalità legacy.");
         if(durevole)archive.AbilitaSpoolDurevole();
         if(durevole)log.LogWarning("Experimental durable MQTT enabled; QoS 0 remains best effort");
+        AggiornaAvvisoRicevute();   // R0 REV11 · once at start too: the page says what the ledger holds before the first connection
 
         client.ApplicationMessageReceivedAsync+=async e=>
         {
@@ -302,7 +303,8 @@ public sealed class ServizioMqtt(ConfigurazioneViva viva,Archivio archive,StatoC
                         catch(SpoolSaturoException)
                         {
                             // REV6 · The ordinary receipt ledger (or its quarantine) is full. Backpressure in place, as for a full disk:
-                            // no PUBACK, no reconnection storm, an explicit sentence. Nothing expires by itself.
+                            // no PUBACK, no reconnection storm, an explicit sentence.
+                            // R0 REV11 · Receipts now expire by age: each refused attempt lets the expiry go on, and the message passes when there is room.
                             if(!sospesa)log.LogError("MQTT receipt ledger full; PUBACK withheld for new identified events");
                             if(!sospesa)status.ProblemaSpool(FraseRegistroPieno);
                         }
@@ -333,10 +335,20 @@ public sealed class ServizioMqtt(ConfigurazioneViva viva,Archivio archive,StatoC
     }
     /// <summary>REV6 · The sentence when the ordinary receipt ledger is full (CODING_STANDARDS 12: plain Italian, no internal names).</summary>
     public const string FraseRegistroPieno="Il registro delle consegne MQTT è pieno: i nuovi eventi con identità non vengono confermati e restano presso il punto di raccolta. "+
-        "Le letture già salvate non sono toccate. Serve un archivio nuovo oppure una regola di conservazione approvata.";
+        "Le letture già salvate non sono toccate. Le ricevute scadute vengono tolte da sole e la conferma riprende appena c'è posto; "+
+        "se non basta, accorciare «conservazione_ricevute_giorni» nel file di configurazione oppure preparare un archivio nuovo.";
     /// <summary>REV6 · The early warning (pure), before the ledger is full.</summary>
     public static string FraseRegistroQuasiPieno(long used,long limit)=>
-        "Il registro delle consegne MQTT è quasi pieno ("+Swiss(used)+" su "+Swiss(limit)+"). Al limite i nuovi eventi con identità non saranno più confermati: preparare un archivio nuovo.";
+        "Il registro delle consegne MQTT è quasi pieno ("+Swiss(used)+" su "+Swiss(limit)+"). Al limite i nuovi eventi con identità non saranno più confermati: le ricevute scadute vengono tolte da sole; se il numero continua a salire, accorciare «conservazione_ricevute_giorni» nel file di configurazione o preparare un archivio nuovo.";
+    /// <summary>R0 REV11 · How many receipts are kept and when they expire (pure; plain Italian, no internal names).</summary>
+    public static string FraseRicevute(long used,long limit,int days)=>
+        "Registro delle consegne MQTT: "+(used==1?"1 ricevuta conservata":Swiss(used)+" ricevute conservate")+" (al massimo "+Swiss(limit)+"). "+
+        "Una ricevuta viene tolta da sola dopo "+(days==1?"1 giorno":Swiss(days)+" giorni")+" di ricezione; il tempo in cui il programma è fermo o non riceve messaggi per più di un'ora non conta.";
+    /// <summary>R0 REV11 · The known limit of messages without identity and without time, said to the person (pure). Empty when there are none.</summary>
+    public static string FraseSenzaIdentitaNeOra(long count)=>count<=0?"":
+        (count==1?"È arrivato 1 messaggio":"Sono arrivati "+Swiss(count)+" messaggi")+" con conferma di consegna ma senza identificativo dell'evento e senza l'ora della misura. "+
+        "Per questi messaggi, se il programma si ferma prima di salvarne uno, una ripetizione identica non si può distinguere da una riconsegna dello stesso messaggio e la misura può andare persa. "+
+        "Le letture vengono salvate come prima; per togliere questo limite basta che chi invia aggiunga un identificativo dell'evento oppure l'ora della misura.";
     private static string Swiss(long n)=>n.ToString("#,0",System.Globalization.CultureInfo.InvariantCulture).Replace(",","’");
     private void AggiornaAvvisoRicevute()
     {
@@ -344,6 +356,7 @@ public sealed class ServizioMqtt(ConfigurazioneViva viva,Archivio archive,StatoC
         try
         {
             var r=archive.StatoRicevuteMqtt();
+            status.RegistroConsegne(r);   // R0 REV11 · what the page shows (receipts kept, messages without identity and without time)
             status.AvvisoRicevute(r.Allerta?FraseRegistroQuasiPieno(r.Usate,r.Limite):"");
         }
         catch(Exception ex){log.LogWarning("The use of the MQTT receipt ledger could not be read ({Reason})",ex.Message);}

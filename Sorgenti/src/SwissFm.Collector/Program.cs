@@ -160,6 +160,7 @@ public static class Program
         if(BloccoArchivio.ArchivioAperto(dbPath)){Console.Error.WriteLine("Un altro programma tiene aperto questo archivio ("+dbPath+"), anche se il file «.lock» non c'è più o non è il suo: questa copia si ferma, perché due programmi sullo stesso archivio si guasterebbero a vicenda.");return 4;}
         if(Copia.TogliResidui(dbPath) is > 0 and int removed)Console.WriteLine("Tolti "+removed.ToString(Inv)+(removed==1?" file provvisorio":" file provvisori")+" lasciati da un ripristino interrotto accanto all'archivio.");
         using var archive=new Archivio(dbPath,config.Sensori,Arrivo.DecidiConOra){Tempo=time};   // v0.4.33: the reason of an exclusion is decided at arrival (v0.4.34: and the uncertain time)
+        archive.ConservazioneRicevuteGiorni=config.ConservazioneRicevuteGiorni;   // R0 REV11 · retention of the MQTT delivery receipts (a line of its own: a contract check reads the line above as it is)
         var status=new StatoCollegamento(time);
         try
         {

@@ -17,10 +17,30 @@ public sealed partial class Archivio
     private const string Evento="mqtt.v1.evento.";
     private const string Anomalia="mqtt.v1.quarantena.";
     /// <summary>REV5 · Producer IDs the ordinary ledger may hold; beyond, new identified events stay unacknowledged (no automatic expiry).</summary>
+    // R0 REV11 · «no automatic expiry» held until REV10: receipts now expire by age (below); the limit and what happens when it is reached are unchanged.
     public const int LimiteRicevuteOrdinarie=100000;
     private const int LimiteRicevute=LimiteRicevuteOrdinarie;
     /// <summary>REV6 · From this share of the limit the page warns in advance (G02-C05, G09-C08), long before acknowledgements stop.</summary>
     public const int SogliaAllertaRicevutePercento=80;
+    // R0 REV11 · Receipts expire by age. The age is NOT wall-clock time: it is measured on the ledger's own clock, which advances only while
+    // QoS 1 deliveries are being processed and by at most PassoMassimoOrologioSecondi per delivery. Time spent with the program stopped (or with
+    // nothing arriving) therefore does not age a receipt: after a long stop the broker's redeliveries still find the receipts of the messages
+    // that were in flight. A receipt is never removed earlier than N real days after it was written; it may be removed later.
+    public const int ConservazioneRicevutePredefinitaGiorni=30;
+    public const int ConservazioneRicevuteMassimaGiorni=3650;
+    /// <summary>R0 REV11 · Receipts removed at most by one write transaction (bounded work per message).</summary>
+    public const int LottoScadenzaRicevute=200;
+    /// <summary>R0 REV11 · The ledger clock advances at most this much per delivery (less than the shortest retention, one day).</summary>
+    public const int PassoMassimoOrologioSecondi=3600;
+    private const string ChiaveOrologio="mqtt.v1.orologio";
+    private const string ChiaveSenzaIdentita="mqtt.v1.senza_identita";
+    private int conservazioneRicevuteGiorni=ConservazioneRicevutePredefinitaGiorni;
+    /// <summary>R0 REV11 · After how many days (of the ledger clock) a receipt may be removed. From the configuration; 1 to 3650.</summary>
+    public int ConservazioneRicevuteGiorni
+    {
+        get=>Volatile.Read(ref conservazioneRicevuteGiorni);
+        set{if(value<1||value>ConservazioneRicevuteMassimaGiorni)throw new ArgumentOutOfRangeException(nameof(value));Volatile.Write(ref conservazioneRicevuteGiorni,value);}
+    }
 
     private static string Impronta(params string[] parts)=>
         Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(parts)));
@@ -44,6 +64,13 @@ public sealed partial class Archivio
             Exec(c,tx,"INSERT OR IGNORE INTO consegne_mqtt(chiave,valore) SELECT chiave,valore FROM archivio_meta WHERE chiave GLOB 'mqtt.v1.*'");
             Exec(c,tx,"DELETE FROM archivio_meta WHERE chiave GLOB 'mqtt.v1.*'");
         }
+        // R0 REV11 · The age of a receipt: a nullable column added to the table (REV7 to REV10 archives have none; a fresh table gets it the
+        // same way, so every archive has the same schema). Only receipts carry a value. Receipts found without one (older revisions, or an
+        // older program that used this archive in between) get the present ledger clock: they expire N days from now, never earlier.
+        if(!Exists(c,tx,"SELECT 1 FROM pragma_table_info('consegne_mqtt') WHERE name='registrata_s'"))
+            Exec(c,tx,"ALTER TABLE consegne_mqtt ADD COLUMN registrata_s INTEGER");
+        Exec(c,tx,"CREATE INDEX IF NOT EXISTS consegne_mqtt_registrata ON consegne_mqtt(registrata_s) WHERE registrata_s IS NOT NULL");
+        Exec(c,tx,"UPDATE consegne_mqtt SET registrata_s=@p0 WHERE registrata_s IS NULL AND chiave GLOB 'mqtt.v1.evento.*'",OrologioRicevute(c,tx).Secondi);
         consegnePronte=c;
     }
     /// <summary>REV7 · True when the ordinary ledger holds anything, in its table or (REV5/REV6 archive not yet migrated) in archivio_meta.</summary>
@@ -58,6 +85,51 @@ public sealed partial class Archivio
     }
     private static void ScriviMeta(SqliteConnection c,SqliteTransaction tx,string key,string value)=>
         Exec(c,tx,"INSERT INTO consegne_mqtt(chiave,valore) VALUES(@p0,@p1) ON CONFLICT(chiave) DO UPDATE SET valore=excluded.valore",key,value);
+
+    // R0 REV11 · The ledger clock: «seconds of observed activity|wall-clock second last seen», one row.
+    private static (long Secondi,long Visto) OrologioRicevute(SqliteConnection c,SqliteTransaction tx)
+    {
+        string? saved=Meta(c,tx,ChiaveOrologio);
+        int bar=saved?.IndexOf('|')??-1;
+        if(bar>0&&long.TryParse(saved!.AsSpan(0,bar),System.Globalization.NumberStyles.None,Inv,out long s)&&
+            long.TryParse(saved.AsSpan(bar+1),System.Globalization.NumberStyles.None,Inv,out long v))return (s,v);
+        return (0,-1);
+    }
+    // R0 REV11 · Advances the ledger clock to «now»: by the real time elapsed since the previous delivery, at most one step. A wall clock set
+    // back advances nothing; one set far ahead advances one step. Returns the ledger clock.
+    private static long AvanzaOrologio(SqliteConnection c,SqliteTransaction tx,DateTime now)
+    {
+        var (seconds,seen)=OrologioRicevute(c,tx);
+        long t=now.Ticks/TimeSpan.TicksPerSecond;
+        if(t==seen)return seconds;
+        if(seen>=0)seconds+=Math.Clamp(t-seen,0,PassoMassimoOrologioSecondi);
+        ScriviMeta(c,tx,ChiaveOrologio,seconds.ToString(Inv)+"|"+t.ToString(Inv));
+        return seconds;
+    }
+    // R0 REV11 · Removes the receipts older than the retention, oldest first, at most one batch; the use counter follows exactly.
+    private int ScadiRicevute(SqliteConnection c,SqliteTransaction tx,long clock)
+    {
+        long before=clock-ConservazioneRicevuteGiorni*86400L;
+        if(before<=0)return 0;
+        int removed=Exec(c,tx,"DELETE FROM consegne_mqtt WHERE chiave IN(SELECT chiave FROM consegne_mqtt WHERE registrata_s IS NOT NULL AND registrata_s<@p0 ORDER BY registrata_s LIMIT @p1)",before,LottoScadenzaRicevute);
+        if(removed>0)
+        {
+            long used=Meta(c,tx,"mqtt.v1.ricevute") is string saved&&long.TryParse(saved,System.Globalization.NumberStyles.None,Inv,out long n)?n:0;
+            ScriviMeta(c,tx,"mqtt.v1.ricevute",Math.Max(0,used-removed).ToString(Inv));
+        }
+        return removed;
+    }
+    // R0 REV11 · A full ledger refuses the write as a whole (rollback), which would also undo the advance of the clock and the expiry made in
+    // that transaction: nothing would ever expire while acknowledgements are held. So, after the refusal, the clock and one batch of expiry
+    // are committed on their own; the held message is tried again shortly and passes as soon as there is room.
+    private void ScadiDopoRifiuto(DateTime now)
+    {
+        var c=Writer();
+        using var tx=c.BeginTransaction(deferred:false);
+        AssicuraConsegne(c,tx);
+        ScadiRicevute(c,tx,AvanzaOrologio(c,tx,now));
+        tx.Commit();
+    }
 
     internal bool ApriSessioneMqtt(string host,int port,bool tls,string client,bool resumed)
     {
@@ -118,10 +190,11 @@ public sealed partial class Archivio
     }
 
     private EsitoMessaggio? AmmettiOrdinaria(SqliteConnection c,SqliteTransaction tx,ConsegnaMqtt m,
-        string topic,byte[] bytes,string received,ref bool repeat,out (string Key,string Sha)? receipt)
+        string topic,byte[] bytes,string received,DateTime now,ref bool repeat,out (string Key,string Sha)? receipt,out bool anonymous)
     {
-        receipt=null;
+        receipt=null;anonymous=false;
         AssicuraConsegne(c,tx);
+        long clock=AvanzaOrologio(c,tx,now);
         (string Sorgente,string Id)? id;
         try{id=IdentitaProduttore(bytes);}
         catch(InvalidDataException)
@@ -131,12 +204,17 @@ public sealed partial class Archivio
         }
         if(id is not { } producer)
         {
+            ScadiRicevute(c,tx,clock);
             if(GiaConsegnata(c,tx,m,topic,bytes,ref repeat))return new EsitoMessaggio(1,0,1,0,0,0);
+            anonymous=!m.Retained;
             return null;
         }
         string key=Evento+Impronta(producer.Sorgente,topic,producer.Id);
         string sha=Convert.ToHexString(SHA256.HashData(bytes));
         string? saved=Meta(c,tx,key);
+        // R0 REV11 · Expiry after the receipt of THIS event was looked up (its own redelivery is always recognised) and before the quota is
+        // checked (a full ledger makes room in the same transaction).
+        ScadiRicevute(c,tx,clock);
         if(saved==sha)return new EsitoMessaggio(1,0,1,0,0,0);
         if(saved is not null)
             return Isola(c,tx,Anomalia+Impronta(key,sha),"Conflitto di identità MQTT",topic,bytes,received);
@@ -154,11 +232,19 @@ public sealed partial class Archivio
     private static void SalvaRicevuta(SqliteConnection c,SqliteTransaction tx,string key,string sha)
     {
         IncrementaQuota(c,tx,"mqtt.v1.ricevute",1,LimiteRicevute);
-        ScriviMeta(c,tx,key,sha);
+        Exec(c,tx,"INSERT INTO consegne_mqtt(chiave,valore,registrata_s) VALUES(@p0,@p1,@p2) ON CONFLICT(chiave) DO UPDATE SET valore=excluded.valore,registrata_s=excluded.registrata_s",key,sha,OrologioRicevute(c,tx).Secondi);
+    }
+    // R0 REV11 · One more QoS 1 message accepted without producer ID and without a time in its content (see StatoRicevute.SenzaIdentitaNeOra).
+    private static void ContaSenzaIdentitaNeOra(SqliteConnection c,SqliteTransaction tx)
+    {
+        long n=Meta(c,tx,ChiaveSenzaIdentita) is string saved&&long.TryParse(saved,System.Globalization.NumberStyles.None,Inv,out long k)?k:0;
+        if(n<long.MaxValue)ScriviMeta(c,tx,ChiaveSenzaIdentita,(n+1).ToString(Inv));
     }
 
     /// <summary>REV6 · Use of the ordinary receipt ledger. Read only: on an archive that never used it, nothing is created.</summary>
-    public readonly record struct StatoRicevute(long Usate,long Limite,bool Allerta);
+    // R0 REV11 · plus the retention in days and the number of QoS 1 messages processed without producer ID and without a time in the content
+    // (for those an identical repeat cannot be told apart from a redelivery: the known limit, made visible, not a refusal).
+    public readonly record struct StatoRicevute(long Usate,long Limite,bool Allerta,int ConservazioneGiorni=ConservazioneRicevutePredefinitaGiorni,long SenzaIdentitaNeOra=0);
     public StatoRicevute StatoRicevuteMqtt()
     {
         lock(gate)
@@ -168,7 +254,9 @@ public sealed partial class Archivio
             string from=HaTabella(c,TabellaConsegne)&&Exists(c,null,"SELECT 1 FROM consegne_mqtt WHERE chiave='mqtt.v1.ricevute'")?TabellaConsegne:"archivio_meta";
             using var q=Cmd(c,null,"SELECT valore FROM "+from+" WHERE chiave='mqtt.v1.ricevute'");
             long used=q.ExecuteScalar() is string saved&&long.TryParse(saved,System.Globalization.NumberStyles.None,Inv,out long n)?n:0;
-            return new StatoRicevute(used,LimiteRicevute,used*100>=(long)LimiteRicevute*SogliaAllertaRicevutePercento);
+            using var qa=Cmd(c,null,"SELECT valore FROM "+(HaTabella(c,TabellaConsegne)?TabellaConsegne:"archivio_meta")+" WHERE chiave=@p0",ChiaveSenzaIdentita);   // R0 REV11 · written only by this revision: never left in archivio_meta
+            long anonymous=qa.ExecuteScalar() is string sa&&long.TryParse(sa,System.Globalization.NumberStyles.None,Inv,out long na)?na:0;
+            return new StatoRicevute(used,LimiteRicevute,used*100>=(long)LimiteRicevute*SogliaAllertaRicevutePercento,ConservazioneRicevuteGiorni,anonymous);
         }
     }
 

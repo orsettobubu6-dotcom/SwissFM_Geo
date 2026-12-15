@@ -106,6 +106,7 @@ public sealed class ConfigurazioneViva
         Volatile.Write(ref current,c);
         if(!SwissFm.Collector.Impostazioni.ConfigurazioneViva.StessiModelli(old.ElencoModelli,c.ElencoModelli))models=new RegistroModelli(c.ElencoModelli,log);
         archive?.ImpostaSensori(c.Sensori);
+        if(archive is not null)archive.ConservazioneRicevuteGiorni=c.ConservazioneRicevuteGiorni;   // R0 REV11 · in force at once, like the sensors
         Interlocked.Increment(ref version);
         var done=changed;changed=new(TaskCreationOptions.RunContinuationsAsynchronously);
         done.TrySetResult();

@@ -32,6 +32,10 @@ public sealed class StatoCollegamento
     public void ProblemaSpool(string sentence){lock(gate)spoolProblem=sentence;}
     /// <summary>REV6 · Early warning about the ordinary MQTT receipt ledger; empty clears it.</summary>
     public void AvvisoRicevute(string sentence){lock(gate)receiptWarning=sentence;}
+    private Archivio.StatoRicevute? ledger;
+    /// <summary>R0 REV11 · The last known use of the MQTT delivery ledger, kept in memory so that the page never waits for the archive (null until it has been read once).</summary>
+    public void RegistroConsegne(Archivio.StatoRicevute state){lock(gate)ledger=state;}
+    public Archivio.StatoRicevute? UltimoRegistroConsegne{get{lock(gate)return ledger;}}
     /// <summary>v0.4.35 · The last attempt failed for this reason (a category from <c>EsitoProva</c>: unreachable, refused, certificate, timeout, other).</summary>
     public void Fallimento(string category){lock(gate)failure=category;}
     /// <summary>v0.4.35 (design 17) · True: no collection point is set (nothing is tried). False when it is set (the time of not answering starts now).</summary>

@@ -216,12 +216,17 @@ public static class Web
             var steps=RiepilogoSensori.PrimiPassi(config.Punto.Impostato,config.Sensori.Count,never);   // v0.4.36 (design 18.10)
             int inventedCount=prova.Attivi?.Config.Sensori.Count??0;
             var top=RiepilogoSensori.InAlto(config.Sensori.Count+inventedCount,config.Punto.Impostato,(string)snap.state);   // v0.4.38 (design 20.2)
+            // R0 REV11 · the MQTT delivery ledger: receipts kept, their retention, and the messages without identity and without time. From memory (the receiving
+            // service reads it every few seconds): this answer never waits for an archive that is busy or cannot be written. The retention is the one in force now.
+            var ledger=(status.UltimoRegistroConsegne??new Archivio.StatoRicevute(0,Archivio.LimiteRicevuteOrdinarie,false)) with{ConservazioneGiorni=archive.ConservazioneRicevuteGiorni};
             await Write(ctx,200,new{versione=Program.Versione,collegamento=new{stato=(string)snap.state,frase=(string)snap.sentence,da_configurare=(bool)snap.da_configurare},sensori=sensors,contatori=snap.counters,
                 riepilogo=new{sensori=config.Sensori.Count,trasmettono=sending,muti=mute,mai_trasmesso=never},
                 punto_impostato=config.Punto.Impostato,avviso_file=viva.AvvisoFile,avviso_riavvio=viva.AvvisoRiavvio,
                 primi_passi=new{punto=steps.Punto,sensore=steps.Sensore,lettura=steps.Lettura,in_corso=steps.InCorso},
                 in_alto=new{riepilogo=top.Riepilogo,collegamento=top.Collegamento,viste=top.Viste},
-                sensori_di_prova=StatoProva(prova)});
+                sensori_di_prova=StatoProva(prova),
+                consegne_mqtt=new{ricevute=ledger.Usate,limite=ledger.Limite,conservazione_giorni=ledger.ConservazioneGiorni,frase=ledger.Usate>0?ServizioMqtt.FraseRicevute(ledger.Usate,ledger.Limite,ledger.ConservazioneGiorni):null,
+                    senza_identita_ne_ora=ledger.SenzaIdentitaNeOra,avviso_senza_identita=ledger.SenzaIdentitaNeOra>0?ServizioMqtt.FraseSenzaIdentitaNeOra(ledger.SenzaIdentitaNeOra):null}});
         }
         async Task Serie(HttpContext ctx)
         {

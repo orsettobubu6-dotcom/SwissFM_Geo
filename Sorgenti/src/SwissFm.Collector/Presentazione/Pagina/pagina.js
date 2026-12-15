@@ -239,6 +239,9 @@
     inAlto(st);   // v0.4.38 (design 20.2)
     avviso('avviso-file', st.avviso_file ? 'Il file di configurazione scritto a mano non è valido, resta in vigore la configurazione di prima. ' + st.avviso_file : '');
     avviso('avviso-riavvio', st.avviso_riavvio);
+    // R0 REV11 · the MQTT delivery ledger: the sentences are those of the program
+    avviso('avviso-senza-identita', st.consegne_mqtt && st.consegne_mqtt.avviso_senza_identita);
+    avviso('ricevute-mqtt', st.consegne_mqtt && st.consegne_mqtt.frase);
     ascoltatori.forEach(function (f) { try { f(st); } catch (e) { /* a listener never stops the page */ } });
     // v0.4.36 · the chosen sensor was taken away from the configuration: its chart goes away too, and the first sensor left (if any) is chosen below (the page used to keep asking for it: 404)
     if (selected !== null && !st.sensori.some(function (s) { return s.codice === selected; })) {

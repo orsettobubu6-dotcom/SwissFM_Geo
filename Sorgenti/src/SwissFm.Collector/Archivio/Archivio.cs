@@ -296,7 +296,8 @@ public sealed partial class Archivio:IDisposable
                 var sensors=spool is null?byTopic.GetValueOrDefault(topic):spool.Sensori.Select(x=>x.Ricostruisci()).ToList();
                 using var tx=c.BeginTransaction(deferred:false);
                 (string Key,string Sha)? retainedReceipt=null;
-                if(mqtt is { } delivery&&AmmettiOrdinaria(c,tx,delivery,topic,payload,received,ref mayBeRepeat,out retainedReceipt) is { } result)
+                bool anonymous=false,noClock=false;   // R0 REV11 · QoS 1 without producer ID / without a time in the content
+                if(mqtt is { } delivery&&AmmettiOrdinaria(c,tx,delivery,topic,payload,received,receivedUtc,ref mayBeRepeat,out retainedReceipt,out anonymous) is { } result)
                 {
                     tx.Commit();
                     return result;
@@ -313,6 +314,7 @@ public sealed partial class Archivio:IDisposable
                 {
                     var parsed=LiveTelemetryService.Parse(payload,s.Valore);
                     if(parsed is null){unreadable++;Scarta(c,tx,received,topic,"ILLEGGIBILE",content);continue;}
+                    if(parsed.Value.Utc is null)noClock=true;
                     if(mayBeRepeat&&parsed.Value.Utc is null){repeated++;Scarta(c,tx,received,topic,"RIPETUTA",content);continue;}   // kept or sent again, without a clock: not written
                     if(s.RisoluzioneEsatta is decimal passo && !new RisoluzioneMetrologica(s.Unita,passo).TryQuantizza(parsed.Value.Value,false,out _,out _))
                     {unreadable++;Scarta(c,tx,received,topic,"ILLEGGIBILE",content);continue;}
@@ -349,17 +351,24 @@ public sealed partial class Archivio:IDisposable
                 }
                 if(stored>0&&retainedReceipt is { } receipt)
                     SalvaRicevuta(c,tx,receipt.Key,receipt.Sha);
+                if(anonymous&&noClock)ContaSenzaIdentitaNeOra(c,tx);
                 CompletaSpool(c,tx,spool);
                 tx.Commit();
                 // v0.4.34 (minacce M2) · pruned also every PotaOgniScarti new rows, not only at start and once a day. A failure here never undoes the reading just written.
                 if(scartiDaPotatura>=PotaOgniScarti){try{Pota();}catch(Exception){/* tried again at the next message: the counter is still above the limit */}}
                 return new EsitoMessaggio(sensors.Count,stored,duplicate,tooClose,unreadable,repeated);
             }
-            catch
+            catch(Exception ex)
             {
                 // A broken connection is dropped: the next call opens a new one.
                 try{writer?.Dispose();}catch(Exception){/* already unusable */}
                 writer=null;
+                // R0 REV11 · the ledger is full: let its clock and the expiry go on (see ScadiDopoRifiuto); a failure here changes nothing
+                if(ex is SpoolSaturoException&&mqtt is not null)
+                {
+                    try{ScadiDopoRifiuto(receivedUtc);}
+                    catch(Exception){try{writer?.Dispose();}catch(Exception){/* already unusable */}writer=null;}
+                }
                 throw;
             }
         }
