@@ -18,6 +18,20 @@ def names(script, var):
     return m.group(1).split()
 
 
+def leftovers(copy):
+    """A suite that stops half way leaves its programs running, and the next one finds the ports taken (first run on Windows: one crash
+    made twenty suites fail). Only the processes whose command line names the copy of the sources are stopped: nothing else on the machine."""
+    if os.name != "nt":
+        return 0
+    ps = ("$n=0; Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -and $_.CommandLine.Contains($env:SUITE_COPY) "
+          "-and $_.Name -ne 'python.exe' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue; $n++ }; $n")
+    r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], env=dict(os.environ, SUITE_COPY=str(copy)), capture_output=True, text=True, timeout=120)
+    try:
+        return int(r.stdout.strip().split()[-1])
+    except (ValueError, IndexError):
+        return -1
+
+
 def main():
     root, copy, out = (pathlib.Path(a).resolve() for a in sys.argv[1:4])
     out.mkdir(parents=True, exist_ok=True)
@@ -41,8 +55,9 @@ def main():
         state = "PASS" if rc == 0 else "NOT_RUN" if rc == 2 else "FAIL"
         text = log.read_bytes().decode("utf-8", errors="replace").replace("\r\n", "\n").rstrip().split("\n")
         last = text[-1][:160] if text else ""
+        left = leftovers(copy)
         rows.append((label, state, rc, secs, last))
-        print("%-8s %-40s rc=%s %ss | %s" % (state, label, rc, secs, last), flush=True)
+        print("%-8s %-40s rc=%s %ss left=%s | %s" % (state, label, rc, secs, left, last), flush=True)
     with open(out / "esiti.tsv", "w", encoding="utf-8", newline="\n") as fh:
         for r in rows:
             fh.write("%s\t%s\t%s\t%s\n" % r[:4])
