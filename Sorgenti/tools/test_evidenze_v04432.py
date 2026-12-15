@@ -582,6 +582,28 @@ class TestEVD(Base):
         self.assertEqual(2, r, buf.getvalue())
         self.assertIn("collegamento simbolico", buf.getvalue())
 
+    # ---- R0 REV9: a log with CR LF lines (a Windows runner writing in text mode) is the same log; the declared hash is the one of the file
+    def test_REV9_un_log_con_righe_CRLF_si_deriva_come_lo_stesso_log_con_LF(self):
+        import derivazione_log as dl
+        lf = b"== 10:00:00 passo uno\nRUN_ID x\n   -> PASS (1s)\n"
+        self.assertEqual(dl.testo_di_log(lf), dl.testo_di_log(lf.replace(b"\n", b"\r\n")))
+        misto = b"== 10:00:00 passo uno\nHost: a\r\n   -> PASS (1s)\n"
+        self.assertEqual(misto.decode("utf-8"), dl.testo_di_log(misto), "a log with LF lines is left as it is, a CR inside it included")
+
+    def test_REV9_l_impronta_dichiarata_per_un_log_e_quella_dei_byte_del_file(self):
+        import derivazione_log as dl
+        d = os.path.join(self.t, "log_rev9")
+        os.makedirs(d)
+        crlf = b"riga uno\r\nriga due\r\n"
+        open(os.path.join(d, "log.txt"), "wb").write(crlf)
+        letto = open(os.path.join(d, "log.txt"), encoding="utf-8").read()   # universal newlines: the text has LF
+        self.assertEqual(dl.sha256_bytes(crlf), dl.sha256_del_log(d, "log.txt", letto))
+        self.assertNotEqual(dl.sha256_bytes(letto.encode("utf-8")), dl.sha256_del_log(d, "log.txt", letto))
+        open(os.path.join(d, "rotto.txt"), "wb").write(b"riga \xff\n")
+        rotto = open(os.path.join(d, "rotto.txt"), encoding="utf-8", errors="replace").read()
+        self.assertNotEqual(dl.sha256_bytes(b"riga \xff\n"), dl.sha256_del_log(d, "rotto.txt", rotto), "a byte that is not UTF-8: the hash stays the one of the text, the manifest will not match")
+        self.assertEqual(dl.sha256_bytes(b"solo testo"), dl.sha256_del_log(d, "assente.txt", "solo testo"))
+
     # ---- EVD-014: Windows. NOT_RUN by nature.
     def test_EVD_014_verifica_windows(self):
         """v0.4.43.3 (C): on a Windows runner this is a REAL test (it is the one that the Windows job of the workflow runs with --solo-windows); anywhere else it is NOT_RUN (a skip), never a PASS, never simulated."""

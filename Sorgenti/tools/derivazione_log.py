@@ -33,19 +33,26 @@ def sha256_bytes(b):
 
 
 def testo_di_log(b):
-    """R0 REV9 · the text of a log file for the derivation: UTF-8, and a line that ends with CR LF (a log written in text mode on Windows) is the same line as one that ends with LF.
-    The sha256 of a reference stays the one of the BYTES (leggi_ref checks it before this)."""
-    return b.decode("utf-8", errors="replace").replace("\r\n", "\n")
+    """R0 REV9 · the text of a log file for the derivation: UTF-8. A log whose lines ALL end with CR LF (written in text mode on Windows) is read as the same log with LF;
+    a log with LF lines is left exactly as it is (a CR inside it stays). The sha256 of a reference stays the one of the BYTES (leggi_ref checks it before this)."""
+    t = b.decode("utf-8", errors="replace")
+    return t.replace("\r\n", "\n") if "\n" in t and t.count("\r\n") == t.count("\n") else t
 
 
-def sha256_del_file_o_testo(cartella, nome, testo):
-    """R0 REV9 · the sha256 a reference declares for a log file is the one of the FILE (its bytes), which is what the manifest and the verifier compute. The text read from it is not
-    the same thing where a line ends with CR LF (a log written in text mode on Windows) or holds a byte that is not UTF-8. Without the file: the text."""
+def sha256_del_log(cartella, nome, testo):
+    """R0 REV9 · the sha256 a reference declares for a log file is the one of the FILE (its bytes), which is what the manifest and the verifier compute: the text read from it
+    differs where the lines end with CR LF. A file with a byte that is not UTF-8 keeps the hash of the text read, as before: it does not match the manifest and the evidence
+    is refused. Only a file that is not there (a caller that has the text alone) gives the hash of the text."""
     try:
         with open(os.path.join(cartella, nome), "rb") as fh:
-            return sha256_bytes(fh.read())
-    except OSError:
+            b = fh.read()
+    except FileNotFoundError:
         return sha256_bytes(testo.encode("utf-8"))
+    try:
+        b.decode("utf-8")
+    except UnicodeDecodeError:
+        return sha256_bytes(testo.encode("utf-8"))
+    return sha256_bytes(b)
 
 
 def percorso_dentro(cartella, rel):

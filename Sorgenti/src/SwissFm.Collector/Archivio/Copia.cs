@@ -150,12 +150,20 @@ public static class Copia
         using var f=File.OpenRead(path);
         return Hex(SHA256.HashData(f));
     }
-    /// <summary>Windows only: true when another handle to the file is open (the exclusive open is refused with a sharing violation). Elsewhere an exclusive open does not see SQLite connections: always false.</summary>
+    /// <summary>R0 REV8 · Windows only: true when another handle to the file is open (the exclusive open is refused with a sharing violation). Elsewhere an exclusive open does not see SQLite connections: always false.
+    /// R0 REV9 · three tries, 200 ms apart: a scanner that opens the file for an instant is not «another program that still has the archive open».</summary>
     private static bool ApertoDaAltri(string path)
     {
         if(!OperatingSystem.IsWindows()||!File.Exists(path))return false;
-        try{using var f=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.None);return false;}
-        catch(IOException ex) when((ex.HResult&0xFFFF) is 32 or 33){return true;}   // ERROR_SHARING_VIOLATION, ERROR_LOCK_VIOLATION
+        for(int attempt=0;;attempt++)
+        {
+            try{using var f=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.None);return false;}
+            catch(IOException ex) when((ex.HResult&0xFFFF) is 32 or 33)   // ERROR_SHARING_VIOLATION, ERROR_LOCK_VIOLATION
+            {
+                if(attempt==2)return true;
+                Thread.Sleep(200);
+            }
+        }
     }
     /// <summary>Makes the content of a file reach the disk (the file is flushed to the device, not only to the cache of the system).</summary>
     private static void Sincronizza(string path)

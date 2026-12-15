@@ -208,14 +208,16 @@ def kills_under_load(b, batch, kills, pause, rng):
             err.append(str(exc))
     t = threading.Thread(target=run); t.start()
     done = 0
-    while done < kills and t.is_alive():
-        time.sleep(rng.uniform(.4, 1.6))
-        if not t.is_alive():
-            break
-        b.kill_collector(); done += 1
-        time.sleep(rng.uniform(0, .8))
-        b.start_collector()
-    t.join()
+    try:
+        while done < kills and t.is_alive():
+            time.sleep(rng.uniform(.4, 1.6))
+            if not t.is_alive():
+                break
+            b.kill_collector(); done += 1
+            time.sleep(rng.uniform(0, .8))
+            b.start_collector()
+    finally:
+        t.join()   # also when the Collector does not come back: the publisher must not outlive the bench
     require(not err, 'publisher: ' + '; '.join(err))
     return done
 

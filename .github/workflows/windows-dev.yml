@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 defaults:
   run:
@@ -187,29 +187,6 @@ jobs:
       - name: Verification of the evidence on Windows (EVD-014, the real test)
         if: ${{ !cancelled() }}
         run: python tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "Evidenze Windows" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- python tools/test_evidenze_v04432.py --solo-windows
-      - name: TEMPORARY diagnosis of EVD-014 (prints the problems grouped; not part of the kit job)
-        if: ${{ always() }}
-        run: |
-          python -B - <<'PY'
-          import sys, re, os, shutil, tempfile, collections
-          sys.path.insert(0, 'tools'); sys.argv = ['x']
-          sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-          import test_evidenze_v04432 as t
-          print('fixture esito', t.FIXTURE['esito']); print(t.FIXTURE['testo'][-1200:])
-          w = tempfile.mkdtemp(); ev = os.path.join(w, 'evidence'); shutil.copytree(t.FIXTURE['evidenze'], ev, symlinks=True)
-          p = t.prova_windows(ev, w)
-          c = collections.Counter(re.sub(r'[0-9a-f]{8,}\.*', 'H', x)[:110] for x in p)
-          for k, v in c.most_common(30): print(v, k)
-          for x in p[:6] + p[-6:]: print('EX', x[:500])
-          import subprocess
-          estr = os.path.join(w, 'estratta windows')
-          argv = [sys.executable, '-B', '-I', os.path.join('tools', 'verifica_roadmap.py'), '--strict', '--gate', 'G00', '--versione', t.VERSIONE, '--radice', '.', '--evidenze', estr, '--no-scrivi']
-          r = subprocess.run(argv, capture_output=True, text=True, encoding='utf-8', errors='replace'); print('STRICT', r.returncode)
-          out = (r.stdout + r.stderr).splitlines(); print(len(out), 'lines')
-          for x in out[:60]: print('|', x[:300])
-          for x in out:
-              if re.search(r'non valid|invalid|INVALID|errore|Traceback|Error', x): print('!', x[:400])
-          PY
       - name: Prove what the job did (CI-007, CI-011), then the record of this job
         if: ${{ always() }}
         env:

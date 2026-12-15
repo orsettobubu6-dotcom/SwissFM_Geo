@@ -77,7 +77,7 @@ def sonda(lavoro):
     open(a, "w").write("x")
     ck("DB-019 NTFS: due nomi che differiscono solo per maiuscole sono lo STESSO file (il filesystem non distingue)", os.path.exists(b) and os.path.samefile(a, b))
     try:
-        open(os.path.join(base, "CON"), "w").close()   # Windows may open the console DEVICE here without an error: what counts is that no FILE with that name appears
+        open(os.path.join(base, "CON"), "w").close()   # R0 REV9 · Windows may open the console DEVICE here without an error: what counts is that no FILE with that name appears
         riservato = "CON" not in os.listdir(base)
     except OSError:
         riservato = True

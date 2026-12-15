@@ -1449,7 +1449,7 @@ static class Program
             }
             finally
             {
-                SqliteConnection.ClearAllPools(); // Windows does not delete a file that a pooled connection still holds
+                SqliteConnection.ClearAllPools(); // R0 REV8 · Windows does not delete a file that a pooled connection still holds
                 foreach(var f in new[]{src,dst,tmp}) if(File.Exists(f)) File.Delete(f);
             }
         });

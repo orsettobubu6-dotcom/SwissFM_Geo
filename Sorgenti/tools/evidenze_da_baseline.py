@@ -130,7 +130,7 @@ def costruisci_passi(cartella, passi_raw, log, esiti, contract, registro, note=N
     rc_di = dl.esiti_uscita(esiti) if esiti is not None else {}
     refs = None
     if log is not None and esiti is not None:
-        refs = [{"ruolo": "log", "file": "log.txt", "sha256": dl.sha256_del_file_o_testo(cartella, "log.txt", log)}, {"ruolo": "esiti", "file": "esiti.tsv", "sha256": dl.sha256_del_file_o_testo(cartella, "esiti.tsv", esiti)}]
+        refs = [{"ruolo": "log", "file": "log.txt", "sha256": dl.sha256_del_log(cartella, "log.txt", log)}, {"ruolo": "esiti", "file": "esiti.tsv", "sha256": dl.sha256_del_log(cartella, "esiti.tsv", esiti)}]
     out = {}
     for p in passi_raw:
         nome = p.get("passo")
@@ -409,7 +409,7 @@ def main(argv):
     # the platform: only what the log SHOWS (section «piattaforma»); otherwise a declaration, which proves nothing
     piattaforma, prova_pl, nota_piattaforma = "linux", None, "piattaforma presunta Linux (baseline_g00.sh e' uno script bash): nessuna sezione «piattaforma» nel log, quindi i controlli che richiedono una piattaforma restano NOT_RUN"
     if log is not None:
-        pl_ref = {"ruolo": "log", "file": "log.txt", "sha256": dl.sha256_del_file_o_testo(cartella, "log.txt", log), "sezione": dl.SEZIONE_PIATTAFORMA}
+        pl_ref = {"ruolo": "log", "file": "log.txt", "sha256": dl.sha256_del_log(cartella, "log.txt", log), "sezione": dl.SEZIONE_PIATTAFORMA}
         pl, id_pl, h_pl, errp = dl.deriva_piattaforma_corsa(cartella, pl_ref)
         if pl and not errp and run_id is not None and id_pl == run_id and (hash_s is None or h_pl == hash_s):
             piattaforma, prova_pl, nota_piattaforma = pl, pl_ref, None

@@ -12,7 +12,7 @@ using static V0443Checks1;
 static class V0443Checks2
 {
     private const string Sensori = "\"sensori\": [ { \"codice\": \"C1\", \"nome\": \"Contatore\", \"indirizzo\": \"t/c1\", \"unita\": \"kWh\", \"tipo\": \"CUMULATIVE\", \"intervallo_atteso_secondi\": 3600, \"in_servizio_dal\": \"2026-01-01\", \"soglie\": [ { \"codice\": \"S\", \"nome\": \"Soglia\", \"confronto\": \"sopra\", \"valore\": 100, \"durata_minima_minuti\": 0 } ] } ]";
-    // Windows: SQLite keeps the archive open for writing, so a plain File.ReadAllBytes (FileShare.Read) is refused there.
+    // R0 REV8 · Windows: SQLite keeps the archive open for writing, so a plain File.ReadAllBytes (FileShare.Read) is refused there.
     private static byte[] SharedBytes(string path)
     {
         using var f = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
@@ -20,9 +20,9 @@ static class V0443Checks2
     }
     private static bool CaseSensitiveNames(string dir)
     {
-        string probe = Path.Combine(dir, "maiuscole-" + Guid.NewGuid().ToString("N"));
+        string name = "maiuscole-" + Guid.NewGuid().ToString("N"), probe = Path.Combine(dir, name);
         File.WriteAllText(probe, "");
-        try { return !File.Exists(probe.ToUpperInvariant()); } finally { File.Delete(probe); }
+        try { return !File.Exists(Path.Combine(dir, name.ToUpperInvariant())); } finally { File.Delete(probe); }
     }
     internal static string ModelFile(string path, string value)
     {
@@ -551,7 +551,7 @@ static class V0443Checks2
                 string hex = new string('a', 32), hex2 = new string('0', 31) + "f";
                 var gone = new[] { live + ".ripristino-" + hex, live + ".ripristino-" + hex + "-journal", live + ".ripristino-" + hex2 };
                 var stay = new List<string> { live + ".ripristino-xyz", live + ".ripristino-" + hex + ".bak", Path.Combine(dir, "altro.sqlite.ripristino-" + hex), live + ".parziale-" + hex, live + ".ripristino-" + new string('a', 31), live + ".ripristino-" + hex + "0" };
-                // The upper-case name is a different file only where names are case-sensitive; elsewhere (Windows) it IS the first leftover.
+                // R0 REV8 · The upper-case name is a different file only where names are case-sensitive; elsewhere (Windows) it IS the first leftover.
                 if (CaseSensitiveNames(dir)) stay.Add(live + ".ripristino-" + hex.ToUpperInvariant());
                 foreach (string f in gone.Concat(stay)) File.WriteAllText(f, "residuo");
                 var r1 = Restore(root, copy, live, true);

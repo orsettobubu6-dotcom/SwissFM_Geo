@@ -84,7 +84,7 @@ static class V0435Checks1
             Call(mod(), "ImpostaPunto", tree, new JsonObject { ["indirizzo"] = "192.0.2.9", ["porta"] = 1884, ["utente"] = "anna", ["tls"] = true, ["password_azione"] = "mantieni" });
             var args = new object?[] { tree, new JsonObject { ["nuovo"] = true, ["nome"] = "Temperatura sala", ["indirizzo"] = "a/t", ["tipo_di_misura"] = "temperatura" }, true, null };
             Call(mod(), "ImpostaSensore", args);
-            // The file is written with the line ending of the system (CRLF on Windows, by design: Testo); the comparison is on the content.
+            // R0 REV8 · The file is written with the line ending of the system (CRLF on Windows, by design: Testo); the comparison is on the content.
             string after = ((string)Call(mod(), "Testo", tree)!).Replace("\r\n", "\n");
             Must(Block(after, "ascolto") == before, "the block «ascolto» (with the key) is the same, character for character: " + Block(after, "ascolto"));
             Must(after.Contains("\"consenti_ascolto_in_chiaro\": false"), "the consent field is kept");

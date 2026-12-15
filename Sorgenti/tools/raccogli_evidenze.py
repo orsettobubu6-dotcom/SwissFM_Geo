@@ -345,7 +345,7 @@ def costruisci_windows(cartella_win, versione, registro, ctx_data, id_windows=No
     for n, p in passi.items():
         if n in comandi:
             p["comando"] = comandi[n]
-    pl_ref = {"ruolo": "log", "file": "log.txt", "sha256": dl.sha256_del_file_o_testo(cartella_win, "log.txt", log), "sezione": dl.SEZIONE_PIATTAFORMA}
+    pl_ref = {"ruolo": "log", "file": "log.txt", "sha256": dl.sha256_del_log(cartella_win, "log.txt", log), "sezione": dl.SEZIONE_PIATTAFORMA}
     pl, id_pl, h_pl, errp = dl.deriva_piattaforma_corsa(cartella_win, pl_ref)
     amb = {"piattaforma": pl or "windows"}
     lim = ["Questa evidenza viene da un log Windows scritto da tools/windows_log.py: coerente con il log a cui punta, non prova che il log sia autentico (RR-17, RR-19).",
