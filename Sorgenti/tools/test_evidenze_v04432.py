@@ -124,8 +124,9 @@ def argomenti_giunzione(link, destinazione):
 
 
 def argomenti_nega_lettura(percorso):
-    """icacls: deny READ to Everyone (by SID) on `percorso`."""
-    return ["icacls", percorso, "/deny", "%s:(R)" % SID_TUTTI]
+    """icacls: deny READING THE DATA to Everyone (by SID) on `percorso`. R0 REV9 · (RD), not (R): the generic read right also takes away the right to read the
+    attributes and the permissions of the file, and then icacls itself cannot remove the entry again (exit 5, seen on a GitHub Windows runner)."""
+    return ["icacls", percorso, "/deny", "%s:(RD)" % SID_TUTTI]
 
 
 def argomenti_ripristina_permessi(percorso):
@@ -622,7 +623,7 @@ class TestEVD(Base):
     def test_windows_gli_argomenti_di_junction_e_permessi_usano_mklink_icacls_e_i_SID(self):
         self.assertEqual(["cmd", "/c", "mklink", "/J", "C:\\w\\giunzione", "C:\\w\\albero"], argomenti_giunzione("C:\\w\\giunzione", "C:\\w\\albero"))
         nega = argomenti_nega_lettura("C:\\w\\a b\\log.txt")
-        self.assertEqual(["icacls", "C:\\w\\a b\\log.txt", "/deny", "*S-1-1-0:(R)"], nega)
+        self.assertEqual(["icacls", "C:\\w\\a b\\log.txt", "/deny", "*S-1-1-0:(RD)"], nega)
         ripristina = argomenti_ripristina_permessi("C:\\w\\a b\\log.txt")
         self.assertEqual(["icacls", "C:\\w\\a b\\log.txt", "/remove:d", "*S-1-1-0"], ripristina)
         for argv in (nega, ripristina):
