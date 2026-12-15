@@ -76,7 +76,7 @@ jobs:
         run: dotnet run -c Release --no-build --project tests/SwissFm.ContractChecks
       - name: Experimental checks (MQTT receipts, REV6 and REV7)
         if: ${{ !cancelled() }}   # a failed step still fails the job; the later evidence is collected anyway
-        run: dotnet run -c Release --no-build --project tests/SwissFm.ExperimentalChecks
+        run: dotnet run -c Release --project tests/SwissFm.ExperimentalChecks   # not part of SwissFm.sln: built here
       - name: Publish the single-file program
         if: ${{ !cancelled() }}   # a failed step still fails the job; the later evidence is collected anyway
         run: dotnet publish src/SwissFm.Api -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish
