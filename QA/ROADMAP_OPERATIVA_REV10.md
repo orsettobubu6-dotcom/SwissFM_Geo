@@ -140,3 +140,19 @@ Non ho misure su questi gate, quindi non propongo cambi d'ordine. Tre raccomanda
 - Viene da una sessione di lavoro su un solo candidato, in ambienti non autorizzati.
 - Sui gate da G01 in poi, tranne G02, non ho nessuna misura: lì mi limito a seguire la master roadmap.
 - Le raccomandazioni del §6 sono opinioni tecniche; nessuna è stata provata come alternativa.
+
+## 8. Stato dopo l'esecuzione (R0 REV11, 15.12.2026)
+
+Eseguito con cinque agenti in parallelo e una revisione unica. Esiti in `QA/ESITO_REV11.md`.
+
+| Fase | Stato | Cosa resta |
+|---|---|---|
+| A · fermare il bersaglio | Fatto in parte: il candidato ora è la REV11 | L'accettazione del titolare |
+| B · chiudere G00 senza codice | Fatta la sola prova di `totali.csv` (60 confronti identici su 60) | GeoPackage, sorgenti storici, passo visivo sul banco, CI autorizzata |
+| C · revisione unica | Fatta: REV11 | L'elenco dei 7 difetti noti in `QA/ESITO_REV11.md` |
+| D · lavoro su G02 | Disco pieno vero e blocco lungo provati su Linux; ricevute con scadenza; copia che copre lo stato delle consegne | Decisione sullo spool (ADR 0007, proposta); G02-C06, C07, C08, C10 non toccati |
+| E · G01, G03 e seguenti | Non iniziata | Tutto: servono contratti, dati e dispositivi reali |
+
+Decisioni del §6: le raccomandazioni 2, 4, 6 e 8 sono state applicate nella REV11. La 3 è stata applicata in forma diversa: i
+messaggi senza ID restano accettati e il limite è reso visibile, perché rifiutarli avrebbe rotto la compatibilità con la
+0.4.43.3. La 5 è solo proposta. La 1 e la 7 restano del titolare.

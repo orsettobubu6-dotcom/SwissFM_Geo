@@ -1,0 +1,409 @@
+﻿2026-12-15T20:59:39.1204775Z Current runner version: '2.338.2'
+2026-12-15T20:59:39.1244078Z ##[group]Runner Image Provisioner
+2026-12-15T20:59:39.1245389Z Hosted Compute Agent
+2026-12-15T20:59:39.1246339Z Version: 20261207.648
+2026-12-15T20:59:39.1247501Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-15T20:59:39.1248803Z Build Date: 2026-12-07T12:11:09Z
+2026-12-15T20:59:39.1249950Z Worker ID: {cea9d672-b67e-4a68-9a60-8b55fa064116}
+2026-12-15T20:59:39.1251136Z Region: eastus
+2026-12-15T20:59:39.1251914Z Cloud: Azure
+2026-12-15T20:59:39.1252736Z ##[endgroup]
+2026-12-15T20:59:39.1254768Z ##[group]Operating System
+2026-12-15T20:59:39.1255769Z Microsoft Windows Server 2022
+2026-12-15T20:59:39.1256816Z 10.0.20348
+2026-12-15T20:59:39.1257735Z Datacenter
+2026-12-15T20:59:39.1258660Z ##[endgroup]
+2026-12-15T20:59:39.1259432Z ##[group]Runner Image
+2026-12-15T20:59:39.1260378Z Image: windows-2022
+2026-12-15T20:59:39.1261298Z Version: 20261207.389.1
+2026-12-15T20:59:39.1263557Z Included Software: https://github.com/actions/runner-images/blob/win22/20261207.389/images/windows/Windows2022-Readme.md
+2026-12-15T20:59:39.1266298Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261207.389
+2026-12-15T20:59:39.1267842Z ##[endgroup]
+2026-12-15T20:59:39.1269656Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T20:59:39.1272231Z Contents: read
+2026-12-15T20:59:39.1273136Z Metadata: read
+2026-12-15T20:59:39.1273944Z ##[endgroup]
+2026-12-15T20:59:39.1277092Z Secret source: Actions
+2026-12-15T20:59:39.1278527Z Cache mode: write
+2026-12-15T20:59:39.1279606Z Prepare workflow directory
+2026-12-15T20:59:39.1835980Z Prepare all required actions
+2026-12-15T20:59:39.1938724Z Getting action download info
+2026-12-15T20:59:39.4917636Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-15T20:59:39.6698769Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-15T20:59:39.8302073Z Download action repository 'actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9' (SHA:67a3573c9a986a3f9c594539f4ab511d57bb3ce9)
+2026-12-15T20:59:40.0566224Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-15T20:59:40.3746528Z Complete job name: Browser scripts of the baseline on Windows (first run ever; development run)
+2026-12-15T20:59:40.5156389Z ##[group]Run git config --global core.autocrlf false
+2026-12-15T20:59:40.5157500Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-15T20:59:40.5178311Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T20:59:40.5179436Z env:
+2026-12-15T20:59:40.5179886Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T20:59:40.5180441Z   DOTNET_NOLOGO: 1
+2026-12-15T20:59:40.5180861Z ##[endgroup]
+2026-12-15T20:59:41.3616771Z ##[group]Run git init --object-format=sha256 .
+2026-12-15T20:59:41.3617702Z [36;1mgit init --object-format=sha256 .[0m
+2026-12-15T20:59:41.3618561Z [36;1mgit remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"[0m
+2026-12-15T20:59:41.3620050Z [36;1mgit -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch --depth 1 origin "$GITHUB_REF"[0m
+2026-12-15T20:59:41.3621332Z [36;1mgit checkout --detach FETCH_HEAD[0m
+2026-12-15T20:59:41.3622003Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-15T20:59:41.3622642Z [36;1mrm -rf .git[0m
+2026-12-15T20:59:41.3638611Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T20:59:41.3639491Z env:
+2026-12-15T20:59:41.3639946Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T20:59:41.3640507Z   DOTNET_NOLOGO: 1
+2026-12-15T20:59:41.3645251Z   TOKEN: ***
+2026-12-15T20:59:41.3645702Z ##[endgroup]
+2026-12-15T20:59:41.4789728Z Initialized empty Git repository in D:/a/SwissFM_Geo/SwissFM_Geo/.git/
+2026-12-15T20:59:43.2246499Z From https://github.com/orsettobubu6-dotcom/SwissFM_Geo
+2026-12-15T20:59:43.2248055Z  * branch            claude/loving-keller-78k3xy -> FETCH_HEAD
+2026-12-15T20:59:43.2249804Z  * [new branch]      claude/loving-keller-78k3xy -> origin/claude/loving-keller-78k3xy
+2026-12-15T20:59:43.5707023Z HEAD is now at f67d16b R0 REV11: revisione unica di correzione (changelog, proposta ADR 0007, manifesto e impronte)
+2026-12-15T20:59:43.6911790Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-15T20:59:43.6912440Z with:
+2026-12-15T20:59:43.6912722Z   python-version: 3.13
+2026-12-15T20:59:43.6913068Z   check-latest: false
+2026-12-15T20:59:43.6916622Z   token: ***
+2026-12-15T20:59:43.6917017Z   update-environment: true
+2026-12-15T20:59:43.6917416Z   allow-prereleases: false
+2026-12-15T20:59:43.6917725Z   freethreaded: false
+2026-12-15T20:59:43.6918004Z env:
+2026-12-15T20:59:43.6918264Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T20:59:43.6918725Z   DOTNET_NOLOGO: 1
+2026-12-15T20:59:43.6919105Z ##[endgroup]
+2026-12-15T20:59:43.8784765Z ##[group]Installed versions
+2026-12-15T20:59:43.8887436Z (node:3836) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T20:59:43.8888866Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T20:59:43.8889908Z Successfully set up CPython (3.13.17)
+2026-12-15T20:59:43.8890917Z ##[endgroup]
+2026-12-15T20:59:43.9194867Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-15T20:59:43.9195412Z with:
+2026-12-15T20:59:43.9195658Z   node-version: 24.22.3
+2026-12-15T20:59:43.9195943Z   always-auth: false
+2026-12-15T20:59:43.9196208Z   check-latest: false
+2026-12-15T20:59:43.9199094Z   token: ***
+2026-12-15T20:59:43.9199340Z env:
+2026-12-15T20:59:43.9199579Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T20:59:43.9199885Z   DOTNET_NOLOGO: 1
+2026-12-15T20:59:43.9200230Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T20:59:43.9200826Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T20:59:43.9201376Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T20:59:43.9201873Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T20:59:43.9202364Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T20:59:43.9202762Z ##[endgroup]
+2026-12-15T20:59:44.1120339Z Attempting to download 24.22.3...
+2026-12-15T20:59:44.1305733Z (node:7752) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T20:59:44.1306723Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T20:59:44.6053786Z Acquiring 24.22.3 - x64 from https://github.com/actions/node-versions/releases/download/24.22.3-43134179821/node-24.22.3-win32-x64.7z
+2026-12-15T20:59:45.0866011Z Extracting ...
+2026-12-15T20:59:46.9564162Z Adding to the cache ...
+2026-12-15T20:59:50.9167608Z ##[group]Environment details
+2026-12-15T20:59:52.4969102Z node: v24.22.3
+2026-12-15T20:59:52.4970129Z npm: 11.19.1
+2026-12-15T20:59:52.4970462Z yarn: 1.22.22
+2026-12-15T20:59:52.4971256Z ##[endgroup]
+2026-12-15T20:59:52.5264638Z ##[group]Run actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+2026-12-15T20:59:52.5265107Z with:
+2026-12-15T20:59:52.5265310Z   global-json-file: Sorgenti/global.json
+2026-12-15T20:59:52.5265566Z   cache: false
+2026-12-15T20:59:52.5265735Z env:
+2026-12-15T20:59:52.5265908Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T20:59:52.5266143Z   DOTNET_NOLOGO: 1
+2026-12-15T20:59:52.5266469Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T20:59:52.5266937Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T20:59:52.5267409Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T20:59:52.5267822Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T20:59:52.5268991Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T20:59:52.5269307Z ##[endgroup]
+2026-12-15T20:59:52.6923233Z (node:6636) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T20:59:52.8104905Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T20:59:52.8107642Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\67a3573c9a986a3f9c594539f4ab511d57bb3ce9\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Runtime dotnet -Channel LTS
+2026-12-15T20:59:54.8121000Z dotnet-install: Downloaded file https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-win-x64.zip size is 36983775 bytes.
+2026-12-15T20:59:54.8123996Z dotnet-install: Either downloaded or local package size can not be measured. One of them may be corrupted.
+2026-12-15T20:59:54.8151564Z dotnet-install: Extracting the archive.
+2026-12-15T20:59:55.6531903Z dotnet-install: Note that the script does not ensure your Windows version is supported during the installation.
+2026-12-15T20:59:55.6540187Z dotnet-install: To check the list of supported versions, go to https://learn.microsoft.com/dotnet/core/install/windows#supported-versions
+2026-12-15T20:59:55.6547751Z dotnet-install: Installed version is 10.0.16
+2026-12-15T20:59:55.6554709Z dotnet-install: Installation finished
+2026-12-15T20:59:55.8118376Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\67a3573c9a986a3f9c594539f4ab511d57bb3ce9\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Channel 10.0
+2026-12-15T21:00:02.9925167Z dotnet-install: Downloaded file https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-win-x64.zip size is 303609984 bytes.
+2026-12-15T21:00:02.9934662Z dotnet-install: Either downloaded or local package size can not be measured. One of them may be corrupted.
+2026-12-15T21:00:02.9969902Z dotnet-install: Extracting the archive.
+2026-12-15T21:00:22.2164304Z dotnet-install: Note that the script does not ensure your Windows version is supported during the installation.
+2026-12-15T21:00:22.2169374Z dotnet-install: To check the list of supported versions, go to https://learn.microsoft.com/dotnet/core/install/windows#supported-versions
+2026-12-15T21:00:22.2176999Z dotnet-install: Installed version is 10.0.405
+2026-12-15T21:00:22.2184409Z dotnet-install: Installation finished
+2026-12-15T21:00:22.4782407Z ##[group]Run python -B -I tools/manifest_sorgente.py .
+2026-12-15T21:00:22.4782933Z [36;1mpython -B -I tools/manifest_sorgente.py .[0m
+2026-12-15T21:00:22.4783693Z [36;1mpython -m pip install --no-input -r tools/requirements-fixture.txt -r tools/requirements-ci.txt -r tools/requirements-collector.txt[0m
+2026-12-15T21:00:22.4784616Z [36;1m# Windows has no system time zone database for Python: the suites ask for Europe/Zurich[0m
+2026-12-15T21:00:22.4785168Z [36;1mpython -m pip install --no-input tzdata==2025.2[0m
+2026-12-15T21:00:22.4785532Z [36;1mpython tools/ensure_fixture.py[0m
+2026-12-15T21:00:22.4800790Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T21:00:22.4801216Z env:
+2026-12-15T21:00:22.4801420Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T21:00:22.4801679Z   DOTNET_NOLOGO: 1
+2026-12-15T21:00:22.4801996Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:00:22.4802576Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T21:00:22.4803056Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:00:22.4803489Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:00:22.4803926Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:00:22.4804458Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T21:00:22.4804713Z ##[endgroup]
+2026-12-15T21:00:24.9931661Z 6aff313c4aabb17e5df031a3bc818ccd79571727686cc3f5a43cc07719575aa8
+2026-12-15T21:00:28.4241925Z Collecting pyproj==3.7.2 (from -r tools/requirements-fixture.txt (line 2))
+2026-12-15T21:00:28.4606925Z   Downloading pyproj-3.7.2-cp313-cp313-win_amd64.whl.metadata (31 kB)
+2026-12-15T21:00:28.5600312Z Collecting PyYAML==6.0.3 (from -r tools/requirements-ci.txt (line 2))
+2026-12-15T21:00:28.5682462Z   Downloading pyyaml-6.0.3-cp313-cp313-win_amd64.whl.metadata (2.4 kB)
+2026-12-15T21:00:28.6294990Z Collecting amqtt==0.12.2 (from -r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:28.6365185Z   Downloading amqtt-0.12.2-py3-none-any.whl.metadata (6.0 kB)
+2026-12-15T21:00:28.6894202Z Collecting paho-mqtt==2.2.0 (from -r tools/requirements-collector.txt (line 3))
+2026-12-15T21:00:28.6992185Z   Downloading paho_mqtt-2.2.0-py3-none-any.whl.metadata (24 kB)
+2026-12-15T21:00:28.7720949Z Collecting certifi (from pyproj==3.7.2->-r tools/requirements-fixture.txt (line 2))
+2026-12-15T21:00:28.7790685Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-15T21:00:28.8349625Z Collecting dacite>=1.9.2 (from amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:28.8426233Z   Downloading dacite-1.9.3-py3-none-any.whl.metadata (17 kB)
+2026-12-15T21:00:28.9634457Z Collecting psutil>=7.0.0 (from amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:28.9711790Z   Downloading psutil-7.2.2-cp37-abi3-win_amd64.whl.metadata (22 kB)
+2026-12-15T21:00:29.0287130Z Collecting pwdlib>=0.3.0 (from pwdlib[argon2]>=0.3.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:29.0358179Z   Downloading pwdlib-0.4.2-py3-none-any.whl.metadata (6.2 kB)
+2026-12-15T21:00:29.0982769Z Collecting transitions>=0.9.2 (from amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:29.1108825Z   Downloading transitions-0.9.3-py2.py3-none-any.whl.metadata (97 kB)
+2026-12-15T21:00:29.1881409Z Collecting typer>=0.24.0 (from amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:29.1945906Z   Downloading typer-0.29.3-py3-none-any.whl.metadata (16 kB)
+2026-12-15T21:00:29.2559054Z Collecting typing-extensions>=4.0.0 (from amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:29.2635530Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-15T21:00:29.4494132Z Collecting websockets==15.0.1 (from amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:29.4569197Z   Downloading websockets-15.0.1-cp313-cp313-win_amd64.whl.metadata (7.0 kB)
+2026-12-15T21:00:29.6441775Z Collecting argon2-cffi>=23.1.0 (from pwdlib[argon2]>=0.3.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:29.6534969Z   Downloading argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)
+2026-12-15T21:00:29.7104835Z Collecting argon2-cffi-bindings (from argon2-cffi>=23.1.0->pwdlib[argon2]>=0.3.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:29.7167173Z   Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-win_amd64.whl.metadata (7.6 kB)
+2026-12-15T21:00:29.7715370Z Collecting six (from transitions>=0.9.2->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:29.7766956Z   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+2026-12-15T21:00:29.9349707Z Collecting pydantic>=2.5.3 (from typer>=0.24.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:29.9436852Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+2026-12-15T21:00:30.0061899Z Collecting shellingham>=1.3.0 (from typer>=0.24.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:30.0120848Z   Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+2026-12-15T21:00:30.0780449Z Collecting rich>=13.8.0 (from typer>=0.24.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:30.0855797Z   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+2026-12-15T21:00:30.1410165Z Collecting annotated-doc>=0.0.2 (from typer>=0.24.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:30.1466790Z   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+2026-12-15T21:00:30.2096938Z Collecting colorama (from typer>=0.24.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:30.2168652Z   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+2026-12-15T21:00:30.2670214Z Collecting annotated-types>=0.6.0 (from pydantic>=2.5.3->typer>=0.24.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:30.2733124Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-12-15T21:00:31.0695456Z Collecting pydantic-core==2.50.5 (from pydantic>=2.5.3->typer>=0.24.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:31.0776771Z   Downloading pydantic_core-2.50.5-cp313-cp313-win_amd64.whl.metadata (6.7 kB)
+2026-12-15T21:00:31.1377188Z Collecting typing-inspection>=0.4.4 (from pydantic>=2.5.3->typer>=0.24.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:31.1431130Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+2026-12-15T21:00:31.1961167Z Collecting markdown-it-py>=2.2.0 (from rich>=13.8.0->typer>=0.24.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:31.2024937Z   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-15T21:00:31.2621770Z Collecting pygments<3.0.0,>=2.13.0 (from rich>=13.8.0->typer>=0.24.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:31.2680858Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-15T21:00:31.3261578Z Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.8.0->typer>=0.24.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:31.3321834Z   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+2026-12-15T21:00:31.4787663Z Collecting cffi>=1.0.1 (from argon2-cffi-bindings->argon2-cffi>=23.1.0->pwdlib[argon2]>=0.3.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:31.4857517Z   Downloading cffi-2.1.1-cp313-cp313-win_amd64.whl.metadata (2.6 kB)
+2026-12-15T21:00:31.5396564Z Collecting pycparser (from cffi>=1.0.1->argon2-cffi-bindings->argon2-cffi>=23.1.0->pwdlib[argon2]>=0.3.0->amqtt==0.12.2->-r tools/requirements-collector.txt (line 2))
+2026-12-15T21:00:31.5457479Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-15T21:00:31.5798041Z Downloading pyproj-3.7.2-cp313-cp313-win_amd64.whl (6.3 MB)
+2026-12-15T21:00:31.7009861Z    ---------------------------------------- 6.3/6.3 MB 55.8 MB/s  0:00:00
+2026-12-15T21:00:31.7075528Z Downloading pyyaml-6.0.3-cp313-cp313-win_amd64.whl (154 kB)
+2026-12-15T21:00:31.7381213Z Downloading amqtt-0.12.2-py3-none-any.whl (136 kB)
+2026-12-15T21:00:31.7663083Z Downloading paho_mqtt-2.2.0-py3-none-any.whl (77 kB)
+2026-12-15T21:00:31.7965400Z Downloading websockets-15.0.1-cp313-cp313-win_amd64.whl (176 kB)
+2026-12-15T21:00:31.8280411Z Downloading dacite-1.9.3-py3-none-any.whl (16 kB)
+2026-12-15T21:00:31.8620816Z Downloading psutil-7.2.2-cp37-abi3-win_amd64.whl (137 kB)
+2026-12-15T21:00:31.8916891Z Downloading pwdlib-0.4.2-py3-none-any.whl (9.9 kB)
+2026-12-15T21:00:31.9151443Z Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+2026-12-15T21:00:31.9471237Z Downloading transitions-0.9.3-py2.py3-none-any.whl (112 kB)
+2026-12-15T21:00:31.9766968Z Downloading typer-0.29.3-py3-none-any.whl (121 kB)
+2026-12-15T21:00:32.0074282Z Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+2026-12-15T21:00:32.0356386Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+2026-12-15T21:00:32.0950637Z Downloading pydantic_core-2.50.5-cp313-cp313-win_amd64.whl (2.3 MB)
+2026-12-15T21:00:32.1454837Z    ---------------------------------------- 2.3/2.3 MB 43.2 MB/s  0:00:00
+2026-12-15T21:00:32.1560946Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-12-15T21:00:32.2668749Z Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+2026-12-15T21:00:32.2973800Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-15T21:00:32.3267213Z    ---------------------------------------- 1.3/1.3 MB 37.6 MB/s  0:00:00
+2026-12-15T21:00:32.3325126Z Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+2026-12-15T21:00:32.3679051Z Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+2026-12-15T21:00:32.3995092Z Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+2026-12-15T21:00:32.4245956Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-15T21:00:32.4485556Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+2026-12-15T21:00:32.5222851Z Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-win_amd64.whl (25 kB)
+2026-12-15T21:00:32.5552212Z Downloading cffi-2.1.1-cp313-cp313-win_amd64.whl (185 kB)
+2026-12-15T21:00:32.5839385Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-15T21:00:32.6081909Z Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+2026-12-15T21:00:32.6332893Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-15T21:00:32.6620590Z Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+2026-12-15T21:00:33.0236278Z Installing collected packages: websockets, typing-extensions, six, shellingham, PyYAML, pygments, pycparser, pwdlib, psutil, paho-mqtt, mdurl, dacite, colorama, certifi, annotated-types, annotated-doc, typing-inspection, transitions, pyproj, pydantic-core, markdown-it-py, cffi, rich, pydantic, argon2-cffi-bindings, typer, argon2-cffi, amqtt
+2026-12-15T21:00:41.6563758Z 
+2026-12-15T21:00:41.6603459Z Successfully installed PyYAML-6.0.3 amqtt-0.12.2 annotated-doc-0.0.7 annotated-types-0.8.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 certifi-2026.11.20 cffi-2.1.1 colorama-0.4.6 dacite-1.9.3 markdown-it-py-4.3.0 mdurl-0.1.2 paho-mqtt-2.2.0 psutil-7.2.2 pwdlib-0.4.2 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pyproj-3.7.2 rich-15.0.0 shellingham-1.5.4 six-1.17.0 transitions-0.9.3 typer-0.29.3 typing-extensions-4.16.0 typing-inspection-0.4.5 websockets-15.0.1
+2026-12-15T21:00:41.6624656Z 
+2026-12-15T21:00:41.6627067Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-15T21:00:41.6628030Z [notice] To update, run: python.exe -m pip install --upgrade pip
+2026-12-15T21:00:42.8673352Z Collecting tzdata==2025.2
+2026-12-15T21:00:42.8989934Z   Downloading tzdata-2025.2-py2.py3-none-any.whl.metadata (1.4 kB)
+2026-12-15T21:00:42.9267758Z Downloading tzdata-2025.2-py2.py3-none-any.whl (347 kB)
+2026-12-15T21:00:43.0551567Z Installing collected packages: tzdata
+2026-12-15T21:00:43.7476263Z Successfully installed tzdata-2025.2
+2026-12-15T21:00:43.7500484Z 
+2026-12-15T21:00:43.7503490Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-15T21:00:43.7504607Z [notice] To update, run: python.exe -m pip install --upgrade pip
+2026-12-15T21:00:43.8599406Z Fixture presente: D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\fixtures\management_synthetic_2025.sqlite
+2026-12-15T21:00:43.8841002Z ##[group]Run cp -r . "$RUNNER_TEMP/g00_base"
+2026-12-15T21:00:43.8841537Z [36;1mcp -r . "$RUNNER_TEMP/g00_base"[0m
+2026-12-15T21:00:43.8841924Z [36;1mcd "$RUNNER_TEMP/g00_base"[0m
+2026-12-15T21:00:43.8842350Z [36;1mdotnet build SwissFm.sln -c Debug -warnaserror[0m
+2026-12-15T21:00:43.8842873Z [36;1mdotnet build SwissFm.sln -c Release -warnaserror[0m
+2026-12-15T21:00:43.8859647Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T21:00:43.8860118Z env:
+2026-12-15T21:00:43.8860347Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T21:00:43.8860628Z   DOTNET_NOLOGO: 1
+2026-12-15T21:00:43.8860960Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:00:43.8861716Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T21:00:43.8862263Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:00:43.8862799Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:00:43.8863292Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:00:43.8863701Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T21:00:43.8863997Z ##[endgroup]
+2026-12-15T21:00:46.9964443Z   Determining projects to restore...
+2026-12-15T21:00:47.8956265Z   Restored D:\a\_temp\g00_base\src\SwissFm.Domain\SwissFm.Domain.csproj (in 150 ms).
+2026-12-15T21:00:50.0882786Z   Restored D:\a\_temp\g00_base\src\SwissFm.Infrastructure\SwissFm.Infrastructure.csproj (in 2.37 sec).
+2026-12-15T21:00:50.0897232Z   Restored D:\a\_temp\g00_base\src\SwissFm.Geo\SwissFm.Geo.csproj (in 2.37 sec).
+2026-12-15T21:00:50.0903123Z   Restored D:\a\_temp\g00_base\src\SwissFm.Collector\SwissFm.Collector.csproj (in 2.17 sec).
+2026-12-15T21:00:50.0905300Z   Restored D:\a\_temp\g00_base\tests\SwissFm.ContractChecks\SwissFm.ContractChecks.csproj (in 2.37 sec).
+2026-12-15T21:00:50.0957071Z   Restored D:\a\_temp\g00_base\src\SwissFm.Application\SwissFm.Application.csproj (in 5 ms).
+2026-12-15T21:00:50.0958133Z   Restored D:\a\_temp\g00_base\src\SwissFm.Analisi\SwissFm.Analisi.csproj (in 2 ms).
+2026-12-15T21:00:50.1020688Z   Restored D:\a\_temp\g00_base\src\SwissFm.Api\SwissFm.Api.csproj (in 7 ms).
+2026-12-15T21:00:54.3712933Z   SwissFm.Domain -> D:\a\_temp\g00_base\src\SwissFm.Domain\bin\Debug\net10.0\SwissFm.Domain.dll
+2026-12-15T21:00:54.6676772Z   SwissFm.Analisi -> D:\a\_temp\g00_base\src\SwissFm.Analisi\bin\Debug\net10.0\SwissFm.Analisi.dll
+2026-12-15T21:00:55.0961303Z   SwissFm.Infrastructure -> D:\a\_temp\g00_base\src\SwissFm.Infrastructure\bin\Debug\net10.0\SwissFm.Infrastructure.dll
+2026-12-15T21:00:59.6568475Z   SwissFm.Geo -> D:\a\_temp\g00_base\src\SwissFm.Geo\bin\Debug\net10.0\SwissFm.Geo.dll
+2026-12-15T21:00:59.6707831Z   SwissFm.Application -> D:\a\_temp\g00_base\src\SwissFm.Application\bin\Debug\net10.0\SwissFm.Application.dll
+2026-12-15T21:01:29.3171613Z   SwissFm.ContractChecks -> D:\a\_temp\g00_base\tests\SwissFm.ContractChecks\bin\Debug\net10.0\SwissFm.ContractChecks.dll
+2026-12-15T21:01:42.7958858Z   SwissFm.Collector -> D:\a\_temp\g00_base\src\SwissFm.Collector\bin\Debug\net10.0\SwissFm.Raccoglitore.dll
+2026-12-15T21:01:42.9431136Z   SwissFm.Api -> D:\a\_temp\g00_base\src\SwissFm.Api\bin\Debug\net10.0\SwissFm.Api.dll
+2026-12-15T21:01:42.9669805Z 
+2026-12-15T21:01:42.9678911Z Build succeeded.
+2026-12-15T21:01:42.9679469Z     0 Warning(s)
+2026-12-15T21:01:42.9679822Z     0 Error(s)
+2026-12-15T21:01:42.9682365Z 
+2026-12-15T21:01:42.9682699Z Time Elapsed 00:00:58.04
+2026-12-15T21:01:44.4845432Z   Determining projects to restore...
+2026-12-15T21:01:45.2183295Z   Restored D:\a\_temp\g00_base\src\SwissFm.Analisi\SwissFm.Analisi.csproj (in 122 ms).
+2026-12-15T21:01:45.2248600Z   Restored D:\a\_temp\g00_base\src\SwissFm.Domain\SwissFm.Domain.csproj (in 171 ms).
+2026-12-15T21:01:45.4271746Z   Restored D:\a\_temp\g00_base\src\SwissFm.Geo\SwissFm.Geo.csproj (in 173 ms).
+2026-12-15T21:01:45.4316987Z   Restored D:\a\_temp\g00_base\src\SwissFm.Infrastructure\SwissFm.Infrastructure.csproj (in 452 ms).
+2026-12-15T21:01:45.4318477Z   Restored D:\a\_temp\g00_base\tests\SwissFm.ContractChecks\SwissFm.ContractChecks.csproj (in 182 ms).
+2026-12-15T21:01:45.4540988Z   Restored D:\a\_temp\g00_base\src\SwissFm.Api\SwissFm.Api.csproj (in 441 ms).
+2026-12-15T21:01:45.4542550Z   Restored D:\a\_temp\g00_base\src\SwissFm.Application\SwissFm.Application.csproj (in 22 ms).
+2026-12-15T21:01:45.4602521Z   Restored D:\a\_temp\g00_base\src\SwissFm.Collector\SwissFm.Collector.csproj (in 26 ms).
+2026-12-15T21:01:47.2400488Z   SwissFm.Analisi -> D:\a\_temp\g00_base\src\SwissFm.Analisi\bin\Release\net10.0\SwissFm.Analisi.dll
+2026-12-15T21:01:47.2788776Z   SwissFm.Domain -> D:\a\_temp\g00_base\src\SwissFm.Domain\bin\Release\net10.0\SwissFm.Domain.dll
+2026-12-15T21:01:47.5985036Z   SwissFm.Infrastructure -> D:\a\_temp\g00_base\src\SwissFm.Infrastructure\bin\Release\net10.0\SwissFm.Infrastructure.dll
+2026-12-15T21:01:49.5221579Z   SwissFm.Application -> D:\a\_temp\g00_base\src\SwissFm.Application\bin\Release\net10.0\SwissFm.Application.dll
+2026-12-15T21:01:49.5227077Z   SwissFm.Geo -> D:\a\_temp\g00_base\src\SwissFm.Geo\bin\Release\net10.0\SwissFm.Geo.dll
+2026-12-15T21:02:04.8962035Z   SwissFm.ContractChecks -> D:\a\_temp\g00_base\tests\SwissFm.ContractChecks\bin\Release\net10.0\SwissFm.ContractChecks.dll
+2026-12-15T21:02:04.9275566Z   SwissFm.Api -> D:\a\_temp\g00_base\src\SwissFm.Api\bin\Release\net10.0\SwissFm.Api.dll
+2026-12-15T21:02:05.1360918Z   SwissFm.Collector -> D:\a\_temp\g00_base\src\SwissFm.Collector\bin\Release\net10.0\SwissFm.Raccoglitore.dll
+2026-12-15T21:02:05.2545400Z 
+2026-12-15T21:02:05.2551209Z Build succeeded.
+2026-12-15T21:02:05.2552688Z     0 Warning(s)
+2026-12-15T21:02:05.2553503Z     0 Error(s)
+2026-12-15T21:02:05.2554353Z 
+2026-12-15T21:02:05.2555038Z Time Elapsed 00:00:21.84
+2026-12-15T21:02:05.3231816Z ##[group]Run mkdir -p "$RUNNER_TEMP/pptr" "$RUNNER_TEMP/bin"
+2026-12-15T21:02:05.3232566Z [36;1mmkdir -p "$RUNNER_TEMP/pptr" "$RUNNER_TEMP/bin"[0m
+2026-12-15T21:02:05.3233508Z [36;1m(cd "$RUNNER_TEMP/pptr" && npm init -y >/dev/null && npm install --no-audit --no-fund puppeteer-core@26.1.0)[0m
+2026-12-15T21:02:05.3234991Z [36;1mcommand -v python3 || { cp "$(python -c 'import sys;print(sys.executable)')" "$RUNNER_TEMP/bin/python3.exe" && cygpath -w "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"; }[0m
+2026-12-15T21:02:05.3236632Z [36;1m"/c/Program Files/Google/Chrome/Application/chrome.exe" --version || ls "/c/Program Files/Google/Chrome/Application"[0m
+2026-12-15T21:02:05.3263150Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T21:02:05.3263819Z env:
+2026-12-15T21:02:05.3264131Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T21:02:05.3264604Z   DOTNET_NOLOGO: 1
+2026-12-15T21:02:05.3265120Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:02:05.3265927Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T21:02:05.3266733Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:02:05.3267462Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:02:05.3268186Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:02:05.3268793Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T21:02:05.3269214Z ##[endgroup]
+2026-12-15T21:02:12.1447742Z 
+2026-12-15T21:02:12.1448424Z added 25 packages in 3s
+2026-12-15T21:02:12.1852808Z /c/hostedtoolcache/windows/Python/3.13.17/x64/python3
+2026-12-15T21:02:15.3929862Z Google Chrome 158.0.8127.108 
+2026-12-15T21:02:15.4367983Z ##[group]Run export SWISSFM_PUPPETEER="$(cygpath -w "$RUNNER_TEMP/pptr/node_modules/puppeteer-core")"
+2026-12-15T21:02:15.4368935Z [36;1mexport SWISSFM_PUPPETEER="$(cygpath -w "$RUNNER_TEMP/pptr/node_modules/puppeteer-core")"[0m
+2026-12-15T21:02:15.4369782Z [36;1mpython -B ../QA/browser_windows.py . "$RUNNER_TEMP/g00_base" "$RUNNER_TEMP/browser_out"[0m
+2026-12-15T21:02:15.4385361Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T21:02:15.4385818Z env:
+2026-12-15T21:02:15.4386029Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T21:02:15.4386296Z   DOTNET_NOLOGO: 1
+2026-12-15T21:02:15.4386620Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:02:15.4387179Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T21:02:15.4387729Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:02:15.4388282Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:02:15.4388772Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:02:15.4389184Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T21:02:15.4389773Z   SWISSFM_CHROME: C:\Program Files\Google\Chrome\Application\chrome.exe
+2026-12-15T21:02:15.4390194Z ##[endgroup]
+2026-12-15T21:04:40.8449769Z PASS     browser_impostazioni_v04433      rc=0 141s FAIL lines=0 left=0 | TOTALE 85 riusciti, 0 falliti
+2026-12-15T21:05:05.0979791Z FAIL     browser_visiva_v04432            rc=1 23s FAIL lines=12 left=0 | TOTALE ok=30 FAIL=12
+2026-12-15T21:05:45.2759153Z PASS     browser_verdetto_v0442           rc=0 39s FAIL lines=0 left=0 | TOTALE ok=87 FAIL=0
+2026-12-15T21:06:20.9940267Z PASS     browser_collegare_v0441          rc=0 35s FAIL lines=0 left=0 | TOTALE ok=76 FAIL=0
+2026-12-15T21:08:04.8926817Z PASS     browser_grafici_v0440            rc=0 103s FAIL lines=0 left=0 | TOTALE ok=90 FAIL=0
+2026-12-15T21:09:23.6966547Z PASS     browser_analisi_v0439            rc=0 78s FAIL lines=0 left=0 | TOTALE ok=67 FAIL=0
+2026-12-15T21:12:23.8055555Z FAIL     browser_uso_v0438                rc=1 179s FAIL lines=1 left=0 | POSIZIONE Y del primo campo al primo avvio a 390 px: prima (0.4.37) 829 px, dopo 376 px.
+2026-12-15T21:12:37.6510385Z PASS     browser_correzioni_v0437         rc=0 13s FAIL lines=0 left=0 | TOTALE ok=9 FAIL=0
+2026-12-15T21:15:25.6368855Z PASS     browser_uso_v0436                rc=0 167s FAIL lines=0 left=0 | POSIZIONE Y del primo campo a 390 px: prima 1176 px, dopo 376 px.
+2026-12-15T21:16:47.2792811Z PASS     browser_uso_v0435                rc=0 81s FAIL lines=0 left=0 | AZIONI dal primo avvio alla prima lettura: 8 (Invio 4 + campi 4); Tab: 36
+2026-12-15T21:18:32.9567164Z PASS     browser_raccoglitore_v0434       rc=0 105s FAIL lines=0 left=0 | TOTALE ok=32 FAIL=0
+2026-12-15T21:18:32.9570853Z TOTALE BROWSER: 9 PASS, 2 FAIL
+2026-12-15T21:18:32.9714440Z ##[error]Process completed with exit code 1.
+2026-12-15T21:18:32.9958024Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-15T21:18:32.9958701Z with:
+2026-12-15T21:18:32.9959011Z   name: browser-windows-log
+2026-12-15T21:18:32.9959804Z   path: D:\a\_temp/browser_out/*.log
+D:\a\_temp/browser_out/esiti.tsv
+D:\a\_temp/browser_out/shots_*/**
+
+2026-12-15T21:18:32.9960523Z   if-no-files-found: warn
+2026-12-15T21:18:32.9960872Z   retention-days: 14
+2026-12-15T21:18:32.9961214Z   compression-level: 6
+2026-12-15T21:18:32.9961547Z   overwrite: false
+2026-12-15T21:18:32.9961881Z   include-hidden-files: false
+2026-12-15T21:18:32.9962304Z env:
+2026-12-15T21:18:32.9962615Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T21:18:32.9962989Z   DOTNET_NOLOGO: 1
+2026-12-15T21:18:32.9963425Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:18:32.9964106Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T21:18:32.9964850Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:18:32.9965442Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:18:32.9966034Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T21:18:32.9966550Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T21:18:32.9966929Z ##[endgroup]
+2026-12-15T21:18:33.1911825Z (node:2328) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T21:18:33.1913392Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T21:18:33.2543458Z With the provided path, there will be 132 files uploaded
+2026-12-15T21:18:33.2549390Z Artifact name is valid!
+2026-12-15T21:18:33.2551489Z Root directory input is valid!
+2026-12-15T21:18:33.4917304Z Beginning upload of artifact content to blob storage
+2026-12-15T21:18:33.8649199Z (node:2328) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-15T21:18:34.0227024Z Uploaded bytes 8388608
+2026-12-15T21:18:34.3961212Z Uploaded bytes 16777216
+2026-12-15T21:18:34.6866203Z Uploaded bytes 25165824
+2026-12-15T21:18:35.0186638Z Uploaded bytes 33554432
+2026-12-15T21:18:35.0488569Z Uploaded bytes 34241773
+2026-12-15T21:18:35.0693596Z Finished uploading artifact content to blob storage!
+2026-12-15T21:18:35.0698486Z SHA256 digest of uploaded artifact zip is 4441429238982c261080ab486dce4663d69e27f0d8a8e2ff5975c152d466872e
+2026-12-15T21:18:35.0700639Z Finalizing artifact upload
+2026-12-15T21:18:35.4205161Z Artifact browser-windows-log.zip successfully finalized. Artifact ID 16932075736
+2026-12-15T21:18:35.4207274Z Artifact browser-windows-log has been successfully uploaded! Final size is 34241773 bytes. Artifact ID is 16932075736
+2026-12-15T21:18:35.4219471Z Artifact download URL: https://github.com/orsettobubu6-dotcom/SwissFM_Geo/actions/runs/49646028577/artifacts/16932075736
+2026-12-15T21:18:35.4483310Z Cleaning up orphan processes
+2026-12-15T21:18:35.4876831Z Terminate orphan process: pid (6036) (msedge)
+2026-12-15T21:18:35.4984283Z Terminate orphan process: pid (4308) (msedge)
+2026-12-15T21:18:35.5079760Z Terminate orphan process: pid (3240) (msedge)
+2026-12-15T21:18:35.5439185Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,110 @@
+{
+ "kind": "development probe, not gate evidence",
+ "probe": "totali.csv with a fixed snapshot, readings arriving all the time",
+ "mode": "ordinary MQTT (no experimental switch)",
+ "platform": "linux",
+ "broker": "mosquitto version 2.0.18",
+ "source_tree_sha256": "6aff313c4aabb17e5df031a3bc818ccd79571727686cc3f5a43cc07719575aa8",
+ "collector_dll_sha256": "6a747f4b9ee3a737e3b89d45d7221d53f89b89dd0d894b67ef12d7465d623027",
+ "seed": 20261215,
+ "scenarios": [
+  {
+   "name": "A istantanea fissata: zip della pagina contro comando e contro pagina, 60 giri",
+   "status": "PASS",
+   "iterations": 60,
+   "command_identical": 60,
+   "command_different": 0,
+   "command_refused": 0,
+   "totali_csv_identical": 60,
+   "totali_csv_different": 0,
+   "page_again_identical": 60,
+   "page_again_different": 0,
+   "refusals": {},
+   "files_compared": [
+    "copertura.csv",
+    "escluse.csv",
+    "eventi.csv",
+    "istantanea.json",
+    "raffronto.csv",
+    "superamenti.csv",
+    "totali.csv",
+    "totali_esclusi.csv",
+    "totali_raffronto.csv"
+   ],
+   "readings_arrived_between_zip_and_command_min": 4,
+   "readings_arrived_between_zip_and_command_max": 8,
+   "differences": [],
+   "seconds": 99.8
+  },
+  {
+   "name": "B controllo senza istantanea: la sonda vede il fenomeno, 20 giri",
+   "status": "PASS",
+   "iterations": 20,
+   "byte_identical": 0,
+   "byte_different": 20,
+   "different_beyond_the_instant_lines": 20,
+   "identical_beyond_the_instant_lines": 0,
+   "files_byte_different": {
+    "copertura.csv": 20,
+    "escluse.csv": 20,
+    "eventi.csv": 20,
+    "istantanea.json": 20,
+    "raffronto.csv": 20,
+    "superamenti.csv": 20,
+    "totali.csv": 20,
+    "totali_esclusi.csv": 20,
+    "totali_raffronto.csv": 20
+   },
+   "files_different_beyond_the_instant_lines": {
+    "copertura.csv": 20,
+    "escluse.csv": 20,
+    "raffronto.csv": 20,
+    "totali.csv": 20,
+    "totali_raffronto.csv": 20,
+    "superamenti.csv": 1
+   },
+   "readings_arrived_between_min": 4,
+   "example": {
+    "iteration": 1,
+    "file": "totali.csv",
+    "lines": [
+     {
+      "page": "CNT;Contatore di energia DEV;kWh;contatore;giorno;2026-12-15;2026-12-14T23:00:00Z;2026-12-15T23:00:00Z;calcolabile;100.0;96.28;;;;234;0;0;",
+      "command": "CNT;Contatore di energia DEV;kWh;contatore;giorno;2026-12-15;2026-12-14T23:00:00Z;2026-12-15T23:00:00Z;calcolabile;99.9;96.29;;;;235;0;0;"
+     },
+     {
+      "page": "CNT;Contatore di energia DEV;kWh;contatore;mese;2026-12;2026-11-30T23:00:00Z;2026-12-31T23:00:00Z;calcolabile;100.0;310.48;;;;540;0;0;",
+      "command": "CNT;Contatore di energia DEV;kWh;contatore;mese;2026-12;2026-11-30T23:00:00Z;2026-12-31T23:00:00Z;calcolabile;99.9;310.49;;;;541;0;0;"
+     },
+     {
+      "page": "TEMP;Temperatura DEV;C;valore;giorno;2026-12-15;2026-12-14T23:00:00Z;2026-12-15T23:00:00Z;calcolabile;99.9;;19;21.606;24.9;233;;;",
+      "command": "TEMP;Temperatura DEV;C;valore;giorno;2026-12-15;2026-12-14T23:00:00Z;2026-12-15T23:00:00Z;calcolabile;99.9;;19;21.633;24.9;235;;;"
+     },
+     {
+      "page": "TEMP;Temperatura DEV;C;valore;mese;2026-12;2026-11-30T23:00:00Z;2026-12-31T23:00:00Z;calcolabile;99.9;;19;21.205;24.9;540;;;",
+      "command": "TEMP;Temperatura DEV;C;valore;mese;2026-12;2026-11-30T23:00:00Z;2026-12-31T23:00:00Z;calcolabile;99.9;;19;21.219;24.9;542;;;"
+     }
+    ]
+   }
+  },
+  {
+   "name": "C uno scarto arriva fra lo zip e il comando: rifiuto detto oppure file identici, 10 giri",
+   "status": "PASS",
+   "iterations": 10,
+   "rejects_recorded_by_the_archive_meanwhile": 10,
+   "identical": 10,
+   "refused_with_a_sentence": 0,
+   "silently_different": 0,
+   "refusals": {},
+   "differences": []
+  }
+ ],
+ "period": {
+  "da": "2026-12-12",
+  "a": "2026-12-15",
+  "note": "ends today: the day and the month are still running"
+ },
+ "feed_messages_sent": 576,
+ "readings_in_archive_at_end": 1905,
+ "collector_log_error_lines": 0
+}

@@ -1,0 +1,542 @@
+[
+ {
+  "passo": "piattaforma",
+  "esito": "PASS",
+  "secondi": 2,
+  "ultime_righe": [
+   "FIXTURE_SHA256 cda11090aa92465cf45ae2cd9529837f0c6ac294c7deef5cf4b7eccb7921aec7  fixtures/management_synthetic_2025.sqlite (parte dell hash sorgente)",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "build Debug -warnaserror",
+  "esito": "PASS",
+  "secondi": 30,
+  "ultime_righe": [
+   "Time Elapsed 00:00:28.03",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "build Release -warnaserror",
+  "esito": "PASS",
+  "secondi": 24,
+  "ultime_righe": [
+   "Time Elapsed 00:00:23.08",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "ContractChecks",
+  "esito": "PASS",
+  "secondi": 223,
+  "ultime_righe": [
+   "TOTAL PASSED=525 FAILED=0 SKIPPED=21",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "inventario dei controlli saltati",
+  "esito": "PASS",
+  "secondi": 2,
+  "ultime_righe": [
+   "saltati 21, critici 20",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Puro test_verifica_roadmap",
+  "esito": "PASS",
+  "secondi": 4,
+  "ultime_righe": [
+   "TOTALE: 56 prove, 0 fallite, 0 errori",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Puro test_strumenti_v04432",
+  "esito": "PASS",
+  "secondi": 32,
+  "ultime_righe": [
+   "TOTALE: 125 prove, 0 fallite, 0 errori, 5 saltate",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Puro test_evidenze_v04432",
+  "esito": "PASS",
+  "secondi": 18,
+  "ultime_righe": [
+   "TOTALE: 77 prove, 0 fallite, 0 errori, 1 saltate",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Puro test_ci_v04432",
+  "esito": "PASS",
+  "secondi": 2,
+  "ultime_righe": [
+   "TOTALE: 25 prove, 0 fallite, 0 errori, 0 saltate",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Puro test_ci_v04433",
+  "esito": "PASS",
+  "secondi": 30,
+  "ultime_righe": [
+   "TOTALE: 63 prove, 0 fallite, 0 errori, 0 saltate",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "SQL test_fm_v030_sql",
+  "esito": "PASS",
+  "secondi": 3,
+  "ultime_righe": [
+   "PASS TOTAL 23 SQL/schema checks; no file modified outside temporary copy",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "SQL test_telemetry_v031_sql",
+  "esito": "PASS",
+  "secondi": 2,
+  "ultime_righe": [
+   "PASS: 16/16 checks (no user database modified)",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "SQL test_alarm_energy_v033_sql",
+  "esito": "PASS",
+  "secondi": 2,
+  "ultime_righe": [
+   "OK",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_base_v0443",
+  "esito": "PASS",
+  "secondi": 24,
+  "ultime_righe": [
+   "TOTALE ok=125 FAIL=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_correzioni_v0443",
+  "esito": "PASS",
+  "secondi": 72,
+  "ultime_righe": [
+   "TOTALE ok=168 FAIL=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_verdetto_v04431",
+  "esito": "PASS",
+  "secondi": 8,
+  "ultime_righe": [
+   "TOTALE: 55 superati, 0 falliti",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_matematica_v04432",
+  "esito": "PASS",
+  "secondi": 12,
+  "ultime_righe": [
+   "TOTALE: 59 superati, 0 falliti",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_matematica_v04433",
+  "esito": "PASS",
+  "secondi": 20,
+  "ultime_righe": [
+   "TOTALE: 29 superati, 0 falliti",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_precondizione_v04433",
+  "esito": "PASS",
+  "secondi": 2,
+  "ultime_righe": [
+   "TOTALE ok=19 FAIL=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_sqlite_v04431",
+  "esito": "PASS",
+  "secondi": 22,
+  "ultime_righe": [
+   "TOTALE: 30 superati, 0 falliti, 2 NOT_RUN",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_riserve_v04431",
+  "esito": "PASS",
+  "secondi": 14,
+  "ultime_righe": [
+   "TOTALE ok=27 FAIL=0 LIMITE_NOTO=1",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_cybersecurity_v04431",
+  "esito": "PASS",
+  "secondi": 12,
+  "ultime_righe": [
+   "TOTALE ok=87 FAIL=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_cybersecurity_v04432",
+  "esito": "PASS",
+  "secondi": 86,
+  "ultime_righe": [
+   "L'assenza di rilievi non e' una certificazione di sicurezza.",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_compat_v04431",
+  "esito": "NOT_RUN",
+  "secondi": 2,
+  "ultime_righe": [
+   "NOT_RUN: SWISSFM_REL_BASE non impostata: indicare la cartella che contiene rel0441, rel0442, rel0443 (le sorgenti consegnate delle versioni precedenti)",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_compat_v04432",
+  "esito": "NOT_RUN",
+  "secondi": 2,
+  "ultime_righe": [
+   "NOT_RUN: SWISSFM_REL_BASE non impostata: indicare la cartella che contiene rel0441, rel0442, rel0443 e rel04431/SwissFM_Geo_v0.4.43.1_SORGENTI.zip (le sorgenti consegnate delle quattro versioni precedenti)",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_compat_v04433",
+  "esito": "NOT_RUN",
+  "secondi": 2,
+  "ultime_righe": [
+   "NOT_RUN: SWISSFM_REL_BASE non impostata: indicare la cartella che contiene rel0441, rel0442, rel0443 e rel04431/SwissFM_Geo_v0.4.43.1_SORGENTI.zip (le sorgenti consegnate delle quattro versioni precedenti)",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_regressioni_v04431",
+  "esito": "NOT_RUN",
+  "secondi": 2,
+  "ultime_righe": [
+   "NOT_RUN: SWISSFM_REL_BASE non impostata: indicare la cartella che contiene rel0441, rel0442, rel0443 (le sorgenti consegnate delle versioni precedenti)",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_regressioni_v04432",
+  "esito": "NOT_RUN",
+  "secondi": 2,
+  "ultime_righe": [
+   "NOT_RUN: SWISSFM_REL_BASE non impostata: indicare la cartella che contiene rel0441, rel0442, rel0443 e rel04431/SwissFM_Geo_v0.4.43.1_SORGENTI.zip (le sorgenti consegnate delle quattro versioni precedenti)",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_verdetto_v0442",
+  "esito": "PASS",
+  "secondi": 8,
+  "ultime_righe": [
+   "TOTALE: 59 superati, 0 falliti",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_collegare_v0441",
+  "esito": "PASS",
+  "secondi": 30,
+  "ultime_righe": [
+   "TOTALE: 146 controlli, 146 riusciti, 0 FAIL",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_grafici_v0440",
+  "esito": "PASS",
+  "secondi": 122,
+  "ultime_righe": [
+   "TOTALE: 165 controlli, 165 riusciti, 0 FAIL",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_analisi_v0439",
+  "esito": "PASS",
+  "secondi": 18,
+  "ultime_righe": [
+   "TOTALE: 119 controlli, 119 riusciti, 0 FAIL",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_uso_v0438",
+  "esito": "PASS",
+  "secondi": 138,
+  "ultime_righe": [
+   "TOTALE: 159 controlli, 159 riusciti, 0 FAIL",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_correzioni_v0437",
+  "esito": "PASS",
+  "secondi": 74,
+  "ultime_righe": [
+   "TOTALE: 11 controlli, 11 riusciti, 0 FAIL",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_uso_v0436",
+  "esito": "PASS",
+  "secondi": 99,
+  "ultime_righe": [
+   "TOTALE: 96 controlli, 96 riusciti, 0 FAIL",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_uso_v0435",
+  "esito": "PASS",
+  "secondi": 70,
+  "ultime_righe": [
+   "TOTALE: 133 controlli, 133 riusciti, 0 FAIL",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_correzioni_v0434",
+  "esito": "PASS",
+  "secondi": 132,
+  "ultime_righe": [
+   "TOTALE PASS=74 FAIL=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_analisi_v0433",
+  "esito": "PASS",
+  "secondi": 42,
+  "ultime_righe": [
+   "TOTALE PASS=204 FAIL=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_analisi_v0432",
+  "esito": "PASS",
+  "secondi": 12,
+  "ultime_righe": [
+   "TOTALE PASS=134 FAIL=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Python test_raccoglitore_v0431",
+  "esito": "PASS",
+  "secondi": 141,
+  "ultime_righe": [
+   "TOTALE PASS=111 FAIL=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Geo + archivio ripristinato (spazio di rete privato)",
+  "esito": "PASS",
+  "secondi": 252,
+  "ultime_righe": [
+   "TOTALE ok=13 FAIL=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Browser browser_impostazioni_v04433",
+  "esito": "PASS",
+  "secondi": 92,
+  "ultime_righe": [
+   "TOTALE 85 riusciti, 0 falliti",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Browser browser_visiva_v04432",
+  "esito": "FAIL",
+  "secondi": 24,
+  "ultime_righe": [
+   "TOTALE ok=38 FAIL=4",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Browser browser_verdetto_v0442",
+  "esito": "PASS",
+  "secondi": 40,
+  "ultime_righe": [
+   "TOTALE ok=87 FAIL=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Browser browser_collegare_v0441",
+  "esito": "PASS",
+  "secondi": 36,
+  "ultime_righe": [
+   "TOTALE ok=76 FAIL=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Browser browser_grafici_v0440",
+  "esito": "PASS",
+  "secondi": 102,
+  "ultime_righe": [
+   "TOTALE ok=90 FAIL=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Browser browser_analisi_v0439",
+  "esito": "PASS",
+  "secondi": 76,
+  "ultime_righe": [
+   "TOTALE ok=67 FAIL=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Browser browser_uso_v0438",
+  "esito": "PASS",
+  "secondi": 130,
+  "ultime_righe": [
+   "POSIZIONE Y del primo campo al primo avvio a 390 px: prima (0.4.37) 829 px, dopo 376 px.",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Browser browser_correzioni_v0437",
+  "esito": "PASS",
+  "secondi": 12,
+  "ultime_righe": [
+   "TOTALE ok=9 FAIL=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Browser browser_uso_v0436",
+  "esito": "PASS",
+  "secondi": 148,
+  "ultime_righe": [
+   "POSIZIONE Y del primo campo a 390 px: prima 1176 px, dopo 376 px.",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Browser browser_uso_v0435",
+  "esito": "PASS",
+  "secondi": 82,
+  "ultime_righe": [
+   "AZIONI dal primo avvio alla prima lettura: 8 (Invio 4 + campi 4); Tab: 36",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Browser browser_raccoglitore_v0434",
+  "esito": "PASS",
+  "secondi": 104,
+  "ultime_righe": [
+   "TOTALE ok=32 FAIL=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "Smoke Linux (file pubblicato)",
+  "esito": "PASS",
+  "secondi": 47,
+  "ultime_righe": [
+   "TOTALE FALLITI=0",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ },
+ {
+  "passo": "REG431-020 baseline completa",
+  "esito": "FAIL",
+  "secondi": 0,
+  "ultime_righe": [
+   "REG431-020 FAIL (1 passi falliti prima di questo)",
+   "inizio del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766",
+   "fine del passo: PORTE_VIETATE nessun socket in ascolto su 18767, 8765, 8766"
+  ]
+ }
+]
