@@ -2169,6 +2169,167 @@ class TestVerificaGeopackage(unittest.TestCase):
         self.assertEqual("MANIFEST_V04433.txt", vp.manifest_corrente_di(re.sub(r"[^0-9]", "", "0.4.43.3")))
 
 
+class TestImprontaCodiceRev11(Cartella):
+    """R0 REV11 · the second footprint (manifest_sorgente.py --codice): the source hash minus the documentation. The source hash, its output and the manifest are what they were."""
+
+    def albero_con_documenti(self):
+        return self.albero("0.4.43.1", {"docs/CHANGELOG_DI_PROVA.md": b"# changelog\n", "docs/RAPPORTO_CI.md": b"letto da una prova\n", "docs/ACCEPTANCE_EVIDENCE_TEMPLATE.json": b"{}\n",
+                                        "README.md": b"# leggimi\n", "tools/roadmap/ROADMAP.md": b"# roadmap\n", "src/SwissFm.Collector/Program.cs": b"class P {}\n"})
+
+    def impronte(self, a):
+        rc, pieno = esegui("manifest_sorgente.py", a)
+        self.assertEqual(0, rc, pieno)
+        rc, codice = esegui("manifest_sorgente.py", a, "--codice")
+        self.assertEqual(0, rc, codice)
+        self.assertRegex(codice, r"\A[0-9a-f]{64}\n\Z")   # one line, the same form as the source hash
+        return pieno, codice
+
+    def test_un_changelog_corretto_cambia_l_impronta_sorgenti_ma_non_quella_del_codice(self):
+        a = self.albero_con_documenti()
+        pieno0, codice0 = self.impronte(a)
+        self.assertNotEqual(pieno0, codice0)
+        with open(os.path.join(a, "docs", "CHANGELOG_DI_PROVA.md"), "ab") as f:
+            f.write(b"una riga corretta\n")
+        pieno1, codice1 = self.impronte(a)
+        self.assertNotEqual(pieno0, pieno1)   # the source hash still covers every document
+        self.assertEqual(codice0, codice1)
+        with open(os.path.join(a, "docs", "NUOVO_DOCUMENTO.md"), "wb") as f:   # a document added, a text document changed (docs/a.txt of the model tree)
+            f.write(b"nuovo\n")
+        with open(os.path.join(a, "docs", "a.txt"), "ab") as f:
+            f.write(b"cambiato\n")
+        pieno2, codice2 = self.impronte(a)
+        self.assertNotEqual(pieno1, pieno2)
+        self.assertEqual(codice0, codice2)
+
+    def test_un_file_sotto_src_cambia_entrambe_le_impronte(self):
+        a = self.albero_con_documenti()
+        pieno0, codice0 = self.impronte(a)
+        with open(os.path.join(a, "src", "SwissFm.Collector", "Program.cs"), "ab") as f:
+            f.write(b"// una riga\n")
+        pieno1, codice1 = self.impronte(a)
+        self.assertNotEqual(pieno0, pieno1)
+        self.assertNotEqual(codice0, codice1)
+
+    def test_cio_che_una_prova_o_uno_strumento_legge_resta_nell_impronta_del_codice(self):
+        for rel in ("docs/RAPPORTO_CI.md", "docs/ACCEPTANCE_EVIDENCE_TEMPLATE.json", "README.md", "tools/roadmap/ROADMAP.md"):
+            with self.subTest(file=rel):
+                a = self.albero_con_documenti()
+                _, codice0 = self.impronte(a)
+                with open(os.path.join(a, *rel.split("/")), "ab") as f:
+                    f.write(b"x\n")
+                self.assertNotEqual(codice0, self.impronte(a)[1])
+                shutil.rmtree(a)
+
+    def test_l_impronta_del_codice_e_la_stessa_regola_senza_i_documenti(self):
+        # by hand, from the rule: the sorted lines «sha  path\n» of the files that are not documentation (no manifest of this version, no generated file)
+        a = self.albero_con_documenti()
+        open(os.path.join(a, "MANIFEST_V04431.txt"), "w").write("il manifest della versione in costruzione")
+        os.makedirs(os.path.join(a, "evidence"))
+        open(os.path.join(a, "evidence", "build_linux.json"), "w").write("{}")
+        open(os.path.join(a, "docs", "STATO_ROADMAP.md"), "w").write("generato")
+        voci = {rel: sha(open(os.path.join(a, *rel.split("/")), "rb").read()) for rel in ("docs/RAPPORTO_CI.md", "docs/ACCEPTANCE_EVIDENCE_TEMPLATE.json", "README.md", "tools/roadmap/ROADMAP.md",
+                                                                                          "src/SwissFm.Collector/Program.cs", "src/SwissFm.Collector/SwissFm.Collector.csproj")}
+        atteso = sha("".join("%s  %s\n" % (voci[p], p) for p in sorted(voci, key=lambda x: x.encode("utf-8"))).encode())
+        self.assertEqual(atteso + "\n", self.impronte(a)[1])
+        self.assertEqual(atteso, ms.impronta_codice(a))
+
+    def test_la_chiamata_senza_opzioni_il_manifesto_e_tutto_restano_quelli_di_prima(self):
+        a = self.albero_con_documenti()
+        rc, o = esegui("manifest_sorgente.py", a)
+        self.assertEqual((0, vr.hash_da_albero(a) + "\n"), (rc, o))   # the source hash: one line, the hash of the verifier
+        voci = {}
+        for radice, _d, files in os.walk(a):
+            for f in files:
+                voci[os.path.relpath(os.path.join(radice, f), a).replace(os.sep, "/")] = sha(open(os.path.join(radice, f), "rb").read())
+        self.assertEqual(sha("".join("%s  %s\n" % (voci[p], p) for p in sorted(voci, key=lambda x: x.encode("utf-8"))).encode()) + "\n", o)   # ... and it still covers EVERY file, the documents too
+        self.assertEqual((0, ms.source_hash(voci) + "\n"), esegui("manifest_sorgente.py", a, "--tutto"))
+        m = os.path.join(self.t, "M.txt")
+        rc, o = esegui("manifest_sorgente.py", a, "--scrivi", m)
+        self.assertEqual(0, rc, o)
+        self.assertEqual("\n".join(["SWISSFM - FILE MANIFEST (source-only, sha256)", ""] + ["%s  %s" % (voci[p], p) for p in sorted(voci, key=lambda x: x.encode("utf-8"))]) + "\n", open(m, encoding="utf-8").read())
+        self.assertEqual(0, esegui("manifest_sorgente.py", a, "--verifica", m)[0])
+
+    def test_la_definizione_di_documentazione(self):
+        for rel in ("docs/CHANGELOG_DI_PROVA.md", "docs/adr/0001-di-prova.md", "docs/nota.txt"):
+            self.assertTrue(ms.documentazione(rel), rel)
+        for rel in ("README.md", "CODING_STANDARDS.md", "GLOSSARY.md", "docs/ACCEPTANCE_EVIDENCE_TEMPLATE.json", "docs/design/manutenzione-mockup/app.js", "docs/RAPPORTO_CI.md", "docs/designs/analisi-telemetria.md",
+                    "tools/roadmap/ROADMAP.md", "packaging/windows/LEGGIMI.txt", "src/docs/x.md", "docs.md", "tools/suite_piattaforme.tsv"):
+            self.assertFalse(ms.documentazione(rel), rel)
+        self.assertEqual(len(ms.DOC_LETTI), len(set(ms.DOC_LETTI)))
+        for rel in ms.DOC_LETTI:
+            self.assertTrue(rel.startswith(ms.DOC_CARTELLA) and rel.endswith(ms.DOC_ESTENSIONI), rel)
+
+    def test_nessun_documento_lasciato_fuori_e_nominato_dal_codice_dell_albero_vero(self):
+        # the real tree: a document that is left out of the code footprint must not be named (file name) by any file of the folders of the code; one that is named is in DOC_LETTI and exists
+        radice = os.path.dirname(AQUI)
+        esclusi = sorted(rel for rel, _ in vp.cammina(radice) if ms.documentazione(rel))
+        self.assertTrue(esclusi)
+        nomi = {}
+        for rel in esclusi:
+            nomi.setdefault(os.path.basename(rel).encode("utf-8"), []).append(rel)
+        nominati = []
+        for rel, pieno in vp.cammina(radice):
+            if rel.split("/")[0] not in ms.DOC_CARTELLE_DEL_CODICE:
+                continue
+            with open(pieno, "rb") as f:
+                dati = f.read()
+            nominati += ["%s (in %s)" % (d, rel) for n, ds in nomi.items() if n in dati for d in ds]
+        self.assertEqual([], nominati)
+        for rel in ms.DOC_LETTI:
+            self.assertTrue(os.path.isfile(os.path.join(radice, *rel.split("/"))), rel)
+
+
+class TestPiattaformeDelleSuiteRev11(unittest.TestCase):
+    """R0 REV11 · tools/suite_piattaforme.tsv: the platforms of every suite of the baseline (a mark, the suites themselves are not changed)."""
+
+    PIATTAFORME = ("linux+windows", "linux")
+
+    def righe(self):
+        dati = open(os.path.join(AQUI, "suite_piattaforme.tsv"), "rb").read()
+        self.assertNotIn(b"\r", dati)
+        self.assertFalse(dati.startswith(b"\xef\xbb\xbf"))
+        self.assertTrue(dati.endswith(b"\n"))
+        righe = dati.decode("utf-8").split("\n")[:-1]
+        self.assertEqual("suite\tpiattaforme\tmotivo", righe[0])
+        return [r.split("\t") for r in righe[1:]]
+
+    def suite_della_baseline(self):
+        sh = open(os.path.join(AQUI, "baseline_g00.sh"), encoding="utf-8").read()
+        nomi = []
+        for variabile in ("PURE_SUITES", "SQL_SUITES", "PYTHON_SUITES"):
+            m = re.search(r'^%s="([^"]*)"' % variabile, sh, re.M)
+            self.assertIsNotNone(m, variabile)
+            nomi += m.group(1).split()
+        return nomi
+
+    def test_l_elenco_e_esattamente_quello_della_baseline(self):
+        attese = self.suite_della_baseline()
+        self.assertEqual(len(attese), len(set(attese)))
+        righe = self.righe()
+        for r in righe:
+            self.assertEqual(3, len(r), r)
+        elencate = [r[0] for r in righe]
+        self.assertEqual([], sorted(set(attese) - set(elencate)), "suite della baseline che mancano")
+        self.assertEqual([], sorted(set(elencate) - set(attese)), "suite che la baseline non ha")
+        self.assertEqual(attese, elencate)   # once each, in the order of the baseline
+        for nome in elencate:
+            self.assertTrue(os.path.isfile(os.path.join(AQUI, nome + ".py")), nome)
+
+    def test_solo_le_piattaforme_ammesse_e_un_motivo_per_ogni_suite(self):
+        for nome, piattaforme, motivo in self.righe():
+            self.assertIn(piattaforme, self.PIATTAFORME, nome)
+            self.assertTrue(motivo.strip() and motivo == motivo.strip(), nome)
+            if piattaforme == "linux":
+                self.assertIn("QA/windows_rev9_suite/", motivo, "%s: il motivo cita il log" % nome)
+                self.assertIn(nome + ".log", motivo, nome)
+
+    def test_le_suite_in_analisi_restano_su_entrambe_le_piattaforme(self):
+        # owner's decision: a suite whose failure on Windows may be a defect of the product or of a tool is NOT marked Linux-only (it must keep failing visibly)
+        piattaforme = {r[0]: r[1] for r in self.righe()}
+        for nome in ("test_evidenze_v04432", "test_verifica_roadmap", "test_uso_v0436"):
+            self.assertEqual("linux+windows", piattaforme[nome], nome)
+
+
 if __name__ == "__main__":
     suite = unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])
     res = unittest.TextTestRunner(verbosity=1, stream=sys.stderr).run(suite)
