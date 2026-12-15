@@ -1,0 +1,97 @@
+name: R0 REV7 on Windows (development check, not gate evidence)
+
+# The kit keeps its own workflows under Sorgenti/.github, where GitHub does not run them.
+# This file runs the ordinary Windows jobs of Sorgenti/.github/workflows/build-net10.yml,
+# unchanged in substance, from the repository root. A green run is NOT the G00 qualification.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/loving-keller-78k3xy']
+    paths: ['Sorgenti/**', '.github/workflows/windows-rev7.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+    working-directory: Sorgenti
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+
+jobs:
+  windows:
+    name: Geo on Windows (build, contract checks, published program)
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - name: Keep line endings as committed (the source hash must be the one of Linux)
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2
+        with:
+          persist-credentials: false
+          clean: true
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: {python-version: '3.13'}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4.4.0
+        with: {node-version: '24.22.3'}
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9   # v4.3.1
+        with: {global-json-file: Sorgenti/global.json}
+      - name: Toolchain and source hash in the log
+        run: |
+          dotnet --info
+          python -B -I tools/manifest_sorgente.py .
+      - name: Generate the synthetic fixture
+        run: |
+          python -m pip install --no-input -r tools/requirements-fixture.txt
+          python tools/ensure_fixture.py
+      - name: Interface build
+        working-directory: Sorgenti/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: .NET restore
+        run: dotnet restore SwissFm.sln
+      - name: Verify resolved native SQLite dependency
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File tools/verify_dependencies.ps1
+      - name: Compile with analyzers
+        run: dotnet build SwissFm.sln -c Release --no-restore -warnaserror
+      - name: Contract checks
+        run: dotnet run -c Release --no-build --project tests/SwissFm.ContractChecks
+      - name: Experimental checks (MQTT receipts, REV6 and REV7)
+        run: dotnet run -c Release --no-build --project tests/SwissFm.ExperimentalChecks
+      - name: Publish the single-file program
+        run: dotnet publish src/SwissFm.Api -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish
+      - name: Start-up smoke test of the published program on Windows
+        shell: pwsh
+        run: pwsh -File tools/smoke_package_windows.ps1 -Exe publish/SwissFm.Api.exe
+
+  collector-windows:
+    name: Collector on Windows (build, published program, start-up)
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - name: Keep line endings as committed
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2
+        with:
+          persist-credentials: false
+          clean: true
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9   # v4.3.1
+        with: {global-json-file: Sorgenti/global.json}
+      - name: Compile the Collector with analyzers (Release, warnings are errors)
+        run: dotnet build src/SwissFm.Collector -c Release -warnaserror
+      - name: Publish the Collector (win-x64, self-contained, single file)
+        run: dotnet publish src/SwissFm.Collector -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish-collector
+      - name: Start-up smoke test of the published Collector on Windows
+        shell: pwsh
+        run: pwsh -File tools/smoke_collector_windows.ps1 -Exe publish-collector/SwissFm.Raccoglitore.exe
