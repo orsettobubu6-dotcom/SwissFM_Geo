@@ -117,7 +117,9 @@ def comuni(f, hash_sorgente, versione):
 # ------------------------------------------------------------------------------------------------------------------------------ the proofs (each REALLY checks something on this runner)
 def prova_canarino(job, f, cm, opz):
     """CI-006 · a command that exits with 7 is seen as 7 through THIS runner's shell (the one every step uses): the exit code travels."""
-    rc, _o = esegui(["bash", "-c", "exit 7"])
+    # R0 REV9 · Windows starts a bare «bash» from System32 (the WSL launcher, which fails without a distribution) before looking at PATH:
+    # the shell of the steps is the first «bash» of PATH, so that one is asked.
+    rc, _o = esegui([shutil.which("bash") or "bash", "-c", "exit 7"])
     return [("CI-006", "PASS" if rc == 7 else "FAIL", dict(cm, canarino_exit=rc, os=f["runner_os"]))]
 
 
