@@ -1,0 +1,120 @@
+
+== 0 · avvio senza configurazione: i tre passi nello stato (18.10), «Ascolta tutto» senza punto di raccolta
+  PASS il file di configurazione non esiste
+  PASS il programma risponde
+  PASS versione 0.4.44.24
+  PASS 18.10 nulla impostato: passo 1 in corso
+  PASS 18.4 senza punto di raccolta: 400 con una frase che dice cosa fare, nessun file creato
+
+== 18.7 · la prova di questo computer con la porta chiusa: la frase dice che nessuno risponde e che serve un punto di raccolta (Mosquitto)
+  PASS localhost, porta chiusa: «Su questo computer nessun punto di raccolta risponde a quella porta», installare e avviare, Mosquitto
+  PASS localhost: solo testo, nessun collegamento esterno e nessun indirizzo nella frase
+  PASS 127.0.0.1, porta chiusa: «Su questo computer nessun punto di raccolta risponde a quella porta», installare e avviare, Mosquitto
+  PASS 127.0.0.1: solo testo, nessun collegamento esterno e nessun indirizzo nella frase
+  PASS un indirizzo che non e' il nome di questo computer (127.0.0.2) tiene la frase della 0.4.35 («non raggiungibile»)
+  PASS localhost con il broker vero: collegato
+  PASS le prove non scrivono il file
+
+== Il punto di raccolta salvato (con utente e password)
+  PASS punto salvato
+  PASS il programma si collega da solo
+  PASS 18.10 punto impostato, nessun sensore: passo 2 in corso
+
+== 18.4 · rifiuti di sicurezza sulla rotta nuova, con richieste costruite a mano (le stesse protezioni delle altre cinque)
+  PASS senza gettone -> 403, subito (nessun ascolto e' partito)
+  PASS gettone sbagliato -> 403, subito (nessun ascolto e' partito)
+  PASS gettone quasi giusto (un carattere diverso) -> 403, subito (nessun ascolto e' partito)
+  PASS Origin di un altro sito -> 403, subito (nessun ascolto e' partito)
+  PASS senza Origin -> 403, subito (nessun ascolto e' partito)
+  PASS Origin con un'altra porta -> 403, subito (nessun ascolto e' partito)
+  PASS Sec-Fetch-Site cross-site -> 403, subito (nessun ascolto e' partito)
+  PASS Sec-Fetch-Site same-site -> 403, subito (nessun ascolto e' partito)
+  PASS senza Sec-Fetch-Site -> 403, subito (nessun ascolto e' partito)
+  PASS Host di un altro sito (DNS rebinding) -> 403, subito (nessun ascolto e' partito)
+  PASS Host con la porta sbagliata -> 403, subito (nessun ascolto e' partito)
+  PASS Content-Type text/plain -> 415, subito (nessun ascolto e' partito)
+  PASS Content-Type form-urlencoded -> 415, subito (nessun ascolto e' partito)
+  PASS senza Content-Type -> 415, subito (nessun ascolto e' partito)
+  PASS corpo di piu' di 64 KiB -> 413, subito (nessun ascolto e' partito)
+  PASS corpo che non e' JSON -> 400, subito (nessun ascolto e' partito)
+  PASS corpo JSON che non e' un blocco -> 400, subito (nessun ascolto e' partito)
+  PASS GET: 405, Allow: POST (nessuna GET fa partire un ascolto)
+  PASS PUT: 405
+  PASS DELETE: 405
+  PASS PATCH: 405
+  PASS POST /api/configurazione/ascolta-tutto: mai sotto /api (404 o 405)
+  PASS POST /api/ascolta-tutto: mai sotto /api (404 o 405)
+  PASS POST /api/pagina/configurazione/ascolta-tutto: mai sotto /api (404 o 405)
+  PASS dopo tutti i rifiuti: file identico, nulla nell'archivio e nei registri
+  PASS nessun rifiuto ha lasciato un ascolto acceso: «Prova» risponde subito (non 409)
+
+== 18.4 · l'ascolto vero: 30 secondi, l'elenco, i limiti (200 indirizzi), nulla scritto, uno alla volta
+  PASS un secondo «Ascolta tutto» mentre il primo ascolta: 409 con una frase
+  PASS anche «Prova» dell'indirizzo mentre «Ascolta tutto» ascolta: 409 (un ascolto alla volta)
+[MQTT-4.7.2-1] - amqtt/a0eQuPQUaAzTGW3K cannot use a topic with a leading $ character.
+  PASS risposta 200 con l'elenco
+  PASS dura 30 secondi (misurati: 30.0), non il «secondi: 1» scritto nella richiesta
+  PASS al massimo 200 indirizzi nell'elenco (ne hanno trasmesso piu' di 230): esattamente 200
+  PASS e dice che ce ne sono altri (campo e frase)
+  PASS l'elenco e' in ordine alfabetico e senza doppioni
+  PASS nessun indirizzo di sistema («$…») e nessun indirizzo non utilizzabile (spazi, piu' di 200 caratteri) nell'elenco
+  PASS gli indirizzi ignorati sono contati a parte
+  PASS i primi indirizzi sentiti ci sono tutti (e/uno, e/json, e/lungo, e/enorme, e/controllo, e/ritenuto)
+  PASS e/uno: numero di messaggi contato (almeno 20), ultimo messaggio un numero letto con la regola di «Prova»
+  PASS e/json: i nomi dei valori proposti (co2, temperatura; non «nota») e il tipo di misura proposto per ciascuno
+  PASS ogni ultimo messaggio mostrato ha al massimo 200 caratteri
+  PASS e/lungo (500 caratteri): accorciato a 200
+  PASS e/enorme (6000 byte): mostrato accorciato e dichiarato «troppo lungo», non letto
+  PASS e/controllo: i caratteri di controllo non arrivano alla pagina
+  PASS e/ritenuto: il messaggio conservato dal punto di raccolta e' dichiarato come tale
+  PASS la richiesta non puo' scegliere il punto di raccolta: ha ascoltato quello SALVATO (l'altro avrebbe rifiutato)
+  PASS NULLA scritto: letture, registro degli scarti e registro delle modifiche hanno gli stessi numeri di prima
+  PASS NULLA scritto: il file di configurazione e' identico byte per byte e non ci sono copie nuove
+  PASS NULLA scritto: nessun indirizzo sentito e' finito nell'archivio
+  PASS il programma e' ancora collegato con il suo collegamento di sempre (non e' stato disturbato)
+  PASS la password salvata e quella scritta nella richiesta non sono nella risposta
+
+== 18.4 · annullare: la pagina chiude la richiesta e l'ascolto si ferma subito
+  PASS mentre ascolta: 409
+  FAIL chiusa la richiesta, l'ascolto e' annullato e il posto e' libero in pochi secondi (30.0 s, non 30) | 30.029263734817505
+  PASS anche l'annullamento non ha scritto nulla
+
+== 18.4 · il punto di raccolta salvato non risponde: «Ascolta tutto» lo dice subito, con la frase di 18.7
+  PASS punto salvato con la porta chiusa (come «Salva lo stesso»: la validazione del programma non cambia)
+  PASS risposta in pochi secondi: non collegato, «Su questo computer nessun punto di raccolta risponde…», elenco vuoto
+  PASS la validazione del programma non cambia: password salvata senza utente rifiutata (400), nulla scritto
+  PASS punto rimesso sul broker vero
+
+== 18.10 e 18.3 · i passi e il motivo dell'ultima lettura nello stato, con letture vere
+  PASS sensore aggiunto
+  PASS 18.10 un sensore che non ha mai trasmesso: passi 1 e 2 fatti, passo 3 in attesa
+  PASS la lettura arriva
+  PASS 18.10 con una lettura: tutti fatti, nessun passo in corso
+  PASS 18.3 l'ultima lettura valida ha il motivo vuoto nello stato
+  PASS 18.10 lo stato della schermata 06 (uno trasmette, uno mai): passi 2 e 3 FATTI, riepilogo 1 + 1
+  PASS lo stato per la pagina ha gli stessi campi (primi_passi, motivo)
+  PASS riavvio
+  PASS 18.3 la prima lettura dopo il riavvio (subito dopo il collegamento, senza l'ora del sensore): «da verificare» con motivo ORA_INCERTA nello stato
+  PASS il contratto GET /api/letture e' invariato (stessi nomi, stesso ordine)
+  PASS la pagina servita dice le cose nuove: script e fogli propri, nessun codice in linea, la politica dei contenuti di sempre
+  PASS il file della pagina servito ha «Prova e salva», «Salva lo stesso», «Ascolta tutto per 30 secondi» e non ha piu' i due pulsanti
+
+== 18.4 · da un indirizzo non loopback (ascolto in rete con chiave): la rotta nuova non risponde, nemmeno con la chiave
+       indirizzo non loopback di questo computer: 10.1.0.178
+  PASS avvio con ascolto in rete e chiave
+  PASS POST da un indirizzo non loopback, con il gettone giusto e Origin/Host coerenti: 403, subito
+  PASS lo stesso con la chiave dell'interfaccia: 403 (la chiave non da' il diritto)
+  PASS sotto /api con la chiave: nessuna rotta (404 o 405)
+  PASS dalla pagina locale, in ascolto in rete, l'ascolto funziona ancora (e nessun rifiuto ne ha lasciato uno acceso)
+
+== Segreti e registro del programma
+  PASS password salvata: in nessuna risposta
+  PASS password scritta nella richiesta di «Ascolta tutto»: in nessuna risposta
+  PASS chiave: in nessuna risposta
+  PASS password salvata, password della richiesta e chiave: non nel log
+  PASS password della richiesta: non nel file, non nelle copie, non nell'archivio
+  PASS registro delle modifiche: nessuna riga parla di ascolto (non e' una modifica) e nessuna ha una password
+  PASS gli indirizzi sentiti da «Ascolta tutto» non sono nel log (m/000 … e/json)
+  PASS nessuna eccezione non gestita nel log
+
+TOTALE: 96 controlli, 95 riusciti, 1 FAIL

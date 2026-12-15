@@ -1,0 +1,82 @@
+  PASS la configurazione della prova e' valida
+
+== A1 · il programma, 96 letture, il rapporto di partenza
+  PASS il programma parte
+  PASS si collega al broker
+  PASS 96 letture nell'archivio
+  PASS lo zip: 200 e un'istantanea con id, taglio, minimo scarti e le due impronte
+  PASS ogni file porta «# Istantanea» e dice che cosa NON e' coperto (versione del programma, fusi orari)
+  PASS lo stesso rapporto dal comando, sulla stessa istantanea: uguale byte per byte
+
+== A2 · SP-4: istanti che non possono essere veri e stringhe ostili (atteso 400/409; mai 200, mai 500)
+  PASS HTTP istantanea «vuota» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «spazi» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «pippo» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «vecchia_forma_a_3» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «overflow» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «negativo» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «piu» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «sql» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «cifre_unicode» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «lunga_3000» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «data_invalida» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «secondo_60» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «fuso_offset» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «z_minuscola» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «impronta_non_esadecimale» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «impronta_corta» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «impronta_maiuscola» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «futuro_2099» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «futuro_9999» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «anno_0001» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «anno_2001_prima_dei_dati» -> 409 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «id_oltre_le_letture» -> 409 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «id_oltre_gli_scarti» -> 409 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «altro_archivio» -> 409 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «id_archivio_65» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «minimo_scarti_inventato» -> 409 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «nul» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP istantanea «crlf» -> 400 (atteso 400 o 409, con una frase)
+  PASS HTTP due parametri «istantanea»: 400
+  PASS HTTP «futuro_2099»: stato 400 come da disegno (400 = non puo' essere un'istantanea, 409 = non e' di questo archivio)
+  PASS CLI «futuro_2099»: uscita 2 con la frase e nessun file scritto
+  PASS HTTP «futuro_9999»: stato 400 come da disegno (400 = non puo' essere un'istantanea, 409 = non e' di questo archivio)
+  PASS CLI «futuro_9999»: uscita 2 con la frase e nessun file scritto
+  PASS HTTP «anno_0001»: stato 400 come da disegno (400 = non puo' essere un'istantanea, 409 = non e' di questo archivio)
+  PASS CLI «anno_0001»: uscita 2 con la frase e nessun file scritto
+  PASS HTTP «anno_2001_prima_dei_dati»: stato 409 come da disegno (400 = non puo' essere un'istantanea, 409 = non e' di questo archivio)
+  PASS CLI «anno_2001_prima_dei_dati»: uscita 2 con la frase e nessun file scritto
+  PASS HTTP «overflow»: stato 400 come da disegno (400 = non puo' essere un'istantanea, 409 = non e' di questo archivio)
+  PASS CLI «overflow»: uscita 2 con la frase e nessun file scritto
+  PASS HTTP «altro_archivio»: stato 409 come da disegno (400 = non puo' essere un'istantanea, 409 = non e' di questo archivio)
+  PASS CLI «altro_archivio»: uscita 2 con la frase e nessun file scritto
+  PASS (l'istantanea vera, dopo tutte queste prove, e' ancora accettata)
+
+== A3 · SP-1: configurazione e file del modello cambiati DOPO l'istantanea: 409 / uscita 2 con la frase, mai un contenuto diverso
+  PASS 3a CLI con S1 dopo una modifica di sensori.json (soglia 24->21, intervallo 3600->600): uscita 2, la frase dice che la configurazione e' cambiata, nessun file
+  PASS 3a' zip con S1 dopo la stessa modifica: 409 e la stessa frase (il vecchio comportamento: 200 con 6 file su 9 diversi)
+  PASS 3a'' un rapporto NUOVO dopo la modifica: 200, con un'impronta di configurazione diversa, e il contenuto riflette la modifica (soglia 21)
+  PASS 3b CLI con S1 dopo aver tolto TMP e aggiunto NUOVO: uscita 2 e la frase
+  PASS 3b' rimessa la configurazione com'era: CLI e zip con S1 tornano uguali a Z1 byte per byte
+  PASS 3c CLI con S1 dopo una modifica del file del modello: uscita 2, la frase nomina il modello (e non la configurazione)
+  PASS 3c' zip con S1 dopo la stessa modifica: 409 e la frase
+  PASS 3c'' rimesso il modello com'era: di nuovo uguale a Z1
+  FAIL sensori.json non e' stato toccato dal programma in questa parte (lo riscrivo io: stesso testo di prima)
+
+== A4 · SP-1: potatura del registro degli scarti (200'100 righe -> 200'000): lo stesso rapporto non si rifa' (409), mai un contenuto diverso
+  PASS rapporto con 200'100 scarti: l'istantanea dice taglio scarti 200100 e minimo 1
+  PASS prima della potatura la stessa istantanea si rifa' identica
+  PASS al riavvio il programma pota il registro a 200'000 righe
+  PASS 5 CLI con S5 dopo la potatura: uscita 2 e la frase «potato» (prima: stesso comando, scarti_totale 200000 invece di 200100, uscita 0)
+  PASS 5' zip con S5: 409 e la frase
+  PASS 5'' un'istantanea nuova dopo la potatura: 200, minimo scarti 101
+
+== A5 · SP-2: il ripristino dà un'identita' nuova; l'istantanea di prima si rifiuta; gli id si riusano ma l'archivio_id e' diverso
+  PASS copia di sicurezza fatta (programma acceso)
+  PASS istantanea S3 con 5 letture in piu' della copia
+  PASS /api/letture porta l'archivio_id di prima
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_correzioni_v0443.py", line 155, in <module>
+    holders = [d for d in os.listdir("/proc") if d.isdigit() and any(os.path.realpath("/proc/%s/fd/%s" % (d, f)) in (P.db, P.db + "-wal", P.db + "-shm") for f in (os.listdir("/proc/%s/fd" % d) if os.access("/proc/%s/fd" % d, os.R_OK) else []))]
+                          ~~~~~~~~~~^^^^^^^^^
+FileNotFoundError: [WinError 3] The system cannot find the path specified: '/proc'

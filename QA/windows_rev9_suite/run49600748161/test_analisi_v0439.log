@@ -1,0 +1,151 @@
+       giorno A = 2026-12-12 (da 2026-12-11T23:00:00Z UTC), giorno B = 2026-12-13; adesso 2026-12-15T17:26:38Z
+
+== 0 · una configurazione di prima resta valida; i campi nuovi sono controllati dal file (21.7)
+  PASS una configurazione scritta per la 0.4.38 (nessun campo nuovo): valida
+  PASS limite orario su un sensore che non e' un contatore: rifiutato, con il campo
+  PASS minimo piu' grande del massimo: rifiutato
+  PASS limite negativo: rifiutato
+  PASS silenzio piu' corto di 2·T: rifiutato, con il numero giusto
+  PASS pausa oltre 1'440 minuti: rifiutata
+  PASS «durata_minuti» non esiste: la durata e' «durata_minima_minuti», come prima
+  PASS la configurazione della prova (limite orario, pausa) e' valida
+  PASS --aiuto: versione 0.4.43 e i file nuovi del rapporto
+
+== 1 · avvio, letture con l'ora del sensore
+  PASS il programma risponde (con la chiave)
+  PASS collegato al punto di raccolta
+  PASS versione 0.4.44.24
+  PASS le 156 letture sono nell'archivio
+  PASS freschezza e serie: 861 letture in tutto
+
+== 2 · 21.1 l'arrivo: il salto e' una lettura valida; dopo l'azzeramento le letture sono «da verificare» (regola della 0.4.30, non toccata)
+  PASS CNT: 9 valide e 15 «da verificare», nessuna rifiutata
+  PASS CNT: le 15 «da verificare» hanno il motivo INDICE_IN_CALO
+  PASS CNT: la lettura del salto (1113.0) e' nell'archivio com'e', valida
+  PASS ACQUA: 45 letture tutte valide
+
+== 3 · 21.1–21.3 GET /api/analisi/totali, contatore CNT, giorno A (esempio A del disegno)
+  PASS 200, famiglia DATI_CERTI, tipo CONTATORE, passo giorno, metodo totali v1, fuso Europe/Zurich
+  PASS un solo periodo: il giorno A intero, 24 ore
+  PASS dati certi: «non calcolabile» (copertura 33.3 %), parziale 14 kWh, nessun totale, 6 aumenti contati
+  PASS aumenti esclusi (famiglia ESCLUSE): 1 fuori dal limite orario, 100 kWh; nessun calo fra le valide
+  PASS l'elenco dice quale: da 1013 a 1113 fra le 07:00 e le 08:00 del giorno A
+  PASS raffronto (famiglia RAFFRONTO): tutte le letture 42 kWh, copertura 91.6 %, 1 calo; solo valide non calcolabile; effetto «non calcolabile» con la frase
+  PASS il calo e' riferito: da 1114 a 5 alle 10:00 del giorno A (differenza −1109), mai contato come consumo
+  PASS la base dice il limite orario e i metodi
+
+== 3b · 21.1 il giorno B di CNT: il primo aumento valido dopo la risalita e' «dopo un calo» e non conta
+  PASS giorno B: nessun totale e nessun «parziale» (non c'e' nulla di certo); 1 aumento «dopo un calo» di 1 kWh
+
+== 3c · 21.3 contatore ACQUA: giorni calcolabili, l'aumento a cavallo della mezzanotte riferito a parte
+  PASS giorno A: 11 m³, copertura 91.6 %, calcolabile; 1 aumento a cavallo (2.5 m³) a parte, non nel totale
+  PASS giorno B: 10.5 m³, copertura 87.5 %; lo stesso aumento a cavallo a parte
+  PASS l'aumento a cavallo e' elencato una volta, con i suoi due istanti e il suo motivo
+  PASS nessun aumento escluso: zero e' un risultato certo
+  PASS raffronto: tutte le letture valide, quindi lo stesso totale e effetto 0
+  PASS mese (intero, 2026-12): l'aumento a cavallo della mezzanotte conta nel mese: 24 m³ (totale), nessun aumento a cavallo
+  PASS passo=mese: metodo e passo dichiarati
+
+== 3d · 21.3 minimo, media e massimo (TEMP, CO2)
+  PASS TEMP giorno B: tipo VALORE, metodo min-media-max v1, 24 letture, minimo 20, media 20.5, massimo 26, copertura 100 %
+  PASS CO2 giorno B: copertura 31.3 % → «non calcolabile»; minimo e massimo trovati (900 e 1300) sono parziali, nessuna media
+
+== 3e · richieste sbagliate, chiave, solo lettura
+  PASS senza chiave: 401
+  PASS senza «codice»: 400 con una frase; sensore sconosciuto: 404; «passo» sbagliato: 400; periodo mancante: 400
+  PASS POST su una rotta di lettura: 405
+  PASS la gemella della pagina risponde senza chiave da questo computer, uguale
+
+== 4 · 21.4 freschezza in GET /api/stato, d'accordo con «trasmette / muto / mai»
+  PASS F1 (un minuto fa): AGGIORNATO, «aggiornato», trasmette
+  PASS F2 (20 minuti fa, T = 5 minuti): IN_RITARDO, «in ritardo», muto
+  PASS F3 (45 minuti fa): MOLTO_IN_RITARDO, «molto in ritardo», muto
+  PASS F4 (3 ore fa): FERMO, «fermo», muto
+  PASS F5 (5 minuti avanti): ORA_NEL_FUTURO, «ora nel futuro», trasmette
+  PASS F6 (mai): MAI, «mai trasmesso», mai, con la frase di prima
+  PASS la frase e il ritardo vengono dal programma: F2 «Ultima lettura 2x minuti fa.», ritardo fra 1200 e 1500 secondi
+  PASS F4: «Ultima lettura 3 ore fa.»; F5: «… più avanti di adesso di N minuti: controllare l'orologio del sensore.», ritardo negativo
+  PASS «muto da» resta quello di prima: l'ultima lettura piu' 2·T
+  PASS una sola fonte: la riga di sintesi conta gli stessi stati (2 trasmettono, 8 muti, 1 mai) e ogni sensore «trasmette» e' aggiornato o ha l'ora nel futuro
+  PASS i campi di prima dello stato ci sono tutti
+
+== 5 · 21.5 superamenti v2 (eventi) accanto a superamenti v1; silenzio v1
+  PASS superamenti v1 non cambia: 3 episodi, 2'820 secondi oltre soglia, metodo superamenti v1
+  PASS superamenti v2, pausa 30 minuti: 2 eventi; il tempo oltre soglia resta 2'820 secondi
+  PASS primo evento 08:00–08:50: durata 3'000 s, 2'100 s oltre soglia, 2 episodi, estremo 1300; secondo 10:00–10:12
+  PASS la soglia dice la pausa, e la durata minima di sempre
+  PASS il riepilogo porta gli eventi (solo i numeri) accanto ai campi di prima
+  PASS silenzio v1: un silenzio dalle 12:55 alle 14:00 (3'900 secondi), limite 3'600 secondi predefinito (12·T)
+  PASS il riepilogo porta il silenzio (solo i numeri)
+  PASS copertura v1 non cambia (i buchi restano buchi: qui 2, il silenzio e' uno)
+
+== 6 · 21.7 i campi nuovi dalla pagina (stessa validazione del file) e a mano nel file, senza riavvio
+  PASS la lettura della configurazione porta i campi nuovi
+  PASS dalla pagina: limite orario su un sensore che non e' un contatore → 400, la frase del file accanto al campo, nulla scritto
+  PASS dalla pagina: silenzio di 9 minuti con T = 300 s → 400 con il campo
+  PASS dalla pagina: pausa di 2'000 minuti → 400 con il campo della soglia
+  PASS dalla pagina: silenzio di 30 minuti salvato
+  PASS vale subito, senza riavvio: con 30 minuti i silenzi sono 2 (5'700 + 1'500 secondi)
+  PASS dalla pagina: limite orario del contatore portato a 200 (minimo 0)
+  PASS vale subito: con il limite a 200 il salto conta (tutte le letture: 142 kWh, 95.8 %; nessun aumento fuori limite)
+  PASS dati certi con il limite a 200: ancora «non calcolabile» (37.5 %), parziale 114 kWh
+  PASS nel file: i campi scritti con i nomi di sempre; la pausa della soglia e' rimasta
+  PASS campi vuoti dalla pagina: i limiti sono tolti dal file (non scritti come null)
+  PASS una richiesta senza i campi nuovi (pagina di prima): silenzio e pausa restano come sono nel file
+  PASS il registro delle modifiche ha una riga per ogni salvataggio (4), nessuna per i rifiuti
+  PASS a mano nel file, senza riavvio: con pausa 0 ogni episodio e' un evento (3)
+  PASS a mano nel file: di nuovo pausa 30 (2 eventi) e limite orario 20
+
+== 7 · 21.6 GET /api/serie con «punti»: ridotta, con il primo, l'ultimo e il picco; il buco resta un buco; senza «punti» come prima
+  PASS 700 letture → 499 punti (285 + 214), mai piu' di 500; il programma lo dice
+  PASS la frase e' del programma: «Grafico ridotto a 499 punti su 700: …»
+  PASS primo e ultimo punto tenuti, in ordine di tempo, nessuno due volte
+  PASS il picco (5000) c'e' ancora
+  PASS due tratti: il secondo comincia dopo il buco di un'ora, e l'ultimo punto del primo tratto e' quello vero (la linea non attraversa il buco)
+  PASS ogni punto e' una lettura vera dell'archivio (mai una media)
+  PASS con «punti» = 1000 le 700 letture tornano tutte: non ridotta, nessuna frase, i due tratti segnati lo stesso
+  PASS senza «punti»: la risposta di prima (codice, unita, punti con tre campi), le 700 letture come sono
+  PASS «punti» sbagliato: 400 con una frase
+  PASS una serie di una lettura: un punto, non ridotta
+
+== 8 · GET /api/letture non cambia; le analisi non hanno cambiato nessuna lettura
+  PASS GET /api/letture: gli stessi campi di sempre, nello stesso ordine
+  PASS la lettura dell'azzeramento e' offerta com'e': valore 5, SUSPECT, INDICE_IN_CALO, ora del SENSORE
+  PASS «dopo» e «limite» come sempre
+  PASS nessuna lettura cambiata, aggiunta o tolta dalle analisi (stesso numero, stessa impronta di tutte le righe)
+  PASS la politica dei contenuti e' quella di sempre, carattere per carattere
+
+== 9 · il rapporto: quattro file in piu', ciascuno con la sua famiglia
+  PASS «Scarica il rapporto»: lo zip ha gli otto file e, dalla 0.4.43.1, istantanea.json (ultimo)
+  PASS --rapporto: uscita 0 e la frase nomina tutti i file
+  PASS --rapporto --istantanea con l'istantanea dello zip: uscita 0 e la stessa istantanea stampata
+  PASS lo zip della pagina e i file del comando sulla STESSA istantanea hanno lo stesso contenuto, byte per byte (nessuna tolleranza; «Prodotto il» compreso)
+  PASS ogni file ha la riga «# Istantanea» col testo dell'istantanea, subito dopo «Prodotto il»
+  PASS il comando con --prova-orologio scrive un avviso a schermo e lo scrive in ogni file (riga di identità e istantanea.json)
+  PASS due rapporti INDIPENDENTI dello stesso periodo chiuso, con lo stesso orologio fissato, sono IDENTICI byte per byte in tutti gli otto file e in istantanea.json (nessuna eccezione, nemmeno per il mese in corso)
+       caso eseguito: il mese del periodo e' ancora in corso (['2026-12']): eccezione dichiarata, solo le celle di copertura delle righe di quel mese
+  PASS due rapporti INDIPENDENTI dello stesso periodo CHIUSO con l'orologio VERO (nessun --prova-orologio): uscita 0, nessuna eccezione, uguali in tutti gli otto file salvo l'istante nelle tre righe che lo portano e, SE il mese e' ancora in corso, le sole celle di copertura delle sue righe mensili (dichiarato)
+  PASS i due rapporti con l'orologio vero non portano il segno dell'orologio di prova, e istantanea.json dice che l'orologio e' quello vero
+  PASS lo zip e il comando sulla stessa istantanea hanno anche lo stesso istantanea.json, byte per byte (stesso archivio, periodo, configurazione, modelli, algoritmi, dati)
+  PASS --prova-orologio fuori da --rapporto, o nel futuro, o scritto male: uscita 2 e una frase
+  PASS due rapporti dello stesso periodo con DUE orologi di prova diversi (T1 2026-02-03T10:00:00Z, T2 2026-02-20T15:30:00Z), entrambi dopo la fine del mese (gennaio 2026), sullo stesso archivio: uscita 0 e il sigillo dell'orologio di prova
+  PASS le RIGHE DI DATI degli otto file (anche quelle mensili, il mese e' chiuso) sono UGUALI byte per byte: nessuna eccezione, nessuna cella cambia con l'orologio
+  PASS la prova non e' vuota: totali.csv ha le righe del giorno e del mese (2026-01) del contatore
+  PASS le righe di nota sono uguali salvo l'istante (le tre righe che lo portano) e il file ha solo quelle diverse nel testo: «Prodotto il», «Istantanea», «Identità dell'istantanea»
+  PASS totali.csv: intestazione con periodo, metodi e versione, famiglia «dati certi», la regola dei totali; UTF-8 senza BOM, punto decimale
+  PASS totali.csv, CNT giorno A: stato «parziale», 14 trovati, copertura 33.3, 6 aumenti
+  PASS totali.csv, CNT giorno B: «non calcolabile» scritto in parole, mai uno zero
+  PASS totali.csv, ACQUA: giorno A 11 (91.6 %), giorno B 10.5 (87.5 %), calcolabili, ciascuno con 1 aumento a cavallo di 2.5
+  PASS totali.csv, TEMP giorno B: minimo 20, media 20.5, massimo 26, 24 letture
+  PASS totali.csv ha anche le righe per mese (mesi interi)
+  PASS totali_esclusi.csv: famiglia «letture escluse» con la sua regola; CNT giorno A 1 fuori limite (100), giorno B 1 dopo un calo (1); ACQUA zero (certo)
+  PASS totali_raffronto.csv: famiglia «raffronto»; CNT giorno A: solo valide «non calcolabile», tutte 42, effetto «non calcolabile»; cali 0 e 1; copertura 33.3 e 91.6
+  PASS totali_raffronto.csv, ACQUA giorno A: 11, 11, effetto 0
+  PASS eventi.csv: famiglia «dati certi», metodi superamenti v2 e silenzio v1; i 2 eventi trovati di CO2 sono «parziali» (giorni interi: copertura sotto il 50 %) e il numero e' «non calcolabile»
+  PASS eventi.csv, silenzi di CO2: 2 (12:55–14:00 e 15:05–24:00), 36'000 secondi in tutto
+  PASS i file di prima ci sono ancora, con le loro colonne (superamenti.csv: metodo superamenti v1)
+  PASS il rapporto non ha cambiato nessuna lettura
+  PASS nessuna eccezione non gestita nel log
+  PASS la chiave non e' nel log
+
+TOTALE: 119 controlli, 119 riusciti, 0 FAIL

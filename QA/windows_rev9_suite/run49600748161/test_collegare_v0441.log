@@ -1,0 +1,183 @@
+       giorno A = 2026-12-12 (da 2026-12-11T23:00:00Z UTC), giorno B = 2026-12-13; adesso 2026-12-15T17:23:45Z
+
+== 0 · una configurazione di prima resta valida; i campi nuovi sono controllati dal file (23.1, 23.3, 23.4, 23.7)
+  PASS una configurazione scritta per la 0.4.40 (nessun campo nuovo): valida
+  PASS un ciclo (G sotto il suo sottocontatore S1): rifiutato, con il campo
+  PASS padre di se' stesso: rifiutato
+  PASS padre che non esiste: rifiutato
+  PASS veri e finti nello stesso albero: rifiutato
+  PASS padre che non e' un contatore: rifiutato
+  PASS unita' diversa: rifiutato
+  PASS padre su un sensore che non e' un contatore: rifiutato
+  PASS un quinto livello: rifiutato
+  PASS resto massimo 0: rifiutato
+  PASS resto massimo su un sensore che non e' un contatore: rifiutato
+  PASS contatore associato su un sensore che non e' una potenza: rifiutato
+  PASS due potenze sullo stesso contatore: rifiutato
+  PASS potenza vera e contatore finto: rifiutato
+  PASS contatore associato che non e' in kWh: rifiutato
+  PASS zona di 81 caratteri: rifiutata
+  PASS zona con una tabulazione: rifiutata
+  PASS la configurazione della prova (tre alberi, due coppie, zone) e' valida
+  PASS --aiuto: versione 0.4.43 e i file nuovi del rapporto
+
+== 1 · avvio; letture di sensori VERI con l'ora del sensore
+  PASS il programma risponde (con la chiave)
+  PASS collegato al punto di raccolta
+  PASS versione 0.4.44.24
+  PASS le 1559 letture sono nell'archivio
+       pubblicate 1559 letture in 2.2 s
+  PASS una sola lettura non valida: R1 alle 12:00 del giorno A, «da verificare», INDICE_IN_CALO
+
+== 1.A · albero v1 e bilancio v1, esempio A: principale 240.0, sottocontatori 96.0 + 72.0 + 60.0, resto 12.0 kWh, 5.0 %; «resto alto» (limite 4 %)
+  PASS GET /api/analisi/albero: 200, albero v1, 4 livelli al massimo, i tre alberi in ordine con i livelli, due coppie, nessun dato inventato
+  PASS GET /api/analisi/bilancio: 200, famiglia DATI_CERTI, bilancio v1 su totali v1, due giorni, tre sottocontatori diretti, tolleranza 0.5 + 2 %
+  PASS giorno A: principale 240, sottocontatori 96 / 72 / 60 (40.0 %, 30.0 %, 25.0 %), somma 228, resto 12 kWh = 5.0 %, tolleranza 5.3
+  PASS giorno A: rilievo «resto alto» (5.0 % > 4 %), nessun altro; copertura piu' bassa 100 %
+
+== 1.B · esempio B: un sottocontatore non calcolabile → bilancio «non calcolabile», causa dichiarata; mai da dati parziali, mai zero
+  PASS giorno B: «non calcolabile», causa S2 (45.8 %, parziale 33), nessun resto, nessuna quota, nessun rilievo
+  PASS giorno B: i totali che ci sono restano scritti (principale 240, S1 96, S3 60) e nessuna quota dei sottocontatori
+  PASS nessun numero «84» o «51» in tutta la risposta del giorno B
+
+== 1.C · esempio C: resto negativo oltre la tolleranza = rilievo, mai portato a zero; dentro la tolleranza resta negativo con la nota
+  PASS giorno A: resto −7.2 kWh (−3.0 %), rilievo «i sottocontatori superano il principale», resto scritto negativo
+  PASS giorno B: resto −2.4 kWh (−1.0 %), dentro la tolleranza: nessun rilievo, la nota lo dice
+
+== 1.D · il gemello «tutte le letture» (famiglia raffronto) e la copertura piu' bassa scritta nella riga
+  PASS solo valide: R1 66 kWh con copertura 91.6 %, resto 174 kWh (72.5 %), nota sulla copertura piu' bassa e sull'aumento escluso
+  PASS raffronto: famiglia RAFFRONTO, etichette, resto 174 (solo valide) / 121 (tutte le letture), effetto delle escluse −53
+  PASS raffronto del giorno B di G: uno dei due non e' calcolabile → l'effetto e' «non calcolabile» con la frase
+  PASS passo=mese: mesi interi (aaaa-mm), stesse voci
+
+== 1.E · coerenza v1, esempio F: dentro la tolleranza, fuori, non calcolabile
+  PASS GET /api/analisi/coerenza: 200, famiglia RAFFRONTO, coerenza v1, potenza POT e contatore CNTP, regola dichiarata (2 %, fattore 4, 0.2 kWh, 50 %)
+  PASS giorno A: 34.3 contro 34.5 kWh, differenza −0.2 kWh (−0.6 %), copertura 100 %, tolleranza 4.8 % = 1.856 kWh: «coerenti»
+  PASS giorno B: 28.8 contro 31.68 kWh, differenza −2.88 kWh (−9.1 %), tolleranza 1.72 kWh: «da controllare»
+  PASS POT2 (in W, 2 ore su 24 = 8.3 %): «non calcolabile», energia dalla potenza assente (parziale 20 kWh), contatore 240, nessuna differenza
+  PASS nessuna lettura ha cambiato qualita' (la coerenza e il bilancio sono rilievi)
+
+== 1.F · le rotte: chiave, parametri, gemelle della pagina; zone nello stato
+  PASS senza chiave: 401 per le tre rotte
+  PASS le gemelle della pagina rispondono da questo computer senza chiave, con gli stessi numeri
+  PASS 400 con una frase: bilancio «codice»
+  PASS 400 con una frase: bilancio «da»
+  PASS 400 con una frase: bilancio «passo»
+  PASS 400 con una frase: bilancio non è un contatore principale
+  PASS 400 con una frase: bilancio non è un contatore principale
+  PASS 400 con una frase: coerenza «codice»
+  PASS 400 con una frase: coerenza non ha un contatore dello stesso circuito
+  PASS 400 con una frase: coerenza «passo»
+  PASS 404 per un codice sconosciuto (bilancio e coerenza)
+  PASS nessuna scrittura: POST sulle rotte nuove → 405
+  PASS lo stato porta la zona di ogni sensore (vuota se manca) e il gruppo della freschezza; nessun campo tolto
+  PASS le tessere portano la zona e il gruppo
+  PASS tessera ingrandita di un contatore principale: «bilancio» con l'ultimo giorno intero (qui senza letture: «non calcolabile» con le cause), nulla per un sottocontatore
+
+== 2.A · la pagina: stessa validazione, candidati validi, rimozione rifiutata, file riletto a caldo
+  PASS la lettura della configurazione porta i campi nuovi e i candidati decisi dal programma
+  PASS dalla pagina, un ciclo (G sotto S1): 400, campo «padre», la frase del file; nulla e' scritto
+  PASS dalla pagina, un padre finto per un sensore vero: 400, campo «padre»
+  PASS dalla pagina, una zona troppo lunga: 400, campo «zona»
+  PASS togliere G (principale di S1, S2, S3 e contatore di POT2): rifiutato con i nomi di chi lo usa; nulla e' scritto
+  PASS dalla pagina, una zona: 200, scritta senza gli spazi ai capi, e lo stato la porta subito (senza riavvio)
+  PASS dalla pagina, N sotto S1 con resto massimo 12.5: 200; l'albero ha N al livello 3 e i suoi sottocontatori al 4
+  PASS dalla pagina, R sotto N1 sarebbe al livello 5 (con R1 al 6): 400, campo «padre», «al più 4 livelli»
+  PASS un sottocontatore con figli ha il suo bilancio (S1 − N = −144 kWh, rilievo) e G usa ancora il totale di S1 (resto 12)
+  PASS dalla pagina, legame tolto (campo vuoto): 200, il campo non resta nel file
+  PASS file cambiato a mano (zona di R1): riletto a caldo, lo stato la porta
+  PASS file cambiato a mano con un ciclo: resta in vigore la configurazione di prima e la pagina lo dice con la frase
+  PASS file corretto: l'avviso sparisce
+  PASS file con "padre": " N2 " (spazi): riletto a caldo, R1 e' sotto N2
+  PASS togliere N2 (padre di R1 scritto " N2 "): rifiutato con la frase prevista che nomina R1; nulla e' scritto
+  PASS legame rimesso: R1 e' di nuovo sotto R
+  PASS dalla pagina, la zona «Senza zona»: 400, campo «zona», la frase dice che e' il nome del gruppo dei sensori senza zona; nulla e' scritto
+  PASS dalla pagina, la zona «SENZA ZONA»: 400, campo «zona», la frase dice che e' il nome del gruppo dei sensori senza zona; nulla e' scritto
+  PASS dalla pagina, una zona con U+202E: 400, campo «zona»
+  PASS dalla pagina, una zona con U+2066: 400, campo «zona»
+  PASS dalla pagina, una zona con U+2069: 400, campo «zona»
+  PASS dalla pagina, una zona con U+2028: 400, campo «zona»
+  PASS dalla pagina, una zona con U+2029: 400, campo «zona»
+  PASS dalla pagina, la zona «__proto__» e' un nome come gli altri: 200, e lo stato la porta
+  PASS dalla pagina, la zona «constructor» e' un nome come gli altri: 200, e lo stato la porta
+  PASS dalla pagina, la zona «toString» e' un nome come gli altri: 200, e lo stato la porta
+  PASS zona rimessa a «Piano 2»
+
+== 2.B · il rapporto: bilancio.csv (dati certi), bilancio_raffronto.csv e coerenza.csv (raffronto), ciascuno con la sua intestazione
+  PASS --rapporto: uscita 0, la frase nomina gli otto file di prima e i tre nuovi
+  PASS bilancio.csv: famiglia «dati certi», metodo bilancio v1 su totali v1 e albero v1, versione, periodo, la regola del resto
+  PASS bilancio.csv, G giorno A: principale 240, S1 96 (40.0 %), resto 12 (5.0 %), tolleranza 5.3, rilievo RESTO_ALTO
+  PASS bilancio.csv, G giorno B: resto «non calcolabile», causa S2; S2 «parziale» 33; mai uno zero
+  PASS bilancio.csv, N giorno A: resto -7.2 (un numero, non una formula), rilievo SOTTOCONTATORI_SUPERANO
+  PASS bilancio.csv ha anche i mesi interi
+  PASS bilancio_raffronto.csv: famiglia «raffronto» con la sua regola; R giorno A: 174 / 121 / -53
+  PASS coerenza.csv: famiglia «raffronto», metodo coerenza v1, la regola; POT giorno A «coerenti» (34.3 / 34.5 / -0.2 / -0.6 / 100.0 / 4.8 / 1.856), giorno B «da controllare», POT2 «non calcolabile» (parziale: 20)
+  PASS «Scarica il rapporto»: lo zip ha gli otto file di prima e i tre nuovi, nello stesso ordine
+  PASS il rapporto di una configurazione senza legami ha gli stessi otto file di prima, piu' istantanea.json (nessun bilancio.csv, nessun coerenza.csv)
+  PASS il rapporto non ha cambiato nessuna lettura
+
+== 2.C · GET /api/letture invariato
+  PASS GET /api/letture: gli stessi quattro campi e, per lettura, gli stessi campi di prima (nessuna zona, nessun padre)
+
+== 2.D · 23.10 punto 1 (SP-1): un contatore che comincia a meta' giornata rende il periodo «non calcolabile»; la coerenza uguale
+  PASS file con Q, Q1 (sotto Q) e QP: riletto a caldo
+  PASS le 135 letture nuove sono nell'archivio
+  PASS giorno A: il bilancio e' «non calcolabile» e la voce di Q1 anche: causa Q1, nessun totale e nessuna copertura (mai 48 kWh con il 100 %), la frase dice «ha letture solo dalle 12:00 del 12.12.2026»; nessun resto, nessuna quota
+  PASS giorno A: i totali di Q1 da solo restano quelli di prima (48 kWh, copertura 100 % sul suo periodo utile: «totali v1» non cambia)
+  PASS giorno A: nessun «192» (l'80 % di prima) in tutta la risposta
+  PASS giorno B: tutti coprono il giorno intero: principale 240, Q1 96, resto 144 kWh = 60.0 %
+  PASS coerenza giorno A: «non calcolabile», la frase dice che il contatore dello stesso circuito ha letture solo dalle 12:00; energia dalla potenza 240 scritta, nessuna differenza
+  PASS coerenza giorno B: 240 contro 96 kWh, «da controllare»
+  PASS bilancio.csv: Q giorno A «non calcolabile» con la causa Q1 e la frase; giorno B 144
+  PASS nessuna lettura e' cambiata
+
+== 3.A · sensori finti: sette, in un archivio separato; albero, bilancio, finestra del 12 %, coerenza
+  PASS «Prova con sensori finti»: 200, sette sensori di prova
+  PASS prova.json dichiara il metodo «sensori finti v4» (21 giorni di passato; lo stesso piccolo ufficio di v3)
+  PASS passato di 21 giorni: 30'240 letture per i quattro sensori di prima (29'820 la potenza), 6'048 per ogni sottocontatore: 138'684 in tutto
+  PASS l'archivio vero e sensori.json non sono cambiati; nessuna lettura PROVA- nell'archivio vero
+  PASS la pagina vede i due insiemi di alberi, mai mescolati: i veri con padri veri, i finti con padri finti; «dati_inventati»
+  PASS /api/analisi/albero: senza «finti=si» i sensori finti non esistono; con, ci sono e la risposta lo dice
+  PASS bilancio e coerenza di un sensore finto sotto /api: 404 senza «finti=si», 200 con
+  PASS bilancio dei sensori finti: almeno un giorno calcolabile, segnato «dati_inventati», tre sottocontatori
+  PASS in ogni giorno calcolabile: resto = principale − somma dei tre sottocontatori (al millesimo), mai negativo; nei giorni interi la quota e' fra 4.5 % e 12 %
+  PASS giorno 2026-12-13 calcolabile: i contatori coprono tutto il periodo e il consumo e' quello di un piccolo ufficio (qualche kWh nelle prime ore, fino a circa 173 kWh in un giorno intero)
+  PASS giorno 2026-12-14 calcolabile: i contatori coprono tutto il periodo e il consumo e' quello di un piccolo ufficio (qualche kWh nelle prime ore, fino a circa 173 kWh in un giorno intero)
+  PASS giorno 2026-12-15 calcolabile: i contatori coprono tutto il periodo e il consumo e' quello di un piccolo ufficio (qualche kWh nelle prime ore, fino a circa 173 kWh in un giorno intero)
+  PASS il giorno prima del passato non ha letture: «non calcolabile», nessun resto, la causa dice che i contatori non sono calcolabili (mai uno zero)
+  PASS il giorno in cui il passato comincia a meta' giornata (alle 18:24 ora svizzera) e' «non calcolabile»: dice quale contatore comincia tardi e da quando; il principale e i sottocontatori NON sono mostrati con un numero e un 100 %
+       giorni: 2026-12-13 6.1 %, 2026-12-14 6.1 %, 2026-12-15 6.4 %
+  PASS giorno 2026-12-13: la finestra del 12 % e' tutta nel giorno: quota del resto almeno 5.5 % (6.1 %)
+  PASS giorno 2026-12-14: la finestra del 12 % e' tutta nel giorno: quota del resto almeno 5.5 % (6.1 %)
+  PASS giorno 2026-12-15: la finestra del 12 % e' tutta nel giorno: quota del resto almeno 5.5 % (6.4 %)
+  PASS coerenza dei sensori finti: famiglia RAFFRONTO, «dati_inventati», ogni giorno con uno dei tre esiti e, se calcolabile, la sua tolleranza
+  PASS giorno 2026-12-13 (dispari, ora di disaccordo non nelle letture): «coerenti»
+  PASS giorno 2026-12-14 (pari, ora di disaccordo dentro le letture): «da controllare»
+  PASS giorno 2026-12-15 (dispari, ora di disaccordo non nelle letture): «coerenti»
+  PASS i sette sensori finti hanno una zona (tre zone, ciascuna dice che e' finta)
+  PASS GET /api/letture non restituisce mai una lettura inventata
+  PASS il rapporto dei sensori finti (a parte) ha FINTO_bilancio.csv, FINTO_bilancio_raffronto.csv e FINTO_coerenza.csv, ciascuno con la riga «DATI INVENTATI»
+  PASS il rapporto vero non contiene nessun sensore finto, nemmeno nel bilancio
+
+== 3.B · un archivio finto di una versione precedente viene rifatto all'avvio; quello vero mai
+  PASS il programma riparte
+  PASS prova.json di un metodo precedente (v2, la prima 0.4.41): l'archivio finto e' rifatto (metodo v4, nuova data di creazione), i sensori finti sono attivi (7)
+  PASS l'archivio finto rifatto ha di nuovo il passato di 21 giorni (138'684 letture) e nulla di piu' vecchio
+  PASS l'archivio vero e sensori.json non sono stati toccati dal rifacimento
+  PASS il registro del programma dice che l'archivio finto e' stato rifatto e che quello vero non e' toccato
+
+== 3.C · rimozione: nulla di inventato resta
+  PASS «Togli i sensori finti»: 200
+  PASS nessun file dei sensori finti resta; i file veri ci sono
+  PASS dopo la rimozione l'albero ha solo i contatori veri, nessuna coppia finta, nessun «dati_inventati»; bilancio di PROVA-ENERGIA: 404
+  PASS i numeri dei sensori veri sono quelli di prima (resto di G nel giorno A: 12 kWh)
+
+== 3.D · 23.10 punto 4 (SP-4): il rifacimento dell'archivio finto che fallisce lo dice e non mostra i sensori finti attivi
+  PASS il programma riparte anche se il rifacimento fallisce
+  PASS i sensori finti NON risultano attivi e la pagina dice che non si sono potuti rifare
+  PASS il registro dice che il rifacimento e' FALLITO e perche', e non dice «rebuilt»
+  PASS l'archivio vero e sensori.json non sono stati toccati
+  PASS nessuna eccezione non gestita nel log
+  PASS la chiave non e' nel log
+
+TOTALE: 146 controlli, 146 riusciti, 0 FAIL

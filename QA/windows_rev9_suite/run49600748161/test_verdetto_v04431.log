@@ -1,0 +1,73 @@
+
+== Preparazione: un modello nel formato di EnergyPlus (0.9 / 1.0 / 1.1 kWh all'ora in gennaio / febbraio / marzo), archivio di tre mesi
+  PASS il programma parte
+  PASS il programma riparte sull'archivio di tre mesi
+
+== Rotta: il metodo predefinito e' v2, metodo=v1 e' la 0.4.42, un altro valore e' 400
+  PASS predefinito: 200 e metodo «verdetto v2»
+  PASS metodo=v1: «verdetto v1»; metodo=v2 uguale al predefinito
+  PASS metodo=altro: 400 con la frase
+  PASS la frase del 400 nomina «metodo» e i due valori
+  PASS /pagina/verdetto da' lo stesso verdetto v2 (senza chiave, dal computer)
+
+== D.1 la risposta JSON e il CSV portano la copertura e la versione del metodo
+  PASS D1-JSON copertura: 2159 ore teoriche e comparabili, 100.0 %, 90 giorni su 90, 3 mesi su 3, nessun buco, soglia 50 % DA CONFERMARE
+  PASS D1-JSON il divisore e i numeri esatti ci sono: mensile n-1, numero esatto accanto a quello arrotondato
+  PASS v2: CV(RMSE) mensile con n-1 = quello di v1 (n) per sqrt(3/2); NMBE uguale
+  PASS i limiti di v2 dicono n - 1 e il confronto senza arrotondare; quelli di v1 no
+  PASS D1-JSON CSV v2: «# Metodo: verdetto v2», la riga «# Copertura:» con ore, giorni, mesi, buchi, soglia DA CONFERMARE
+  PASS D1-JSON CSV v1: «# Metodo: verdetto v1» e la stessa riga di copertura
+
+== MAT431-015 ricalcolo indipendente dal solo CSV (tools/ricalcolo_verdetto.py), per v1 e per v2
+  PASS MAT431-015 v1 mesi: contati, NMBE e CV(RMSE) mostrati, esito uguali al programma
+  PASS MAT431-015 v1 giorni: contati, NMBE e CV(RMSE) mostrati, esito uguali al programma
+  PASS MAT431-015 v1 numeri esatti dal CSV: scarto minore di 0.001 punti percentuali (le energie del CSV sono arrotondate a tre decimali), per v1 come per v2
+  PASS MAT431-015 v1 copertura: ore, giorni e mesi contati, percentuale, soglia
+  PASS MAT431-015 v1 esito e base del giudizio uguali
+  PASS MAT431-015 v2 mesi: contati, NMBE e CV(RMSE) mostrati, esito uguali al programma
+  PASS MAT431-015 v2 giorni: contati, NMBE e CV(RMSE) mostrati, esito uguali al programma
+  PASS MAT431-015 v2 numeri esatti dal CSV: scarto minore di 0.001 punti percentuali (le energie del CSV sono arrotondate a tre decimali), per v1 come per v2
+  PASS MAT431-015 v2 copertura: ore, giorni e mesi contati, percentuale, soglia
+  PASS MAT431-015 v2 esito e base del giudizio uguali
+
+== MAT431-015 ricalcolo indipendente dalle LETTURE GREZZE (tools/ricalcolo_grezzo.py): non dal CSV arrotondato, ma dai valori cumulativi che stanno nell'archivio e dal modello scritto qui sopra
+  PASS MAT431-015 v1 dalle letture grezze: contati, numeri mostrati, numeri esatti (1e-6 punti), esito, base e copertura uguali al programma
+  PASS MAT431-015 v2 dalle letture grezze: contati, numeri mostrati, numeri esatti (1e-6 punti), esito, base e copertura uguali al programma
+  PASS MAT431-015 dalle letture grezze: v2 = v1 per sqrt(3/2) sul CV(RMSE) mensile esatto, NMBE uguale (la differenza fra i due metodi e' reale)
+  PASS MAT431-015 al limite M-LIM5 (0.95 kWh/h su 1 kWh/h misurato) v1: il ricalcolo dalle letture dice «coerente», il programma lo stesso; numeri uguali
+  PASS MAT431-015 al limite M-LIM5 (0.95 kWh/h su 1 kWh/h misurato) v2: il ricalcolo dalle letture dice «coerente», il programma lo stesso; numeri uguali
+  PASS MAT431-015 al limite M-LIM6 (0.94996 kWh/h su 1 kWh/h misurato) v1: il ricalcolo dalle letture dice «coerente», il programma lo stesso; numeri uguali
+  PASS MAT431-015 al limite M-LIM6 (0.94996 kWh/h su 1 kWh/h misurato) v2: il ricalcolo dalle letture dice «da rivedere», il programma lo stesso; numeri uguali
+  PASS MAT431-015 al limite esatto: NMBE mensile 5.0 (esatto 5.000), non «da rivedere» (|NMBE| <= 5)
+  PASS MAT431-015 appena oltre il limite: v2 mostra 5.0 ma lo giudica sul numero esatto 5.004: «da rivedere» con la frase dell'arrotondamento
+  PASS il ricalcolo indipendente distingue v1 da v2 (CV(RMSE) mensile esatto diverso)
+
+== MAT431-019 riproducibilita' e MAT431-020 nessuna regressione sulla rotta
+  PASS MAT431-019 due richieste uguali: stesso JSON (salvo l'istante di calcolo non presente) e stesso CSV (salvo la riga «Prodotto il»), per v2 e per v1
+  PASS MAT431-020 con metodo=v1 i numeri sono quelli della 0.4.42 (esempio E: mesi NMBE 0.0 %, CV(RMSE) 8.4 %, giorni CV 8.3 %, «coerente», base mese); con v2 cambia solo il CV(RMSE) (10.3, 8.3 sui giorni diventa 8.4) e non cambia l'esito
+
+== Buco della copertura sul programma vero: 20 giorni di gennaio su tre mesi chiesti
+  PASS il programma parte su un secondo archivio
+  PASS il programma riparte
+  PASS copertura: 481 ore comparabili su 2159 (20 giorni interi e l'ora 00:00 del ventunesimo senza energia) → 20 giorni contati, 1 mese su 3 non contato
+  PASS v1 giudica comunque, sui giorni (il buco di v1: nessuna soglia complessiva)
+  PASS v2 dice «non calcolabile» con la frase della copertura e la soglia DA CONFERMARE
+  PASS il buco piu' lungo e' il tratto senza energia dopo il ventesimo giorno
+  PASS MAT431-015 buco: il ricalcolo dal CSV dice «non calcolabile» e la stessa copertura
+  PASS MAT431-015 buco: il ricalcolo dal CSV di v1 giudica sui giorni come il programma
+  PASS MAT431-015 limiti GIORNALIERI M-D10 v1: base «giorno», il ricalcolo dalle letture dice «coerente», il programma lo stesso; numeri uguali
+  PASS MAT431-015 limiti GIORNALIERI M-D10 v2: base «giorno», il ricalcolo dalle letture dice «coerente», il programma lo stesso; numeri uguali
+  PASS MAT431-015 limiti GIORNALIERI M-D10P v1: base «giorno», il ricalcolo dalle letture dice «coerente», il programma lo stesso; numeri uguali
+  PASS MAT431-015 limiti GIORNALIERI M-D10P v2: base «giorno», il ricalcolo dalle letture dice «da rivedere», il programma lo stesso; numeri uguali
+  PASS MAT431-015 limiti GIORNALIERI M-DCV v1: base «giorno», il ricalcolo dalle letture dice «coerente», il programma lo stesso; numeri uguali
+  PASS MAT431-015 limiti GIORNALIERI M-DCV v2: base «giorno», il ricalcolo dalle letture dice «da rivedere», il programma lo stesso; numeri uguali
+  PASS MAT431-015 limiti GIORNALIERI M-DCVP v1: base «giorno», il ricalcolo dalle letture dice «coerente», il programma lo stesso; numeri uguali
+  PASS MAT431-015 limiti GIORNALIERI M-DCVP v2: base «giorno», il ricalcolo dalle letture dice «da rivedere», il programma lo stesso; numeri uguali
+  PASS MAT431-015 limite esatto giornaliero: NMBE 10.0 (esatta 10.000) e CV(RMSE) 10.0, «coerente»
+  PASS MAT431-015 limite esatto del CV(RMSE) giornaliero: v1 mostra 30.0 (esatto 30.000) con NMBE 0.0, «coerente»
+  PASS MAT431-015 stesso modello con v2 (divisore n-1): CV(RMSE) giornaliero 30.8 > 30: «da rivedere» (la differenza fra i due metodi e' reale anche sul limite giornaliero)
+
+== Chiusura
+  PASS il log non ha eccezioni e non ha la chiave
+
+TOTALE: 55 superati, 0 falliti

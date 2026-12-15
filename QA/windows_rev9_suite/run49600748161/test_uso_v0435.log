@@ -1,0 +1,160 @@
+
+== B · avvio senza file di configurazione (design 17)
+  PASS il file di configurazione non esiste
+  PASS il programma risponde
+  PASS stato «da configurare», nessun sensore, punto non impostato
+  PASS la frase dice cosa fare
+  PASS nessun tentativo di collegamento nel log
+  PASS il file non e' stato creato da solo
+  PASS la pagina ha la vista Impostazioni e i nomi nuovi
+  PASS GET della configurazione: gettone, punto non impostato, niente password
+  PASS il gettone e' lungo e casuale
+  PASS codice proposto dal nome (senza accenti, maiuscolo, senza spazi)
+
+== A · «Prova il collegamento»: collegato, porta chiusa, utente rifiutato, tempo massimo
+  PASS broker vero: collegato
+  PASS porta chiusa su questo computer: categoria «irraggiungibile», frase «nessun punto di raccolta risponde a quella porta» (v0.4.36)
+  PASS utente o password rifiutati
+  PASS una seconda prova insieme alla prima: 409 con una frase
+  PASS il broker che non risponde: tempo massimo (circa 10 s)
+  PASS senza indirizzo: errore sul campo «indirizzo»
+  PASS password verso un altro computer senza TLS: rifiutata con la frase del file (campo tls)
+  PASS la prova non scrive il file
+  PASS password senza utente: rifiutata (regola corretta del 02.12.2026), nulla scritto, il segreto non e' nella risposta
+
+== A · salvare il punto di raccolta e collegarsi senza riavviare
+  PASS punto salvato (200)
+  PASS la risposta non contiene la password, solo password_impostata
+  PASS il file ora esiste ed e' indentato e leggibile
+  PASS il programma si collega da solo (senza riavvio)
+  PASS il processo e' lo stesso (non e' stato riavviato)
+  PASS nel file: indirizzo, porta, utente
+  PASS modifiche: una riga senza segreti
+  PASS blocco ascolto trovato nel file scritto a mano
+
+== A · «Aggiungi un sensore» dal modulo: le letture arrivano senza riavviare
+  PASS sensore aggiunto, codice proposto dal nome
+  PASS «CO₂ (ppm)» imposta unita' e tipo insieme
+  PASS il file e' ancora indentato e il blocco ascolto e' identico byte per byte
+  PASS la lettura arriva nell'archivio senza riavvio
+  PASS lo stato del sensore e il riepilogo contano la lettura
+  PASS secondo sensore aggiunto
+  PASS un sensore che non ha mai trasmesso ha la sua frase
+  PASS il riepilogo conta un sensore mai trasmesso
+  PASS indirizzo con + rifiutato: 400, campo «indirizzo», frase in italiano
+  PASS intervallo atteso troppo piccolo: errore sul campo giusto
+  PASS codice gia' usato: rifiutato con la frase del file, nulla scritto
+
+== A · «Prova» dell'indirizzo: messaggio numerico, JSON con nomi proposti, nulla scritto, una sola prova alla volta
+  PASS messaggio numerico: ricevuto e letto
+  PASS messaggio JSON: i nomi dei valori trovati sono proposti
+  PASS la prova scrive solo i messaggi che mostra (al massimo 200 caratteri)
+  PASS nulla scritto nell'archivio e nel registro degli scarti dalle prove
+  PASS indirizzo con + rifiutato dalla prova
+  PASS indirizzo con # rifiutato dalla prova
+  PASS una seconda prova mentre la prima ascolta: 409 con una frase
+  PASS chiusa la pagina, la prova che ascoltava e' annullata e se ne puo' fare un'altra
+
+== A · modificare e togliere: le letture restano, le analisi dei periodi passati restano
+  PASS modifica: nome cambiato e soglia aggiunta
+  PASS il blocco ascolto e' ancora identico byte per byte
+  PASS modificare un sensore che non c'e': frase, nessun danno
+  PASS «Togli»: 200 e il sensore non e' piu' nell'elenco
+  PASS le letture del sensore tolto restano nell'archivio
+  PASS l'analisi del periodo passato di un sensore rimasto risponde
+  PASS anche le letture escluse rispondono
+  PASS togliere due volte lo stesso sensore: frase, nessun errore interno
+
+== A · file modificato a mano: valido (ricaricato), non valido (resta il precedente, avviso, poi il recupero)
+  PASS entro pochi secondi la pagina vede il sensore aggiunto a mano
+  PASS le sue letture arrivano senza riavvio
+  PASS file non valido: la pagina mostra l'avviso
+  PASS l'avviso e' una frase in italiano
+  PASS la configurazione precedente resta in vigore
+  PASS le letture continuano ad arrivare con il file non valido
+  PASS una modifica dalla pagina con il file rotto e' rifiutata con una frase (nulla sovrascritto)
+  PASS file di nuovo valido: l'avviso sparisce
+  PASS cambiare «ascolto» a mano: serve il riavvio, lo dice una frase
+  PASS la pagina continua a rispondere sulla porta di prima
+
+== A · copie in data/copie (al massimo 20 dopo 25 modifiche) e righe in «modifiche»
+  PASS 25 modifiche: in data/copie al massimo 20 copie
+  PASS 20 copie: se ne tengono proprio 20
+  PASS 25 righe nuove in «modifiche»
+  PASS le copie hanno nomi con la data
+  PASS il registro «modifiche» non si puo' cancellare
+  PASS il registro «modifiche» non si puo' modificare
+  PASS nessuna riga del registro contiene una password
+  PASS un sensore modificato a ogni giro: il blocco ascolto e' sempre identico
+  PASS il file e' ancora un JSON valido e indentato
+  PASS nessun file temporaneo rimasto accanto al file
+
+== A · rifiuti di sicurezza con richieste costruite a mano
+  PASS senza gettone -> 403
+  PASS gettone sbagliato -> 403
+  PASS gettone quasi giusto (un carattere diverso) -> 403
+  PASS Origin di un altro sito -> 403
+  PASS senza Origin -> 403
+  PASS Origin con un'altra porta -> 403
+  PASS Sec-Fetch-Site cross-site -> 403
+  PASS Sec-Fetch-Site same-site -> 403
+  PASS senza Sec-Fetch-Site -> 403
+  PASS Host di un altro sito (DNS rebinding) -> 403
+  PASS Host con la porta sbagliata -> 403
+  PASS Content-Type text/plain -> 415
+  PASS Content-Type form-urlencoded -> 415
+  PASS senza Content-Type -> 415
+  PASS corpo di piu' di 64 KiB -> 413
+  PASS corpo che non e' JSON -> 400
+  PASS GET su /pagina/configurazione/punto: 405, Allow: POST
+  PASS GET su /pagina/configurazione/sensore: 405, Allow: POST
+  PASS GET su /pagina/configurazione/sensore/togli: 405, Allow: POST
+  PASS GET su /pagina/configurazione/prova-collegamento: 405, Allow: POST
+  PASS GET su /pagina/configurazione/prova-indirizzo: 405, Allow: POST
+  PASS POST su /pagina/stato: 405 (nessuna scrittura fuori dalle rotte della pagina)
+  PASS POST su /api/stato: 405 (nessuna scrittura fuori dalle rotte della pagina)
+  PASS POST su /: 405 (nessuna scrittura fuori dalle rotte della pagina)
+  PASS PUT: 405
+  PASS nessuna rotta di scrittura sotto /api
+  PASS lettura della configurazione con Origin estraneo: 403
+  PASS lettura con Sec-Fetch-Site cross-site: 403 (il gettone non esce)
+  PASS lettura con Host estraneo: 403 (il gettone non esce)
+  PASS dopo tutti i rifiuti il file e' identico a prima
+  PASS il programma e' ancora vivo
+  PASS una richiesta giusta passa ancora
+
+== A · richiesta da un indirizzo non loopback (ascolto in rete con chiave)
+       indirizzo non loopback di questo computer: 10.1.0.178
+  PASS avvio con ascolto in rete e chiave
+  PASS lettura della configurazione da un indirizzo non loopback: 403
+  PASS scrittura da un indirizzo non loopback, anche con Origin e Host coerenti: 403
+  PASS la pagina stessa non e' per un altro computer (con la chiave impostata)
+  PASS l'interfaccia sotto /api senza chiave: 401
+  PASS in ascolto in rete la pagina locale funziona ancora, e la chiave non e' nel GET
+  PASS in ascolto in rete una scrittura dalla pagina locale riesce
+  PASS la chiave resta byte per byte nel file e non e' in nessuna risposta
+  PASS riavvio di nuovo in locale
+  PASS il gettone cambia a ogni avvio
+
+== B · «Scarica il rapporto»
+  PASS rapporto: 200, application/zip, allegato
+  PASS lo zip e' valido e ha i CSV attesi
+  PASS i CSV hanno l'intestazione col periodo e la versione
+  PASS periodo di piu' di 366 giorni: 400 con una frase
+  PASS data scritta male: 400 con una frase
+  PASS ultimo giorno prima del primo: 400
+  PASS il rapporto non si chiede con POST
+  PASS scaricare il rapporto non cambia nulla nell'archivio
+
+== Segreti: password e chiave non compaiono in nessuna risposta, nel registro, nei log
+  PASS password provata: in nessuna risposta
+  PASS password salvata: in nessuna risposta
+  PASS chiave: in nessuna risposta
+  PASS password provata: non nel log
+  PASS password salvata: non nel log
+  PASS chiave: non nel log
+  PASS password provata: non nel file di configurazione, non nelle copie, non nell'archivio
+  PASS password e chiave: non nel registro delle modifiche
+  PASS nessuna eccezione non gestita nel log
+
+TOTALE: 133 controlli, 133 riusciti, 0 FAIL

@@ -1,0 +1,139 @@
+Received PUBACK for unknown pending message Id: '11'
+
+== Configurazione: file non valido rifiutato con una frase, --controlla, --esempio
+  PASS password senza utente: uscita 2, entrambi i campi nominati, segreto non stampato
+  PASS campo mancante: uscita 2 e frase che nomina il campo
+  PASS --controlla non stampa «Configurazione valida» se il file non lo è
+  PASS codice doppio: uscita 2 e frase
+  PASS ascolto in rete senza chiave: uscita 2 e frase con «almeno 24»
+  PASS ascolto in rete con chiave corta: rifiutato, e la chiave non è scritta nella frase
+  PASS ascolto in rete con chiave di 24 caratteri o più: valido
+  PASS unità, tipo e indirizzo sbagliati: tre frasi
+  PASS stima su un sensore che non è CO₂: rifiutata
+  PASS JSON rotto: frase con la riga
+  PASS file mancante: frase che indica --esempio
+  PASS --esempio scrive il file
+  PASS il file d'esempio è valido: «Configurazione valida: 1 sensore»
+  PASS --esempio non sovrascrive
+  PASS opzione sconosciuta: uscita 2
+  PASS configurazione di prova valida: 5 sensori
+  PASS l'avvio con configurazione non valida esce con 2 senza avviare nulla
+  PASS l'avvio in rete senza chiave: rifiutato, uscita 2
+
+== Avvio senza punto di raccolta, poi il punto di raccolta parte
+  PASS il programma risponde su HTTP
+  PASS stato WAITING con una frase in italiano
+  PASS l'elenco dei sensori è quello del file e senza letture
+  PASS versione e contatori presenti
+  PASS il programma si collega da solo quando il punto di raccolta parte
+  PASS frase di collegamento in italiano
+
+== Letture: numero puro, JSON annidato, doppione, illeggibile, valore impossibile, troppo vicina
+  PASS tutti i messaggi sono stati esaminati
+  PASS scritte 6, doppioni 1, troppo vicine 1, illeggibili 2
+  PASS numero puro «812.5» scritto: 812500 millesimi, VALID, ora di arrivo
+  PASS JSON con chiave «t»: 21.5 con l'ora del sensore
+  PASS JSON annidato «dati.kwh»: 1000.25
+  PASS valore impossibile (900 °C): scritto come REJECTED
+  PASS contatore che scende (900 dopo 1000.25): SUSPECT
+  PASS interruttore: «2» non scritto, «1» scritto
+  PASS la lettura troppo vicina (30 s dopo) e il doppione non sono scritti
+  PASS l'archivio è solo aggiunta: UPDATE e DELETE rifiutati
+  PASS giornale WAL attivo
+
+== L'archivio non si lascia scrivere: la lettura aspetta in memoria e viene scritta
+  PASS la scrittura fallisce: «in_attesa» 1 e frase nel registro
+  PASS la pagina dice che l'archivio non si lascia scrivere
+  PASS appena l'archivio torna libero la lettura viene scritta e l'attesa si svuota
+
+== Stima degli occupanti (5 persone, 120 m³, 1.5 ricambi/ora, serie ogni 12 minuti)
+  PASS le 11 letture della serie sono scritte
+  PASS la stima compare entro 100 s
+    stima apparsa dopo 50 s: {'osservata_utc': '2026-12-15T17:25:05Z', 'persone': 5}
+  PASS valore plausibile: 5 persone ±1
+  PASS le stime nell'archivio sono 10 (la prima lettura non ha riferimento), tutte fra 4 e 6
+  PASS un sensore senza stima configurata non ha «stima_occupanti»
+
+== /api/letture: dopo, da, limite, altre
+  PASS identità dell'archivio: GUID stabile esposto a livello di pagina
+  PASS senza parametri: tutte le letture in ordine di id, «altre» falso, ultimo_id coerente
+  PASS campi del contratto e valore come stringa decimale
+  PASS limite=3: tre righe e altre=true
+  PASS dopo=ultimo_id: le tre successive, senza ripetizioni
+  PASS dopo l'ultima: vuoto, ultimo_id uguale a dopo, altre=false, stessa identità
+  PASS limite pari al numero di righe: altre=false
+  PASS da=: solo letture con osservata_utc >= da
+  PASS parametro non valido «limite=0»: 400 con una frase
+  PASS parametro non valido «limite=1001»: 400 con una frase
+  PASS parametro non valido «limite=abc»: 400 con una frase
+  PASS parametro non valido «dopo=-1»: 400 con una frase
+  PASS parametro non valido «dopo=x»: 400 con una frase
+  PASS parametro non valido «da=ieri»: 400 con una frase
+  PASS serie: codice, unità e punti in ordine di tempo (con la lettura rifiutata)
+  PASS serie con ore=1: solo l'ultima ora (meno punti di ore=24, che ne ha 11)
+  PASS serie: ore=0 → 400, codice sconosciuto → 404
+  PASS stato: «ultima» con valore decimale, qualità e ora
+  PASS solo GET: POST → 405
+
+== La pagina
+  PASS «/» risponde con una pagina HTML in italiano
+  PASS Content-Security-Policy restrittiva e nosniff
+  PASS script e stile serviti dal programma stesso
+  PASS nessun indirizzo esterno nella pagina
+  PASS nessuno stile o script «inline» nella pagina
+  PASS tema chiaro e scuro, aggiornamento ogni 30 s, separatore ’ nella pagina
+  PASS intestazione Host di un altro nome rifiutata (400)
+  PASS Host senza la porta giusta rifiutato
+  PASS Host localhost:porta ammesso
+  PASS Host 127.0.0.1:porta ammesso
+
+== Il punto di raccolta si riavvia
+  PASS il programma se ne accorge (WAITING)
+  PASS e si ricollega da solo (CONNECTED)
+  PASS le letture riprendono dopo il riavvio del punto di raccolta (sottoscrizione rifatta)
+
+== Riavvio del programma: le letture restano, i contatori ripartono, niente doppioni, trattenuto non riscritto
+  FAIL arresto pulito con SIGTERM: uscita 0 | 1
+  PASS la porta HTTP è chiusa dopo l'arresto
+  PASS il programma riparte
+  PASS collegato di nuovo
+  PASS il messaggio trattenuto è arrivato ed è stato contato come ripetuto, non scritto
+  PASS le letture di prima sono ancora tutte lì, identiche
+  PASS il sensore tolto dal file smette di ricevere (nulla di nuovo su PORTA) ma le sue letture restano
+  PASS i contatori sono ripartiti da zero (ricevute poche, scritte 0)
+  PASS un messaggio già scritto prima del riavvio è un doppione, non una riga in più
+  PASS un messaggio vivo (non trattenuto) sul nuovo sensore è scritto
+  PASS il programma ha tolto l'abbonamento al sensore eliminato dal file
+  PASS secondo riavvio: il programma riparte
+  PASS il trattenuto viene consegnato di nuovo ma non diventa una lettura
+  PASS la stima degli occupanti resta (nel file) dopo il riavvio
+  PASS niente stime doppie dopo il riavvio
+
+== Chiave: /api/* chiede X-Chiave, la pagina resta visibile da localhost
+  PASS il programma riparte con la chiave
+  PASS senza intestazione: 401
+  PASS con chiave sbagliata: 401
+  PASS con la chiave giusta: 200
+  PASS il contratto non cambia con la chiave e l'identità sopravvive ai riavvii
+  PASS la pagina «/» resta visibile da localhost
+  PASS la pagina legge i dati senza chiave da localhost
+  PASS né la chiave né la password MQTT compaiono nelle risposte HTTP
+  FAIL arresto pulito: uscita 0 | 1
+
+== --esporta
+  PASS --esporta: uscita 0 e un file per sensore con letture
+  PASS intestazione esatta, UTF-8, separatore «;»
+  PASS righe: ora UTC, valore con punto, qualità, id, «Raccoglitore dei sensori»
+  PASS valori decimali con punto e al massimo 3 decimali
+  PASS più di 500 letture: file numerati da al massimo 500 righe
+  PASS ogni file numerato ha l'intestazione esatta
+  PASS lo streaming conserva UTF-8 senza BOM, newline LF e newline finale
+  PASS --esporta senza archivio: frase e uscita 1, nessun archivio creato
+
+== Registro del programma
+  PASS la password MQTT non compare nel registro
+  PASS la chiave non compare nel registro
+  PASS nessuna eccezione non gestita né errore 500 nel registro
+  PASS il registro è in inglese e dice che non si pubblica mai
+
+TOTALE PASS=109 FAIL=2

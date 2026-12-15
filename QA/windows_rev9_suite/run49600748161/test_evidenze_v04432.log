@@ -1,0 +1,136 @@
+Exception in thread Thread-9 (_readerthread):
+Traceback (most recent call last):
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\subprocess.py", line 1616, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xab in position 1293: invalid start byte
+Exception in thread Thread-35 (_readerthread):
+Traceback (most recent call last):
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\subprocess.py", line 1616, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xab in position 1293: invalid start byte
+Exception in thread Thread-41 (_readerthread):
+Traceback (most recent call last):
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\subprocess.py", line 1616, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xab in position 1293: invalid start byte
+======================================================================
+ERROR: test_EVD_014_verifica_windows (__main__.TestEVD.test_EVD_014_verifica_windows)
+v0.4.43.3 (C): on a Windows runner this is a REAL test (it is the one that the Windows job of the workflow runs with --solo-windows); anywhere else it is NOT_RUN (a skip), never a PASS, never simulated.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_evidenze_v04432.py", line 612, in test_EVD_014_verifica_windows
+    problemi = prova_windows(self.ev, self.t)
+  File "D:\a\_temp\g00_base\tools\test_evidenze_v04432.py", line 290, in prova_windows
+    problemi += prova_verificatore_severo(estr)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\a\_temp\g00_base\tools\test_evidenze_v04432.py", line 179, in prova_verificatore_severo
+    return problemi_verificatore_severo(pr.returncode, pr.stdout + pr.stderr)
+                                                       ~~~~~~~~~~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'
+
+======================================================================
+ERROR: test_controlli_di_windows_collaudati_su_un_albero_vero_senza_dichiararsi_Windows (__main__.TestEVD.test_controlli_di_windows_collaudati_su_un_albero_vero_senza_dichiararsi_Windows)
+The helper that runs on Windows is itself tested here, on the tree of this machine: it must find nothing wrong in a good tree, and it must name each of the manipulations below. This is NOT the Windows verification (EVD-014 stays NOT_RUN on Linux).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_evidenze_v04432.py", line 617, in test_controlli_di_windows_collaudati_su_un_albero_vero_senza_dichiararsi_Windows
+    self.assertEqual([], prova_windows(self.ev, self.t, solo_portabili=True))
+                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\a\_temp\g00_base\tools\test_evidenze_v04432.py", line 290, in prova_windows
+    problemi += prova_verificatore_severo(estr)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\a\_temp\g00_base\tools\test_evidenze_v04432.py", line 179, in prova_verificatore_severo
+    return problemi_verificatore_severo(pr.returncode, pr.stdout + pr.stderr)
+                                                       ~~~~~~~~~~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'
+
+======================================================================
+ERROR: test_windows_percorsi_relativi_e_verificatore_severo_girano_davvero_su_un_albero_estratto (__main__.TestEVD.test_windows_percorsi_relativi_e_verificatore_severo_girano_davvero_su_un_albero_estratto)
+The two pieces that need no Windows run for real here, on the tree extracted from a zip: the portable check with relative paths (from the parent and from a sibling folder) and the strict verifier.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_evidenze_v04432.py", line 676, in test_windows_percorsi_relativi_e_verificatore_severo_girano_davvero_su_un_albero_estratto
+    self.assertEqual([], prova_windows(self.ev, self.t, solo_portabili=True))   # (includes both)
+                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\a\_temp\g00_base\tools\test_evidenze_v04432.py", line 290, in prova_windows
+    problemi += prova_verificatore_severo(estr)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\a\_temp\g00_base\tools\test_evidenze_v04432.py", line 179, in prova_verificatore_severo
+    return problemi_verificatore_severo(pr.returncode, pr.stdout + pr.stderr)
+                                                       ~~~~~~~~~~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'
+
+======================================================================
+FAIL: test_EVD_017_verifica_senza_accesso_all_ambiente_originario (__main__.TestEVD.test_EVD_017_verifica_senza_accesso_all_ambiente_originario)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_evidenze_v04432.py", line 839, in test_EVD_017_verifica_senza_accesso_all_ambiente_originario
+    self.assertIn(r.returncode, (0, 2), r.stderr[-500:])   # 0 or NO-GO (G00 is not closed here): never 4 (invalid evidence) and never a crash
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 not found in (0, 2) : dmap.py", line 1928, in main
+    print(json.dumps(stato, ensure_ascii=False, indent=1))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 81939: character maps to <undefined>
+
+
+----------------------------------------------------------------------
+Ran 77 tests in 22.083s
+
+FAILED (failures=1, errors=3, skipped=2)
+
+EVD-001 PASS (2 test)
+EVD-002 PASS (1 test)
+EVD-003 PASS (1 test)
+EVD-004 PASS (1 test)
+EVD-005 PASS (2 test)
+EVD-006 PASS (2 test)
+EVD-007 PASS (2 test)
+EVD-008 PASS (2 test)
+EVD-009 PASS (3 test)
+EVD-010 PASS (1 test)
+EVD-011 PASS (1 test)
+EVD-012 PASS (1 test)
+EVD-013 PASS (2 test)
+EVD-014 FAIL (1 test)
+EVD-015 NOT_RUN (1 test)
+EVD-016 PASS (2 test)
+EVD-017 FAIL (1 test)
+EVD-018 PASS (1 test)
+EVD-019 PASS (2 test)
+EVD-020 PASS (1 test)
+REG-020 PASS (1 test)
+REG-021 PASS (1 test)
+REG-022 PASS (1 test)
+REG-023 PASS (1 test)
+REG-024 PASS (1 test)
+REG-025 PASS (1 test)
+SEC-015 PASS (1 test)
+Altri test: 40
+TOTALE: 77 prove, 1 fallite, 3 errori, 2 saltate

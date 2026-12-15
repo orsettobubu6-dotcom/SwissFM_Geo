@@ -1,0 +1,17 @@
+PASS 01: six additive telemetry and weather tables
+PASS 02: building inventory remains untouched
+PASS 03: device created in authorized building
+PASS 04: cross-portfolio device blocked
+PASS 05: cumulative channel created
+PASS 06: nonexistent physical device not allowed
+PASS 07: immutable channel scope
+PASS 08: first reading inserted
+PASS 09: timestamp duplicate rejected
+PASS 10: source-event replay rejected
+PASS 11: historical reading immutable
+PASS 12: historical reading cannot be deleted
+PASS 13: HDD derivation stored with source
+PASS 14: duplicate weather observation rejected
+PASS 15: SQLite integrity
+PASS 16: all foreign keys valid
+PASS: 16/16 checks (no user database modified)

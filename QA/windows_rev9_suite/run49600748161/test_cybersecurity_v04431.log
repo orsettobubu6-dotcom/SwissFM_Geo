@@ -1,0 +1,91 @@
+  PASS il programma parte (istanza locale)
+
+== 1 · parametro dell'istantanea: valori ostili (pagina e comando)
+  PASS istantanea valida di partenza
+  PASS pagina, istantanea «sql»: rifiutata (400/409/414/431) con una frase, mai 200 ne' 500
+  PASS comando, istantanea «sql»: uscita 2 (rifiuto con frase), nessun file, nessuna traccia dello stack
+  PASS pagina, istantanea «sql_union»: rifiutata (400/409/414/431) con una frase, mai 200 ne' 500
+  PASS comando, istantanea «sql_union»: uscita 2 (rifiuto con frase), nessun file, nessuna traccia dello stack
+  PASS pagina, istantanea «path_traversal»: rifiutata (400/409/414/431) con una frase, mai 200 ne' 500
+  PASS comando, istantanea «path_traversal»: uscita 2 (rifiuto con frase), nessun file, nessuna traccia dello stack
+  PASS pagina, istantanea «path_assoluto»: rifiutata (400/409/414/431) con una frase, mai 200 ne' 500
+  PASS comando, istantanea «path_assoluto»: uscita 2 (rifiuto con frase), nessun file, nessuna traccia dello stack
+  PASS pagina, istantanea «file_inesistente»: rifiutata (400/409/414/431) con una frase, mai 200 ne' 500
+  PASS comando, istantanea «file_inesistente»: uscita 2 (rifiuto con frase), nessun file, nessuna traccia dello stack
+  PASS pagina, istantanea «crlf»: rifiutata (400/409/414/431) con una frase, mai 200 ne' 500
+  PASS comando, istantanea «crlf»: uscita 2 (rifiuto con frase), nessun file, nessuna traccia dello stack
+  PASS pagina, istantanea «nul»: rifiutata (400/409/414/431) con una frase, mai 200 ne' 500
+  PASS pagina, istantanea «unicode»: rifiutata (400/409/414/431) con una frase, mai 200 ne' 500
+  PASS comando, istantanea «unicode»: uscita 2 (rifiuto con frase), nessun file, nessuna traccia dello stack
+  PASS pagina, istantanea «lunga_3000»: rifiutata (400/409/414/431) con una frase, mai 200 ne' 500
+  PASS comando, istantanea «lunga_3000»: uscita 2 (rifiuto con frase), nessun file, nessuna traccia dello stack
+  PASS pagina, istantanea «lunga_100000»: rifiutata (400/409/414/431) con una frase, mai 200 ne' 500
+  PASS pagina, istantanea «percento»: rifiutata (400/409/414/431) con una frase, mai 200 ne' 500
+  PASS comando, istantanea «percento»: uscita 2 (rifiuto con frase), nessun file, nessuna traccia dello stack
+  PASS pagina, istantanea «json»: rifiutata (400/409/414/431) con una frase, mai 200 ne' 500
+  PASS comando, istantanea «json»: uscita 2 (rifiuto con frase), nessun file, nessuna traccia dello stack
+  PASS pagina, istantanea «shell»: rifiutata (400/409/414/431) con una frase, mai 200 ne' 500
+  PASS comando, istantanea «shell»: uscita 2 (rifiuto con frase), nessun file, nessuna traccia dello stack
+  PASS pagina, istantanea «backtick»: rifiutata (400/409/414/431) con una frase, mai 200 ne' 500
+  PASS comando, istantanea «backtick»: uscita 2 (rifiuto con frase), nessun file, nessuna traccia dello stack
+  PASS nessun comando iniettato e' stato eseguito (nessun file «pwned» in D:\a\_temp\suite_out\w_test_cybersecurity_v04431/fuori)
+
+== 2 · parametro metodo=
+  PASS metodo «v3»: mai 200 con un risultato inventato, mai 500 (stato 400)
+  PASS metodo «sql»: mai 200 con un risultato inventato, mai 500 (stato 400)
+  PASS metodo «vuoto»: mai 200 con un risultato inventato, mai 500 (stato 400)
+  PASS metodo «lungo»: mai 200 con un risultato inventato, mai 500 (stato 414)
+  PASS metodo «punto_e_virgola»: mai 200 con un risultato inventato, mai 500 (stato 400)
+  PASS metodo «maiuscolo»: mai 200 con un risultato inventato, mai 500 (stato 400)
+  PASS metodo «unicode»: mai 200 con un risultato inventato, mai 500 (stato 400)
+  PASS metodo «doppio»: mai 200 con un risultato inventato, mai 500 (stato 400)
+  PASS metodo «nul»: mai 200 con un risultato inventato, mai 500 (stato 400)
+
+== 3 · percorsi di backup e di ripristino (comando)
+  PASS --copia-sicurezza verso sensori.json: rifiutato (uscita ≠ 0), nessuna traccia dello stack
+  PASS --copia-sicurezza verso l'archivio stesso: rifiutato (uscita ≠ 0), nessuna traccia dello stack
+  PASS --copia-sicurezza verso il suo -wal: rifiutato (uscita ≠ 0), nessuna traccia dello stack
+  PASS --copia-sicurezza verso il .lock: rifiutato (uscita ≠ 0), nessuna traccia dello stack
+  PASS --copia-sicurezza verso una cartella: rifiutato (uscita ≠ 0), nessuna traccia dello stack
+  FAIL --copia-sicurezza verso dev/null: rifiutato (uscita ≠ 0), nessuna traccia dello stack | (0, 'hivio_meta: 1 riga\n  modifiche: 0 righe\n  impronta logica (impronta logica v1): 8256630343e4324d85363cd0090151af195d460bfba874d281dd43452f0d541c\nRiferimento per la verifica: D:\\dev\\null.verifica.json\n')
+  PASS --copia-sicurezza verso vuoto: rifiutato (uscita ≠ 0), nessuna traccia dello stack
+  PASS dopo i rifiuti sensori.json e l'archivio hanno gli stessi byte
+  PASS --copia-sicurezza verso un percorso con «..»: scritto dove il percorso normalizzato dice (D:\a\_temp\suite_out\w_test_cybersecurity_v04431\copia_traversal.sqlite), non altrove, e il file e' una copia verificabile
+  PASS una copia vera si fa
+  PASS copia verso un collegamento simbolico: scritta SOLO se il bersaglio e' dentro il lavoro o rifiutata; mai fuori senza dirlo (nessun file in D:\a\_temp\suite_out\w_test_cybersecurity_v04431/fuori: [])
+  PASS    (esito del collegamento: uscita 1, file fuori dal lavoro: [])
+  PASS --ripristina da sensori.json: rifiutato (uscita ≠ 0), archivio intatto, nessuna traccia dello stack
+  PASS --ripristina da file inesistente: rifiutato (uscita ≠ 0), archivio intatto, nessuna traccia dello stack
+  PASS --ripristina da cartella: rifiutato (uscita ≠ 0), archivio intatto, nessuna traccia dello stack
+  PASS --ripristina da testo: rifiutato (uscita ≠ 0), archivio intatto, nessuna traccia dello stack
+  PASS --ripristina da /etc/passwd: rifiutato (uscita ≠ 0), archivio intatto, nessuna traccia dello stack
+  PASS --ripristina da traversal: rifiutato (uscita ≠ 0), archivio intatto, nessuna traccia dello stack
+  PASS --ripristina da /dev/zero: rifiutato (uscita ≠ 0), archivio intatto, nessuna traccia dello stack
+  PASS sensori.json intatto dopo tutti i ripristini ostili
+  PASS la copia vera e' ancora verificabile
+  PASS riferimento della copia alterato: la verifica fallisce (uscita 1) con una frase
+  PASS riferimento enorme e non JSON: rifiutato senza arresto anomalo
+  PASS copia con byte cambiati e riferimento originale: la verifica fallisce (uscita 1)
+
+== 4 · strumenti del manifest (tools/verifica_pacchetto.py): zip ostili
+Exception in thread Thread-68 (_readerthread):
+Traceback (most recent call last):
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\subprocess.py", line 1616, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xab in position 87: invalid start byte
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_cybersecurity_v04431.py", line 86, in <module>
+    p = WORK + "/z_%d.zip" % len(RES); mkzip(p, ent); rc, o = vp(p)
+                                                              ~~^^^
+  File "D:\a\_temp\g00_base\tools\test_cybersecurity_v04431.py", line 80, in vp
+    def vp(path): r = subprocess.run([sys.executable, "-I", ROOT + "/tools/verifica_pacchetto.py", path, "--versione", "9.9"], capture_output=True, text=True, timeout=120); return r.returncode, r.stdout + r.stderr
+                                                                                                                                                                                                  ~~~~~~~~~^~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'

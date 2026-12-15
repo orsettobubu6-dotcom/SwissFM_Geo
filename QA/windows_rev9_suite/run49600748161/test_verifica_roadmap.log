@@ -1,0 +1,68 @@
+Uso errato: argomento sconosciuto o senza valore: --roadmap
+(vedi --help)
+Uso errato: --adesso: data non leggibile (serve ISO 8601 con fuso orario): 'oggi'
+Exception in thread Thread-4 (_readerthread):
+Traceback (most recent call last):
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\subprocess.py", line 1616, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xab in position 27: invalid start byte
+======================================================================
+ERROR: test_F2d_lo_strumento_del_proprietario_firma_e_rifiuta_i_critici (__main__.TestCorrezione1.test_F2d_lo_strumento_del_proprietario_firma_e_rifiuta_i_critici)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_verifica_roadmap.py", line 1142, in test_F2d_lo_strumento_del_proprietario_firma_e_rifiuta_i_critici
+    self.assertIn("non si approva MAI", r.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\unittest\case.py", line 1171, in assertIn
+    if member not in container:
+       ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: argument of type 'NoneType' is not iterable
+
+======================================================================
+FAIL: test_G2_tree_hash_della_cartella_dei_log_deve_dire_lo_stesso_hash (__main__.TestCorrezione2.test_G2_tree_hash_della_cartella_dei_log_deve_dire_lo_stesso_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_verifica_roadmap.py", line 1462, in test_G2_tree_hash_della_cartella_dei_log_deve_dire_lo_stesso_hash
+    self.assertEqual(ok, s["evidenze"]["linux.json"]["valida"], (contenuto, s["evidenze"]["linux.json"]["errori"]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False : ('64516a61e45be351de7034ba2ced5dc79bfa82925b219fca215599317296d22b\n', ["prova dell'hash (tree.hash): lo sha256 del log 'tree.hash' non e' quello dichiarato (782727d399e0...): il file e' cambiato o l'evidenza e' sbagliata"])
+
+----------------------------------------------------------------------
+Ran 54 tests in 3.246s
+
+FAILED (failures=1, errors=1)
+
+ENG-001 PASS (1 test)
+ENG-002 PASS (1 test)
+ENG-003 PASS (1 test)
+ENG-004 PASS (2 test)
+ENG-005 PASS (2 test)
+ENG-006 PASS (1 test)
+ENG-007 PASS (1 test)
+ENG-008 PASS (1 test)
+ENG-009 PASS (1 test)
+ENG-010 PASS (1 test)
+ENG-011 PASS (2 test)
+ENG-012 PASS (1 test)
+RES-001 PASS (1 test)
+RES-002 PASS (1 test)
+RES-003 PASS (1 test)
+RES-004 PASS (1 test)
+RES-005 PASS (1 test)
+RES-006 PASS (1 test)
+RES-007 PASS (1 test)
+RES-008 PASS (1 test)
+RES-009 PASS (1 test)
+RES-010 PASS (1 test)
+RES-011 PASS (1 test)
+RES-012 PASS (1 test)
+Altri test: 27, falliti 2
+TOTALE: 54 prove, 1 fallite, 1 errori

@@ -1,0 +1,102 @@
+
+== Parte 1 · una sola istantanea per rapporto
+  PASS il programma parte e si collega al punto di raccolta
+  PASS le 96 letture di partenza sono nell'archivio
+  PASS lo zip della pagina: 200, otto file CSV piu' istantanea.json (v0.4.43.1), intestazione X-Istantanea nella forma «identificativo:id_letture:id_scarti@istante»
+  PASS ogni file dello zip ha la riga «# Istantanea» con quel testo subito dopo «Prodotto il», e «Prodotto il» e' l'istante dell'istantanea
+  PASS le 4 letture in piu' (una in ritardo dentro il periodo, tre nuove) sono nell'archivio: 100
+  PASS la stessa istantanea chiesta DOPO le nuove letture: 200, la stessa istantanea nell'intestazione e gli stessi otto file, byte per byte
+  PASS --rapporto --istantanea con il programma acceso: uscita 0, stampa la stessa istantanea, e i file sono uguali a quelli dello zip byte per byte (nessuna tolleranza)
+  PASS un'istantanea nuova vede le 4 letture: l'id sale a 100, il contenuto cambia (la copertura e i totali)
+  PASS totali.csv, mese in corso del contatore: il totale dell'istantanea nuova e' maggiore (arrivata una lettura nuova di adesso)
+  PASS 8 zip e 8 comandi sulla stessa istantanea, fatti MENTRE il broker consegna letture di continuo: tutti i 16 uguali a quello di prima
+  PASS e le letture sono arrivate davvero durante la prova (almeno 10 nuove nell'archivio nello stesso tempo)
+  PASS istantanea che non e' un'istantanea: 400 con la frase che dice la forma
+  PASS istantanea di un altro archivio: 409 con la frase «l'istantanea è di un altro archivio»
+  PASS istantanea con piu' letture di quante ne ha l'archivio: 409 con la frase
+  PASS --rapporto con l'istantanea di un altro archivio: uscita 2, la frase, nessun file scritto
+  PASS --rapporto con un testo che non e' un'istantanea: uscita 2 e la frase
+  PASS --istantanea senza --rapporto: uscita 2 e la frase
+
+== Parte 2 · copia di sicurezza mentre il programma gira e scrive
+  PASS --copia-sicurezza mentre il broker consegna letture: uscita 0
+  PASS l'impronta logica della copia, calcolata QUI da una seconda realizzazione della definizione, e' quella che il programma ha scritto nel riferimento e stampato
+  PASS i conteggi della copia, per tabella, sono quelli del riferimento e la loro somma e' «righe_totali»; la copia ha le letture fino all'istantanea scritta
+  PASS l'archivio dopo la copia ha PIU' righe della copia (le scritture sono andate avanti) e la copia non ne ha di quelle scritte dopo l'istantanea
+  PASS la copia e' un solo file (nessun -wal, -shm o file parziale accanto) e il riferimento dice il programma e l'impronta del file
+  PASS --verifica-copia: uscita 0 e la frase dice che dimensione, impronta del file, integrita', conteggi e impronta logica coincidono
+  PASS un file che esiste non si sostituisce senza --sovrascrivi: uscita 1, la frase nomina --sovrascrivi, il file e' uguale a prima
+  PASS con --sovrascrivi la copia e' rifatta (uscita 0) e ha almeno le righe di prima
+  PASS il rapporto dell'originale e quello della COPIA, sulla stessa istantanea (quella della copia), sono uguali byte per byte: la copia e' lo stato dell'archivio a quell'istante
+
+== Parte 3 · ripristino
+  PASS con il programma acceso sull'archivio il ripristino e' rifiutato: uscita 4, la frase dice che un altro programma tiene l'archivio, l'archivio non e' toccato e nessuna copia «prima-del-ripristino» e' stata fatta
+  PASS lo stesso con un'altra configurazione e un'altra porta: ancora uscita 4 (il blocco e' sull'archivio, non sulla porta della configurazione), nessuna lettura persa
+  PASS una copia di sicurezza e un'esportazione sono invece possibili a programma acceso (leggono soltanto)
+  PASS un secondo programma sullo STESSO archivio ma con un'altra porta e un'altra configurazione si ferma subito con uscita 4 e la frase (il primo resta in piedi)
+  PASS a programma spento: ripristino in un archivio nuovo, uscita 0; le righe e gli hash di ogni tabella (calcolati qui) sono quelli della copia, tranne archivio_meta, dove cambia solo l'identita'
+  PASS l'archivio ripristinato ha un archivio_id NUOVO (diverso da quello della copia e da quello di prima) e il registro dei ripristini ne porta la riga (id di prima, id nuovo)
+  PASS il ripristino stampa i conteggi per tabella e dice che le righe sono uguali a quelle della copia
+  PASS un archivio che esiste non si sostituisce senza --sovrascrivi: uscita 1, la frase nomina --sovrascrivi, l'archivio e' uguale a prima
+  PASS con --sovrascrivi: uscita 0, prima si e' tenuta una copia dell'archivio che c'era (con il suo riferimento), il vecchio -wal non c'e' piu', le righe sono quelle della copia
+  PASS la copia dell'archivio che c'era e' la stessa di quello sostituito (stessa impronta logica, e il vecchio -wal non l'ha toccata); il registro dei ripristini ne porta le DUE righe
+  PASS il programma riparte sull'archivio ripristinato
+  PASS GET /api/letture dall'archivio ripristinato: la prima lettura dopo «ultima della copia meno una» e' proprio l'ultima riga della copia (il programma serve l'archivio ripristinato con la sua identita' NUOVA, e le letture nuove, arrivate dopo la ripartenza, vengono dopo di lei)
+
+== Parte 4 · copie rovinate, sensori.json, sensori finti
+  PASS una copia buona per le prove di rifiuto
+  PASS un byte cambiato a meta' file: --verifica-copia esce con 1 e dice che non e' piu' quella scritta
+  PASS il ripristino da quella copia: uscita 1, nessun archivio scritto
+  PASS una copia troncata: verifica e ripristino escono con 1, niente archivio
+  PASS un riferimento illeggibile: uscita 1 e la frase
+  PASS senza file di riferimento: RIFIUTATA, uscita 1 e la frase dice che manca il riferimento (SP-3)
+  PASS e il ripristino da una copia senza riferimento e' rifiutato: uscita 1, nessun archivio scritto
+  PASS una copia che non esiste: uscita 1
+  PASS due operazioni insieme: uscita 2 e la frase
+  PASS una destinazione che comincia con «prova.» e' rifiutata (sensori finti): uscita 1, nessun file
+  PASS l'archivio dei sensori finti (prova.sqlite) come origine: uscita 1 e la frase
+  PASS il ripristino sopra prova.sqlite: uscita 1
+  PASS il programma riparte sull'archivio vero
+  PASS «Prova con sensori finti»: 200
+       creazione dei sensori finti: 2.4 s; prova.sqlite 26.3 MB, prova.sqlite-wal 0.045 MB (totale 26.3 MB)
+  PASS O-1: dopo la creazione l'archivio finto occupa circa il suo dato e non il doppio: il file WAL e' al piu' 2 MB (con la verifica a fine creazione e' vuoto; poi cresce di pochi KB ogni 5 secondi) e il totale sta sotto i 40 MB
+  PASS con i sensori finti attivi la copia dell'archivio vero (--copia-sicurezza) non contiene nessuna lettura finta: nessun codice PROVA- nella copia
+  PASS e il file dei sensori finti e il loro archivio non sono cambiati dalla copia (stesse dimensioni minime: il file esiste ancora)
+  PASS «Togli i sensori finti»: 200 e i loro file spariscono
+  PASS sensori.json non e' cambiato di un byte (ne' modificato) in tutta la prova: stesso SHA-256 e stessa data di modifica
+  PASS nessuna eccezione non gestita nel log del programma
+
+== Parte 5 · il verificatore dei pacchetti (G00-C01)
+  PASS --crea: scrive il pacchetto con il suo manifest (MANIFEST_V0443.txt); bin, obj e simili restano fuori
+  PASS un pacchetto buono: uscita 0, i CRC e gli SHA-256 sono verificati, il manifest e' quello del pacchetto, e l'hash sorgente stampato e' quello calcolato qui a mano
+  PASS un contenuto cambiato (il manifest no): uscita 1, «SHA-256 diverso» per quel file, nessun hash sorgente
+  PASS un byte rovinato nei dati compressi dello zip (il CRC non torna): uscita 1 e la frase «CRC non valido»
+  PASS un pacchetto senza il suo manifest: uscita 1 (restano solo i vecchi manifest: nessun elenco di questo pacchetto)
+  PASS un file nello zip che il manifest non conosce: uscita 1 e la frase
+  PASS un file del manifest che manca nello zip: uscita 1 e la frase
+  PASS un file che non e' uno zip: uscita 1 e la frase
+  PASS ST-1 il pacchetto fatto a mano (con il manifest che elenca anche il vecchio MANIFEST_V0434) e' verificato: uscita 0
+  PASS ST-1 una voce ripetuta nello zip (la prima buona, l'ultima no): uscita 1 e la frase «voce ripetuta», nessun hash sorgente
+  PASS ST-1 anche una voce ripetuta con lo STESSO contenuto e' rifiutata (un estrattore potrebbe prendere l'altra)
+  PASS ST-1 due nomi che differiscono solo per maiuscole (entrambi nel manifest): uscita 1 e la frase (su Windows uno sovrascrive l'altro)
+Exception in thread Thread-110 (_readerthread):
+Traceback (most recent call last):
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\subprocess.py", line 1616, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xab in position 87: invalid start byte
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_base_v0443.py", line 454, in <module>
+    rc,o=pv(dd)
+         ~~^^^^
+  File "D:\a\_temp\g00_base\tools\test_base_v0443.py", line 378, in pv
+    r=subprocess.run([sys.executable,"-I",V]+a,capture_output=True,text=True,timeout=300);return r.returncode,r.stdout+r.stderr
+                                                                                                              ~~~~~~~~^~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'

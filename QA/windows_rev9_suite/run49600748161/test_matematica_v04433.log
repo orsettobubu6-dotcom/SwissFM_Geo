@@ -1,0 +1,74 @@
+
+== Preparazione: un archivio con le serie dei casi
+  PASS preparazione: archivio scritto (265280 letture)
+  PASS il programma parte sull'archivio
+
+== G16-002 il gradino a 24 ore: undici mesi completi (gennaio-novembre 2025) e k ore vuote di dicembre
+  PASS G16-002 dicembre con 23 ore vuote (scheggia al bordo): classe complessiva ALTA; classe finale v1 «ALTA», v2 «ALTA»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+  PASS G16-002 dicembre con 24 ore vuote (scheggia al bordo): classe complessiva ALTA; classe finale v1 «PARZIALE», v2 «ALTA»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+  PASS G16-002 dicembre con 25 ore vuote (scheggia al bordo): classe complessiva ALTA; classe finale v1 «PARZIALE», v2 «ALTA»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+  PASS G16-002 dicembre con 48 ore vuote (scheggia al bordo): classe complessiva ALTA; classe finale v1 «PARZIALE», v2 «ALTA»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+  PASS G16-002 dicembre con 48 ore vuote: v2 lo nomina e non lo giudica: classe complessiva ALTA; classe finale v1 «PARZIALE», v2 «ALTA»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+  PASS G16-002 v2 nomina il mese ai margini nel campo e nella frase e non declassa; v1 lo dichiarava «senza misure» e declassava
+
+== G16-003 la soglia e' la meta' delle ore del mese (dicembre 744 ore: 371 no, 372 si)
+  PASS G16-003 dicembre con 371 ore vuote (meno della meta'): classe complessiva ALTA; classe finale v1 «PARZIALE», v2 «ALTA»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+  PASS G16-003 dicembre con 372 ore vuote (la meta'): classe complessiva ALTA; classe finale v1 «PARZIALE», v2 «PARZIALE»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+  PASS G16-003 dicembre intero vuoto (744 ore): classe complessiva BUONA; classe finale v1 «PARZIALE», v2 «PARZIALE»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+
+== G16-004 il gradino fra 0 e 1 ora misurata
+  PASS G16-004 dicembre con 372 ore e UNA sola misurata: classe complessiva ALTA; classe finale v1 «ALTA», v2 «PARZIALE»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+
+== G16-005 buchi distribuiti e concentrati (dicembre intero)
+  PASS G16-005 dicembre con 7 ore al giorno misurate (distribuito): classe complessiva BUONA; classe finale v1 «BUONA», v2 «PARZIALE»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+  PASS G16-005 dicembre con i primi 20 giorni pieni e gli ultimi 11 vuoti (concentrato): classe complessiva ALTA; classe finale v1 «ALTA», v2 «ALTA»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+
+== G16-006 anno bisestile (febbraio 2024: 696 ore, meta' 348; il 2028 e' nel futuro del programma: vedi ContractChecks G16-006)
+  PASS G16-006 febbraio 2024 (bisestile) con 347 ore vuote: classe complessiva ALTA; classe finale v1 «PARZIALE», v2 «ALTA»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+  PASS G16-006 febbraio 2024 (bisestile) con 348 ore vuote (la meta'): classe complessiva ALTA; classe finale v1 «PARZIALE», v2 «PARZIALE»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+
+== G16-007 giorni di 23 e di 25 ore (marzo 2026: 743 ore, ottobre 2026: 745)
+  PASS G16-007 marzo 2026 con 371 ore vuote (743 ore: meno della meta'): classe complessiva ALTA; classe finale v1 «PARZIALE», v2 «ALTA»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+  PASS G16-007 marzo 2026 con 372 ore vuote (la meta' di 743): classe complessiva ALTA; classe finale v1 «PARZIALE», v2 «PARZIALE»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+  PASS G16-007 ottobre 2026 con 372 ore vuote (745 ore: meno della meta'): classe complessiva ALTA; classe finale v1 «PARZIALE», v2 «ALTA»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+  PASS G16-007 ottobre 2026 con 373 ore vuote (la meta' di 745): classe complessiva ALTA; classe finale v1 «PARZIALE», v2 «PARZIALE»; programma = ricalcolo dalle letture grezze (regola v1 e v2), verdetto identico con le due regole
+
+== G16-008 intervallo stagionale (settembre-marzo)
+  PASS G16-008 settembre 2025 - marzo 2026, tutti i mesi misurati: finale v1 «ALTA», v2 «ALTA»; programma = ricalcolo grezzo
+  PASS G16-008 lo stesso con gennaio 2026 morto: finale v1 «PARZIALE», v2 «PARZIALE»; programma = ricalcolo grezzo
+
+== MAT-016/MAT-018/G16-010 il verdetto e' lo stesso con le due regole; il valore predefinito e' v2; riproducibilita'; parametro non valido; CSV
+  PASS G16-010 senza il parametro la regola e' «qualificazione v2» (il valore predefinito); due richieste uguali dànno lo stesso JSON
+  PASS G16-010 il JSON del verdetto con v1 e con v2 e' uguale in tutto salvo la qualificazione (numeri, parola, frase, copertura, convenzioni, mesi, giorni)
+  PASS G16-010 «qualificazione=v3»: 400 con una frase che dice «v1» o «v2»
+  PASS G16-010 CSV: le righe dei dati sono uguali con le due regole; la riga «# Qualificazione copertura» e' quella di sempre; la riga «# Regola di qualificazione: qualificazione v2» c'e' solo con v2 (con v1 il CSV e' quello della 0.4.43.2)
+
+== G16-011 i quattro concetti restano separati nel JSON
+  PASS G16-011 qualita' della copertura (classi), affidabilita' statistica (mesi contati, contati_insufficienti), coerenza energetica (parola del verdetto) e disponibilita' dei dati (mesi senza misure, non contati, marginali) sono campi distinti
+
+== MAT-020 e MAT-019 con la regola v2 (predefinita) sul programma vero: nessun numero del verdetto cambia, le classi di giorni e mesi sono quelle di prima
+  PASS MAT-019 le ore teoriche dei mesi con il cambio dell'ora sono quelle del calendario svizzero (marzo 2026: 743 ore, ottobre 2026: 745): i mesi del periodo di GM e GO
+  PASS MAT-015 il registro del programma non ha eccezioni non gestite
+
+TABELLA|id|caso|classe complessiva|finale v1|finale v2|mesi non contati insufficienti (v2)|mesi marginali (v2)
+TABELLA|G16-002|dicembre con 23 ore vuote (scheggia al bordo)|ALTA|ALTA|ALTA|[]|['2025-12']
+TABELLA|G16-002|dicembre con 24 ore vuote (scheggia al bordo)|ALTA|PARZIALE|ALTA|[]|['2025-12']
+TABELLA|G16-002|dicembre con 25 ore vuote (scheggia al bordo)|ALTA|PARZIALE|ALTA|[]|['2025-12']
+TABELLA|G16-002|dicembre con 48 ore vuote (scheggia al bordo)|ALTA|PARZIALE|ALTA|[]|['2025-12']
+TABELLA|G16-002|dicembre con 48 ore vuote: v2 lo nomina e non lo giudica|ALTA|PARZIALE|ALTA|[]|['2025-12']
+TABELLA|G16-003|dicembre con 371 ore vuote (meno della meta')|ALTA|PARZIALE|ALTA|[]|['2025-12']
+TABELLA|G16-003|dicembre con 372 ore vuote (la meta')|ALTA|PARZIALE|PARZIALE|['2025-12']|[]
+TABELLA|G16-003|dicembre intero vuoto (744 ore)|BUONA|PARZIALE|PARZIALE|['2025-12']|[]
+TABELLA|G16-004|dicembre con 372 ore e UNA sola misurata|ALTA|ALTA|PARZIALE|['2025-12']|[]
+TABELLA|G16-005|dicembre con 7 ore al giorno misurate (distribuito)|BUONA|BUONA|PARZIALE|['2025-12']|[]
+TABELLA|G16-005|dicembre con i primi 20 giorni pieni e gli ultimi 11 vuoti (concentrato)|ALTA|ALTA|ALTA|[]|[]
+TABELLA|G16-006|febbraio 2024 (bisestile) con 347 ore vuote|ALTA|PARZIALE|ALTA|[]|['2024-02']
+TABELLA|G16-006|febbraio 2024 (bisestile) con 348 ore vuote (la meta')|ALTA|PARZIALE|PARZIALE|['2024-02']|[]
+TABELLA|G16-007|marzo 2026 con 371 ore vuote (743 ore: meno della meta')|ALTA|PARZIALE|ALTA|[]|['2026-03']
+TABELLA|G16-007|marzo 2026 con 372 ore vuote (la meta' di 743)|ALTA|PARZIALE|PARZIALE|['2026-03']|[]
+TABELLA|G16-007|ottobre 2026 con 372 ore vuote (745 ore: meno della meta')|ALTA|PARZIALE|ALTA|[]|['2026-10']
+TABELLA|G16-007|ottobre 2026 con 373 ore vuote (la meta' di 745)|ALTA|PARZIALE|PARZIALE|['2026-10']|[]
+TABELLA|G16-008|settembre 2025 - marzo 2026, tutti i mesi misurati|ALTA|ALTA|ALTA|[]|[]
+TABELLA|G16-008|lo stesso con gennaio 2026 morto|BUONA|PARZIALE|PARZIALE|['2026-01']|[]
+
+TOTALE: 29 superati, 0 falliti

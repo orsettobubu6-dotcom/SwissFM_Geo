@@ -1,0 +1,24 @@
+PASS additive schema, repeatable migration
+PASS no foreign key violations
+PASS PRAGMA integrity_check
+PASS new tables start empty
+PASS original verified invoice remains unchanged
+PASS work order persisted in correct portfolio
+PASS status enum database constraint
+PASS event append-only update guard
+PASS event append-only delete guard
+PASS work order foreign key enforced
+PASS budget begins as DRAFT separate from actual expenses
+PASS 4 eyes budget database constraint
+PASS separate approver accepted
+PASS budget amount integer rappen
+PASS approved budget not an invoice
+PASS private evidence SHA-256 consistent
+PASS private evidence blob immutable
+PASS reject wrong length for blob
+PASS time entry has no synthetic CHF amount
+PASS negative minutes prohibited
+PASS completed PASSED control not counted overdue
+PASS final foreign-key consistency
+PASS final SQLite integrity
+PASS TOTAL 23 SQL/schema checks; no file modified outside temporary copy

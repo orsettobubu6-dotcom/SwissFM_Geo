@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_ci_v04433.py", line 1368, in <module>
+    sys.exit(main(sys.argv))
+             ~~~~^^^^^^^^^^
+  File "D:\a\_temp\g00_base\tools\test_ci_v04433.py", line 1349, in main
+    costruisci_tutto()
+    ~~~~~~~~~~~~~~~~^^
+  File "D:\a\_temp\g00_base\tools\test_ci_v04433.py", line 302, in costruisci_tutto
+    GATE["pre"] = costruisci_pre_albero("pre")
+                  ~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\a\_temp\g00_base\tools\test_ci_v04433.py", line 189, in costruisci_pre_albero
+    d = baseline(sub, passi if passi is not None else passi_dal_modello(0), None, tree=h, versione=VERSIONE)
+                                                      ~~~~~~~~~~~~~~~~~^^^
+  File "D:\a\_temp\g00_base\tools\test_ci_v04433.py", line 119, in passi_dal_modello
+    for nome in passi_dello_script(SCRIPT):
+                ~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 327, in passi_dello_script
+    assert r.returncode == 0, r.stderr
+           ^^^^^^^^^^^^^^^^^
+AssertionError

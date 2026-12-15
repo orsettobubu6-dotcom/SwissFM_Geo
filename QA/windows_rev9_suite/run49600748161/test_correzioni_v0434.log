@@ -1,0 +1,101 @@
+
+== Punto 4 · due consensi in sensori.json (15.4; minacce M4, M5)
+  PASS password verso un altro computer senza TLS e senza consenso: --controlla esce 2
+  PASS la frase dice il campo e il consenso da scrivere
+  PASS la frase non stampa ne' la password ne' l'utente
+  PASS con "consenti_password_in_chiaro": true il controllo passa (uscita 0)
+  PASS con "tls": true il controllo passa senza consenso
+  PASS senza utente ne' password verso un altro computer: nessun consenso richiesto
+  PASS ascolto sulla rete senza consenso: uscita 2, frase con il campo e il consenso
+  PASS ascolto sulla rete con "consenti_ascolto_in_chiaro": true: uscita 0
+  PASS un consenso scritto male (non true/false) e' un errore, non un si
+  PASS configurazione normale (localhost): uscita 0
+
+== Punto 5 · porta occupata: una frase, uscita 4, nessun collegamento (15.5; aspnet 2)
+  PASS porta occupata da un altro programma: uscita 4 in 0.1 s
+  PASS la frase dice che la porta e' in uso e che non ci si collega
+  PASS l'archivio non e' stato nemmeno aperto (nessun file creato)
+
+== Punto 1 · ora_fonte e ORA_INCERTA (15.1)
+  PASS il programma si avvia e si collega
+  PASS seconda copia mentre la prima e' collegata: uscita 4, una frase, nessun file creato
+  PASS la prima copia e' ancora collegata dopo il tentativo della seconda
+  PASS senza ora del sensore, subito dopo il collegamento: SUSPECT / ORA_INCERTA / ARRIVO
+  PASS con l'ora del sensore: VALID / SENSORE (nessuna ora incerta)
+  PASS senza ora, dopo 30 s dal collegamento: VALID / ARRIVO (la finestra e' di 30 s)
+  PASS il messaggio trattenuto senza ora (prima dell'avvio) non e' una lettura: RIPETUTA nel registro
+  PASS copertura CO2-A: 2 valide, 1 con l'ora di arrivo, 0 non registrate
+  PASS copertura CO2-A: 1 lettura da verificare (l'ora incerta)
+  PASS escluse CO2-A: 3 letture, 1 esclusa, per motivo ORA_INCERTA = 1
+  PASS escluse CO2-A: nessuna lettura mancata nei conti (VALORE_IMPOSSIBILE = 0)
+  PASS per_motivo di un sensore senza ora incerta: ORA_INCERTA = 0 o assente, mai un numero inventato
+
+== Punto 2 · una seconda REJECTED troppo vicina non si scrive (15.2; minacce M1)
+  PASS UMID (intervallo minimo 60 s): 5 messaggi, 3 letture scritte (la REJECTED a +20 s e a +40 s non entrano)
+  PASS la valida a +30 s resta, anche se e' vicina a una rifiutata (regola della 0.4.30 invariata)
+  PASS registro degli scarti: 2 TROPPO_VICINA
+  PASS contatore troppo_vicine = 2 (nello stato dell'interfaccia)
+
+== Punto 7 · minacce B2 (nessun nome di colonna nella risposta), /confronto con date vecchie (aspnet 6)
+       --controlla con modello rotto: uscita 0
+  PASS riavvio con un modello valido
+  PASS risposta HTTP sul modello rotto: c'e' una frase e non c'e' il nome della colonna trovata
+  PASS la frase completa, con la colonna trovata, e' nel registro del programma
+  PASS /confronto con date del 1999: 400 con una frase (mai 500)
+  PASS /copertura con date del 1970: 400
+  PASS /escluse con date del 1970: 400
+  PASS /raffronto con date del 1970: 400
+  PASS /riepilogo con date del 1970: 400
+  PASS 1 gennaio 2000: la data piu' vecchia ammessa non e' un errore 400/500 di data
+
+== Punto 3 · limiti di carico (15.3; minacce M2, M3; aspnet 1)
+       scritte 1'900'000 + 2'000'100 letture in 18 s
+  PASS preparazione: 1'900'000 letture di MEDIO, 2'000'100 di GROSSO, 200'000 scarti (esattamente il massimo)
+  PASS riavvio con l'archivio grande
+  PASS GROSSO (2'000'100 letture nel periodo): 400 con la frase e il limite 2’000’000, in 0.12 s senza caricare niente
+  PASS GROSSO anche per /escluse: 400
+  PASS GROSSO anche per /raffronto: 400
+  PASS MEDIO (1'900'000 letture, sotto il limite): 200 in 2.57 s
+       una analisi pesante da sola: 2.57 s
+       14 richieste insieme: 9 risposte 200, 5 risposte 503, in 18.4 s
+  PASS 14 richieste pesanti insieme: nessun errore diverso da 200 e 503
+  PASS almeno 5 rifiutate con 503 (14 - 1 in corso - 8 in attesa = 5, se nessuna e' finita prima)
+  PASS ogni 503 ha l'intestazione Retry-After e una frase
+  PASS al massimo 9 hanno avuto risposta 200 insieme (1 + 8) salvo quelle finite durante il lancio
+  PASS dopo il carico il programma risponde ancora
+       abbandono dopo 0.25 s e poi una richiesta: 2.26 s (una analisi da sola: 2.57 s)
+  PASS RequestAborted: la richiesta abbandonata non tiene il posto (2.26 s contro 2.57 s di una sola, il doppio sarebbe 5.14 s)
+  PASS riepilogo delle escluse (una sola richiesta): 200 in 0.14 s con 200'000 scarti
+  PASS scarti per motivo uguali al conteggio SQL diretto (ILLEGGIBILE = [('ILLEGGIBILE', 200000), ('RIPETUTA', 1)])
+  PASS il riepilogo ha tutti i sensori e la famiglia ESCLUSE
+       spediti 5600 messaggi illeggibili, il programma ne ha ricevuti 5601 (compreso il trattenuto del riavvio)
+  PASS il programma ha ricevuto almeno 5'600 messaggi illeggibili (piu' il trattenuto del riavvio)
+       registro degli scarti: 200601 righe (prima 200000, senza potatura sarebbero 205601), id piu' vecchio 1 -> 5001
+  PASS potatura ogni 5'000 righe nuove, senza riavvio: 200'000 + 5601 scarti nuovi = 205601 senza potatura; con una potatura alla 5'000esima riga nuova restano esattamente 200601
+  PASS sono state tolte le piu' vecchie (l'id piu' basso e' salito di 5'000)
+  FAIL SIGTERM con una analisi pesante in corso: il programma si ferma in 0.0 s (limite 5 s), uscita 1 | (1, 0.02025890350341797)
+
+== Punto 4 · ascolto sulla rete: la pagina solo da questo computer, /api con la chiave (minacce B1)
+  PASS avvio con ascolto sulla rete e il consenso
+  PASS /: Host localhost -> 200, localhost con altra porta -> 400, nome estraneo -> 400, LocalHost -> 200
+  PASS /assets/pagina.js: Host localhost -> 200, localhost con altra porta -> 400, nome estraneo -> 400, LocalHost -> 200
+  PASS /pagina/stato: Host localhost -> 200, localhost con altra porta -> 400, nome estraneo -> 400, LocalHost -> 200
+  PASS /api con l'indirizzo e la chiave (come un altro computer): 200
+  PASS /api senza chiave: 401
+
+== Punto 6 · intestazioni dei CSV per famiglia (15.6; aspnet 3); minacce B4 (formule) e B6 (nomi dei file)
+  PASS --rapporto: uscita 0
+       righe Famiglia: {"copertura": ["# Famiglia: dati certi. Regola dei dati certi: contano solo le letture valide; quelle da verificare e quelle rifiutate si contano ma non entrano in nessun calcolo, e sotto il 50 % di copertura i totali sono «non calcolabili» (mai uno zero)."], "superamenti": ["# Famiglia: dati certi. Regola dei dati certi: contano solo le letture valide; quelle da verificare e quelle rifiutate si contano ma non entrano in nessun calcolo, e sotto il 50 % di copertura i totali sono «non calcolabili» (mai uno zero)."], "escluse": ["# Famiglia: letture escluse. Regola delle letture escluse: solo letture da verificare o rifiutate, con il motivo registrato all'arrivo (le scritte prima della 0.4.33 hanno «MOTIVO_NON_REGISTRATO»); non entrano mai nei dati certi. Giorni e ore sono in ora svizzera. La mediana è il 50° percentile con il metodo del rango più vicino. Zero escluse è un risultato certo."], "raffronto": ["# Famiglia: raffronto. Regola del raffronto: gli stessi calcoli fatti due volte, con le sole letture valide e con tutte le letture, e la differenza («effetto delle escluse»); se uno dei due non è calcolabile la differenza è «non calcolabile»."]}
+  PASS copertura.csv e superamenti.csv dichiarano la famiglia dei dati certi e la regola dei dati certi
+  PASS escluse.csv dichiara la famiglia delle letture escluse e la SUA regola (non quella dei dati certi)
+  PASS raffronto.csv dichiara la famiglia del raffronto e la SUA regola
+  PASS le quattro intestazioni sono diverse fra loro (tre famiglie, quattro file)
+       file scritti: copertura.csv, escluse.csv, eventi.csv, istantanea.json, raffronto.csv, superamenti.csv, totali.csv, totali_esclusi.csv, totali_raffronto.csv
+  PASS B4: un nome che comincia con = + @ e' scritto con l'apostrofo davanti (non e' una formula)
+  PASS B4: i numeri restano numeri (nessun apostrofo davanti a un valore o a una percentuale)
+  PASS --esporta con i tre codici pericolosi: uscita 0
+  PASS B6: tutti i nomi dei file scritti hanno solo lettere ASCII, cifre, _ - .
+  PASS B6: nessun nome riservato di Windows (CON, NUL...) senza prefisso
+  PASS B6: il codice «a/b» non diventa una cartella (nessuna sottocartella in D:\a\_temp\suite_out\w_test_correzioni_v0434/rap)
+
+TOTALE PASS=73 FAIL=1

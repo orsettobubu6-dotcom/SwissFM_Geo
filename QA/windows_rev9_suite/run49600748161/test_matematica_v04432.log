@@ -1,0 +1,78 @@
+
+== Preparazione: un archivio con le serie di copertura note
+  PASS MAT-007 preparazione: archivio scritto (112649 letture)
+  PASS il programma parte sull'archivio
+
+== MAT-001 ... MAT-007 la classe di copertura sul programma vero, su un periodo di 4000 ore (166 giorni e 16 ore)
+  PASS MAT-001 copertura 0 % (nessuna lettura), v1: classe «INSUFFICIENTE» (programma = ricalcolo dalle letture grezze), ore comparabili 0 su 4000, soglia del 50 % di v2 NON raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-001 copertura 0 % (nessuna lettura), v2: classe «INSUFFICIENTE» (programma = ricalcolo dalle letture grezze), ore comparabili 0 su 4000, soglia del 50 % di v2 NON raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-001 v2: la parola e' «non calcolabile» sotto il 50 % e un giudizio da 50 % in su (stessa regola della 0.4.43.1, nessuna soglia cambiata)
+  PASS MAT-002 copertura 25 %, v1: classe «INSUFFICIENTE» (programma = ricalcolo dalle letture grezze), ore comparabili 1000 su 4000, soglia del 50 % di v2 NON raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-002 copertura 25 %, v2: classe «INSUFFICIENTE» (programma = ricalcolo dalle letture grezze), ore comparabili 1000 su 4000, soglia del 50 % di v2 NON raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-002 v2: la parola e' «non calcolabile» sotto il 50 % e un giudizio da 50 % in su (stessa regola della 0.4.43.1, nessuna soglia cambiata)
+  PASS MAT-003 copertura 49.975 % (1999 su 4000: sotto il 50 %, mostrato come 49.98), v1: classe «INSUFFICIENTE» (programma = ricalcolo dalle letture grezze), ore comparabili 1999 su 4000, soglia del 50 % di v2 NON raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-003 copertura 49.975 % (1999 su 4000: sotto il 50 %, mostrato come 49.98), v2: classe «INSUFFICIENTE» (programma = ricalcolo dalle letture grezze), ore comparabili 1999 su 4000, soglia del 50 % di v2 NON raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-003 v2: la parola e' «non calcolabile» sotto il 50 % e un giudizio da 50 % in su (stessa regola della 0.4.43.1, nessuna soglia cambiata)
+  PASS MAT-004 copertura 50 % esatto (2000 su 4000), v1: classe «PARZIALE» (programma = ricalcolo dalle letture grezze), ore comparabili 2000 su 4000, soglia del 50 % di v2 raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-004 copertura 50 % esatto (2000 su 4000), v2: classe «PARZIALE» (programma = ricalcolo dalle letture grezze), ore comparabili 2000 su 4000, soglia del 50 % di v2 raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-004 v2: la parola e' «non calcolabile» sotto il 50 % e un giudizio da 50 % in su (stessa regola della 0.4.43.1, nessuna soglia cambiata)
+  PASS MAT-005 copertura 80 % esatto (3200 su 4000), v1: classe «BUONA» (programma = ricalcolo dalle letture grezze), ore comparabili 3200 su 4000, soglia del 50 % di v2 raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-005 copertura 80 % esatto (3200 su 4000), v2: classe «BUONA» (programma = ricalcolo dalle letture grezze), ore comparabili 3200 su 4000, soglia del 50 % di v2 raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-005 v2: la parola e' «non calcolabile» sotto il 50 % e un giudizio da 50 % in su (stessa regola della 0.4.43.1, nessuna soglia cambiata)
+  PASS MAT-005 copertura 94.975 % (3799 su 4000: sotto il 95 %), v1: classe «BUONA» (programma = ricalcolo dalle letture grezze), ore comparabili 3799 su 4000, soglia del 50 % di v2 raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-005 copertura 94.975 % (3799 su 4000: sotto il 95 %), v2: classe «BUONA» (programma = ricalcolo dalle letture grezze), ore comparabili 3799 su 4000, soglia del 50 % di v2 raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-005 v2: la parola e' «non calcolabile» sotto il 50 % e un giudizio da 50 % in su (stessa regola della 0.4.43.1, nessuna soglia cambiata)
+  PASS MAT-006 copertura 95 % esatto (3800 su 4000), v1: classe «ALTA» (programma = ricalcolo dalle letture grezze), ore comparabili 3800 su 4000, soglia del 50 % di v2 raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-006 copertura 95 % esatto (3800 su 4000), v2: classe «ALTA» (programma = ricalcolo dalle letture grezze), ore comparabili 3800 su 4000, soglia del 50 % di v2 raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-006 v2: la parola e' «non calcolabile» sotto il 50 % e un giudizio da 50 % in su (stessa regola della 0.4.43.1, nessuna soglia cambiata)
+  PASS MAT-007 copertura 100 %, v1: classe «ALTA» (programma = ricalcolo dalle letture grezze), ore comparabili 4000 su 4000, soglia del 50 % di v2 raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-007 copertura 100 %, v2: classe «ALTA» (programma = ricalcolo dalle letture grezze), ore comparabili 4000 su 4000, soglia del 50 % di v2 raggiunta; tutti i numeri uguali al ricalcolo
+  PASS MAT-007 v2: la parola e' «non calcolabile» sotto il 50 % e un giudizio da 50 % in su (stessa regola della 0.4.43.1, nessuna soglia cambiata)
+  PASS MAT-003 la frase non mostra 50.0 per 49.975: «49.98 %» o piu' decimali, mai «50.0 %»; la classe resta «insufficiente»
+  PASS MAT-007 copertura completa: nessun buco (tutte le fasce a 0), 24 ore del giorno al 100 %, giorni «alta»
+  PASS MAT-009 lacune concentrate: un solo buco (le 3000 ore dopo la fine delle letture), nella fascia «oltre 168 ore»
+
+== MAT-008 mesi con coperture differenti (QM: gennaio e febbraio completi, marzo 16 giorni da 20 ore) e MAT-016 ricalcolo indipendente
+  PASS MAT-008 v1: i tre mesi contano, il verdetto giudica sui mesi; la copertura totale e' «buona» ma marzo (contato, copertura propria sotto il 50 %) e' «insufficiente»: qualificazione declassata a PARZIALE, mese nominato, e il programma e il ricalcolo grezzo concordano
+  PASS MAT-008 v1: la frase di qualificazione nomina il mese e dice DA CONFERMARE DAL PROPRIETARIO; la frase del verdetto non e' stata toccata (non nomina la qualificazione)
+  PASS MAT-008 v2: i tre mesi contano, il verdetto giudica sui mesi; la copertura totale e' «buona» ma marzo (contato, copertura propria sotto il 50 %) e' «insufficiente»: qualificazione declassata a PARZIALE, mese nominato, e il programma e il ricalcolo grezzo concordano
+  PASS MAT-008 v2: la frase di qualificazione nomina il mese e dice DA CONFERMARE DAL PROPRIETARIO; la frase del verdetto non e' stata toccata (non nomina la qualificazione)
+  PASS MAT-008 le coperture dei mesi: gennaio e febbraio 100 %, marzo 43.1 % (320 ore su 743), tutte e tre contate; la somma delle ore dei mesi e' il totale
+  PASS MAT-016 v1: confronto con il calcolo indipendente dalle letture grezze (modello 0.9/1.0/1.1): contati, numeri mostrati ed esatti (1e-6), esito, base, copertura, qualificazione, RMSE, MAE e scarto medio (0.6 Wh) uguali
+  PASS MAT-016 v1: gradi di libertà 3 e parametri stimati 0 dichiarati dal programma (n = 3 mesi)
+  PASS MAT-016 v2: confronto con il calcolo indipendente dalle letture grezze (modello 0.9/1.0/1.1): contati, numeri mostrati ed esatti (1e-6), esito, base, copertura, qualificazione, RMSE, MAE e scarto medio (0.6 Wh) uguali
+  PASS MAT-016 v2: gradi di libertà 2 e parametri stimati 1 dichiarati dal programma (n = 3 mesi)
+  PASS MAT-016 RMSE di v2 = RMSE di v1 per sqrt(n/(n−1)) (3 mesi: sqrt(3/2)); MAE e scarto medio uguali nelle due versioni (non dipendono dal divisore)
+  PASS MAT-016 il CV(RMSE) esatto e' RMSE / media del misurato: la definizione e' coerente fra i campi (v2, mesi)
+  PASS le convenzioni statistiche (residui, n, gradi di libertà, parametri, intervalli di validità, decisioni sui numeri non arrotondati) sono scritte nel JSON, in italiano, e DA CONFERMARE DAL PROPRIETARIO compare per le classi
+  PASS la copertura di ogni coppia sensore-modello e' nel JSON: un sensore, 100 % delle ore, classe ALTA, con la nota che il verdetto usa le ore con TUTTE le serie
+
+== MAT-017 compatibilita' del metodo V1 (numeri della 0.4.42) e MAT-018 riproducibilita' del metodo V2
+  PASS MAT-017 «verdetto v1»: metodo, divisore n, limiti e minimi della 0.4.42 (5 %/15 %, 10 %/30 %, 3 mesi, 14 giorni), 7 testi dei limiti, nessun testo di v2 (il testo dei limiti ha la stessa impronta nel controllo di contratto MAT-017)
+  PASS MAT-017 i tre mesi: misurato e modello sono le somme a mano (744·0.9 = 669.6, 672·1.0 = 672, 743·1.1 = 817.3 kWh) e la differenza e' la loro differenza; NMBE di v1 = 100·Σd/Σm
+  PASS MAT-018 «verdetto v2»: due richieste uguali dànno lo stesso JSON campo per campo (qualificazione, RMSE, MAE, bias compresi) e lo stesso CSV (salvo la riga «Prodotto il»)
+  PASS MAT-018 v2: i numeri di v1 e v2 sono quelli di sempre: NMBE uguale, CV(RMSE) di v2 = quello di v1 per sqrt(3/2); le parole e la base sono uguali alla 0.4.43.1 (ricalcolate dal programma indipendente)
+  PASS MAT-007b il CSV porta la classe di copertura e la versione del metodo: «# Metodo: verdetto v2», «# Qualificazione copertura (classi di copertura v1): …», «# Buchi per fascia», «# Indicatori mesi (solo riportati)» con n, gradi di libertà, RMSE, MAE, bias
+  PASS MAT-007b il CSV della pagina e della rotta /pagina/verdetto sono uguali; la pagina (verdetto.js) mostra la classe, i mesi sotto il 50 %, la versione delle classi e gli indicatori, sola tabella di testo
+
+== MAT-011 intervalli temporali incompatibili
+  PASS MAT-011 periodo capovolto (da dopo a): rifiutato con 400 e una frase, mai un numero
+  PASS MAT-011 periodo nel futuro: nessuna ora, «non calcolabile», classe INSUFFICIENTE, nessun mese, nessun numero
+  PASS MAT-011 periodo prima dell'inizio dell'archivio (le coppie non coincidono con il periodo): 0 ore comparabili, un buco, copertura 0.0 %, «non calcolabile»
+  PASS MAT-011 data non valida: 400 con una frase
+
+== MAT-019 cambio dell'ora legale, sul programma vero
+  PASS MAT-019 primavera 29.03.2026, v1: il giorno del cambio ha 23 ore (tutte comparabili), le ore teoriche sono 71 (calendario svizzero), copertura 100 %, classe ALTA; tutti i numeri uguali al ricalcolo dalle letture grezze (zoneinfo)
+  PASS MAT-019 autunno 25.10.2026, v1: il giorno del cambio ha 25 ore (tutte comparabili), le ore teoriche sono 73 (calendario svizzero), copertura 100 %, classe ALTA; tutti i numeri uguali al ricalcolo dalle letture grezze (zoneinfo)
+  PASS MAT-019 primavera 29.03.2026, v2: il giorno del cambio ha 23 ore (tutte comparabili), le ore teoriche sono 71 (calendario svizzero), copertura 100 %, classe ALTA; tutti i numeri uguali al ricalcolo dalle letture grezze (zoneinfo)
+  PASS MAT-019 autunno 25.10.2026, v2: il giorno del cambio ha 25 ore (tutte comparabili), le ore teoriche sono 73 (calendario svizzero), copertura 100 %, classe ALTA; tutti i numeri uguali al ricalcolo dalle letture grezze (zoneinfo)
+
+== MAT-020 anno climatico reale e anno tipo
+  PASS MAT-020 un anno piu' freddo (gennaio e febbraio +30 %) contro lo stesso modello dell'anno tipo: «da rivedere», copertura «alta»; lo stesso con misure tipiche e' «coerente»: il programma lo dice nei limiti e non distingue il clima dal difetto del modello (il ricalcolo grezzo dice lo stesso)
+LIMITE_NOTO MAT-020 NESSUNO {"verdetto_anno_piu_freddo":"da rivedere","verdetto_misure_tipiche":"coerente","classe_copertura":"ALTA","nota":"il modello e' un anno tipo: il verdetto non separa clima reale e difetto del modello"}
+
+== MAT-013 ... MAT-015 sul programma: nessuna eccezione, nessun numero inventato
+  PASS MAT-014 un sensore senza nessuna lettura: nessun denominatore, nessuna eccezione, «non calcolabile», indicatori assenti (null) e classe INSUFFICIENTE
+  PASS MAT-015 il registro del programma non ha eccezioni non gestite
+
+TOTALE: 59 superati, 0 falliti

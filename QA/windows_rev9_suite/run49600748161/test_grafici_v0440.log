@@ -1,0 +1,204 @@
+
+== Parte 1 · primo avvio senza configurazione e senza broker: «Prova con sensori finti»
+  PASS il programma parte senza file di configurazione
+  PASS all'inizio nessun sensore finto: sensori_di_prova.attivi falso, nessun sensore, la riga delle viste non c'e'
+  PASS versione 0.4.44.24
+  PASS all'inizio nella cartella dei dati c'e' solo l'archivio vero (nessun sensori.json, nessun file di prova)
+  PASS GET /pagina/grafici senza sensori: 200, nessuna tessera, periodo 1h (quello d'apertura), ogni 5 secondi
+  PASS POST …/sensori-finti/avvia con corpo {}: 200, sensori di prova attivi (7 dalla 0.4.41)
+       avvio dei sensori finti (21 giorni di passato generati): 2.16 s
+  PASS 22.C.3 file separati: prova.json, prova.sqlite, prova_modello.csv accanto all'archivio vero; nessun sensori.json e' stato creato
+  PASS 22.C.3 l'archivio vero e' byte per byte quello di prima (file e registro WAL)
+  PASS prova.json: attivi, seme 4040, metodo, istanti; nessun elenco di sensori da modificare
+  PASS 22.C.4/8 stato della pagina: 7 sensori (dalla 0.4.41), tutti «finto», nome con «(finto)»; il riepilogo conta 0 sensori veri; la riga delle viste c'e'; i primi passi restano da fare
+       ora solare all'avvio della prova: 18:24
+  PASS i sensori finti hanno gia' un'ultima lettura e sono «aggiornato» (la potenza, tranne nei suoi 20 minuti di silenzio voluto delle 02:00 solari, per i quali basta l'ultima lettura del passato)
+
+== 22.C.2 il passato di 21 giorni (v0.4.42, «sensori finti v4») e le quattro stranezze volute (lette dall'archivio di prova)
+  PASS passato di 21 giorni: 30'240 letture per sensore (una al minuto), 29'820 per la potenza (20 minuti di buco al giorno), 6'048 per ogni sottocontatore (una ogni 5 minuti)
+  PASS stranezze: una lettura «da verificare» del contatore (contatore che torna indietro) e una «rifiutata» della temperatura (valore impossibile) PER OGNI GIORNO del passato (21): qualita' e motivo dati dalla regola d'arrivo
+  PASS ogni giorno alle 03:17:00 e alle 04:42:00 dell'ora solare (02:17 e 03:42 UTC), in 21 giorni diversi; la temperatura rifiutata e' sempre 999 °C
+  PASS buco della potenza: nessuna lettura fra le 02:00 e le 02:19 solari (01:00-01:19 UTC)
+  PASS superamento: la CO₂ passa i 1000 ppm nelle 24 ore (massimo fra 1089 e 1271), minimo di notte fra 405 e 435
+  PASS la soglia «CO₂ sopra 1000 ppm (finto)» ha episodi nelle ultime 24 ore; la risposta dice «dati_inventati»
+  PASS copertura della potenza in 24 ore intere (da 12:00 a 12:00 UTC): un buco di 19 minuti (20 di silenzio meno 2·T coperti, piu' il minuto fino alla lettura), 98.6 %
+
+== 22.A la rotta dei grafici: primo disegno
+  PASS sette tessere (quattro fino alla 0.4.40), nell'ordine dei sensori, tutte «finto», stesso asse (da/a), cursore, firma, «dati_inventati»
+  PASS le colonne dei punti sono dichiarate
+  PASS tessera di un valore del momento: disegno «linea», punti [secondi, millesimi, qualita', inizio tratto] dentro la finestra e in ordine, soglia a 1000, ultima lettura, freschezza, conteggi
+  PASS tessera di un contatore: disegno «gradini» in kWh/h (consumo all'ora, non l'indice), gradini [da, a, millesimi all'ora] consecutivi di un minuto
+  PASS ogni gradino sta fra 3.0 + 10.8·O[h] e 3.0 + 13.2·O[h] kWh/h dell'ora solare in cui cade (il profilo del generatore)
+  PASS 22.B curva del modello sul contatore: disegnata, «Previsto dal modello (anno tipo)», famiglia raffronto, formato EnergyPlus dichiarato, un gradino per ogni ora intera che tocca la finestra (2), valori = 0.9·(3.0 + 12.0·O[h])
+  PASS 22.B un sensore di CO₂, di temperatura (o una potenza senza modello) non ha curva e non e' un errore
+  PASS periodo lungo: le linee sono ridotte a 100 punti con «riduzione v1» e lo dicono («Grafico ridotto a N punti su M…»); i gradini del contatore sono uniti e lo dicono
+  PASS periodo lungo: il buco della potenza resta un buco (piu' di un tratto) e nel contatore la lettura «da verificare» lascia un vuoto contato (un aumento su un buco o dopo un calo)
+  PASS periodo lungo: la lettura «da verificare» del contatore non e' un punto di un'altra tessera; la «rifiutata» della temperatura e' contata e non disegnata
+  PASS parametro errato «periodo=2h»: 400 con una frase
+  PASS parametro errato «periodo=1h&punti=5»: 400 con una frase
+  PASS parametro errato «periodo=1h&punti=501»: 400 con una frase
+  PASS parametro errato «periodo=»: 400 con una frase
+
+== 22.A aggiornamento: solo cio' che e' nuovo dopo il cursore
+  PASS entro 20 secondi un aggiornamento porta punti nuovi senza ricaricare
+  PASS i punti nuovi sono tutti DOPO l'ultimo del primo disegno, multipli di 5 secondi, non sono un inizio di tratto; la risposta porta ultima lettura e freschezza di ogni sensore
+  PASS l'aggiornamento e' piccolo: niente punti vecchi, niente curva del modello, niente soglie
+  PASS dal cursore nuovo nessun punto e' dato due volte
+  PASS entro 75 secondi il contatore (una lettura al minuto) porta un gradino nuovo di un minuto, dopo l'ultimo gia' disegnato
+  PASS un cursore non valido, di un altro periodo o di un'altra configurazione: «ricarica» vero, nessuna tessera
+  PASS un cursore non valido, di un altro periodo o di un'altra configurazione: «ricarica» vero, nessuna tessera
+  PASS un cursore non valido, di un altro periodo o di un'altra configurazione: «ricarica» vero, nessuna tessera
+  PASS un cursore non valido, di un altro periodo o di un'altra configurazione: «ricarica» vero, nessuna tessera
+
+== 22.A tessera ingrandita
+  PASS contatore, 24 ore: tessera con al piu' 500 gradini, statistiche dell'indice (dati certi), copertura (copertura v1) calcolabile
+  PASS 22.B differenza misurato − previsto nei termini di «confronto v1»: famiglia raffronto, ore usate su ore intere della finestra, scarto fra 0 e +25 % del previsto, i limiti scritti
+  PASS valore del momento, 15 minuti: minimo ≤ media ≤ massimo sulle valide, nessun confronto (non c'e' un modello), punti non ridotti
+  PASS sensore sconosciuto: 404
+  PASS senza codice: 400
+
+== 22.C.5 che cosa esce dal programma: /api/* non vede i sensori finti senza «finti=si»; GET /api/letture mai
+  PASS GET /api/letture: nessuna lettura (l'archivio vero e' vuoto), anche con finti=si, anche con «da»; stesse chiavi di sempre
+  PASS GET /api/stato: nessun sensore, ma dice che i sensori di prova sono attivi; con finti=si li elenca, segnati
+  PASS /api/serie di un sensore finto: 404 senza «finti=si», 200 con
+  PASS /api/analisi/copertura di un sensore finto: 404 senza «finti=si», 200 con
+  PASS   … e la risposta dice «dati_inventati»
+  PASS /api/analisi/escluse di un sensore finto: 404 senza «finti=si», 200 con
+  PASS   … e la risposta dice «dati_inventati»
+  PASS /api/analisi/raffronto di un sensore finto: 404 senza «finti=si», 200 con
+  PASS   … e la risposta dice «dati_inventati»
+  PASS /api/analisi/totali di un sensore finto: 404 senza «finti=si», 200 con
+  PASS   … e la risposta dice «dati_inventati»
+  PASS /api/analisi/silenzio di un sensore finto: 404 senza «finti=si», 200 con
+  PASS   … e la risposta dice «dati_inventati»
+  PASS /api/analisi/superamenti di un sensore finto: 404 senza «finti=si», 200 con
+  PASS   … e la risposta dice «dati_inventati»
+  PASS /api/analisi/confronto di un sensore finto: 404 senza «finti=si», 200 con
+  PASS   … e la risposta dice «dati_inventati»
+  PASS /api/grafici/dettaglio di un sensore finto: 404 senza «finti=si», 200 con
+  PASS /api/analisi/riepilogo: elenco vuoto senza «finti=si» (e nessun «dati_inventati»), con: i sensori finti, segnati
+  PASS /api/analisi/escluse/riepilogo: elenco vuoto senza «finti=si» (e nessun «dati_inventati»), con: i sensori finti, segnati
+  PASS /api/grafici: elenco vuoto senza «finti=si» (e nessun «dati_inventati»), con: i sensori finti, segnati
+  PASS /api/analisi/modelli: elenco vuoto senza «finti=si» (e nessun «dati_inventati»), con: i sensori finti, segnati
+  PASS il modello inventato dichiara il formato: ENERGYPLUS, «finto» vero
+  PASS «Scarica il rapporto» (quello vero) non contiene nessun sensore finto
+  PASS rapporto dei sensori finti, a parte: nome «rapporto-SENSORI-FINTI-…zip», ogni file comincia con FINTO_ e con la riga «# DATI INVENTATI: …»; contiene PROVA-CO2
+  PASS nessun rapporto sotto /api
+
+== 22.C.9 rifiuti delle due rotte di scrittura, costruiti a mano (nulla cambia)
+  PASS POST avvia: senza Origin → 403
+  PASS POST avvia: Origin di un altro sito → 403
+  PASS POST avvia: senza Sec-Fetch-Site → 403
+  PASS POST avvia: Sec-Fetch-Site cross-site → 403
+  PASS POST avvia: senza gettone → 403
+  PASS POST avvia: gettone sbagliato → 403
+  PASS POST avvia: Host di un altro nome → 403
+  PASS POST avvia: Content-Type text/plain → 415
+  PASS POST avvia: corpo che non e' JSON → 400
+  PASS POST avvia: corpo oltre 64 KiB → 413
+  PASS POST avvia: un campo in piu' (un percorso) → 400
+  PASS POST avvia: con la chiave delle /api al posto del gettone → 403
+  PASS GET avvia: GET → 405
+  PASS POST avvia: la stessa rotta sotto /api non esiste: li' si accettano solo letture (405) → 405
+  PASS POST togli: senza Origin → 403
+  PASS POST togli: Origin di un altro sito → 403
+  PASS POST togli: senza Sec-Fetch-Site → 403
+  PASS POST togli: Sec-Fetch-Site cross-site → 403
+  PASS POST togli: senza gettone → 403
+  PASS POST togli: gettone sbagliato → 403
+  PASS POST togli: Host di un altro nome → 403
+  PASS POST togli: Content-Type text/plain → 415
+  PASS POST togli: corpo che non e' JSON → 400
+  PASS POST togli: corpo oltre 64 KiB → 413
+  PASS POST togli: un campo in piu' (un percorso) → 400
+  PASS POST togli: con la chiave delle /api al posto del gettone → 403
+  PASS GET togli: GET → 405
+  PASS POST togli: la stessa rotta sotto /api non esiste: li' si accettano solo letture (405) → 405
+  PASS POST togli: togli con corpo {} → 400
+  PASS POST togli: togli con conferma falsa → 400
+  PASS POST togli: togli con conferma scritta come testo → 400
+  PASS POST avvia: avvia con una conferma (un campo che non gli spetta) → 400
+  PASS POST avvia: avvia con i sensori gia' attivi → 409
+  PASS dopo tutti i rifiuti: gli stessi file, i sensori finti ancora attivi, l'archivio vero intatto
+
+== 22.C.6 rimozione: «Togli i sensori finti»
+  PASS POST …/sensori-finti/togli con { conferma: true }: 200, la frase dice che cosa e' stato cancellato e che cosa no
+  PASS nessun file dei sensori finti resta (stato, archivio con i suoi file di servizio, modello): nella cartella solo l'archivio vero
+  PASS l'archivio vero e' ancora byte per byte quello di prima dell'avvio dei sensori finti
+  PASS nulla di inventato resta nello stato e nelle viste: nessun sensore, nessuna tessera, la serie di un sensore finto e' 404, nessun modello, la riga delle viste non c'e' piu'
+  PASS togliere una seconda volta: 409 con una frase
+  PASS il generatore e' fermo: dopo 6 secondi non e' ricomparso nessun file
+
+== 22.C.7 riavvio: i sensori finti restano attivi, l'avviso c'e' dalla prima risposta, il tempo spento resta un buco
+  PASS avviati di nuovo
+  PASS il programma riparte
+  PASS alla prima risposta dopo il riavvio: sensori di prova attivi, i sette sensori segnati
+  PASS prova.json non e' stato riscritto dal riavvio
+  PASS il generatore riprende: entro 15 secondi ci sono letture nuove
+  PASS il tempo in cui il programma era spento resta un buco (almeno 20 secondi senza letture, non riempiti dopo)
+       buco lasciato dal riavvio: 20 secondi
+  PASS il registro del programma (a console) dice INVENTED all'avvio, alla rimozione e al riavvio
+  PASS l'archivio vero non contiene nulla (nessuna lettura, nessuna riga nel registro delle modifiche)
+
+== Parte 2 · sensori veri con un broker vero (con la chiave) e sensori finti insieme
+  PASS 22.C.3 --controlla rifiuta un sensore vero con il prefisso riservato, con la frase
+  PASS 22.B la configurazione con un modello di EnergyPlus e uno di CityEnergyAnalyst e' valida
+  PASS 22.B un file di EnergyPlus di un solo giorno e' rifiutato con la frase di sempre (24 ore valide, ne servono 8760)
+  PASS 22.B una colonna senza unita' di energia e' rifiutata: nulla e' indovinato
+  PASS il programma parte con la configurazione vera (e trova i sensori finti lasciati dalla parte 1)
+  PASS collegato al punto di raccolta
+  PASS 30 letture vere arrivate (10 per sensore)
+  PASS 22.C.8 veri e finti insieme nella pagina: 10 sensori, prima i 3 veri (finto falso) poi i 7 finti (4 fino alla 0.4.40); il riepilogo conta SOLO i veri (3, che trasmettono)
+  PASS GET /api/stato (con la chiave): solo i 3 sensori veri
+  PASS 22.C.5 GET /api/letture con veri e finti insieme: esattamente le 30 letture vere, solo indirizzi veri, nessuna «prova/…», anche con finti=si (intanto l'archivio di prova ne ha migliaia)
+  PASS le chiavi di ogni lettura sono quelle del contratto
+  PASS nell'archivio vero non c'e' nessun codice riservato; nell'archivio di prova non c'e' nessun codice vero
+  PASS tolti i sensori finti della parte 1 (con i sensori veri presenti)
+  PASS dopo la rimozione: sensori.json identico, archivio vero identico riga per riga, nessun file di prova
+  PASS avviati di nuovo, con i sensori veri presenti
+  PASS 22.C.3 dopo l'avvio (e 6 secondi di letture finte): sensori.json identico byte per byte, archivio vero identico riga per riga (letture, scarti, registro delle modifiche, stime), nessuna copia della configurazione
+  PASS i sensori veri non ne risentono: ancora «aggiornato», riepilogo 3 su 3
+
+== 22.A/22.B grafici con sensori veri: modello di EnergyPlus e di CityEnergyAnalyst
+  PASS 10 tessere (3 vere, 7 finte; 7 e 4 fino alla 0.4.40)
+  PASS GET /api/grafici con la chiave: le 3 tessere vere e nessun «dati_inventati»; con finti=si tutte e 10; senza chiave 401
+  PASS 22.B potenza vera con un modello di EnergyPlus: curva disegnata in kW, formato dichiarato («colonna in Wh portata a kWh»), valori = ora solare + 1
+  PASS contatore vero: 9 gradini da 3.000 kWh/h; modello di CityEnergyAnalyst disegnato e dichiarato («Modello nel formato di CityEnergyAnalyst.»)
+  PASS 22.B la CO₂ vera non ha curva e non e' un errore
+  PASS GET /api/analisi/modelli: i due modelli veri con il loro formato, nessun modello finto
+  PASS GET /api/analisi/confronto con il modello di EnergyPlus: 200, «confronto v1», formato nella descrizione del modello
+  PASS tessera ingrandita di un sensore vero: minimo 610, media 655, massimo 700 su 10 letture valide; nessun «dati_inventati»
+  PASS la lettura vera nuova e' nell'archivio
+  PASS aggiornamento con veri e finti: il punto vero nuovo (777 ppm) arriva alla sua tessera, gli altri sensori veri non hanno punti nuovi
+  PASS una lettura arrivata in ritardo e' nell'archivio
+  PASS una lettura arrivata in ritardo con un'ora piu' vecchia: «ricarica» vero (la pagina ridisegna tutto)
+
+== 22.C.5 rapporto ed esportazione con veri e finti insieme
+  PASS --rapporto: nessun file nomina un sensore finto (ne' PROVA-, ne' «finto», ne' FINTO_), e i sensori veri ci sono
+  PASS --esporta: un file per sensore vero, nessuno per i sensori finti
+  PASS 22.C.3 dalla pagina un sensore vero con il prefisso riservato e' rifiutato con la frase accanto al campo; il file non cambia
+
+== 22.C.6 rimozione con sensori veri presenti
+  PASS tolti: 200
+  PASS restano i 3 sensori veri (stato e grafici), nessun file di prova, sensori.json identico; le 32 letture vere ci sono tutte
+  PASS nessuna eccezione non gestita nel log
+  PASS la chiave non e' nel log
+
+== Parte 3 · misure: 12 sensori x 7 giorni a una lettura al minuto
+  PASS archivio di prova del carico: 12 sensori x 10'080 = 120'960 letture
+  PASS primo disegno, 7 giorni: 12 tessere, ognuna ridotta (al piu' 240 punti o circa 240 gradini) e lo dice
+  PASS aggiornamento senza letture nuove: 12 tessere con sola ultima lettura e freschezza
+  PASS aggiornamento con UNA lettura nuova per ciascuno dei 12 sensori: 9 punti nuovi e 3 gradini nuovi (37 millesimi in un minuto = 2.220 kWh/h)
+       MISURE (tempo visto dal cliente sulla stessa macchina, mediana e massimo di 7 richieste; byte del corpo):
+         primo disegno 7 giorni, 12 sensori, 120'960 letture: mediana 148 ms, massimo 184 ms, 82885 byte
+         primo disegno 1 ora, 12 sensori:                     mediana 15 ms, massimo 16 ms, 26833 byte
+         aggiornamento 7 giorni senza letture nuove:          mediana 16 ms, massimo 22 ms, 3647 byte
+         aggiornamento 7 giorni, 12 letture nuove:            mediana 16 ms, massimo 19 ms, 4853 byte
+         tessera ingrandita 7 giorni (un sensore, 500 punti): mediana 31 ms, massimo 74 ms, 14137 byte
+  PASS bilancio: il primo disegno di 7 giorni resta sotto 2 secondi (anche la richiesta piu' lenta)
+  PASS bilancio: un aggiornamento resta sotto 1 secondo (anche la richiesta piu' lenta)
+  PASS la tessera ingrandita di 7 giorni resta sotto 2 secondi
+  PASS GET /api/letture risponde come sempre sull'archivio del carico
+  PASS nessuna eccezione non gestita nel log (tutte le parti)
+
+TOTALE: 165 controlli, 165 riusciti, 0 FAIL

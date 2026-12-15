@@ -1,0 +1,183 @@
+
+== 0 · avvio senza configurazione: che cosa si vede in alto (20.E), l'avvio automatico nello stato della configurazione (20.J)
+  PASS il file di configurazione non esiste
+  PASS il programma risponde
+  PASS versione 0.4.44.24
+  PASS 20.E primo avvio: in_alto = riepilogo no, collegamento no, viste no; i passi di prima ci sono ancora (in corso: 1)
+  FAIL 20.J la lettura della configurazione porta lo stato dell'avvio automatico: su questo computer (non Windows) non disponibile, non attivo, una frase | {'disponibile': False, 'attivo': False, 'frase': "L'avvio automatico dalla pagina non è disponibile perché il programma non è stato avviato dal suo file SwissFm.Raccoglitore.exe."}
+  FAIL 20.J nello stato dell'avvio automatico nessun percorso | {'disponibile': False, 'attivo': False, 'frase': "L'avvio automatico dalla pagina non è disponibile perché il programma non è stato avviato dal suo file SwissFm.Raccoglitore.exe."}
+  PASS 20.A senza file di configurazione la rotta scrive il file solo se tutto e' valido: qui lo e' (2 sensori), e il punto di raccolta resta non impostato
+  PASS 20.E con due sensori e nessun punto: in_alto = tutto visibile
+  PASS tolto CO2-SALA-PROVA-CLIMA (si riparte senza sensori)
+  PASS tolto TEMPERATURA-SALA-PROVA-CLIMA (si riparte senza sensori)
+
+== Il punto di raccolta salvato (con utente e password); 20.H la frase corta accanto a quella intera
+  PASS 20.H localhost, porta chiusa: frase_breve «Nessuna risposta su questa porta.» e la frase intera di prima («Su questo computer nessun punto di raccolta risponde…»)
+  PASS 20.H 127.0.0.1, porta chiusa: frase_breve «Nessuna risposta su questa porta.» e la frase intera di prima («Su questo computer nessun punto di raccolta risponde…»)
+  PASS 20.H un altro indirizzo, porta chiusa: «Nessuna risposta a questo indirizzo e a questa porta.» + la frase intera di prima
+  PASS 20.H utente rifiutato: «Utente o password rifiutati.» + la frase intera
+  PASS 20.H nessuna risposta: «Nessuna risposta entro 10 secondi.» + la frase intera (dopo 10 s)
+  PASS 20.H collegato: riuscita, con la frase di prima («Collegato: …») e una frase corta
+  PASS punto salvato
+  PASS il programma si collega da solo
+  PASS 20.E punto impostato, nessun sensore: in_alto = riepilogo no, collegamento SI', viste no
+
+== 20.A · rifiuti di sicurezza su POST /pagina/configurazione/sensori, con richieste costruite a mano (le stesse protezioni delle altre rotte)
+  PASS senza gettone -> 403, subito
+  PASS gettone sbagliato -> 403, subito
+  PASS gettone quasi giusto (un carattere diverso) -> 403, subito
+  PASS Origin di un altro sito -> 403, subito
+  PASS senza Origin -> 403, subito
+  PASS Origin con un'altra porta -> 403, subito
+  PASS Sec-Fetch-Site cross-site -> 403, subito
+  PASS Sec-Fetch-Site same-site -> 403, subito
+  PASS senza Sec-Fetch-Site -> 403, subito
+  PASS Host di un altro sito (DNS rebinding) -> 403, subito
+  PASS Host con la porta sbagliata -> 403, subito
+  PASS Content-Type text/plain -> 415, subito
+  PASS Content-Type form-urlencoded -> 415, subito
+  PASS senza Content-Type -> 415, subito
+  PASS corpo di piu' di 64 KiB -> 413, subito
+  PASS corpo che non e' JSON -> 400, subito
+  PASS corpo JSON che non e' un blocco -> 400, subito
+  PASS GET: 405, Allow: POST (nessuna GET cambia stato)
+  PASS PUT: 405
+  PASS DELETE: 405
+  PASS PATCH: 405
+  PASS POST /api/configurazione/sensori: mai sotto /api (404 o 405)
+  PASS POST /api/sensori: mai sotto /api (404 o 405)
+  PASS POST /api/pagina/configurazione/sensori: mai sotto /api (404 o 405)
+  PASS dopo tutti i rifiuti: file identico, nessuna copia in piu', nulla nell'archivio e nei registri
+
+== 20.J · rifiuti di sicurezza su POST /pagina/configurazione/avvio-automatico, con richieste costruite a mano
+  PASS senza gettone -> 403, subito
+  PASS gettone sbagliato -> 403, subito
+  PASS gettone quasi giusto (un carattere diverso) -> 403, subito
+  PASS Origin di un altro sito -> 403, subito
+  PASS senza Origin -> 403, subito
+  PASS Origin con un'altra porta -> 403, subito
+  PASS Sec-Fetch-Site cross-site -> 403, subito
+  PASS Sec-Fetch-Site same-site -> 403, subito
+  PASS senza Sec-Fetch-Site -> 403, subito
+  PASS Host di un altro sito (DNS rebinding) -> 403, subito
+  PASS Host con la porta sbagliata -> 403, subito
+  PASS Content-Type text/plain -> 415, subito
+  PASS Content-Type form-urlencoded -> 415, subito
+  PASS senza Content-Type -> 415, subito
+  PASS corpo di piu' di 64 KiB -> 413, subito
+  PASS corpo che non e' JSON -> 400, subito
+  PASS corpo JSON che non e' un blocco -> 400, subito
+  PASS GET: 405, Allow: POST (nessuna GET cambia stato)
+  PASS PUT: 405
+  PASS DELETE: 405
+  PASS PATCH: 405
+  PASS POST /api/configurazione/avvio-automatico: mai sotto /api (404 o 405)
+  PASS POST /api/avvio-automatico: mai sotto /api (404 o 405)
+  PASS POST /api/pagina/configurazione/avvio-automatico: mai sotto /api (404 o 405)
+  PASS dopo tutti i rifiuti: file identico, nessuna copia in piu', nulla nell'archivio e nei registri
+
+== 20.J · «Avvia con Windows»: dalla richiesta solo acceso/spento; su questo computer (non Windows) «non disponibile», senza scrivere nulla
+  PASS corpo {}: 400 (accettato solo esattamente acceso o spento; nessun percorso, nessun nome)
+  PASS corpo {"attivo": "true"}: 400 (accettato solo esattamente acceso o spento; nessun percorso, nessun nome)
+  PASS corpo {"attivo": 1}: 400 (accettato solo esattamente acceso o spento; nessun percorso, nessun nome)
+  PASS corpo {"attivo": null}: 400 (accettato solo esattamente acceso o spento; nessun percorso, nessun nome)
+  PASS corpo {"attivo": true, "cartella": "C:\\Users\\x"}: 400 (accettato solo esattamente acceso o spento; nessun percorso, nessun nome)
+  PASS corpo {"attivo": true, "nome": "x.cmd"}: 400 (accettato solo esattamente acceso o spento; nessun percorso, nessun nome)
+  PASS corpo {"attivo": true, "percorso": "../../x"}: 400 (accettato solo esattamente acceso o spento; nessun percorso, nessun nome)
+  PASS corpo {"attivo": true, "eseguibile": "C:\\Windows\\System32\\calc.exe"}: 400 (accettato solo esattamente acceso o spento; nessun percorso, nessun nome)
+  PASS corpo {"Attivo": true}: 400 (accettato solo esattamente acceso o spento; nessun percorso, nessun nome)
+  PASS corpo {"attivo": [true]}: 400 (accettato solo esattamente acceso o spento; nessun percorso, nessun nome)
+  FAIL corpo giusto {attivo:True} su Linux: 409 con la frase «c'è solo su Windows: su questo computer non è disponibile» e lo stato vero | (409, {'errore': "L'avvio automatico dalla pagina non è disponibile perché il programma non è stato avviato dal suo file SwissFm.Raccoglitore.exe.", 'frase': "L'avvio automatico dalla pagina non è disponibile perché il programma non è stato avviato dal suo file SwissFm.Raccoglitore.exe.", 'avvio_automatico': {'disponibile': False, 'attivo': False, 'frase': "L'avvio automatico dalla pagina non è disponibile perché il programma non è stato avviato dal suo file SwissFm.Raccoglitore.exe."}})
+  FAIL corpo giusto {attivo:False} su Linux: 409 con la frase «c'è solo su Windows: su questo computer non è disponibile» e lo stato vero | (409, {'errore': "L'avvio automatico dalla pagina non è disponibile perché il programma non è stato avviato dal suo file SwissFm.Raccoglitore.exe.", 'frase': "L'avvio automatico dalla pagina non è disponibile perché il programma non è stato avviato dal suo file SwissFm.Raccoglitore.exe.", 'avvio_automatico': {'disponibile': False, 'attivo': False, 'frase': "L'avvio automatico dalla pagina non è disponibile perché il programma non è stato avviato dal suo file SwissFm.Raccoglitore.exe."}})
+  PASS nessun file scritto da nessuna parte: configurazione, copie, registri, cartella di lavoro e cartella dell'utente identici
+  PASS nessun file «Raccoglitore dei sensori.cmd» in giro (cartella di lavoro, cartella dell'utente, /tmp)
+  PASS il registro delle modifiche non ha righe sull'avvio (nulla e' cambiato)
+
+== 20.G, 20.B · GET /pagina/configurazione/controlla-indirizzo: la regola e la frase del programma, il nome proposto; una lettura, con le condizioni delle letture
+  PASS indirizzo valido: valido, nessuna frase, nome proposto «CO₂ edificio/sala-1/co2»
+  PASS con il nome del valore: «Temperatura sala/prova/clima»
+  PASS un nome del valore non valido non entra nel nome proposto (resta l'indirizzo)
+  PASS indirizzo «sala prova/x»: non valido, con la frase del programma (senza spazi, senza + e #) e senza nome proposto
+  PASS indirizzo «a/+/b»: non valido, con la frase del programma (senza spazi, senza + e #) e senza nome proposto
+  PASS indirizzo «a/#»: non valido, con la frase del programma (senza spazi, senza + e #) e senza nome proposto
+  PASS indirizzo «/a»: non valido, con la frase del programma (senza spazi, senza + e #) e senza nome proposto
+  PASS indirizzo «a/»: non valido, con la frase del programma (senza spazi, senza + e #) e senza nome proposto
+  PASS indirizzo «a//b»: non valido, con la frase del programma (senza spazi, senza + e #) e senza nome proposto
+  PASS indirizzo «$SYS/x»: non valido, con la frase del programma (senza spazi, senza + e #) e senza nome proposto
+  PASS indirizzo «tttttttttttttttttttttttttttttt»: non valido, con la frase del programma (senza spazi, senza + e #) e senza nome proposto
+  PASS indirizzo vuoto: nessun errore (lo dice il motivo del pulsante), nessun nome
+  PASS la frase e' la STESSA della rotta che prova e di quella che salva (una regola in un solo posto)
+  PASS …anche del salvataggio: 400 sul campo «indirizzo» con le stesse parole
+  PASS con un Host di un altro sito: 403 (come la lettura della configurazione)
+  PASS con l'Origin di un altro sito: 403
+  PASS e' una lettura: una POST non e' accettata (405)
+  PASS mai sotto /api (404)
+
+== 20.D · le parole del risultato: «Il sensore manda 2 numeri: co2 = 812, temperatura = 21,5. Quale registrare?», mai «JSON»; i valori e il riassunto nella risposta
+  PASS «Prova questo indirizzo»: la frase dice che cosa manda il sensore, con la virgola per i decimali
+  PASS nessun «JSON» in nessuna frase della risposta
+  PASS i valori in parole e il riassunto: [co2 = 812, temperatura = 21,5]; il messaggio grezzo resta a parte (al massimo 200 caratteri)
+  PASS 20.B/20.A i nomi proposti, i tipi proposti e il limite di «Registra entrambi» sono nella risposta
+  PASS la frase di un messaggio arrivato non ha una frase corta (non e' un guasto)
+  PASS un numero solo: la frase di prima («Verrebbe letto il valore 19.5…»), riassunto «19,5», nome proposto = l'indirizzo
+  PASS un testo che non e' un numero: la frase semplice di prima, nessun riassunto
+  PASS 20.H nessun messaggio: dopo 30 secondi (misurati 30.0) frase_breve «Nessun messaggio in 30 secondi su questo indirizzo.» e la frase intera di prima
+
+== 20.A · «Registra entrambi»: una scrittura sola, tutti o nessuno; i doppioni con il campo della riga
+  PASS un sensore gia' presente (VECCHIO, indirizzo sala/vecchia, valore co2)
+  PASS TUTTI O NESSUNO: il secondo sensore non e' valido (nome di 201 caratteri) e il primo e' valido: 400 sul campo «sensori.1.nome», nulla scritto (file, copie, registro identici)
+  PASS …e il sensore valido NON e' stato aggiunto (ne' nel file ne' nella configurazione in vigore)
+  PASS il primo valido, l'ultimo di tre con un codice non ammesso: 400 sul campo «sensori.2.codice», nulla scritto (file, copie, registro identici)
+  PASS codice gia' usato da un sensore configurato: 400 sul campo «sensori.0.codice», nulla scritto (file, copie, registro identici)
+  PASS lo stesso codice due volte nella richiesta: 400 sul campo «sensori.1.codice», nulla scritto (file, copie, registro identici)
+  PASS coppia indirizzo + valore gia' configurata (sala/vecchia, co2): 400 sul campo «sensori.1.valore», nulla scritto (file, copie, registro identici)
+  PASS lo stesso valore due volte nella richiesta: 400 sul campo «sensori.1.valore», nulla scritto (file, copie, registro identici)
+  PASS nome del valore vuoto: 400 sul campo «sensori.0.valore», nulla scritto (file, copie, registro identici)
+  PASS nome del valore non ammesso (la regola del file): 400 sul campo «sensori.0.valore», nulla scritto (file, copie, registro identici)
+  PASS «Che cosa misura» non scelto: 400 sul campo «sensori.0.tipo_di_misura», nulla scritto (file, copie, registro identici)
+  PASS «Altro…» non e' ammesso insieme: 400 sul campo «sensori.0.tipo_di_misura», nulla scritto (file, copie, registro identici)
+  PASS nome vuoto: 400 sul campo «sensori.0.nome», nulla scritto (file, copie, registro identici)
+  PASS indirizzo non valido (la regola del file): il campo e' l'indirizzo, uno per tutti: 400 sul campo «indirizzo», nulla scritto (file, copie, registro identici)
+  PASS indirizzo vuoto: 400 sul campo «indirizzo», nulla scritto (file, copie, registro identici)
+  PASS nessun sensore: 400 sul campo «sensori», nulla scritto (file, copie, registro identici)
+  PASS nove sensori (al massimo 8): 400 sul campo «sensori», nulla scritto (file, copie, registro identici)
+  PASS «sensori» non e' un elenco: 400 sul campo «sensori», nulla scritto (file, copie, registro identici)
+  PASS un sensore che non e' un blocco: 400 sul campo «sensori», nulla scritto (file, copie, registro identici)
+  PASS un nome che non e' un testo: 400 sul campo «sensori.0.nome», nulla scritto (file, copie, registro identici)
+  PASS la richiesta buona: 200, i due codici proposti dal nome, la configurazione con tre sensori
+  PASS nel file: stesso indirizzo, ciascuno il suo valore, unita' e tipo dalla misura, intervalli di sempre
+  PASS UNA scrittura: una sola copia datata in piu' (4 -> 5), ed e' il file di prima con il solo sensore VECCHIO
+  PASS registro delle modifiche: UNA riga per la scrittura, con i due codici e l'indirizzo: «Sensori aggiunti insieme (2) dall'indirizzo sala/prova/clima: …»
+  PASS la password del punto di raccolta e' rimasta nel file (i campi non gestiti dalla rotta non si perdono) e non e' tornata nella risposta
+  PASS la stessa richiesta una seconda volta: rifiutata (la coppia e' gia' configurata), nulla scritto
+  PASS un solo sensore (le altre righe senza spunta): accettato
+  PASS i sensori valgono subito, senza riavvio: da UN messaggio arrivano le tre prime letture (812, 21.5, 40)
+  PASS 20.E con i sensori: in_alto = tutto visibile; passo 3 arrivato
+
+== 20.I · lo stato dice per ogni sensore se la stima degli occupanti e' configurata
+  PASS senza stime: stima_configurata falso per tutti, e il campo stima_occupanti c'e' ancora
+  PASS la stima aggiunta al sensore di CO₂
+  PASS ora: vero solo per quel sensore
+
+== 20.D, 20.H · «Ascolta tutto»: il riassunto accanto a ogni indirizzo; senza punto che risponde la frase corta
+  PASS 30 secondi in tutto (misurati 30.0): l'elenco, senza frase corta
+  PASS per l'indirizzo con due numeri: riassunto «co2 = 812, temperatura = 21,5», la frase senza «JSON», nomi e tipi proposti
+  PASS per l'indirizzo con un numero solo: riassunto «19,5»
+  PASS «Ascolta tutto» non ha scritto nulla (file e copie identici, nessuna riga in piu' nel registro delle modifiche)
+
+== Le correzioni della 0.4.37 e il contratto non cambiano; segreti
+  PASS GET /api/letture: gli stessi campi di sempre
+  PASS la politica dei contenuti e' quella di sempre, carattere per carattere
+  PASS il file della pagina servito ha «Registra entrambi», «Prova questo indirizzo», «Cosa fare», «Dettagli» e l'aiuto di una riga; non ha piu' le regole dell'indirizzo scritte
+  PASS punto di raccolta spostato su una porta chiusa (salvato lo stesso)
+  PASS 20.E il punto impostato non risponde: lo stato non e' CONNECTED e in_alto.collegamento resta vero (il guasto non e' nascosto)
+  PASS 20.H «Ascolta tutto» senza punto che risponde: subito, frase_breve «Nessuna risposta su questa porta.» e la frase intera
+  PASS 20.H «Prova questo indirizzo» lo stesso
+  PASS tutte le frasi corte viste (6 diverse) sono di al massimo 60 caratteri
+  PASS password salvata: in nessuna risposta (148 risposte)
+  PASS il gettone non e' in nessuna risposta diversa dalla lettura della configurazione
+  PASS password salvata: non nel log
+  PASS registro delle modifiche: nessuna riga ha la password
+  PASS nessuna eccezione non gestita nel log
+
+TOTALE: 159 controlli, 155 riusciti, 4 FAIL

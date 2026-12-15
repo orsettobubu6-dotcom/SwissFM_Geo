@@ -1,0 +1,76 @@
+
+== Preparazione: configurazione, due modelli nel formato di EnergyPlus, archivio di tre mesi
+  PASS il programma parte con la configurazione
+  PASS archivio costruito: 2'159 ore x 4 + 1 letture valide e una da verificare (8'638)
+  PASS il programma riparte
+  PASS versione 0.4.44.24
+
+== 24.8 esempio E sul programma vero: /api/verdetto
+  PASS 200, famiglia raffronto, metodo verdetto v1 su confronto v1
+  PASS ore: 2'159 del periodo (744 + 672 + 743), tutte usate
+  PASS tre mesi contati con i numeri a mano: misurato 744 / 672 / 743, modello 669.6 / 672 / 817.3, differenza 74.4 / 0 / -74.3
+  PASS mesi: NMBE 0.0 %, CV(RMSE) 8.4 %, limiti 5 e 15, «coerente»
+  PASS giorni: 90 contati, NMBE 0.0 %, CV(RMSE) 8.3 %, provvisorio
+  PASS 29.03.2026: 23 ore, misurato 23, modello 25.3
+  PASS verdetto complessivo: «coerente» sui mesi, con la frase dei mesi
+  PASS nessun indizio (rapporto 1, nessun profilo, una sola stagione), limiti e arrotondamenti scritti, nessun dato inventato
+
+== Il modello mille volte piu' piccolo: «da rivedere» e l'indizio ×1000
+  PASS «da rivedere», NMBE 99.9 %
+  PASS indizio UNITA ×1000 con il rapporto mediano 1’000 sui 90 giorni contati
+
+== Periodi corti, CSV, errori
+  PASS nove giorni: «non calcolabile» con i due motivi; il 01.01 (23 ore nel periodo su 24) conta, il 10.01 no
+  PASS CSV: 200, text/csv, allegato verdetto-M-EP.csv, UTF-8 senza BOM, nessun CR
+  PASS CSV: righe «#» con metodo, versione, famiglia, verdetto, limiti
+  PASS CSV: intestazione, 3 mesi e 90 giorni, numeri grezzi
+  PASS errore 400: Manca il parametro «modello»
+  PASS errore 404: Modello non trovato
+  PASS errore 400: Manca il parametro «a»
+  PASS errore 400: più lungo di 366 giorni
+  PASS errore 400: «formato»
+  PASS /api/verdetto senza chiave: 401
+  PASS /pagina/verdetto da questo computer senza chiave: 200, stesso verdetto
+  PASS POST /api/verdetto: 405 (nessuna rotta di scrittura nuova)
+  PASS POST /pagina/verdetto: 405 (nessuna rotta di scrittura nuova)
+
+== 24.9 «confronto v1» uguale, /api/letture invariata, rapporto senza verdetto.csv
+  PASS confronto: gli stessi campi di prima (nessun campo nuovo)
+  PASS confronto: solo valide 2'159 ore, misurato 2159, modello 2158.9, scarto 0.1 kWh (0.0 %)
+  PASS confronto v1 «anno»: la risposta INTERA e' uguale al valore salvato
+  PASS confronto v1 «giorno_29_03»: la risposta INTERA e' uguale al valore salvato
+  PASS confronto v1 «mille»: la risposta INTERA e' uguale al valore salvato
+  PASS /api/letture: gli stessi quattro campi, solo il contatore vero
+  PASS /api/letture, TUTTE le pagine (9): 8'638 letture, tutte del contatore vero, nessun «PROVA-»
+  PASS rapporto della pagina: nessun verdetto.csv; i file di prima
+
+== ST-1: un nome di modello ostile; SP-4: un modello il cui file sparisce a programma acceso
+  PASS M-INJ: il CSV c'e' (200) e ha la sua intestazione di tabella
+  PASS M-INJ: ogni riga «#» e' UNA sola cella e nessuna cella comincia come una formula (nome con ;= + - @ e tabulazione)
+  PASS M-INJ: il titolo porta il nome intero (con la tabulazione come spazio)
+  PASS M-INJ: le righe dei dati hanno 11 celle e nessuna formula (a parte i numeri negativi)
+  PASS rapporto: la riga «# Modello:» di confronto_M-INJ.csv e' UNA cella sicura (Rapporto.cs)
+  PASS rapporto: in confronto_M-INJ.csv nessuna cella di nessuna riga «#» comincia come una formula
+  PASS M-GONE col file al suo posto: «coerente»
+  PASS M-GONE senza il file, JSON: 200, «non calcolabile» con la frase del lettore, nessun numero
+  PASS M-GONE senza il file, CSV: 200 text/csv (non 400), la riga «# Verdetto: non calcolabile» con la STESSA frase del JSON, l'intestazione della tabella e nessuna riga
+  PASS M-GONE: ogni riga del CSV «#» e' una cella; la pagina (/pagina/verdetto) dice la stessa cosa
+  PASS rapporto con il file sparito: 200 e la riga «# Non calcolabile:» e' una cella
+
+== Sensori finti (v4, 21 giorni di passato): il modello finto solo con finti=si sotto /api
+  PASS sensori finti avviati
+  (avvio dei sensori finti con 21 giorni di passato: 2.37 s; file dell'archivio finto: 26594986 byte)
+  PASS /api/verdetto PROVA-MODELLO senza finti=si: 404
+  PASS con finti=si: 200, dati_inventati, nota_finti (21 giorni), modello finto
+  PASS il verdetto sui GIORNI e' calcolabile subito (almeno 14 giorni contati), provvisorio; quello sui MESI no (servono 3 mesi contati)
+  PASS l'implementazione indipendente del fattore dà i numeri a mano della 0.4.41 (05.12.2026: 0.9745, 06.12.2026: 0.9344)
+  PASS almeno 19 giorni interi contati, tutti con il modello 156.06 e il misurato 72.0 + 101.4·f (entro 0.03 kWh, 24 arrotondamenti al millesimo)
+  PASS NMBE e CV(RMSE) dei giorni: ricalcolati qui dai giorni contati della risposta (9.5 e 10.1)
+  PASS /pagina/verdetto vede il modello finto, segnato
+  PASS CSV del modello finto: prima riga «# DATI INVENTATI…», poi la nota
+  PASS /api/letture con i sensori finti accesi (circa 139'000 letture inventate nell'altro archivio): TUTTE le pagine, 8'638 letture, mai una «PROVA-»
+  PASS il verdetto del modello vero non cambia con i sensori finti accesi
+  PASS nessuna eccezione non gestita nel log
+  PASS la chiave non e' nel log
+
+TOTALE: 59 superati, 0 falliti

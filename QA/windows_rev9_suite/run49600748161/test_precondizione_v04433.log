@@ -1,0 +1,21 @@
+  PASS PRE-000 il programma parte senza file di configurazione
+  PASS PRE-001 senza file la lettura porta l'impronta «vuota»
+  PASS PRE-002 SENZA intestazione la scrittura funziona come nella 0.4.43.2 (200, ok)
+  PASS PRE-003 la risposta di una scrittura porta la nuova impronta, uguale a quella del file
+  PASS PRE-004 la lettura dopo la scrittura porta la stessa impronta
+  PASS PRE-005 con l'impronta uguale la scrittura funziona (200) e porta la nuova impronta
+  PASS PRE-015 (H-8) la configurazione e l'impronta della risposta sono la coppia del file appena scritto (presi sotto lo stesso blocco): i sensori della risposta sono quelli del file
+  PASS PRE-006 con l'impronta VECCHIA: 409, conflitto=true, impronta_attuale e configurazione
+  PASS PRE-007 il conflitto non scrive nulla (file identico, byte per byte)
+  PASS PRE-008 il conflitto ha una frase che dice di ricaricare o di salvare lo stesso
+  PASS PRE-009 punto: l'impronta vecchia da' 409 con conflitto=true
+  PASS PRE-009 sensori: l'impronta vecchia da' 409 con conflitto=true
+  PASS PRE-009 togli: l'impronta vecchia da' 409 con conflitto=true
+  PASS PRE-009 nessuna delle tre ha scritto (file identico)
+  PASS PRE-010 un'intestazione VUOTA e' una impronta diversa: 409
+  PASS PRE-011 con l'impronta attuale (quella data dal conflitto) si salva lo stesso
+  PASS PRE-012 un file cambiato a mano (anche solo uno spazio) cambia l'impronta: 409 con la nuova impronta
+  PASS PRE-013 un file non valido: resta il 409 di prima (nessuna scrittura), che non e' un conflitto di impronta
+  PASS PRE-014 lo stesso senza intestazione: 409 come nella 0.4.43.2
+
+TOTALE ok=19 FAIL=0

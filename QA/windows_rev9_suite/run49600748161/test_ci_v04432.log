@@ -1,0 +1,27 @@
+----------------------------------------------------------------------
+Ran 25 tests in 0.068s
+
+OK
+
+CI-001 PASS (1 test)
+CI-002 PASS (1 test)
+CI-003 PASS (1 test)
+CI-004 PASS (1 test)
+CI-005 PASS (1 test)
+CI-006 PASS (1 test)
+CI-007 PASS (1 test)
+CI-008 PASS (1 test)
+CI-009 PASS (1 test)
+CI-010 PASS (1 test)
+CI-011 PASS (1 test)
+CI-012 PASS (1 test)
+CI-013 PASS (1 test)
+CI-014 PASS (1 test)
+CI-015 PASS (1 test)
+CI-016 PASS (1 test)
+CI-017 PASS (1 test)
+CI-018 PASS (1 test)
+CI-019 PASS (1 test)
+CI-020 PASS (1 test)
+Altri test: 5
+TOTALE: 25 prove, 0 fallite, 0 errori, 0 saltate

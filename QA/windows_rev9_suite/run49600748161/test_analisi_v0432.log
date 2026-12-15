@@ -1,0 +1,148 @@
+
+== Configurazione: i campi nuovi, frasi chiare; un file v0.4.31 resta valido; --esempio
+  PASS configurazione con i campi nuovi: valida (5 sensori)
+  PASS intervallo atteso 5: rifiutato con il campo nominato
+  PASS intervallo atteso 86401: rifiutato
+  PASS data di servizio scritta male: frase con la forma giusta
+  PASS data di servizio impossibile: rifiutata
+  PASS locale non testo: rifiutato
+  PASS codice di soglia doppio: frase
+  PASS confronto sbagliato: frase che indica sopra/sotto
+  PASS valore mancante: frase con il campo
+  PASS valore con quattro decimali: rifiutato
+  PASS durata minima 1441: rifiutata
+  PASS campo sconosciuto in una soglia: rifiutato
+  PASS lo stesso codice di soglia in due sensori diversi è ammesso (unico per sensore)
+  PASS un file v0.4.31 senza i campi nuovi resta valido
+  PASS --esempio mostra i campi nuovi
+  PASS il file d'esempio nuovo è valido
+  PASS --aiuto nomina --rapporto
+  PASS --rapporto con indicazioni sbagliate : frase e uscita 2
+  PASS --rapporto con indicazioni sbagliate --da 2026-13-01 --a 2026-11-30: frase e uscita 2
+  PASS --rapporto con indicazioni sbagliate --da 2026-11-30 --a 2026-11-01: frase e uscita 2
+  PASS --rapporto con indicazioni sbagliate --da 2025-01-01 --a 2026-11-30: frase e uscita 2
+
+== Archivio di prova: serie regolare con un buco noto, un tratto oltre soglia noto, letture rifiutate e da verificare
+  PASS il programma risponde
+  PASS il programma si collega al punto di raccolta
+  PASS tutti i messaggi sono stati scritti (39)
+  PASS quattro sensori con letture, uno senza
+  PASS le letture rifiutate (2) e da verificare (1) sono in archivio con la qualità giusta
+
+== /api/analisi/copertura (CO2-SALA, periodo passato: i numeri sono quelli al secondo)
+  PASS 200 e la base: periodo utile (dalla prima lettura), 28 letture valide, 81.5 %, metodo
+  PASS anagrafica: nome, locale, unità, intervallo atteso
+  PASS calcolabile, classe CON_BUCHI, metodo, periodo utile 11400 s, coperto 9300 s
+  PASS due buchi, 2100 s in tutto
+  PASS il buco più lungo va da +70 a +100 minuti (1800 s) al secondo
+  PASS il secondo buco va da +175 a +180 minuti (300 s) al secondo
+  PASS letture: 28 valide, 0 da verificare, 2 rifiutate, quota 6.7 %
+  PASS sensore muto: da +190 minuti (ultima valida +180, più 2·T), ultima lettura valida +180
+  PASS periodo senza buchi (0..65 min): 100.0 %, classe BUONA, nessun buco
+  PASS periodo dentro il buco: la lettura precedente copre l'inizio (fino a +70), 12.1 %, INSUFFICIENTE
+  PASS periodo nel futuro: non calcolabile con una frase, copertura nulla (mai zero)
+  PASS periodo che finisce nel futuro: tagliato ad adesso
+  PASS sensore senza letture: non calcolabile con motivo, nessuno zero
+  PASS «in servizio dal» domani: nel periodo il sensore non era in servizio, non calcolabile
+  PASS lettura da verificare: contata (1), non entra nel calcolo (3 valide), quota 25.0 %
+
+== /api/analisi/superamenti (CO2-SALA)
+  PASS base con il metodo superamenti v1, 28 letture valide, copertura 81.5
+  PASS la soglia è descritta (valore come stringa, durata minima; dalla 0.4.39 anche la pausa, 0 se non scritta)
+  PASS calcolabile, non parziale, totali: 2 episodi e 1800 s
+  PASS episodio 1: da +30 a +50 minuti, 1200 s, estremo «1500», 4 letture, chiuso da lettura sotto soglia
+  PASS episodio 2: da +160 a +170 minuti, 600 s, estremo «1100», chiuso da un buco nei dati
+  PASS l'episodio breve (5 minuti, sotto i 10 della durata minima) è solo contato
+  PASS nessun superamento con buona copertura: 0 episodi e 0 secondi (risultato certo, non un dato mancante)
+  PASS copertura sotto il 50 %: totali nulli (non zero), parziale, motivo
+  PASS sensore con pochi dati (19.0 %): totali nulli, ma l'episodio trovato è mostrato come parziale (chiuso da un buco, 600 s)
+  PASS sensore senza letture: non calcolabile, totali nulli, nessun episodio
+  PASS episodio in corso alla fine del periodo (a +171, ultima lettura oltre +165): fine = fine del periodo, 660 s, in_corso, non chiuso da un buco
+  PASS episodio iniziato prima del periodo: tagliato sul periodo (da +32 a +48)
+
+== /api/analisi/riepilogo
+  PASS un elemento per sensore, nell'ordine del file, con periodo e istante «adesso»
+  PASS anagrafica del sensore (nome, locale, unità, intervallo atteso)
+  PASS copertura con la base e senza l'elenco dei buchi
+  PASS per ogni soglia i totali, la base e il metodo (2 soglie)
+  PASS il sensore con pochi dati: soglia non calcolabile, totali nulli
+  PASS il sensore senza letture: non calcolabile (nessuno zero)
+  PASS un sensore senza soglie ha l'elenco delle soglie vuoto
+  PASS tutti i valori decimali sono testi con il punto, gli istanti hanno la forma aaaa-mm-ggThh:mm:ssZ
+  PASS le rotte gemelle /pagina/analisi/* rispondono uguale
+  PASS intestazioni di sicurezza e nessuna cache
+
+== Parametri non validi: 400 con una frase; sconosciuti: 404 con una frase; solo GET
+  PASS copertura senza codice: 400
+  PASS copertura senza da: 400
+  PASS copertura senza a: 400
+  PASS da non valido: 400 con la forma giusta
+  PASS da senza ora: 400
+  PASS da dopo a: 400
+  PASS da uguale a: 400
+  PASS periodo di 367 giorni: 400 con «366»
+  PASS riepilogo oltre 366 giorni: 400
+  PASS periodo di esattamente 366 giorni: ammesso
+  PASS superamenti senza soglia: 400
+  PASS riepilogo senza parametri: 400
+  PASS sensore sconosciuto: 404 con una frase
+  PASS superamenti con sensore sconosciuto: 404
+  PASS soglia sconosciuta: 404 con una frase
+  PASS soglia di un altro sensore: 404
+  PASS POST sulle rotte nuove: 405
+
+== La pagina «/» contiene la vista «Analisi»
+  PASS la pagina ha il pulsante e la vista «Analisi», i periodi e il titolo
+  PASS la vista di prima («Ultime letture») resta
+  PASS script e stile della vista serviti dal programma, con tipo giusto
+  PASS nessun indirizzo esterno, nessuno stile o script in linea
+  PASS la CSP resta «default-src 'self'; script-src 'self'; style-src 'self'…»
+  PASS la vista usa solo <details> e pulsanti veri, il separatore ’ passa dall'aiuto comune, tema scuro e fuoco visibile
+  PASS forma e colore: cerchio, triangolo, rombo, quadrato con la parola accanto
+
+== Chrome: la pagina mostra i numeri attesi
+  NON PROVATO: Chrome non c'è
+
+== Chiave: /api/analisi/* chiede X-Chiave, /pagina/analisi/* solo da questo computer
+  PASS il programma riparte con la chiave
+  PASS senza chiave: 401 su tutte e tre le rotte
+  PASS chiave sbagliata: 401
+  PASS chiave giusta: 200
+  PASS la risposta d'errore con la chiave giusta resta 400/404
+  PASS /pagina/analisi/* da questo computer senza chiave: 200 (come /pagina/*)
+  PASS la chiave non compare nelle risposte
+  FAIL arresto pulito: uscita 0 | 1
+
+== Un file di configurazione v0.4.31 (senza i campi nuovi): il programma parte e risponde con i valori di prima
+  PASS parte
+  PASS risponde: locale vuoto, intervallo atteso 300, nessuna soglia, copertura calcolata (28 letture, 81.5 %)
+  PASS la vecchia configurazione resta valida; /api/letture ha i campi aggiuntivi compatibili
+  FAIL arresto pulito: uscita 0 | 1
+
+== --rapporto (senza avviare il servizio)
+  PASS --rapporto: uscita 0 e frase con i due file
+  PASS non ha avviato il servizio (la porta HTTP non risponde)
+  PASS i due file ci sono, UTF-8 senza BOM
+  PASS copertura.csv: righe «#» in testa con periodo, metodo e versione, data di produzione, regola dei dati certi
+  PASS superamenti.csv: righe «#» in testa con periodo, metodo e versione, data di produzione, regola dei dati certi
+  PASS copertura.csv: una riga per sensore, nell'ordine del file
+  PASS riga CO2-SALA: nome, locale, intervallo 300, periodo utile dalla prima lettura, 28 valide, 0 da verificare, 2 rifiutate
+  PASS riga CO2-SALA: classe CON_BUCHI, tre buchi (due noti più la coda fino ad adesso), muto da +190 minuti, calcolabile
+  PASS il punto decimale è un punto e il separatore è «;» (nessuna virgola nei numeri)
+  PASS MUTO-1 (nessuna lettura): «non calcolabile» in copertura, classe, buchi; mai uno zero
+  PASS NUOVO (in servizio da domani): «non calcolabile» con il motivo
+  PASS ENERGIA: 3 valide, 1 da verificare
+  PASS superamenti.csv: i due episodi di CO2-SALA con inizio, fine, durata, estremo, letture, chiuso da buco
+  PASS riga di totale per soglia: 1800 s e 2 episodi, 1 episodio breve escluso, non parziale
+  PASS soglia senza superamenti con buona copertura: totale 0 s e 0 episodi (zero certo)
+  PASS sensore con pochi dati: totale «non calcolabile», episodio trovato segnato «parziale»
+  PASS sensore senza letture: totale «non calcolabile» e nessun episodio
+  PASS un giorno senza letture: tutti i sensori «non calcolabile», nessuno zero
+  PASS senza archivio: frase e uscita 1, nessun archivio creato
+
+== Registro del programma e processi
+  PASS nessuna eccezione non gestita né errore 500 nel registro
+  PASS la chiave non compare nel registro
+  PASS nessun processo del Raccoglitore rimasto acceso
+
+TOTALE PASS=119 FAIL=2  (Chrome non provato)

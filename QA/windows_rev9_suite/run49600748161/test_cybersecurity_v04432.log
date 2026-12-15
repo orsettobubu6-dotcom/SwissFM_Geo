@@ -1,0 +1,182 @@
+
+== Parte 1 · SwissFM Geo: tools/test_api_security_v0443.py eseguita in una rete privata (porta 8765 del computer mai toccata)
+(suite di Geo: uscita 1 in 0 s; il suo registro e' in D:\a\_temp\suite_out\w_test_cybersecurity_v04432/geo_registro.txt)
+  FAIL SEC-019 [Geo] la suite di sicurezza di Geo e' stata eseguita davvero: uscita 1, nessun totale; isolata in uno spazio di rete privato |  import pty,os,sys,time,subprocess,json,urllib.request,urllib.error,http.cookiejar,shutil,sqlite3,re,hashlib,base64,datetime,http.client
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\pty.py", line 12, in <module>
+    import tty
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\tty.py", line 5, in <module>
+    from termios import *
+ModuleNotFoundError: No module named 'termios'
+
+(righe di Geo per SEC: {})
+  FAIL SEC-001 [Geo] la suite di Geo copre SEC-001 con 0 controlli, tutti superati | []
+  FAIL SEC-002 [Geo] la suite di Geo copre SEC-002 con 0 controlli, tutti superati | []
+  FAIL SEC-003 [Geo] la suite di Geo copre SEC-003 con 0 controlli, tutti superati | []
+  FAIL SEC-004 [Geo] la suite di Geo copre SEC-004 con 0 controlli, tutti superati | []
+  FAIL SEC-005 [Geo] la suite di Geo copre SEC-005 con 0 controlli, tutti superati | []
+  FAIL SEC-006 [Geo] la suite di Geo copre SEC-006 con 0 controlli, tutti superati | []
+  FAIL SEC-007 [Geo] la suite di Geo copre SEC-007 con 0 controlli, tutti superati | []
+  FAIL SEC-008 [Geo] la suite di Geo copre SEC-008 con 0 controlli, tutti superati | []
+  FAIL SEC-009 [Geo] la suite di Geo copre SEC-009 con 0 controlli, tutti superati | []
+  FAIL SEC-010 [Geo] la suite di Geo copre SEC-010 con 0 controlli, tutti superati | []
+  FAIL SEC-011 [Geo] la suite di Geo copre SEC-011 con 0 controlli, tutti superati | []
+  FAIL SEC-012 [Geo] la suite di Geo copre SEC-012 con 0 controlli, tutti superati | []
+  FAIL SEC-013 [Geo] la suite di Geo copre SEC-013 con 0 controlli, tutti superati | []
+  FAIL SEC-019 [Geo] la suite di Geo copre SEC-019 con 0 controlli, tutti superati | []
+  FAIL SEC-020 [Geo] la suite di Geo copre SEC-020 con 0 controlli, tutti superati | []
+
+== Parte 2 · Raccoglitore: istanza locale con chiave, password del punto di raccolta e sensori con nomi ostili
+  PASS SEC-018 il programma parte (istanza locale, chiave impostata)
+
+== SEC-001 autenticazione (chiave X-Chiave per /api; la pagina e' solo per questo computer)
+  PASS SEC-001 senza chiave tutte le 21 rotte /api del sorgente rispondono 401
+  PASS SEC-001 chiave sbagliata → 401, senza dettagli
+  PASS SEC-001 chiave vuota → 401, senza dettagli
+  PASS SEC-001 chiave piu' lunga → 401, senza dettagli
+  PASS SEC-001 chiave piu' corta → 401, senza dettagli
+  PASS SEC-001 chiave con SQL → 401, senza dettagli
+  PASS SEC-001 chiave di 5000 caratteri → 401, senza dettagli
+  PASS SEC-001 maiuscole cambiate → 401, senza dettagli
+  PASS SEC-001 la chiave non si passa per indirizzo (query) → 401
+  PASS SEC-001 la chiave in Authorization o in un cookie non vale → 401
+  PASS SEC-001 con la chiave giusta: 200 (controllo positivo)
+  PASS SEC-001 l'intestazione X-Forwarded-For non cambia la decisione (nessuna fiducia in un indirizzo scritto dal cliente)
+
+== SEC-002 autorizzazioni (nessun ruolo: il programma e' di una persona sola; le scritture sono POST della pagina)
+  PASS SEC-002 PUT /api/stato → 405 (nessuna modifica o cancellazione per questa via)
+  PASS SEC-002 PUT /pagina/stato → 405 (nessuna modifica o cancellazione per questa via)
+  PASS SEC-002 PUT /pagina/configurazione/sensore → 405 (nessuna modifica o cancellazione per questa via)
+  PASS SEC-002 DELETE /api/stato → 405 (nessuna modifica o cancellazione per questa via)
+  PASS SEC-002 DELETE /pagina/stato → 405 (nessuna modifica o cancellazione per questa via)
+  PASS SEC-002 DELETE /pagina/configurazione/sensore → 405 (nessuna modifica o cancellazione per questa via)
+  PASS SEC-002 PATCH /api/stato → 405 (nessuna modifica o cancellazione per questa via)
+  PASS SEC-002 PATCH /pagina/stato → 405 (nessuna modifica o cancellazione per questa via)
+  PASS SEC-002 PATCH /pagina/configurazione/sensore → 405 (nessuna modifica o cancellazione per questa via)
+  PASS SEC-002 TRACE /api/stato → 405 (nessuna modifica o cancellazione per questa via)
+  PASS SEC-002 TRACE /pagina/stato → 405 (nessuna modifica o cancellazione per questa via)
+  PASS SEC-002 TRACE /pagina/configurazione/sensore → 405 (nessuna modifica o cancellazione per questa via)
+  PASS SEC-002 OPTIONS /api/stato → 405 (nessuna modifica o cancellazione per questa via)
+  PASS SEC-002 OPTIONS /pagina/stato → 405 (nessuna modifica o cancellazione per questa via)
+  PASS SEC-002 OPTIONS /pagina/configurazione/sensore → 405 (nessuna modifica o cancellazione per questa via)
+  PASS SEC-002 POST su una rotta di lettura (/api/stato) → 405
+  PASS SEC-002 GET su una rotta di scrittura → 405
+NOT_APPLICABLE SEC-003 Raccoglitore: un solo edificio e un solo archivio, nessun portafoglio e nessun utente (l'isolamento dei portafogli e' di Geo: righe [Geo] sopra)
+NOT_APPLICABLE SEC-004 Raccoglitore: nessun utente e nessuna risorsa di altri utenti (le righe [Geo] sopra coprono le risorse di altri utenti)
+NOT_APPLICABLE SEC-005 Raccoglitore: nessuna sessione, quindi nessuna scadenza di sessione (chiave statica per /api, gettone per avvio del programma per la pagina). Limite: il gettone non scade finche' il programma non si riavvia
+
+== SEC-006 revoca: il gettone di sicurezza della pagina vale fino al riavvio del programma
+  PASS SEC-006 la pagina riceve il gettone dal programma (GET della configurazione, dal computer, con Origin e Sec-Fetch-Site della pagina)
+  PASS SEC-006 con il gettone giusto la richiesta arriva alla rotta (nessun 403: 400 o 200 con una frase)
+  PASS SEC-006 dopo il riavvio il gettone e' un altro e quello vecchio e' rifiutato (403): una pagina vecchia non scrive
+LIMITE_NOTO SEC-005 NESSUNO {"gettone_scade":false,"vale_fino_al_riavvio":true,"nota":"il gettone di una pagina aperta non ha scadenza a tempo: la protezione e' il ricevere solo da questo computer, con Origin e Sec-Fetch-Site"}
+
+== SEC-007 CSRF: scritture solo dalla pagina stessa
+  PASS SEC-007 scrittura senza gettone → 403, non eseguita
+  PASS SEC-007 scrittura gettone di zeri → 403, non eseguita
+  PASS SEC-007 scrittura gettone vuoto → 403, non eseguita
+  PASS SEC-007 scrittura gettone di 5000 caratteri → 403, non eseguita
+  PASS SEC-007 scrittura Origin di un altro sito → 403, non eseguita
+  PASS SEC-007 scrittura Origin null → 403, non eseguita
+  PASS SEC-007 scrittura Origin con la porta sbagliata → 403, non eseguita
+  PASS SEC-007 scrittura senza Origin → 403, non eseguita
+  PASS SEC-007 scrittura Sec-Fetch-Site cross-site → 403, non eseguita
+  PASS SEC-007 scrittura senza Sec-Fetch-Site → 403, non eseguita
+  PASS SEC-007 gettone giusto ma Content-Type text/plain (modulo di un altro sito) → 415
+  PASS SEC-007 gettone nell'indirizzo invece che nell'intestazione → 403
+  PASS SEC-007 intestazione Host di un altro sito (DNS rebinding) → 400/403
+  PASS SEC-007 nessuna intestazione CORS: un altro sito non puo' leggere le risposte
+
+== SEC-008 SQL injection
+  PASS SEC-008 /api/analisi/copertura con «x' OR '1'='1' --»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/serie con «x' OR '1'='1' --»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/letture con «x' OR '1'='1' --»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/verdetto con «x' OR '1'='1' --»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/analisi/copertura con «'; DROP TABLE letture; -»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/serie con «'; DROP TABLE letture; -»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/letture con «'; DROP TABLE letture; -»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/verdetto con «'; DROP TABLE letture; -»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/analisi/copertura con «1 UNION SELECT valore FR»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/serie con «1 UNION SELECT valore FR»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/letture con «1 UNION SELECT valore FR»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/verdetto con «1 UNION SELECT valore FR»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/analisi/copertura con «CNT' AND 1=(SELECT count»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/serie con «CNT' AND 1=(SELECT count»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/letture con «CNT' AND 1=(SELECT count»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/verdetto con «CNT' AND 1=(SELECT count»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/analisi/copertura con «%27%20OR%201=1»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/serie con «%27%20OR%201=1»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/letture con «%27%20OR%201=1»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/verdetto con «%27%20OR%201=1»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/analisi/copertura con «" OR ""="»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/serie con «" OR ""="»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/letture con «" OR ""="»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 /api/verdetto con «" OR ""="»: rifiuto o risposta vuota, mai 500, nessuna traccia
+  PASS SEC-008 dopo tutte le iniezioni l'archivio e' identico (stesse righe, stesse tabelle: nulla cancellato, nulla aggiunto)
+       nota (NON e' un controllo): nel sorgente del Raccoglitore ci sono 18 istruzioni SQL costruite con frammenti costanti (nome di colonna o di tabella, clausola di taglio); i valori sono sempre parametri @pN. La prova della parametrizzazione sono i controlli sopra, non questa riga
+
+== SEC-009 attraversamento di percorso
+  PASS SEC-009 GET /assets/..%2f..%2f..%2fdata%2fsensori.json non espone file (404/400)
+  PASS SEC-009 GET /%2e%2e/%2e%2e/etc/passwd non espone file (404/400)
+  PASS SEC-009 GET /..%2fsensori.json non espone file (404/400)
+  PASS SEC-009 GET /assets/%2e%2e%5c%2e%2e%5csensori.json non espone file (404/400)
+  PASS SEC-009 GET /data/sensori.sqlite non espone file (404/400)
+  PASS SEC-009 GET /sensori.json non espone file (404/400)
+  PASS SEC-009 GET /sensori.sqlite non espone file (404/400)
+  PASS SEC-009 GET //etc/passwd non espone file (404/400)
+  PASS SEC-009 GET /pagina/../sensori.json non espone file (404/400)
+  PASS SEC-009 GET /api/../data/sensori.json non espone file (404/400)
+  PASS SEC-009 GET /assets/..;/sensori.json non espone file (404/400)
+  PASS SEC-009 GET /assets/pagina.js%00.json non espone file (404/400)
+
+== SEC-010 XSS
+  PASS SEC-010 i nomi con codice HTML (<script>, onerror) arrivano come testo JSON con Content-Type application/json e nosniff, mai come pagina
+  PASS SEC-010 Content-Security-Policy: script-src 'self' (nessuno script in linea), object-src 'none', frame-ancestors 'none', form-action 'none'; X-Frame-Options DENY
+  PASS SEC-010 il codice della pagina non usa innerHTML, outerHTML, insertAdjacentHTML, document.write, eval, new Function e non ha script in linea (i dati entrano solo come testo)
+
+== SEC-011 validazione degli input
+  PASS SEC-011 data non valida: 400/404 con una frase oppure risposta limitata, mai 500
+  PASS SEC-011 formato sconosciuto: 400/404 con una frase oppure risposta limitata, mai 500
+  PASS SEC-011 metodo sconosciuto: 400/404 con una frase oppure risposta limitata, mai 500
+  PASS SEC-011 cursore enorme: 400/404 con una frase oppure risposta limitata, mai 500
+  PASS SEC-011 limite negativo: 400/404 con una frase oppure risposta limitata, mai 500
+  PASS SEC-011 codice mancante: 400/404 con una frase oppure risposta limitata, mai 500
+  PASS SEC-011 scrittura con JSON troncato → 400, non eseguita
+  PASS SEC-011 scrittura con corpo vuoto → 400, non eseguita
+  PASS SEC-011 scrittura con lista al posto di oggetto → 400, non eseguita
+  PASS SEC-011 scrittura con annidato 5000 livelli → 400, non eseguita
+  PASS SEC-011 scrittura con UTF-8 non valido → 400, non eseguita
+
+== SEC-012 richieste eccessivamente grandi
+  PASS SEC-012 riga di richiesta di 10 KB: 414/431/400
+  PASS SEC-012 intestazioni da 40 KB: 431/400
+  PASS SEC-012 corpo di 70 KB (oltre i 64 KiB ammessi) con gettone giusto → 413
+  PASS SEC-012 corpo dichiarato di 5 MB senza gettone: 400/403/413, non letto
+  PASS SEC-012 il programma e' ancora vivo e risponde dopo le richieste enormi
+
+== SEC-013 esposizione di credenziali
+  PASS SEC-013 la password del punto di raccolta e la chiave dell'interfaccia non compaiono in nessuna risposta di lettura (stato, configurazione, modelli, albero)
+  PASS SEC-013 il registro del programma (uscita standard) non contiene la password, la chiave, il gettone
+
+== SEC-014 accesso non autorizzato ai backup
+  PASS SEC-014 una copia di sicurezza si fa (uscita 0)
+  FAIL SEC-014 la copia e il suo riferimento (.verifica.json) sono leggibili e scrivibili dal solo proprietario (modo 0600, Linux): {'copia.sqlite': '0o666', 'copia.sqlite.verifica.json': '0o666'} | {'copia.sqlite': 438, 'copia.sqlite.verifica.json': 438}
+  PASS SEC-014 nessuna rotta serve le copie o l'archivio (/copia.sqlite, /data/copia.sqlite, /copie/, /sensori.sqlite.lock): 404
+  PASS SEC-014 il ripristino non e' una rotta di rete ed e' rifiutato senza --sovrascrivi e con il programma acceso (uscita ≠ 0, nessuna traccia dello stack)
+LIMITE_NOTO SEC-014 RR-06 {"riferimento_firmato":false,"nota":"il .verifica.json non e' firmato: chi scrive nella cartella delle copie rifa copia e riferimento insieme"}
+NOT_RUN SEC-015 coperto da test_strumenti/test_evidenze (manipolazione dei manifest: verifica_pacchetto.py, manifest_sorgente.py, verificatore delle evidenze; strumenti, non scritto qui)
+
+== SEC-016 accesso ai log
+  PASS SEC-016 nessuna rotta serve registri (/log, /logs, /pagina/log, /api/log, /data/prog.log): 404
+  PASS SEC-016 il programma non scrive nessun file di registro nella cartella dei dati (solo l'archivio, i suoi -wal/-shm/.lock e sensori.json): ['copia.sqlite', 'sensori.json', 'sensori.sqlite', 'sensori.sqlite-shm', 'sensori.sqlite-wal', 'sensori.sqlite.lock']
+LIMITE_NOTO SEC-016 NESSUNO {"registro":"uscita standard del processo","protezione":"quella del sistema operativo o del servizio che lo avvia","nota":"il programma non ha un registro proprio da proteggere"}
+
+== SEC-017 vulnerabilita delle dipendenze
+       strumento: dotnet 10.0.405, comando «dotnet list SwissFm.sln package --vulnerable --include-transitive», data 2026-12-15, fonte https://api.nuget.org/v3/index.json (Windows-2022Server-10.0.20348-SP0)
+  PASS SEC-017 dotnet list package --vulnerable --include-transitive (dotnet 10.0.405, 2026-12-15): 8 progetti senza pacchetti vulnerabili, 0 con pacchetti vulnerabili
+
+== SEC-018 permessi dei processi
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_cybersecurity_v04432.py", line 241, in <module>
+    pid = prog.pid; status = open("/proc/%d/status" % pid).read(); uid = re.search(r"Uid:\s+(\d+)", status).group(1); capeff = re.search(r"CapEff:\s+(\w+)", status).group(1)
+                             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/7180/status'

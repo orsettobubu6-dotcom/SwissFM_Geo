@@ -1,0 +1,385 @@
+FFFFFFFF.ss........EFWindows Subsystem for Linux has no installed distributions.
+Distributions can be installed by visiting the Microsoft Store:
+https://aka.ms/wslstore
+F........Windows Subsystem for Linux has no installed distributions.
+Distributions can be installed by visiting the Microsoft Store:
+https://aka.ms/wslstore
+F..Argomento sconosciuto o senza valore: --non-esiste
+--pacchetto-log non esiste piu': le approvazioni sono SOLO il file firmato del proprietario (tools/firma_approvazione.py, letto dal verificatore) e il pacchetto si verifica con --pacchetto.
+--pacchetto-comando non esiste piu': le approvazioni sono SOLO il file firmato del proprietario (tools/firma_approvazione.py, letto dal verificatore) e il pacchetto si verifica con --pacchetto.
+--approvazioni non esiste piu': le approvazioni sono SOLO il file firmato del proprietario (tools/firma_approvazione.py, letto dal verificatore) e il pacchetto si verifica con --pacchetto.
+..s..............F.....Windows Subsystem for Linux has no installed distributions.
+Distributions can be installed by visiting the Microsoft Store:
+https://aka.ms/wslstore
+F...F..v0.4.43.1 (phase B, correction cycle 1) - turns the output folder of tools/baseline_g00.sh into the structured evidence files that tools/verifica_roadmap.py reads.
+
+  python3 tools/evidenze_da_baseline.py <baseline folder g00_...> [--evidenze evidence] [--versione 0.4.43.1] [--pacchetto <SwissFM_Geo_v..._SORGENTI.zip>]
+
+Input (what baseline_g00.sh writes): evidenze.json (or evidenze.jsonl: one entry per step), log.txt, esiti.tsv (the exit code of every step), contract.txt, tree.hash, skip_inventario.txt.
+Output, in <evidenze> (default: evidence/): build_linux.json, contract_checks.json, sql_checks.json, browser_checks.json, regression_checks.json, backup_restore.json, supplementari.json (ENG, DET, MAT, DB, REG),
+stress_tests.json (only when there is none from a real run: tools/stress_v04431.py writes it), build_windows.json (always NOT_RUN: there is no Windows run), pacchetto.json (G00-C01: --pacchetto RUNS
+tools/verifica_pacchetto.py here and now and keeps its output as a log; without it: NOT_RUN). Schema: tools/roadmap/SCHEMA_EVIDENZE.md.
+
+Rules, so that nothing is ever invented:
+  * a file is generated ONLY from logs that exist; a missing input (no log, no exit file, no hash) makes the step NOT_RUN with the reason, never PASS;
+  * every executed step points to its log files inside the baseline folder, WITH their sha256 (the verifier re-reads them and re-derives the result: tools/derivazione_log.py). This proves consistency with the
+    logs, not that the logs are genuine: the authority is the CI run that produced them;
+  * a step that says PASS or FAIL must be found in log.txt (its heading «== HH:MM:SS name» and its «   -> STATUS» line, the same status) and in esiti.tsv (exit code 0 / 2 / other);
+  * counts (passed / failed / skipped) are read from the step's own log section; the exact exit code is the one in esiti.tsv;
+  * an unexpected count is a FAIL, never a PASS: the three SQL suites must have exactly 23, 16 and 21 checks (G00-C03); the SKIP lines of the contract output must be as many as the TOTAL line says;
+  * skips are written with the id and the class that tools/roadmap/skip_classificati.json gives them (a skip it does not know is «non_classificato»), WITHOUT any approval: this program CANNOT approve and has no
+    option for it. Approvals exist only as the owner's signed file (approvazioni_proprietario.json, tools/firma_approvazione.py), read by the verifier;
+  * the mandatory supplementary checks (ENG, DET, MAT, DB, REG) are derived from the log lines that name their id (derivazione_log.stato_id); an id with no line is NOT_RUN;
+  * the platform is the one the log SHOWS (the «piattaforma» section: uname, RID of dotnet --info); without that section it stays only a declaration and the checks that need a platform are NOT_RUN for it;
+  * the source hash is the one in tree.hash, which baseline_g00.sh computes with tools/manifest_sorgente.py on the clean copy (without evidence/ and the generated documents);
+  * correction 2 (G-2, G-3): the run id (run.id) and the source hash must ALSO be written in the section of every executed step and in the platform section of the log («RUN_ID», «HASH_SORGENTE» lines, written by
+    baseline_g00.sh): a step whose section does not carry exactly the run id of run.id and the hash of tree.hash is NOT_RUN, never PASS; the evidence records «id_corsa» and the sha256 of tree.hash
+    (ambiente.prova_hash), and the verifier re-reads both from the log folder. A platform section that appears twice is not used (the platform stays a declaration).
+Exit code: 0 files written, 2 wrong arguments or nothing readable at all.
+
+v0.4.43.1 (phase B, correction cycle 1) - turns the output folder of tools/baseline_g00.sh into the structured evidence files that tools/verifica_roadmap.py reads.
+
+  python3 tools/evidenze_da_baseline.py <baseline folder g00_...> [--evidenze evidence] [--versione 0.4.43.1] [--pacchetto <SwissFM_Geo_v..._SORGENTI.zip>]
+
+Input (what baseline_g00.sh writes): evidenze.json (or evidenze.jsonl: one entry per step), log.txt, esiti.tsv (the exit code of every step), contract.txt, tree.hash, skip_inventario.txt.
+Output, in <evidenze> (default: evidence/): build_linux.json, contract_checks.json, sql_checks.json, browser_checks.json, regression_checks.json, backup_restore.json, supplementari.json (ENG, DET, MAT, DB, REG),
+stress_tests.json (only when there is none from a real run: tools/stress_v04431.py writes it), build_windows.json (always NOT_RUN: there is no Windows run), pacchetto.json (G00-C01: --pacchetto RUNS
+tools/verifica_pacchetto.py here and now and keeps its output as a log; without it: NOT_RUN). Schema: tools/roadmap/SCHEMA_EVIDENZE.md.
+
+Rules, so that nothing is ever invented:
+  * a file is generated ONLY from logs that exist; a missing input (no log, no exit file, no hash) makes the step NOT_RUN with the reason, never PASS;
+  * every executed step points to its log files inside the baseline folder, WITH their sha256 (the verifier re-reads them and re-derives the result: tools/derivazione_log.py). This proves consistency with the
+    logs, not that the logs are genuine: the authority is the CI run that produced them;
+  * a step that says PASS or FAIL must be found in log.txt (its heading «== HH:MM:SS name» and its «   -> STATUS» line, the same status) and in esiti.tsv (exit code 0 / 2 / other);
+  * counts (passed / failed / skipped) are read from the step's own log section; the exact exit code is the one in esiti.tsv;
+  * an unexpected count is a FAIL, never a PASS: the three SQL suites must have exactly 23, 16 and 21 checks (G00-C03); the SKIP lines of the contract output must be as many as the TOTAL line says;
+  * skips are written with the id and the class that tools/roadmap/skip_classificati.json gives them (a skip it does not know is «non_classificato»), WITHOUT any approval: this program CANNOT approve and has no
+    option for it. Approvals exist only as the owner's signed file (approvazioni_proprietario.json, tools/firma_approvazione.py), read by the verifier;
+  * the mandatory supplementary checks (ENG, DET, MAT, DB, REG) are derived from the log lines that name their id (derivazione_log.stato_id); an id with no line is NOT_RUN;
+  * the platform is the one the log SHOWS (the «piattaforma» section: uname, RID of dotnet --info); without that section it stays only a declaration and the checks that need a platform are NOT_RUN for it;
+  * the source hash is the one in tree.hash, which baseline_g00.sh computes with tools/manifest_sorgente.py on the clean copy (without evidence/ and the generated documents);
+  * correction 2 (G-2, G-3): the run id (run.id) and the source hash must ALSO be written in the section of every executed step and in the platform section of the log («RUN_ID», «HASH_SORGENTE» lines, written by
+    baseline_g00.sh): a step whose section does not carry exactly the run id of run.id and the hash of tree.hash is NOT_RUN, never PASS; the evidence records «id_corsa» and the sha256 of tree.hash
+    (ambiente.prova_hash), and the verifier re-reads both from the log folder. A platform section that appears twice is not used (the platform stays a declaration).
+Exit code: 0 files written, 2 wrong arguments or nothing readable at all.
+
+v0.4.43.1 (phase B, correction cycle 1) - turns the output folder of tools/baseline_g00.sh into the structured evidence files that tools/verifica_roadmap.py reads.
+
+  python3 tools/evidenze_da_baseline.py <baseline folder g00_...> [--evidenze evidence] [--versione 0.4.43.1] [--pacchetto <SwissFM_Geo_v..._SORGENTI.zip>]
+
+Input (what baseline_g00.sh writes): evidenze.json (or evidenze.jsonl: one entry per step), log.txt, esiti.tsv (the exit code of every step), contract.txt, tree.hash, skip_inventario.txt.
+Output, in <evidenze> (default: evidence/): build_linux.json, contract_checks.json, sql_checks.json, browser_checks.json, regression_checks.json, backup_restore.json, supplementari.json (ENG, DET, MAT, DB, REG),
+stress_tests.json (only when there is none from a real run: tools/stress_v04431.py writes it), build_windows.json (always NOT_RUN: there is no Windows run), pacchetto.json (G00-C01: --pacchetto RUNS
+tools/verifica_pacchetto.py here and now and keeps its output as a log; without it: NOT_RUN). Schema: tools/roadmap/SCHEMA_EVIDENZE.md.
+
+Rules, so that nothing is ever invented:
+  * a file is generated ONLY from logs that exist; a missing input (no log, no exit file, no hash) makes the step NOT_RUN with the reason, never PASS;
+  * every executed step points to its log files inside the baseline folder, WITH their sha256 (the verifier re-reads them and re-derives the result: tools/derivazione_log.py). This proves consistency with the
+    logs, not that the logs are genuine: the authority is the CI run that produced them;
+  * a step that says PASS or FAIL must be found in log.txt (its heading «== HH:MM:SS name» and its «   -> STATUS» line, the same status) and in esiti.tsv (exit code 0 / 2 / other);
+  * counts (passed / failed / skipped) are read from the step's own log section; the exact exit code is the one in esiti.tsv;
+  * an unexpected count is a FAIL, never a PASS: the three SQL suites must have exactly 23, 16 and 21 checks (G00-C03); the SKIP lines of the contract output must be as many as the TOTAL line says;
+  * skips are written with the id and the class that tools/roadmap/skip_classificati.json gives them (a skip it does not know is «non_classificato»), WITHOUT any approval: this program CANNOT approve and has no
+    option for it. Approvals exist only as the owner's signed file (approvazioni_proprietario.json, tools/firma_approvazione.py), read by the verifier;
+  * the mandatory supplementary checks (ENG, DET, MAT, DB, REG) are derived from the log lines that name their id (derivazione_log.stato_id); an id with no line is NOT_RUN;
+  * the platform is the one the log SHOWS (the «piattaforma» section: uname, RID of dotnet --info); without that section it stays only a declaration and the checks that need a platform are NOT_RUN for it;
+  * the source hash is the one in tree.hash, which baseline_g00.sh computes with tools/manifest_sorgente.py on the clean copy (without evidence/ and the generated documents);
+  * correction 2 (G-2, G-3): the run id (run.id) and the source hash must ALSO be written in the section of every executed step and in the platform section of the log («RUN_ID», «HASH_SORGENTE» lines, written by
+    baseline_g00.sh): a step whose section does not carry exactly the run id of run.id and the hash of tree.hash is NOT_RUN, never PASS; the evidence records «id_corsa» and the sha256 of tree.hash
+    (ambiente.prova_hash), and the verifier re-reads both from the log folder. A platform section that appears twice is not used (the platform stays a declaration).
+Exit code: 0 files written, 2 wrong arguments or nothing readable at all.
+Argomento sconosciuto o senza valore: --non-esiste
+--pacchetto-log non esiste piu': le approvazioni sono SOLO il file firmato del proprietario (tools/firma_approvazione.py, letto dal verificatore) e il pacchetto si verifica con --pacchetto.
+--pacchetto-comando non esiste piu': le approvazioni sono SOLO il file firmato del proprietario (tools/firma_approvazione.py, letto dal verificatore) e il pacchetto si verifica con --pacchetto.
+--approvazioni non esiste piu': le approvazioni sono SOLO il file firmato del proprietario (tools/firma_approvazione.py, letto dal verificatore) e il pacchetto si verifica con --pacchetto.
+..s.............F..Exception in thread Thread-127 (_readerthread):
+Traceback (most recent call last):
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.13.17\x64\Lib\subprocess.py", line 1616, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xab in position 118: invalid start byte
+E........Windows Subsystem for Linux has no installed distributions.
+Distributions can be installed by visiting the Microsoft Store:
+https://aka.ms/wslstore
+F.F.....F.Windows Subsystem for Linux has no installed distributions.
+Distributions can be installed by visiting the Microsoft Store:
+https://aka.ms/wslstore
+Fs.F...s...........
+======================================================================
+ERROR: test_H8_il_passo_della_baseline_vera_va_in_FAIL_con_ora_e_porta_se_una_porta_vietata_si_apre_e_si_chiude_dentro_il_passo (__main__.TestCicloDue.test_H8_il_passo_della_baseline_vera_va_in_FAIL_con_ora_e_porta_se_una_porta_vietata_si_apre_e_si_chiude_dentro_il_passo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1888, in test_H8_il_passo_della_baseline_vera_va_in_FAIL_con_ora_e_porta_se_una_porta_vietata_si_apre_e_si_chiude_dentro_il_passo
+    log = open(os.path.join(out, "log.txt"), encoding="utf-8").read()
+          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\ciclo2__c5_mg0b\\out\\log.txt'
+
+======================================================================
+ERROR: test_versione_a_quattro_parti_e_nome_del_manifest (__main__.TestPacchetto.test_versione_a_quattro_parti_e_nome_del_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 86, in test_versione_a_quattro_parti_e_nome_del_manifest
+    rc, o = esegui("verifica_pacchetto.py", z, "--versione", "0.4.43")
+            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 46, in esegui
+    return r.returncode, r.stdout + r.stderr
+                         ~~~~~~~~~^~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'
+
+======================================================================
+FAIL: test_H2_i_passi_dello_script_si_chiamano_per_variabile_mai_per_testo_e_l_intestazione_non_promette_troppo (__main__.TestCicloDue.test_H2_i_passi_dello_script_si_chiamano_per_variabile_mai_per_testo_e_l_intestazione_non_promette_troppo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1778, in test_H2_i_passi_dello_script_si_chiamano_per_variabile_mai_per_testo_e_l_intestazione_non_promette_troppo
+    self.assertEqual(2, r.returncode)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_H2_il_registro_e_lo_script_vero_hanno_gli_stessi_passi (__main__.TestCicloDue.test_H2_il_registro_e_lo_script_vero_hanno_gli_stessi_passi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1750, in test_H2_il_registro_e_lo_script_vero_hanno_gli_stessi_passi
+    nomi = passi_dello_script(SCRIPT)
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 327, in passi_dello_script
+    assert r.returncode == 0, r.stderr
+           ^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza (__main__.TestCicloDue.test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza) (rinomina='N_CONTRACT="Contract checks"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1762, in test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza
+    self.assertNotEqual([], incoerenze_registro_script(passi_dello_script(p), reg), "la rinomina %s e' passata inosservata" % nuovo)
+                                                       ~~~~~~~~~~~~~~~~~~^^^
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 327, in passi_dello_script
+    assert r.returncode == 0, r.stderr
+           ^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza (__main__.TestCicloDue.test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza) (rinomina='N_SMOKE="Smoke Linux"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1762, in test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza
+    self.assertNotEqual([], incoerenze_registro_script(passi_dello_script(p), reg), "la rinomina %s e' passata inosservata" % nuovo)
+                                                       ~~~~~~~~~~~~~~~~~~^^^
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 327, in passi_dello_script
+    assert r.returncode == 0, r.stderr
+           ^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza (__main__.TestCicloDue.test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza) (rinomina='N_BUILD_DEBUG="Debug build"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1762, in test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza
+    self.assertNotEqual([], incoerenze_registro_script(passi_dello_script(p), reg), "la rinomina %s e' passata inosservata" % nuovo)
+                                                       ~~~~~~~~~~~~~~~~~~^^^
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 327, in passi_dello_script
+    assert r.returncode == 0, r.stderr
+           ^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza (__main__.TestCicloDue.test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza) (rinomina='browser_visiva_v04433 browser_verdetto')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1762, in test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza
+    self.assertNotEqual([], incoerenze_registro_script(passi_dello_script(p), reg), "la rinomina %s e' passata inosservata" % nuovo)
+                                                       ~~~~~~~~~~~~~~~~~~^^^
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 327, in passi_dello_script
+    assert r.returncode == 0, r.stderr
+           ^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza (__main__.TestCicloDue.test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza) (rinomina='N_GEO="Geo e archivio"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1762, in test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza
+    self.assertNotEqual([], incoerenze_registro_script(passi_dello_script(p), reg), "la rinomina %s e' passata inosservata" % nuovo)
+                                                       ~~~~~~~~~~~~~~~~~~^^^
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 327, in passi_dello_script
+    assert r.returncode == 0, r.stderr
+           ^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza (__main__.TestCicloDue.test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1765, in test_H2_rinominare_un_passo_nello_script_fa_fallire_la_prova_di_coerenza
+    self.assertTrue(any("inventario" in x for x in incoerenze_registro_script(passi_dello_script(p), reg)))
+                                                                              ~~~~~~~~~~~~~~~~~~^^^
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 327, in passi_dello_script
+    assert r.returncode == 0, r.stderr
+           ^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_H9_chiudi_dotnet_esegue_lo_shutdown_e_riporta_i_processi_avviati_dalla_corsa_che_restano (__main__.TestCicloDue.test_H9_chiudi_dotnet_esegue_lo_shutdown_e_riporta_i_processi_avviati_dalla_corsa_che_restano)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1919, in test_H9_chiudi_dotnet_esegue_lo_shutdown_e_riporta_i_processi_avviati_dalla_corsa_che_restano
+    self.assertEqual(0, r.returncode, r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : 
+
+======================================================================
+FAIL: test_H9_lo_script_chiude_i_server_di_compilazione_alla_fine_e_nel_trap_e_dice_i_processi_rimasti (__main__.TestCicloDue.test_H9_lo_script_chiude_i_server_di_compilazione_alla_fine_e_nel_trap_e_dice_i_processi_rimasti)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1906, in test_H9_lo_script_chiude_i_server_di_compilazione_alla_fine_e_nel_trap_e_dice_i_processi_rimasti
+    self.assertEqual(0, subprocess.run(["bash", "-n", SCRIPT]).returncode)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_G3_baseline_g00_scrive_la_corsa_e_la_piattaforma_una_volta (__main__.TestConvertitore.test_G3_baseline_g00_scrive_la_corsa_e_la_piattaforma_una_volta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 818, in test_G3_baseline_g00_scrive_la_corsa_e_la_piattaforma_una_volta
+    self.assertEqual(0, subprocess.run(["bash", "-n", os.path.join(AQUI, "baseline_g00.sh")]).returncode)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_G12_nessun_interruttore_d_ambiente_che_cambia_cio_che_si_prova (__main__.TestCorrezioniDopoAudit.test_G12_nessun_interruttore_d_ambiente_che_cambia_cio_che_si_prova)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1645, in test_G12_nessun_interruttore_d_ambiente_che_cambia_cio_che_si_prova
+    self.assertIn("SWISSFM_DLL", r.stdout + r.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SWISSFM_DLL' not found in 'Windows Subsystem for Linux has no installed distributions.\n\nDistributions can be installed by visiting the Microsoft Store:\n\nhttps://aka.ms/wslstore\n\n'
+
+======================================================================
+FAIL: test_G3_baseline_g00_scrive_la_corsa_e_la_piattaforma_una_volta (__main__.TestCorrezioniDopoAudit.test_G3_baseline_g00_scrive_la_corsa_e_la_piattaforma_una_volta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 818, in test_G3_baseline_g00_scrive_la_corsa_e_la_piattaforma_una_volta
+    self.assertEqual(0, subprocess.run(["bash", "-n", os.path.join(AQUI, "baseline_g00.sh")]).returncode)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_G8_un_id_e_la_sua_suite_nel_registro_dei_dati_e_nella_baseline (__main__.TestCorrezioniDopoAudit.test_G8_un_id_e_la_sua_suite_nel_registro_dei_dati_e_nella_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1488, in test_G8_un_id_e_la_sua_suite_nel_registro_dei_dati_e_nella_baseline
+    nomi_script = passi_dello_script(os.path.join(AQUI, "baseline_g00.sh"))
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 327, in passi_dello_script
+    assert r.returncode == 0, r.stderr
+           ^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_impronta_di_valutazione_e_impronta_completa (__main__.TestManifest.test_impronta_di_valutazione_e_impronta_completa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 170, in test_impronta_di_valutazione_e_impronta_completa
+    self.assertEqual(atteso, h0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: '1ed2de5c78e4e9ad54b30c543cd9579efa4a517147e5d574452d79591911fd47' != '74976e07f6621d523816fb99f6368fcd7f2208203a8361dc42ca6850598f8c76'
+- 1ed2de5c78e4e9ad54b30c543cd9579efa4a517147e5d574452d79591911fd47
++ 74976e07f6621d523816fb99f6368fcd7f2208203a8361dc42ca6850598f8c76
+
+
+======================================================================
+FAIL: test_la_baseline_documenta_e_passa_SWISSFM_REL_BASE (__main__.TestRaccoltaDelleSuiteDelProdotto.test_la_baseline_documenta_e_passa_SWISSFM_REL_BASE)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1301, in test_la_baseline_documenta_e_passa_SWISSFM_REL_BASE
+    self.assertEqual(0, subprocess.run(["bash", "-n", os.path.join(AQUI, "baseline_g00.sh")]).returncode)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_lo_smoke_senza_dotnet_nel_PATH_dice_NOT_RUN (__main__.TestRaccoltaDelleSuiteDelProdotto.test_lo_smoke_senza_dotnet_nel_PATH_dice_NOT_RUN)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1340, in test_lo_smoke_senza_dotnet_nel_PATH_dice_NOT_RUN
+    self.assertEqual(2, r.returncode, r.stdout + r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : Windows Subsystem for Linux has no installed distributions.
+
+Distributions can be installed by visiting the Microsoft Store:
+
+https://aka.ms/wslstore
+
+
+
+======================================================================
+FAIL: test_F4_l_evidenza_e_valida_per_il_verificatore_e_non_regge_a_un_log_ritoccato (__main__.TestStress.test_F4_l_evidenza_e_valida_per_il_verificatore_e_non_regge_a_un_log_ritoccato)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 909, in test_F4_l_evidenza_e_valida_per_il_verificatore_e_non_regge_a_un_log_ritoccato
+    self.assertEqual([], err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Lists differ: [] != ["la piattaforma dichiarata e' linux ma il log mostra windows"]
+
+Second list contains 1 additional elements.
+First extra element 0:
+"la piattaforma dichiarata e' linux ma il log mostra windows"
+
+- []
++ ["la piattaforma dichiarata e' linux ma il log mostra windows"]
+
+======================================================================
+FAIL: test_la_baseline_ha_la_lista_delle_suite_marcata_e_scrive_l_ambiente (__main__.TestStrumentiV04432.test_la_baseline_ha_la_lista_delle_suite_marcata_e_scrive_l_ambiente)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1198, in test_la_baseline_ha_la_lista_delle_suite_marcata_e_scrive_l_ambiente
+    self.assertEqual(0, subprocess.run(["bash", "-n", os.path.join(AQUI, "baseline_g00.sh")]).returncode)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_un_log_di_Linux_non_vale_come_prova_di_Windows (__main__.TestStrumentiV04432.test_un_log_di_Linux_non_vale_come_prova_di_Windows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_strumenti_v04432.py", line 1261, in test_un_log_di_Linux_non_vale_come_prova_di_Windows
+    self.assertNotEqual("windows", win["ambiente"]["piattaforma"])   # the log SHOWS Linux: the record does not say Windows
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'windows' == 'windows'
+
+----------------------------------------------------------------------
+Ran 115 tests in 22.449s
+
+FAILED (failures=20, errors=2, skipped=6)
+
+v0.4.43.1 (phase B, correction cycle 1) - turns the output folder of tools/baseline_g00.sh into the structured evidence files that tools/verifica_roadmap.py reads.
+
+  python3 tools/evidenze_da_baseline.py <baseline folder g00_...> [--evidenze evidence] [--versione 0.4.43.1] [--pacchetto <SwissFM_Geo_v..._SORGENTI.zip>]
+
+Input (what baseline_g00.sh writes): evidenze.json (or evidenze.jsonl: one entry per step), log.txt, esiti.tsv (the exit code of every step), contract.txt, tree.hash, skip_inventario.txt.
+Output, in <evidenze> (default: evidence/): build_linux.json, contract_checks.json, sql_checks.json, browser_checks.json, regression_checks.json, backup_restore.json, supplementari.json (ENG, DET, MAT, DB, REG),
+stress_tests.json (only when there is none from a real run: tools/stress_v04431.py writes it), build_windows.json (always NOT_RUN: there is no Windows run), pacchetto.json (G00-C01: --pacchetto RUNS
+tools/verifica_pacchetto.py here and now and keeps its output as a log; without it: NOT_RUN). Schema: tools/roadmap/SCHEMA_EVIDENZE.md.
+
+Rules, so that nothing is ever invented:
+  * a file is generated ONLY from logs that exist; a missing input (no log, no exit file, no hash) makes the step NOT_RUN with the reason, never PASS;
+  * every executed step points to its log files inside the baseline folder, WITH their sha256 (the verifier re-reads them and re-derives the result: tools/derivazione_log.py). This proves consistency with the
+    logs, not that the logs are genuine: the authority is the CI run that produced them;
+  * a step that says PASS or FAIL must be found in log.txt (its heading «== HH:MM:SS name» and its «   -> STATUS» line, the same status) and in esiti.tsv (exit code 0 / 2 / other);
+  * counts (passed / failed / skipped) are read from the step's own log section; the exact exit code is the one in esiti.tsv;
+  * an unexpected count is a FAIL, never a PASS: the three SQL suites must have exactly 23, 16 and 21 checks (G00-C03); the SKIP lines of the contract output must be as many as the TOTAL line says;
+  * skips are written with the id and the class that tools/roadmap/skip_classificati.json gives them (a skip it does not know is «non_classificato»), WITHOUT any approval: this program CANNOT approve and has no
+    option for it. Approvals exist only as the owner's signed file (approvazioni_proprietario.json, tools/firma_approvazione.py), read by the verifier;
+  * the mandatory supplementary checks (ENG, DET, MAT, DB, REG) are derived from the log lines that name their id (derivazione_log.stato_id); an id with no line is NOT_RUN;
+  * the platform is the one the log SHOWS (the «piattaforma» section: uname, RID of dotnet --info); without that section it stays only a declaration and the checks that need a platform are NOT_RUN for it;
+  * the source hash is the one in tree.hash, which baseline_g00.sh computes with tools/manifest_sorgente.py on the clean copy (without evidence/ and the generated documents);
+  * correction 2 (G-2, G-3): the run id (run.id) and the source hash must ALSO be written in the section of every executed step and in the platform section of the log («RUN_ID», «HASH_SORGENTE» lines, written by
+    baseline_g00.sh): a step whose section does not carry exactly the run id of run.id and the hash of tree.hash is NOT_RUN, never PASS; the evidence records «id_corsa» and the sha256 of tree.hash
+    (ambiente.prova_hash), and the verifier re-reads both from the log folder. A platform section that appears twice is not used (the platform stays a declaration).
+Exit code: 0 files written, 2 wrong arguments or nothing readable at all.
+
+TOTALE: 115 prove, 20 fallite, 2 errori, 6 saltate

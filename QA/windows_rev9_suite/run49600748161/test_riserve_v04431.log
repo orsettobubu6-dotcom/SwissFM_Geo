@@ -1,0 +1,23 @@
+
+== Preparazione: archivio vero con 5000 letture e una copia di sicurezza
+  PASS il programma crea l'archivio
+  PASS copia di sicurezza fatta
+
+== R-1 · archivio guasto con -wal accanto: messo da parte byte per byte (file principale e -wal)
+       r1_intestazione_e_wal_casuali: wal prima=True shm prima=False; uscita 0; file: ['sensori.sqlite', 'sensori.sqlite.guasto-20261215T172324470Z', 'sensori.sqlite.guasto-20261215T172324470Z-wal', 'sensori.sqlite.lock']
+  PASS r1_intestazione_e_wal_casuali: uscita 0 (il ripristino va avanti)
+  PASS r1_intestazione_e_wal_casuali: il file principale del .guasto ha lo SHA-256 dell'originale
+  PASS r1_intestazione_e_wal_casuali: il -wal e' messo da parte byte per byte accanto al .guasto
+  PASS r1_intestazione_e_wal_casuali: l'archivio ripristinato ha le stesse righe e lo stesso hash di ogni tabella della copia (tranne l'identita')
+Traceback (most recent call last):
+  File "D:\a\_temp\g00_base\tools\test_riserve_v04431.py", line 62, in <module>
+    bw = run_case("r1_danneggiato_dentro_con_wal_valido", p_inside)
+  File "D:\a\_temp\g00_base\tools\test_riserve_v04431.py", line 40, in run_case
+    G = WORK + "/" + name; os.makedirs(G); gdb = G + "/sensori.sqlite"; prep(gdb)
+                                                                        ~~~~^^^^^
+  File "D:\a\_temp\g00_base\tools\test_riserve_v04431.py", line 59, in p_inside
+    layout = pagina_letture(gdb)
+  File "D:\a\_temp\g00_base\tools\fixture_corruzione_v044424.py", line 12, in pagina_letture
+    pages=[row[0] for row in c.execute("SELECT pageno FROM dbstat WHERE name='letture' AND pagetype='leaf' AND ncell>0 ORDER BY pageno")]
+                             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: dbstat

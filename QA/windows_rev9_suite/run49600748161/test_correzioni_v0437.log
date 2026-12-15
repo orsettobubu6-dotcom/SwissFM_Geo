@@ -1,0 +1,17 @@
+
+== SP-1 · il limite di 30 secondi comprende il collegamento
+  PASS il programma risponde
+  PASS versione 0.4.44.24
+  PASS punto di raccolta salvato dietro il passaggio lento
+  PASS il passaggio ritarda davvero il collegamento (almeno 2.5 s) e il collegamento riesce
+       «Ascolta tutto» con CONNACK in ritardo di 2.5 s: 30.02 s, esito nessun_messaggio
+  PASS «Ascolta tutto»: in tutto al massimo 30 secondi (piu' la chiusura: < 31 s), non 30 + il collegamento
+  PASS «Ascolta tutto»: nessun messaggio, detto con i 30 secondi
+       «Prova» dell'indirizzo con CONNACK in ritardo: 30.02 s, esito nessun_messaggio
+  PASS «Prova» dell'indirizzo: in tutto al massimo 30 secondi (< 31 s)
+  PASS «Prova» dell'indirizzo: nessun messaggio, detto con i 30 secondi
+  PASS «Prova» risponde ancora subito quando un messaggio arriva (ben prima dei 30 s)
+  PASS le prove non hanno scritto nulla (letture, scarti, modifiche)
+  PASS nessuna eccezione non gestita nel log
+
+TOTALE: 11 controlli, 11 riusciti, 0 FAIL

@@ -1,0 +1,26 @@
+test_cannot_approve_own_rule (__main__.AlarmSchemaTests.test_cannot_approve_own_rule) ... ok
+test_cannot_delete_case (__main__.AlarmSchemaTests.test_cannot_delete_case) ... ok
+test_case_event_actor_and_immutability (__main__.AlarmSchemaTests.test_case_event_actor_and_immutability) ... ok
+test_case_scope_sample_must_match_rule_point (__main__.AlarmSchemaTests.test_case_scope_sample_must_match_rule_point) ... ok
+test_case_status_and_closed_at_consistent (__main__.AlarmSchemaTests.test_case_status_and_closed_at_consistent) ... ok
+test_config_constraints (__main__.AlarmSchemaTests.test_config_constraints) ... ok
+test_cross_portfolio_order_rejected_even_with_valid_fk (__main__.AlarmSchemaTests.test_cross_portfolio_order_rejected_even_with_valid_fk) ... ok
+test_cross_portfolio_work_order_not_possible_by_fk (__main__.AlarmSchemaTests.test_cross_portfolio_work_order_not_possible_by_fk) ... ok
+test_draft_cannot_be_enabled (__main__.AlarmSchemaTests.test_draft_cannot_be_enabled) ... ok
+test_no_cross_portfolio_point (__main__.AlarmSchemaTests.test_no_cross_portfolio_point) ... ok
+test_no_duplicate_work_order_link (__main__.AlarmSchemaTests.test_no_duplicate_work_order_link) ... ok
+test_open_case_uniqueness (__main__.AlarmSchemaTests.test_open_case_uniqueness) ... ok
+test_quality_and_source_values_unchanged (__main__.AlarmSchemaTests.test_quality_and_source_values_unchanged) ... ok
+test_repeatable_schema_and_integrity (__main__.AlarmSchemaTests.test_repeatable_schema_and_integrity) ... ok
+test_rule_action_transitions_guarded_in_database (__main__.AlarmSchemaTests.test_rule_action_transitions_guarded_in_database) ... ok
+test_rule_decisions_append_only (__main__.AlarmSchemaTests.test_rule_decisions_append_only) ... ok
+test_rule_is_created_as_draft_without_events (__main__.AlarmSchemaTests.test_rule_is_created_as_draft_without_events) ... ok
+test_rules_immutable (__main__.AlarmSchemaTests.test_rules_immutable) ... ok
+test_second_operator_can_approve_once (__main__.AlarmSchemaTests.test_second_operator_can_approve_once) ... ok
+test_skip_acknowledgement_rejected (__main__.AlarmSchemaTests.test_skip_acknowledgement_rejected) ... ok
+test_work_order_events_remain_append_only (__main__.AlarmSchemaTests.test_work_order_events_remain_append_only) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 8.715s
+
+OK

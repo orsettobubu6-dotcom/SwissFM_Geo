@@ -1,0 +1,216 @@
+  DICHIARATO: tre asserzioni di questa prova sono volutamente meno strette di quelle della 0.4.43 (ore usate/ore del periodo con l'orologio vero, il «su M» della pagina, il «oggi» degli scarti); la forma stretta e' provata con l'orologio fissato in test_analisi_v0439.py
+
+== Configurazione: i modelli, frasi chiare; un file v0.4.32 senza «modelli» resta valido; --esempio non dipende da un file
+  PASS configurazione con tre modelli: valida
+  PASS file del modello che non esiste: frase con il campo «modelli[1].file»
+  PASS colonna assente: frase che la nomina
+  PASS colonna assente: la frase elenca le colonne trovate
+  PASS sensore sconosciuto in un modello: frase
+  PASS sensori di tipo misto (potenza e contatore): frase
+  PASS unità non ammessa (temperatura): frase
+  PASS unità ppm: frase che dice che cosa è ammesso
+  PASS POT-A diventa un contatore: ora il modello P è misto
+  PASS ora del modello sbagliata: frase con solare e legale
+  PASS codice di modello doppio: frase
+  PASS sensore ripetuto: frase
+  PASS elenco di sensori vuoto: frase
+  PASS campo sconosciuto in un modello: rifiutato
+  PASS file mancante: frase con il campo
+  PASS file con 24 ore valide: rifiutato, la frase dice quante ore ha e che ne servono 8760
+  PASS la frase nomina le 8760 ore richieste
+  PASS file di 21 MiB: rifiutato con la frase «20 MiB»
+  PASS stessa ora due volte: rifiutata con una frase
+  PASS file senza colonna DATE: frase
+  PASS una riga di commento in testa non è ammessa (CEA non ne mette): rifiutato
+  PASS un file v0.4.32 senza «modelli» resta valido
+  PASS --esempio scrive un modello commentabile e lascia «modelli» vuoto
+  PASS il file d'esempio è valido anche senza il file del modello d'esempio
+  PASS --aiuto: versione 0.4.43 e i nuovi file del rapporto
+
+== Archivio v0.4.32 preesistente: si apre, riceve la colonna «motivo», non perde nessuna riga; il registro degli scarti nasce
+  PASS archivio v0.4.32 di prova: 15 righe, nessuna colonna «motivo», nessuna tabella «scarti»
+  PASS il programma risponde (archivio v0.4.32 aperto)
+  PASS si collega al punto di raccolta
+  PASS la colonna «motivo» è stata aggiunta (testo, mai nulla, vuota di default)
+  PASS nessuna riga persa, nessuna cambiata (15 righe identiche, stessi id)
+  PASS le righe vecchie non valide hanno il motivo vuoto («motivo non registrato»)
+  PASS i trigger che vietano UPDATE e DELETE sulle letture ci sono ancora e il registro degli scarti non si modifica
+  PASS la tabella «scarti» esiste con id, ricevuto_utc, indirizzo, motivo, contenuto
+  PASS il messaggio trattenuto è un RIPETUTA nel registro (indirizzo, motivo, contenuto)
+  PASS l'archivio vecchio: 3 escluse (2 rifiutate, 1 da verificare), tutte «motivo non registrato», su 15 letture (20.0 %)
+  PASS archivio vecchio: serie più lunga 2 (le due rifiutate di fila), valori −6 / −5 / mediano −6 (rango più vicino)
+  PASS archivio vecchio: valori minimo, massimo, mediano (la mediana di 3 è il valore al rango 2)
+  FAIL arresto pulito: uscita 0 | 1
+  PASS secondo avvio con l'archivio già migrato: nessun errore, nessuna riga persa
+
+== Messaggi di prova: ogni motivo di esclusione e ogni motivo di scarto
+  PASS tutti i messaggi dei sensori sono stati scritti (21)
+  PASS ENERGIA: +4 h è «da verificare» INDICE_FUORI_ORDINE, +5 h «da verificare» INDICE_IN_CALO, +7 h «rifiutata» INDICE_NEGATIVO, le altre valide senza motivo
+  PASS CO2-SALA: 4 rifiutate VALORE_IMPOSSIBILE, 9 valide senza motivo
+  PASS motivo vuoto se e solo se la qualità è VALID (tutto l'archivio)
+  PASS le potenze sono state scritte (336 messaggi)
+  PASS i contatori: 1 doppione, 1 troppo vicina, 5 illeggibili, ripetute = quelle del registro (almeno 1)
+  PASS registro degli scarti: DOPPIONE 1, TROPPO_VICINA 1, ILLEGGIBILE 5, RIPETUTA NR
+  PASS ogni riga ha istante di arrivo (vicino ad adesso), indirizzo, motivo e contenuto
+  PASS nessun contenuto supera 200 caratteri e nessuno ha caratteri di controllo
+  PASS il contenuto con caratteri di controllo e 4000 caratteri è tagliato a 200, con «?» al posto dei caratteri di controllo
+  PASS il messaggio più lungo di 4096 byte non è conservato: resta una frase con la lunghezza (5000 byte), ≤ 200 caratteri
+  PASS un contenuto breve con caratteri di controllo: «??abc??def?ghi»
+  PASS il testo normale resta com'è («abc», «555»)
+  PASS il doppione e la troppo vicina non hanno scritto una seconda lettura
+
+== /api/analisi/escluse (numeri attesi a mano)
+  PASS CO2-SALA: famiglia ESCLUSE, metodo escluse v1, calcolabile
+  PASS 13 letture, 9 valide, 4 escluse (0 da verificare, 4 rifiutate), quota 30.8 %
+  PASS base: periodo, 13 letture, 9 valide, 4 escluse, metodo
+  PASS per motivo: 4 VALORE_IMPOSSIBILE e zero per gli altri (nell'ordine fisso)
+  PASS per giorno (ora svizzera): tutti i giorni toccati dal periodo, le 4 escluse nel giorno giusto
+  PASS per ora: 24 voci, le 4 escluse nell'ora svizzera giusta
+  PASS serie più lunga: 3 di fila (+22, +23, +24 minuti), poi una valida; l'altra è sola
+  PASS valori: minimo −9, massimo 150000000, mediano −7 (rango 2 su 4, nessuna interpolazione)
+  PASS ENERGIA: 8 letture, 5 valide, 3 escluse (2 da verificare, 1 rifiutata), quota 37.5 %
+  PASS ENERGIA per motivo: IN_CALO 1, FUORI_ORDINE 1, NEGATIVO 1
+  PASS ENERGIA: serie più lunga 3 (+4 h, +5 h, +7 h con la valida a +6 h in mezzo → 2: +4 h e +5 h)
+  PASS ENERGIA: minimo −3, massimo 250, mediano 90 (valori −3, 90, 250)
+  PASS zero escluse è un risultato certo: POT-A con 8 letture valide → 0 escluse, quota 0.0, nessuna serie, nessun valore
+  PASS periodo non ancora cominciato: non calcolabile con una frase, nessun numero
+  PASS sensore sconosciuto: 404
+  PASS senza codice: 400
+  PASS «da» non valido: 400 con la forma giusta
+
+== /api/analisi/raffronto (solo valide / tutte le letture / effetto)
+  PASS famiglia RAFFRONTO, metodo, etichette «solo valide» / «tutte le letture» / «effetto delle escluse»
+  PASS copertura solo valide: 83.3 % (buco di 600 s da +35 a +45), classe CON_BUCHI, 9 letture valide
+  PASS copertura tutte le letture: 100.0 % (la rifiutata a +35 riempie il buco), 13 letture usate, nessun buco
+  PASS effetto delle escluse sulla copertura: +16.7 punti e +600 secondi
+  PASS soglia «sotto 0 ppm» superata solo da letture rifiutate: solo valide 0 episodi e 0 s (certo)
+  PASS tutte le letture: 2 episodi, 120 s (da +22 a +24 minuti: -5, -7) e 600 s (da +35 a +45: -9) = 720 s
+  PASS effetto delle escluse sulla soglia: +2 episodi, +720 secondi
+  PASS raffronto di un sensore sconosciuto: 404
+  PASS uno dei due non calcolabile → effetto nullo con una frase (VECCHIO: nessuna soglia, copertura calcolabile in entrambi)
+  PASS periodo non ancora cominciato: copertura non calcolabile in entrambi, effetto null con la frase
+
+== /api/analisi/confronto: modello E (contatore, ora solare), numeri attesi dai dati grezzi
+  PASS (controllo del test) atteso a mano: solo valide 3 ore su 6 (10+15+20 = 45 kWh), tutte 5 ore (10+15+20+105+110 = 260 kWh)
+  PASS 200, famiglia RAFFRONTO, metodo confronto v1, il modello descritto (file senza percorso; dalla 0.4.40 anche il formato riconosciuto dal file e «finto»)
+  PASS base: periodo, ore del periodo 6, ore usate 3, quota 50.0 %
+  PASS solo valide: totali, modello sulle stesse ore, scarto, percentuale, statistiche, giorni = atteso
+  PASS tutte le letture: totali, scarto, statistiche (separate per le ore con escluse), giorni = atteso
+  PASS «ore usate su ore del periodo»: 3 su 6 e 5 su 6
+  PASS il modello conta solo le ore usate: solo valide ha il modello di 3 ore, tutte il modello di 5 ore (non di 6)
+  PASS effetto delle escluse: ore usate +2, scarto in kWh e in punti percentuali = differenza dei due
+  PASS ore con almeno una lettura esclusa: 2 (+4 h e +5 h)
+  PASS limiti dichiarati: le 4 frasi, con «anno tipo», «guasti, ferie e occupazione reale», «differenza da spiegare», «Non provato con un file prodotto da CEA»
+  PASS i valori decimali sono testi con il punto, gli istanti hanno la forma aaaa-mm-ggThh:mm:ssZ
+  PASS l'ultima ora usa la lettura esatta alla fine del periodo (periodo di 5 ore: +5 h non c'è, ora 4 non usabile, 3 ore usate)
+  PASS sotto il 50 % delle ore (1 su 5): totale null, ciò che si è trovato è «parziale», mai uno zero
+  PASS un solo dei due non calcolabile: effetto delle escluse non calcolabile (null) con una frase
+
+== /api/analisi/confronto: modello P (due potenze, una in W, ora legale, file con «;», colonna in minuscolo)
+  PASS MODELLO-P: tipo POTENZA, ora legale, 3 ore usate su 4 (l'ora senza POT-B non conta), somma delle due potenze (W convertiti in kW)
+  PASS MODELLO-P: totale misurato 4 + 3 + 1.5 = 8.5 kWh, modello 3 × 2.5 = 7.5 kWh, scarto 1 kWh, +13.3 %
+  PASS MODELLO-P: senza letture escluse i due calcoli sono uguali, nessuna ora con escluse
+  PASS /api/analisi/modelli: i tre modelli e i limiti
+  PASS confronto senza modello: 400
+  PASS modello sconosciuto: 404
+  PASS periodo capovolto: 400
+
+== /api/analisi/scarti e /api/analisi/scarti/elenco
+  PASS scarti: famiglia ESCLUSE, 9 messaggi, per motivo (ILLEGGIBILE 5, DOPPIONE 1, TROPPO_VICINA 1, RIPETUTA NR, INDIRIZZO_SCONOSCIUTO 0)
+  PASS scarti per giorno (ora svizzera): la somma dei giorni è 7+NR, i contenuti non ci sono
+  PASS elenco: 3 righe, le più recenti prima, con id, istante, indirizzo, motivo e contenuto
+  PASS elenco con limite 200: tutti gli scarti, nessun contenuto oltre 200 caratteri né con caratteri di controllo
+  PASS limite 201: 400 con la frase «da 1 a 200»
+  PASS limite 0: 400 con la frase «da 1 a 200»
+  PASS limite non numerico: 400 con la frase «da 1 a 200»
+  PASS elenco senza limite: ne dà al più 50
+  PASS i contenuti degli scarti non hanno una rotta gemella per la pagina (404)
+  PASS /pagina/analisi/scarti risponde uguale, senza contenuti
+  PASS tutte le rotte nuove: solo GET (POST dà 405)
+  PASS intestazioni di sicurezza e nessuna cache
+  PASS i risultati esistenti portano «famiglia»: DATI_CERTI (copertura, superamenti, riepilogo e i suoi sensori e soglie)
+  PASS sui dati certi non è cambiato niente: CO2-SALA 9 valide, 83.3 % di copertura (le escluse non entrano)
+
+== Riavvio: i contatori ripartono dal registro degli scarti; indirizzo senza sensore; la colonna e il registro restano
+  FAIL arresto pulito: uscita 0 | 1
+  PASS il programma riparte
+  PASS dopo il riavvio i quattro contatori partono dal numero del registro (non da zero): illeggibili, doppioni, troppo vicine, ripetute
+  PASS l'insieme dei contatori resta quello di prima (nessun campo nuovo: il contratto non cambia)
+  PASS la versione è 0.4.44.24
+  NON PROVATO: il broker di prova non ha riconsegnato il messaggio per il sensore tolto dal file, INDIRIZZO_SCONOSCIUTO non è dimostrato end to end
+  PASS la rotta degli scarti conta l'indirizzo senza sensore
+  PASS nessuna lettura persa né aggiunta dal riavvio
+  PASS dopo il riavvio le statistiche sulle escluse sono le stesse
+
+== Potatura del registro: 200'000 righe al massimo, all'avvio
+  PASS (prova) il registro è gonfiato a 200060 righe
+  PASS il programma riparte
+  PASS all'avvio il registro è potato a esattamente 200000 righe (più quelle arrivate dopo l'avvio), restano le più recenti
+  PASS le letture non sono toccate dalla potatura e le righe di scarto vecchie sono sparite
+  PASS il registro degli scarti non si modifica (solo aggiunta, la potatura è l'unica cancellazione)
+  PASS le letture non si cancellano
+
+== Il file del modello: letto all'avvio, riletto solo se cambia, rifiutato se non è più valido
+  PASS il programma riparte
+  PASS tre richieste di fila: il file del modello non è riletto (una sola lettura, all'avvio, da quando è ripartito)
+  PASS il modello cambiato su disco è riletto: nuovi totali (il modello vale 10 kWh in più per ora usata)
+  PASS e dopo la rilettura non si rilegge più
+  PASS file del modello diventato non valido: nessun numero, «calcolabile» falso, una frase che dice perché, e i limiti restano
+  PASS file del modello cancellato: frase, nessun errore 500
+  PASS file ripristinato: i numeri di prima tornano
+  PASS con un file del modello non valido il programma non parte: uscita 2 e la frase nel registro
+  PASS file rimesso a posto: il programma riparte
+
+== La pagina «/» contiene le viste nuove, le tre famiglie e il testo dei motivi
+  PASS pulsanti «Letture escluse» e «Confronto con il modello», con le viste
+  PASS le tre famiglie sono scritte a parole nella pagina: dati certi, raffronto, letture escluse
+  PASS i motivi in parole: valore impossibile, contatore negativo, contatore che torna indietro, contatore fuori ordine, motivo non registrato (scritti una volta in pagina.js, letti da analisi.js)
+  PASS i motivi degli scarti in parole (illeggibile, doppione, troppo vicina, ripetuta, indirizzo senza sensore)
+  PASS le famiglie si distinguono anche senza colore (cornice piena, tratteggiata, a puntini) e il fuoco resta visibile
+  PASS nessun indirizzo esterno, nessuno stile o script in linea
+  PASS la CSP resta severa
+
+== Chrome: i numeri attesi nella vista «Confronto con il modello» e nella vista delle letture escluse
+  NON PROVATO: Chrome non c'è
+
+== Chiave: /api/analisi/* chiede X-Chiave (anche l'elenco degli scarti), /pagina/analisi/* solo da questo computer
+  PASS il programma riparte con la chiave
+  PASS senza chiave: 401 su tutte le rotte nuove, elenco degli scarti compreso
+  PASS chiave sbagliata: 401
+  PASS chiave giusta: 200
+  PASS /pagina/analisi/* da questo computer senza chiave: 200 (escluse, raffronto, confronto, scarti, modelli)
+  PASS l'elenco dei contenuti degli scarti resta senza rotta per la pagina anche con la chiave (404)
+  PASS la chiave non compare nelle risposte
+  FAIL arresto pulito: uscita 0 | 1
+
+== --rapporto: i tre file nuovi, la base e i limiti dichiarati nelle righe «#»
+  PASS --rapporto: uscita 0 e la frase nomina i file
+  PASS i file ci sono: escluse.csv, raffronto.csv e un confronto per modello
+  PASS UTF-8 senza BOM
+  PASS escluse.csv: righe «#» con periodo, metodo e versione, data di produzione, famiglia
+  PASS raffronto.csv: righe «#» con periodo, metodo e versione, data di produzione, famiglia
+  PASS confronto_MODELLO-E.csv: righe «#» con periodo, metodo e versione, data di produzione, famiglia
+  PASS confronto_<codice>.csv: i quattro limiti dichiarati nelle righe «#» in testa
+  PASS i limiti sono scritti prima di ogni riga di dati
+  PASS la base e il modello nelle righe «#»: file, colonna, ora del modello, sensori, metodo dello scarto orario
+  PASS confronto_MODELLO-E.csv: totale «solo valide»: 3 ore usate, 45 kWh misurati, stato «parziale» (il periodo è di giorni interi)
+  PASS «tutte le letture»: 5 ore usate, 260 kWh, «parziale»
+  PASS righe per giorno (ora svizzera) con ore usate su ore del giorno e lo stato per giorno
+  PASS statistiche dello scarto orario: gruppi ore_usate, ore_senza_escluse, ore_con_escluse; media, mediana, 10° e 90° percentile = atteso
+  PASS effetto delle escluse: «non calcolabile» (nel rapporto i due calcoli sono parziali)
+  PASS confronto_MODELLO-P.csv: 3 ore usate, 8.5 kWh misurati, 7.5 kWh il modello, scarto 1 kWh, 13.3 %, e i limiti
+  PASS confronto_MODELLO-C.csv: 1.5 contro 1.0 kWh per ora: +50.0 % (il periodo è di giorni interi, ore usate ≤ ore del periodo)
+  PASS escluse.csv: CO2-SALA 13 letture, 4 escluse, quota 30.8, 4 VALORE_IMPOSSIBILE, serie più lunga 3, minimo −9, massimo 150000000, mediano −7
+  PASS escluse.csv: ENERGIA per motivo IN_CALO 1, FUORI_ORDINE 1, NEGATIVO 1; 24 righe per ora; un sensore senza escluse ha 0
+  PASS escluse.csv: gli scarti in fondo (messaggi scartati per motivo e per giorno)
+  PASS raffronto.csv: una riga per misura con solo valide, tutte le letture ed effetto; «non calcolabile» dove manca
+  PASS copertura.csv e superamenti.csv invariati nella forma (dalla 0.4.43.1 7 righe «#»: c'è anche «Istantanea» e «Identità dell'istantanea»; sensori nell'ordine del file)
+  PASS senza archivio: frase e uscita 1, nessun archivio creato
+  PASS un archivio v0.4.32 mai aperto dal servizio: il rapporto funziona e non lo modifica (nessuna colonna «motivo» aggiunta)
+
+== Registro del programma e processi
+  PASS nessuna eccezione non gestita né errore 500 nel registro
+  PASS la chiave non compare nel registro
+  PASS nessun processo del Raccoglitore rimasto acceso
+
+TOTALE PASS=176 FAIL=3  (Chrome non provato)
