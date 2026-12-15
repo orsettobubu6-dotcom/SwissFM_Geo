@@ -1,0 +1,447 @@
+﻿2026-12-15T15:51:09.2759564Z Current runner version: '2.338.2'
+2026-12-15T15:51:09.2779311Z ##[group]Runner Image Provisioner
+2026-12-15T15:51:09.2779938Z Hosted Compute Agent
+2026-12-15T15:51:09.2780349Z Version: 20261207.648
+2026-12-15T15:51:09.2780813Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-15T15:51:09.2781339Z Build Date: 2026-12-07T12:11:09Z
+2026-12-15T15:51:09.2781825Z Worker ID: {6d663f93-d403-4b99-84d0-64ad2b59baa4}
+2026-12-15T15:51:09.2782313Z Region: southcentralus
+2026-12-15T15:51:09.2782718Z Cloud: Azure
+2026-12-15T15:51:09.2783103Z ##[endgroup]
+2026-12-15T15:51:09.2784018Z ##[group]Operating System
+2026-12-15T15:51:09.2784519Z Microsoft Windows Server 2022
+2026-12-15T15:51:09.2784932Z 10.0.20348
+2026-12-15T15:51:09.2785300Z Datacenter
+2026-12-15T15:51:09.2785653Z ##[endgroup]
+2026-12-15T15:51:09.2786020Z ##[group]Runner Image
+2026-12-15T15:51:09.2786450Z Image: windows-2022
+2026-12-15T15:51:09.2786835Z Version: 20261207.389.1
+2026-12-15T15:51:09.2787897Z Included Software: https://github.com/actions/runner-images/blob/win22/20261207.389/images/windows/Windows2022-Readme.md
+2026-12-15T15:51:09.2789032Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261207.389
+2026-12-15T15:51:09.2789713Z ##[endgroup]
+2026-12-15T15:51:09.2790525Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T15:51:09.2791931Z Contents: read
+2026-12-15T15:51:09.2792328Z Metadata: read
+2026-12-15T15:51:09.2792731Z ##[endgroup]
+2026-12-15T15:51:09.2794288Z Secret source: Actions
+2026-12-15T15:51:09.2794908Z Cache mode: write
+2026-12-15T15:51:09.2795403Z Prepare workflow directory
+2026-12-15T15:51:09.3155243Z Prepare all required actions
+2026-12-15T15:51:09.3229944Z Getting action download info
+2026-12-15T15:51:09.7599441Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-15T15:51:09.8914560Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-15T15:51:10.0126936Z Download action repository 'actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9' (SHA:67a3573c9a986a3f9c594539f4ab511d57bb3ce9)
+2026-12-15T15:51:10.7689409Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-15T15:51:11.0383418Z Complete job name: Qualification job of the kit on Windows (logs and portable evidence; development run)
+2026-12-15T15:51:11.1700035Z ##[group]Run git config --global core.autocrlf false
+2026-12-15T15:51:11.1701226Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-15T15:51:11.1716142Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:51:11.1717426Z env:
+2026-12-15T15:51:11.1718037Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:11.1718784Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:11.1719489Z   EnableSourceControlManagerQueries: false
+2026-12-15T15:51:11.1720338Z ##[endgroup]
+2026-12-15T15:51:13.2862403Z ##[group]Run git init --object-format=sha256 .
+2026-12-15T15:51:13.2862852Z [36;1mgit init --object-format=sha256 .[0m
+2026-12-15T15:51:13.2863329Z [36;1mgit remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"[0m
+2026-12-15T15:51:13.2863926Z [36;1mgit -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch --depth 1 origin "$GITHUB_REF"[0m
+2026-12-15T15:51:13.2864438Z [36;1mgit checkout --detach FETCH_HEAD[0m
+2026-12-15T15:51:13.2930565Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:51:13.2930942Z env:
+2026-12-15T15:51:13.2931136Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:13.2931359Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:13.2931579Z   EnableSourceControlManagerQueries: false
+2026-12-15T15:51:13.2933935Z   TOKEN: ***
+2026-12-15T15:51:13.2934126Z ##[endgroup]
+2026-12-15T15:51:13.3886706Z Initialized empty Git repository in D:/a/SwissFM_Geo/SwissFM_Geo/.git/
+2026-12-15T15:51:15.3141503Z From https://github.com/orsettobubu6-dotcom/SwissFM_Geo
+2026-12-15T15:51:15.3142087Z  * branch            claude/loving-keller-78k3xy -> FETCH_HEAD
+2026-12-15T15:51:15.3142651Z  * [new branch]      claude/loving-keller-78k3xy -> origin/claude/loving-keller-78k3xy
+2026-12-15T15:51:15.5562973Z HEAD is now at 4d97061 R0 REV9: strumenti di qualifica su Windows e rilievi della revisione del codice
+2026-12-15T15:51:15.5835506Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-15T15:51:15.5835921Z with:
+2026-12-15T15:51:15.5836087Z   python-version: 3.13
+2026-12-15T15:51:15.5836266Z   check-latest: false
+2026-12-15T15:51:15.5838326Z   token: ***
+2026-12-15T15:51:15.5838489Z   update-environment: true
+2026-12-15T15:51:15.5838676Z   allow-prereleases: false
+2026-12-15T15:51:15.5838841Z   freethreaded: false
+2026-12-15T15:51:15.5839009Z env:
+2026-12-15T15:51:15.5839159Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:15.5839359Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:15.5839553Z   EnableSourceControlManagerQueries: false
+2026-12-15T15:51:15.5839769Z ##[endgroup]
+2026-12-15T15:51:15.7210982Z ##[group]Installed versions
+2026-12-15T15:51:15.7282053Z (node:648) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T15:51:15.7282654Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T15:51:15.7283166Z Successfully set up CPython (3.13.17)
+2026-12-15T15:51:15.7283856Z ##[endgroup]
+2026-12-15T15:51:15.7474455Z ##[group]Run test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo "::error::HEAD is not GITHUB_SHA"; exit 1; }
+2026-12-15T15:51:15.7475058Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo "::error::HEAD is not GITHUB_SHA"; exit 1; }[0m
+2026-12-15T15:51:15.7475647Z [36;1mversion="$(sed -n 's:.*<VersionPrefix>\(.*\)</VersionPrefix>.*:\1:p' src/SwissFm.Collector/SwissFm.Collector.csproj | head -n 1)"[0m
+2026-12-15T15:51:15.7476085Z [36;1mtest -n "$version"[0m
+2026-12-15T15:51:15.7476287Z [36;1mecho "VERSION=$version" >> "$GITHUB_ENV"[0m
+2026-12-15T15:51:15.7476529Z [36;1mmkdir -p "$RUNNER_TEMP/artefatto/ci_job"[0m
+2026-12-15T15:51:15.7476993Z [36;1mpython tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" commit --job qualifica-windows --versione "$version" --radice .[0m
+2026-12-15T15:51:15.7477694Z [36;1mpython tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" pulito --job qualifica-windows --versione "$version" --radice .[0m
+2026-12-15T15:51:15.7478332Z [36;1mpython tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" sessione --job qualifica-windows --versione "$version"[0m
+2026-12-15T15:51:15.7478942Z [36;1mpython tools/ci_provenienza.py prova "$RUNNER_TEMP/artefatto/ci_job" canarino --job qualifica-windows --versione "$version"[0m
+2026-12-15T15:51:15.7690336Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:51:15.7690700Z env:
+2026-12-15T15:51:15.7690909Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:15.7691094Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:15.7691273Z   EnableSourceControlManagerQueries: false
+2026-12-15T15:51:15.7691561Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:15.7691931Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:51:15.7692269Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:15.7692589Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:15.7692884Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:15.7693121Z ##[endgroup]
+2026-12-15T15:51:17.5006828Z CI_PROVA CI-012 qualifica-windows PASS sessione=ci-49579516420-1 commit=4d9706187141d3744bb47727afbbf2487f65ab5c219488c8c4772914022f6360 versione=0.4.44.24 head=4d9706187141d3744bb47727afbbf2487f65ab5c219488c8c4772914022f6360
+2026-12-15T15:51:17.6111146Z CI_PROVA CI-020 qualifica-windows PASS sessione=ci-49579516420-1 commit=4d9706187141d3744bb47727afbbf2487f65ab5c219488c8c4772914022f6360 versione=0.4.44.24 runner_environment=github-hosted git_status_righe=0
+2026-12-15T15:51:17.7065715Z CI_PROVA CI-019 qualifica-windows PASS sessione=ci-49579516420-1 commit=4d9706187141d3744bb47727afbbf2487f65ab5c219488c8c4772914022f6360 versione=0.4.44.24 repository=orsettobubu6-dotcom/SwissFM_Geo evento=push
+2026-12-15T15:51:17.8240949Z CI_PROVA CI-006 qualifica-windows PASS sessione=ci-49579516420-1 commit=4d9706187141d3744bb47727afbbf2487f65ab5c219488c8c4772914022f6360 versione=0.4.44.24 canarino_exit=7 os=Windows
+2026-12-15T15:51:17.8463780Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-15T15:51:17.8464118Z with:
+2026-12-15T15:51:17.8464266Z   node-version: 24.22.3
+2026-12-15T15:51:17.8464431Z   always-auth: false
+2026-12-15T15:51:17.8464585Z   check-latest: false
+2026-12-15T15:51:17.8466587Z   token: ***
+2026-12-15T15:51:17.8466746Z env:
+2026-12-15T15:51:17.8466889Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:17.8467069Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:17.8467249Z   EnableSourceControlManagerQueries: false
+2026-12-15T15:51:17.8467527Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:17.8467868Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:51:17.8468203Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:17.8468503Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:17.8468825Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:17.8469057Z   VERSION: 0.4.44.24
+2026-12-15T15:51:17.8469203Z ##[endgroup]
+2026-12-15T15:51:17.9766279Z Attempting to download 24.22.3...
+2026-12-15T15:51:17.9898520Z (node:8056) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T15:51:17.9899098Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T15:51:18.7755795Z Acquiring 24.22.3 - x64 from https://github.com/actions/node-versions/releases/download/24.22.3-43134179821/node-24.22.3-win32-x64.7z
+2026-12-15T15:51:19.6419073Z Extracting ...
+2026-12-15T15:51:21.0962970Z Adding to the cache ...
+2026-12-15T15:51:23.6384896Z ##[group]Environment details
+2026-12-15T15:51:24.7025618Z node: v24.22.3
+2026-12-15T15:51:24.7025842Z npm: 11.19.1
+2026-12-15T15:51:24.7025986Z yarn: 1.22.22
+2026-12-15T15:51:24.7026535Z ##[endgroup]
+2026-12-15T15:51:24.7259169Z ##[group]Run actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+2026-12-15T15:51:24.7259520Z with:
+2026-12-15T15:51:24.7259690Z   global-json-file: Sorgenti/global.json
+2026-12-15T15:51:24.7259903Z   cache: false
+2026-12-15T15:51:24.7260057Z env:
+2026-12-15T15:51:24.7260202Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:24.7260382Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:24.7260560Z   EnableSourceControlManagerQueries: false
+2026-12-15T15:51:24.7260854Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:24.7261195Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:51:24.7261527Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:24.7261848Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:24.7262143Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:24.7262379Z   VERSION: 0.4.44.24
+2026-12-15T15:51:24.7262562Z ##[endgroup]
+2026-12-15T15:51:24.8514938Z (node:3888) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T15:51:24.8515587Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T15:51:24.9193150Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\67a3573c9a986a3f9c594539f4ab511d57bb3ce9\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Runtime dotnet -Channel LTS
+2026-12-15T15:51:27.8346482Z dotnet-install: Downloaded file https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-win-x64.zip size is 36983775 bytes.
+2026-12-15T15:51:27.8348337Z dotnet-install: Either downloaded or local package size can not be measured. One of them may be corrupted.
+2026-12-15T15:51:27.8367671Z dotnet-install: Extracting the archive.
+2026-12-15T15:51:28.4552211Z dotnet-install: Note that the script does not ensure your Windows version is supported during the installation.
+2026-12-15T15:51:28.4555212Z dotnet-install: To check the list of supported versions, go to https://learn.microsoft.com/dotnet/core/install/windows#supported-versions
+2026-12-15T15:51:28.4557785Z dotnet-install: Installed version is 10.0.16
+2026-12-15T15:51:28.4563829Z dotnet-install: Installation finished
+2026-12-15T15:51:28.5571743Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\67a3573c9a986a3f9c594539f4ab511d57bb3ce9\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Channel 10.0
+2026-12-15T15:51:37.6628565Z dotnet-install: Downloaded file https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-win-x64.zip size is 303609984 bytes.
+2026-12-15T15:51:37.6632978Z dotnet-install: Either downloaded or local package size can not be measured. One of them may be corrupted.
+2026-12-15T15:51:37.6654042Z dotnet-install: Extracting the archive.
+2026-12-15T15:51:55.4093295Z dotnet-install: Note that the script does not ensure your Windows version is supported during the installation.
+2026-12-15T15:51:55.4095885Z dotnet-install: To check the list of supported versions, go to https://learn.microsoft.com/dotnet/core/install/windows#supported-versions
+2026-12-15T15:51:55.4099645Z dotnet-install: Installed version is 10.0.405
+2026-12-15T15:51:55.4103351Z dotnet-install: Installation finished
+2026-12-15T15:51:55.4605625Z ##[group]Run mkdir -p "$RUNNER_TEMP/artefatto/win"
+2026-12-15T15:51:55.4605990Z [36;1mmkdir -p "$RUNNER_TEMP/artefatto/win"[0m
+2026-12-15T15:51:55.4606318Z [36;1mrun_id="win_$(date -u +%Y%m%d_%H%M%S)_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}"[0m
+2026-12-15T15:51:55.4606717Z [36;1mhash="$(python tools/manifest_sorgente.py . | tail -n 1 | tr -d '[:space:]')"[0m
+2026-12-15T15:51:55.4607062Z [36;1mecho "RUN_ID_WIN=$run_id" >> "$GITHUB_ENV"[0m
+2026-12-15T15:51:55.4607301Z [36;1mecho "HASH_WIN=$hash" >> "$GITHUB_ENV"[0m
+2026-12-15T15:51:55.4607706Z [36;1mpython tools/windows_log.py piattaforma "$RUNNER_TEMP/artefatto/win" --id-corsa "$run_id" --hash "$hash"[0m
+2026-12-15T15:51:55.4617967Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:51:55.4618274Z env:
+2026-12-15T15:51:55.4618432Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:55.4618634Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:55.4618848Z   EnableSourceControlManagerQueries: false
+2026-12-15T15:51:55.4619127Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:55.4619484Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:51:55.4619829Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:55.4620138Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:55.4620433Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:55.4620677Z   VERSION: 0.4.44.24
+2026-12-15T15:51:55.4620863Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:51:55.4621063Z ##[endgroup]
+2026-12-15T15:51:55.8544930Z ##[group]Run python -m pip install --no-input -r tools/requirements-fixture.txt -r tools/requirements-ci.txt
+2026-12-15T15:51:55.8545588Z [36;1mpython -m pip install --no-input -r tools/requirements-fixture.txt -r tools/requirements-ci.txt[0m
+2026-12-15T15:51:55.8546164Z [36;1mpython tools/ensure_fixture.py[0m
+2026-12-15T15:51:55.8546429Z [36;1m(cd web && npm ci --no-audit --no-fund && npm run build)[0m
+2026-12-15T15:51:55.8546687Z [36;1mdotnet restore SwissFm.sln[0m
+2026-12-15T15:51:55.8556778Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:51:55.8557073Z env:
+2026-12-15T15:51:55.8557229Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:55.8557413Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:55.8557594Z   EnableSourceControlManagerQueries: false
+2026-12-15T15:51:55.8557872Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:55.8558273Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:51:55.8558618Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:55.8558923Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:55.8559218Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:55.8559462Z   VERSION: 0.4.44.24
+2026-12-15T15:51:55.8559635Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:51:55.8559857Z   RUN_ID_WIN: win_20261215_155155_49579516420_1
+2026-12-15T15:51:55.8560149Z   HASH_WIN: 839390502497b81a591f00fa7324f0faeb909eecd265bab6dd02b6e7c9d77bc8
+2026-12-15T15:51:55.8560435Z ##[endgroup]
+2026-12-15T15:51:59.3592261Z Collecting pyproj==3.7.2 (from -r tools/requirements-fixture.txt (line 2))
+2026-12-15T15:51:59.4191145Z   Downloading pyproj-3.7.2-cp313-cp313-win_amd64.whl.metadata (31 kB)
+2026-12-15T15:51:59.4949273Z Collecting PyYAML==6.0.3 (from -r tools/requirements-ci.txt (line 2))
+2026-12-15T15:51:59.5147667Z   Downloading pyyaml-6.0.3-cp313-cp313-win_amd64.whl.metadata (2.4 kB)
+2026-12-15T15:51:59.5697760Z Collecting certifi (from pyproj==3.7.2->-r tools/requirements-fixture.txt (line 2))
+2026-12-15T15:51:59.5845505Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-15T15:51:59.6274538Z Downloading pyproj-3.7.2-cp313-cp313-win_amd64.whl (6.3 MB)
+2026-12-15T15:51:59.7440448Z    ---------------------------------------- 6.3/6.3 MB 67.3 MB/s  0:00:00
+2026-12-15T15:51:59.7619993Z Downloading pyyaml-6.0.3-cp313-cp313-win_amd64.whl (154 kB)
+2026-12-15T15:51:59.7947542Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-15T15:52:00.0206305Z Installing collected packages: PyYAML, certifi, pyproj
+2026-12-15T15:52:00.3637529Z 
+2026-12-15T15:52:00.3648339Z Successfully installed PyYAML-6.0.3 certifi-2026.11.20 pyproj-3.7.2
+2026-12-15T15:52:00.3665975Z 
+2026-12-15T15:52:00.3667213Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-15T15:52:00.3667859Z [notice] To update, run: python.exe -m pip install --upgrade pip
+2026-12-15T15:52:00.4561514Z Fixture presente: D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\fixtures\management_synthetic_2025.sqlite
+2026-12-15T15:52:05.7004473Z 
+2026-12-15T15:52:05.7004956Z added 86 packages in 5s
+2026-12-15T15:52:05.7012440Z npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+2026-12-15T15:52:05.7012966Z npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+2026-12-15T15:52:05.7013286Z npm warn install-scripts
+2026-12-15T15:52:05.7013766Z npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-12-15T15:52:07.7079738Z 
+2026-12-15T15:52:07.7080366Z > swissfm-geo-maplibre-net10@0.4.44-dev.24 build
+2026-12-15T15:52:07.7081363Z > node -e "require('fs').mkdirSync('public/assets',{recursive:true});require('fs').copyFileSync('node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs','public/assets/maplibre-gl-worker.mjs')" && tsc --noEmit && vite build
+2026-12-15T15:52:07.7083700Z 
+2026-12-15T15:52:11.9044426Z [36mvite v7.3.7 [32mbuilding client environment for production...[36m[39m
+2026-12-15T15:52:12.0236802Z transforming...
+2026-12-15T15:52:16.8794885Z [32m✓[39m 1166 modules transformed.
+2026-12-15T15:52:17.1955027Z rendering chunks...
+2026-12-15T15:52:17.7083481Z computing gzip size...
+2026-12-15T15:52:17.7482155Z [2mdist/[22m[32mindex.html                      [39m[1m[2m  101.69 kB[22m[1m[22m[2m │ gzip:  21.66 kB[22m
+2026-12-15T15:52:17.7483411Z [2mdist/[22m[35massets/index-DDQG-Iqo.css       [39m[1m[2m  266.54 kB[22m[1m[22m[2m │ gzip:  46.75 kB[22m
+2026-12-15T15:52:17.7484536Z [2mdist/[22m[36massets/visual-data-BiozceLg.js  [39m[1m[2m    0.62 kB[22m[1m[22m[2m │ gzip:   0.36 kB[22m
+2026-12-15T15:52:17.7485686Z [2mdist/[22m[36massets/expression-Bl_GL2tO.js   [39m[1m[2m    1.19 kB[22m[1m[22m[2m │ gzip:   0.51 kB[22m
+2026-12-15T15:52:17.7486833Z [2mdist/[22m[36massets/webgpu-CP-1ZgY3.js       [39m[1m[2m   16.75 kB[22m[1m[22m[2m │ gzip:   5.00 kB[22m
+2026-12-15T15:52:17.7487904Z [2mdist/[22m[36massets/webgl-DuoozcxI.js        [39m[1m[2m   19.03 kB[22m[1m[22m[2m │ gzip:   6.67 kB[22m
+2026-12-15T15:52:17.7488511Z [33m
+2026-12-15T15:52:17.7488990Z (!) Some chunks are larger than 500 kB after minification. Consider:
+2026-12-15T15:52:17.7489590Z - Using dynamic import() to code-split the application
+2026-12-15T15:52:17.7490537Z - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+2026-12-15T15:52:17.7491621Z - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+2026-12-15T15:52:17.7492552Z [2mdist/[22m[36massets/proximity-skHYp-od.js    [39m[1m[2m  292.14 kB[22m[1m[22m[2m │ gzip:  67.18 kB[22m
+2026-12-15T15:52:17.7493513Z [2mdist/[22m[36massets/map-effects-DZzrfhn0.js  [39m[1m[33m  833.89 kB[39m[22m[2m │ gzip: 233.36 kB[22m
+2026-12-15T15:52:17.7494513Z [2mdist/[22m[36massets/index-Bf-cG2xK.js        [39m[1m[33m1,587.85 kB[39m[22m[2m │ gzip: 458.12 kB[22m
+2026-12-15T15:52:17.7495141Z [32m✓ built in 5.82s[39m
+2026-12-15T15:52:19.6876063Z   Determining projects to restore...
+2026-12-15T15:52:20.2833816Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Domain\SwissFm.Domain.csproj (in 112 ms).
+2026-12-15T15:52:23.5544969Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Geo\SwissFm.Geo.csproj (in 3.4 sec).
+2026-12-15T15:52:23.5593274Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Application\SwissFm.Application.csproj (in 3.4 sec).
+2026-12-15T15:52:23.5594974Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Collector\SwissFm.Collector.csproj (in 3.4 sec).
+2026-12-15T15:52:23.5596161Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\tests\SwissFm.ContractChecks\SwissFm.ContractChecks.csproj (in 3.26 sec).
+2026-12-15T15:52:23.5635385Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Analisi\SwissFm.Analisi.csproj (in 1 ms).
+2026-12-15T15:52:23.5646769Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Infrastructure\SwissFm.Infrastructure.csproj (in 6 ms).
+2026-12-15T15:52:23.5680268Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Api\SwissFm.Api.csproj (in 5 ms).
+2026-12-15T15:52:23.6191995Z ##[group]Run python tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "build Release -warnaserror" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- dotnet build SwissFm.sln -c Release --no-restore -warnaserror
+2026-12-15T15:52:23.6193130Z [36;1mpython tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "build Release -warnaserror" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- dotnet build SwissFm.sln -c Release --no-restore -warnaserror[0m
+2026-12-15T15:52:23.6204260Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:52:23.6204559Z env:
+2026-12-15T15:52:23.6204711Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:52:23.6204893Z   DOTNET_NOLOGO: 1
+2026-12-15T15:52:23.6205073Z   EnableSourceControlManagerQueries: false
+2026-12-15T15:52:23.6205350Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:23.6205699Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:52:23.6206239Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:23.6206547Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:23.6206842Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:23.6207084Z   VERSION: 0.4.44.24
+2026-12-15T15:52:23.6207255Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:52:23.6207464Z   RUN_ID_WIN: win_20261215_155155_49579516420_1
+2026-12-15T15:52:23.6207758Z   HASH_WIN: 839390502497b81a591f00fa7324f0faeb909eecd265bab6dd02b6e7c9d77bc8
+2026-12-15T15:52:23.6208050Z ##[endgroup]
+2026-12-15T15:53:01.8410649Z ##[group]Run python tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "publish Collector win-x64" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- dotnet publish src/SwissFm.Collector -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish-collector
+2026-12-15T15:53:01.8412767Z [36;1mpython tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "publish Collector win-x64" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- dotnet publish src/SwissFm.Collector -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish-collector[0m
+2026-12-15T15:53:01.8424113Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:53:01.8424421Z env:
+2026-12-15T15:53:01.8424618Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:53:01.8424815Z   DOTNET_NOLOGO: 1
+2026-12-15T15:53:01.8425001Z   EnableSourceControlManagerQueries: false
+2026-12-15T15:53:01.8425289Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:01.8425642Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:53:01.8426003Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:01.8426311Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:01.8426632Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:01.8426871Z   VERSION: 0.4.44.24
+2026-12-15T15:53:01.8427052Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:53:01.8427269Z   RUN_ID_WIN: win_20261215_155155_49579516420_1
+2026-12-15T15:53:01.8427569Z   HASH_WIN: 839390502497b81a591f00fa7324f0faeb909eecd265bab6dd02b6e7c9d77bc8
+2026-12-15T15:53:01.8427870Z ##[endgroup]
+2026-12-15T15:53:33.6287939Z ##[group]Run New-Item -ItemType Directory -Force -Path "$env:RUNNER_TEMP/ps1log" | Out-Null
+2026-12-15T15:53:33.6288780Z [36;1mNew-Item -ItemType Directory -Force -Path "$env:RUNNER_TEMP/ps1log" | Out-Null[0m
+2026-12-15T15:53:33.6289691Z [36;1mpwsh -File tools/smoke_collector_windows.ps1 -Exe publish-collector/SwissFm.Raccoglitore.exe -LogDir "$env:RUNNER_TEMP/ps1log"[0m
+2026-12-15T15:53:33.6290447Z [36;1m$rc = $LASTEXITCODE[0m
+2026-12-15T15:53:33.6291153Z [36;1mpython tools/windows_log.py aggiungi-ps1 "$env:RUNNER_TEMP/artefatto/win" "$env:RUNNER_TEMP/ps1log" --id-corsa $env:RUN_ID_WIN --hash $env:HASH_WIN[0m
+2026-12-15T15:53:33.6291635Z [36;1mexit $rc[0m
+2026-12-15T15:53:33.6372509Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-15T15:53:33.6372789Z env:
+2026-12-15T15:53:33.6372942Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:53:33.6373128Z   DOTNET_NOLOGO: 1
+2026-12-15T15:53:33.6373379Z   EnableSourceControlManagerQueries: false
+2026-12-15T15:53:33.6373671Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:33.6374016Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:53:33.6374363Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:33.6374669Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:33.6375129Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:33.6375365Z   VERSION: 0.4.44.24
+2026-12-15T15:53:33.6375529Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:53:33.6375734Z   RUN_ID_WIN: win_20261215_155155_49579516420_1
+2026-12-15T15:53:33.6376034Z   HASH_WIN: 839390502497b81a591f00fa7324f0faeb909eecd265bab6dd02b6e7c9d77bc8
+2026-12-15T15:53:33.6376313Z ##[endgroup]
+2026-12-15T15:53:34.3764044Z == 15:53:34 piattaforma
+2026-12-15T15:53:34.3780871Z Microsoft Windows [Version 10.0.20348.5870]
+2026-12-15T15:53:34.3787879Z OS: Microsoft Windows 10.0.20348
+2026-12-15T15:53:34.3792345Z RID: win-x64
+2026-12-15T15:53:34.9581623Z PASS --aiuto dice la versione 0.4.44.24 e --copia-sicurezza
+2026-12-15T15:53:35.1342013Z PASS --controlla senza file: uscita 2 e la frase
+2026-12-15T15:53:36.3493234Z PASS il programma pubblicato parte e risponde su /pagina/stato
+2026-12-15T15:53:36.3592337Z PASS /pagina/stato dice la versione 0.4.44.24
+2026-12-15T15:53:36.5095939Z PASS una seconda copia e' rifiutata con una frase (uscita 4)
+2026-12-15T15:53:36.5170674Z PASS la prima copia e' ancora su dopo il rifiuto della seconda
+2026-12-15T15:53:36.8442018Z PASS --copia-sicurezza a programma acceso
+2026-12-15T15:53:37.1393090Z PASS --verifica-copia
+2026-12-15T15:53:37.4677449Z PASS --ripristina a programma acceso: rifiutato con uscita 4 (l'archivio e' tenuto dal programma)
+2026-12-15T15:53:37.4722673Z PASS --ripristina rifiutato: nessuna copia prima-del-ripristino e nessun file provvisorio
+2026-12-15T15:53:37.4898392Z PASS il file .lock e' tenuto aperto dal programma (un'altra apertura senza condivisione fallisce)
+2026-12-15T15:53:37.5130811Z PASS il programma si ferma (processo terminato)
+2026-12-15T15:53:40.5354086Z PASS dopo l'arresto la pagina non risponde piu'
+2026-12-15T15:53:40.9605557Z PASS dopo l'arresto l'archivio e' libero: lo stesso --ripristina che era rifiutato ora riesce (uscita 0)
+2026-12-15T15:53:41.2865665Z PASS --copia-sicurezza dopo il ripristino
+2026-12-15T15:53:41.5550247Z PASS --verifica-copia della copia fatta dopo l'arresto
+2026-12-15T15:53:41.7036610Z PASS --verifica-copia di una copia senza file di riferimento: rifiutata (uscita 1)
+2026-12-15T15:53:41.7159075Z TOTALE FALLITI=0
+2026-12-15T15:53:41.8968544Z ##[group]Run python tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "NTFS sonda" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- python tools/windows_ntfs_sonda.py "$RUNNER_TEMP/ntfs_work"
+2026-12-15T15:53:41.8969552Z [36;1mpython tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "NTFS sonda" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- python tools/windows_ntfs_sonda.py "$RUNNER_TEMP/ntfs_work"[0m
+2026-12-15T15:53:41.8980066Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:53:41.8980416Z env:
+2026-12-15T15:53:41.8980567Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:53:41.8980747Z   DOTNET_NOLOGO: 1
+2026-12-15T15:53:41.8980923Z   EnableSourceControlManagerQueries: false
+2026-12-15T15:53:41.8981214Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:41.8981560Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:53:41.8981922Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:41.8982218Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:41.8982508Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:41.8982780Z   VERSION: 0.4.44.24
+2026-12-15T15:53:41.8982945Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:53:41.8983156Z   RUN_ID_WIN: win_20261215_155155_49579516420_1
+2026-12-15T15:53:41.8983455Z   HASH_WIN: 839390502497b81a591f00fa7324f0faeb909eecd265bab6dd02b6e7c9d77bc8
+2026-12-15T15:53:41.8983739Z ##[endgroup]
+2026-12-15T15:53:42.3125532Z ##[group]Run python tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "Evidenze Windows" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- python tools/test_evidenze_v04432.py --solo-windows
+2026-12-15T15:53:42.3126746Z [36;1mpython tools/windows_log.py passo "$RUNNER_TEMP/artefatto/win" "Evidenze Windows" --id-corsa "$RUN_ID_WIN" --hash "$HASH_WIN" -- python tools/test_evidenze_v04432.py --solo-windows[0m
+2026-12-15T15:53:42.3137092Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:53:42.3137377Z env:
+2026-12-15T15:53:42.3137529Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:53:42.3137713Z   DOTNET_NOLOGO: 1
+2026-12-15T15:53:42.3137890Z   EnableSourceControlManagerQueries: false
+2026-12-15T15:53:42.3138164Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:42.3138509Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:53:42.3138872Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:42.3139175Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:42.3139473Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:42.3139705Z   VERSION: 0.4.44.24
+2026-12-15T15:53:42.3139871Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:53:42.3140083Z   RUN_ID_WIN: win_20261215_155155_49579516420_1
+2026-12-15T15:53:42.3140379Z   HASH_WIN: 839390502497b81a591f00fa7324f0faeb909eecd265bab6dd02b6e7c9d77bc8
+2026-12-15T15:53:42.3140653Z ##[endgroup]
+2026-12-15T15:53:44.2752289Z ##[group]Run st="$RUNNER_TEMP/artefatto"
+2026-12-15T15:53:44.2752610Z [36;1mst="$RUNNER_TEMP/artefatto"[0m
+2026-12-15T15:53:44.2753091Z [36;1mpython tools/ci_provenienza.py prova "$st/ci_job" windows --job qualifica-windows --versione "$VERSION" --hash "$HASH_WIN" --cartella "$st/win"[0m
+2026-12-15T15:53:44.2753822Z [36;1mpython tools/ci_provenienza.py prova "$st/ci_job" log-caricati --job qualifica-windows --versione "$VERSION" --hash "$HASH_WIN" --cartelle "$st/win"[0m
+2026-12-15T15:53:44.2754605Z [36;1mpython tools/ci_provenienza.py job "$st/ci_job" --job qualifica-windows --conclusione "$STATO_JOB" --artefatto qualifica-windows-log --base "$st" --radice . --radici win[0m
+2026-12-15T15:53:44.2765255Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:53:44.2765548Z env:
+2026-12-15T15:53:44.2765700Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:53:44.2765883Z   DOTNET_NOLOGO: 1
+2026-12-15T15:53:44.2766086Z   EnableSourceControlManagerQueries: false
+2026-12-15T15:53:44.2766367Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:44.2766714Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:53:44.2767050Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:44.2767345Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:44.2767635Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:44.2767878Z   VERSION: 0.4.44.24
+2026-12-15T15:53:44.2768047Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:53:44.2768259Z   RUN_ID_WIN: win_20261215_155155_49579516420_1
+2026-12-15T15:53:44.2768554Z   HASH_WIN: 839390502497b81a591f00fa7324f0faeb909eecd265bab6dd02b6e7c9d77bc8
+2026-12-15T15:53:44.2768831Z   STATO_JOB: success
+2026-12-15T15:53:44.2768976Z ##[endgroup]
+2026-12-15T15:53:44.3750276Z CI_PROVA CI-011 qualifica-windows PASS sessione=ci-49579516420-1 commit=4d9706187141d3744bb47727afbbf2487f65ab5c219488c8c4772914022f6360 versione=0.4.44.24 hash=839390502497b81a591f00fa7324f0faeb909eecd265bab6dd02b6e7c9d77bc8 passi=6 run_id=win_20261215_155155_49579516420_1 windows_hash=839390502497b81a591f00fa7324f0faeb909eecd265bab6dd02b6e7c9d77bc8
+2026-12-15T15:53:44.4572178Z CI_PROVA CI-007 qualifica-windows PASS sessione=ci-49579516420-1 commit=4d9706187141d3744bb47727afbbf2487f65ab5c219488c8c4772914022f6360 versione=0.4.44.24 hash=839390502497b81a591f00fa7324f0faeb909eecd265bab6dd02b6e7c9d77bc8 cartelle=1 file=6
+2026-12-15T15:53:44.5679444Z ci_job.json scritto: job qualifica-windows, conclusione success, artefatto qualifica-windows-log (6 file, sha256 881c1d4c0964c575085eed45ac2b96faf1ccd92b78d70f799a488d66c47efc34)
+2026-12-15T15:53:44.5930629Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-15T15:53:44.5930983Z with:
+2026-12-15T15:53:44.5931199Z   name: qualifica-windows-log
+2026-12-15T15:53:44.5931476Z   if-no-files-found: error
+2026-12-15T15:53:44.5931721Z   path: D:\a\_temp/artefatto/
+2026-12-15T15:53:44.5931946Z   compression-level: 6
+2026-12-15T15:53:44.5932165Z   overwrite: false
+2026-12-15T15:53:44.5932373Z   include-hidden-files: false
+2026-12-15T15:53:44.5932580Z env:
+2026-12-15T15:53:44.5932967Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:53:44.5945007Z   DOTNET_NOLOGO: 1
+2026-12-15T15:53:44.5945198Z   EnableSourceControlManagerQueries: false
+2026-12-15T15:53:44.5945485Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:44.5945835Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:53:44.5946183Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:44.5946508Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:44.5946804Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:44.5947035Z   VERSION: 0.4.44.24
+2026-12-15T15:53:44.5947200Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:53:44.5947403Z   RUN_ID_WIN: win_20261215_155155_49579516420_1
+2026-12-15T15:53:44.5947693Z   HASH_WIN: 839390502497b81a591f00fa7324f0faeb909eecd265bab6dd02b6e7c9d77bc8
+2026-12-15T15:53:44.5947967Z ##[endgroup]
+2026-12-15T15:53:44.7339870Z (node:3540) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T15:53:44.7340887Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T15:53:44.7416880Z With the provided path, there will be 9 files uploaded
+2026-12-15T15:53:44.7420707Z Artifact name is valid!
+2026-12-15T15:53:44.7422003Z Root directory input is valid!
+2026-12-15T15:53:45.0465903Z Beginning upload of artifact content to blob storage
+2026-12-15T15:53:45.0729292Z (node:3540) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-15T15:53:45.2259656Z Uploaded bytes 5019
+2026-12-15T15:53:45.2719714Z Finished uploading artifact content to blob storage!
+2026-12-15T15:53:45.2720622Z SHA256 digest of uploaded artifact zip is 2deb545f545b6e44c52861d62e7617b17990ee3c1032c3e586543e94bbb85e2b
+2026-12-15T15:53:45.2722673Z Finalizing artifact upload
+2026-12-15T15:53:45.6350625Z Artifact qualifica-windows-log.zip successfully finalized. Artifact ID 16901910350
+2026-12-15T15:53:45.6351472Z Artifact qualifica-windows-log has been successfully uploaded! Final size is 5019 bytes. Artifact ID is 16901910350
+2026-12-15T15:53:45.6359209Z Artifact download URL: https://github.com/orsettobubu6-dotcom/SwissFM_Geo/actions/runs/49579516420/artifacts/16901910350
+2026-12-15T15:53:45.6587842Z Post job cleanup.
+2026-12-15T15:53:45.7638906Z (node:6508) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T15:53:45.7639542Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T15:53:45.7830742Z Post job cleanup.
+2026-12-15T15:53:45.9020651Z (node:1168) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T15:53:45.9021269Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T15:53:45.9227771Z Post job cleanup.
+2026-12-15T15:53:46.0324531Z (node:4532) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T15:53:46.0325471Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T15:53:46.0464739Z Cleaning up orphan processes
+2026-12-15T15:53:46.0633207Z Terminate orphan process: pid (5852) (dotnet)
+2026-12-15T15:53:46.0688436Z Terminate orphan process: pid (7828) (dotnet)
+2026-12-15T15:53:46.0731394Z Terminate orphan process: pid (7896) (dotnet)
+2026-12-15T15:53:46.0979413Z Terminate orphan process: pid (1884) (VBCSCompiler)
+2026-12-15T15:53:46.1073466Z Terminate orphan process: pid (7240) (conhost)
+2026-12-15T15:53:46.1251803Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

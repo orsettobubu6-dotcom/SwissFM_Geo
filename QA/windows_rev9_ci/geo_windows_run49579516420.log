@@ -1,0 +1,1223 @@
+﻿2026-12-15T15:51:07.4203894Z Current runner version: '2.338.2'
+2026-12-15T15:51:07.4239563Z ##[group]Runner Image Provisioner
+2026-12-15T15:51:07.4240893Z Hosted Compute Agent
+2026-12-15T15:51:07.4241817Z Version: 20261207.648
+2026-12-15T15:51:07.4242866Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-15T15:51:07.4244011Z Build Date: 2026-12-07T12:11:09Z
+2026-12-15T15:51:07.4245043Z Worker ID: {78b7ea51-994b-4562-9fd1-a77d3b404233}
+2026-12-15T15:51:07.4246129Z Region: eastus
+2026-12-15T15:51:07.4246958Z Cloud: Azure
+2026-12-15T15:51:07.4247657Z ##[endgroup]
+2026-12-15T15:51:07.4250096Z ##[group]Operating System
+2026-12-15T15:51:07.4251298Z Microsoft Windows Server 2022
+2026-12-15T15:51:07.4252464Z 10.0.20348
+2026-12-15T15:51:07.4253351Z Datacenter
+2026-12-15T15:51:07.4254487Z ##[endgroup]
+2026-12-15T15:51:07.4255436Z ##[group]Runner Image
+2026-12-15T15:51:07.4256499Z Image: windows-2022
+2026-12-15T15:51:07.4257631Z Version: 20261207.389.1
+2026-12-15T15:51:07.4260190Z Included Software: https://github.com/actions/runner-images/blob/win22/20261207.389/images/windows/Windows2022-Readme.md
+2026-12-15T15:51:07.4263425Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261207.389
+2026-12-15T15:51:07.4265162Z ##[endgroup]
+2026-12-15T15:51:07.4266956Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T15:51:07.4269566Z Contents: read
+2026-12-15T15:51:07.4270536Z Metadata: read
+2026-12-15T15:51:07.4271435Z ##[endgroup]
+2026-12-15T15:51:07.4274373Z Secret source: Actions
+2026-12-15T15:51:07.4275801Z Cache mode: write
+2026-12-15T15:51:07.4277151Z Prepare workflow directory
+2026-12-15T15:51:07.4865671Z Prepare all required actions
+2026-12-15T15:51:07.4970873Z Getting action download info
+2026-12-15T15:51:07.8004202Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-15T15:51:07.9843883Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-15T15:51:08.1346211Z Download action repository 'actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9' (SHA:67a3573c9a986a3f9c594539f4ab511d57bb3ce9)
+2026-12-15T15:51:08.4395563Z Complete job name: Geo on Windows (build, contract checks, published program)
+2026-12-15T15:51:08.5910963Z ##[group]Run git config --global core.autocrlf false
+2026-12-15T15:51:08.5911845Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-15T15:51:08.5933855Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:51:08.5934941Z env:
+2026-12-15T15:51:08.5935346Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:08.5935817Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:08.5936206Z ##[endgroup]
+2026-12-15T15:51:09.5092076Z ##[group]Run git init --object-format=sha256 .
+2026-12-15T15:51:09.5093614Z [36;1mgit init --object-format=sha256 .[0m
+2026-12-15T15:51:09.5095255Z [36;1mgit remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"[0m
+2026-12-15T15:51:09.5098229Z [36;1mgit -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch --depth 1 origin "$GITHUB_REF"[0m
+2026-12-15T15:51:09.5100757Z [36;1mgit checkout --detach FETCH_HEAD[0m
+2026-12-15T15:51:09.5102021Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-15T15:51:09.5104068Z [36;1m# Build as from the delivered kit, which has no .git: the SDK SourceLink step rejects SHA-256 commit ids.[0m
+2026-12-15T15:51:09.5105977Z [36;1mrm -rf .git[0m
+2026-12-15T15:51:09.5122570Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:51:09.5124137Z env:
+2026-12-15T15:51:09.5124909Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:09.5125937Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:09.5135747Z   TOKEN: ***
+2026-12-15T15:51:09.5136540Z ##[endgroup]
+2026-12-15T15:51:09.6233631Z Initialized empty Git repository in D:/a/SwissFM_Geo/SwissFM_Geo/.git/
+2026-12-15T15:51:11.2002896Z From https://github.com/orsettobubu6-dotcom/SwissFM_Geo
+2026-12-15T15:51:11.2006085Z  * branch            claude/loving-keller-78k3xy -> FETCH_HEAD
+2026-12-15T15:51:11.2007087Z  * [new branch]      claude/loving-keller-78k3xy -> origin/claude/loving-keller-78k3xy
+2026-12-15T15:51:11.5183636Z HEAD is now at 4d97061 R0 REV9: strumenti di qualifica su Windows e rilievi della revisione del codice
+2026-12-15T15:51:11.6188675Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-15T15:51:11.6189339Z with:
+2026-12-15T15:51:11.6189633Z   python-version: 3.13
+2026-12-15T15:51:11.6189961Z   check-latest: false
+2026-12-15T15:51:11.6193670Z   token: ***
+2026-12-15T15:51:11.6193974Z   update-environment: true
+2026-12-15T15:51:11.6194315Z   allow-prereleases: false
+2026-12-15T15:51:11.6194637Z   freethreaded: false
+2026-12-15T15:51:11.6194921Z env:
+2026-12-15T15:51:11.6195182Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:11.6195557Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:11.6195882Z ##[endgroup]
+2026-12-15T15:51:11.8049395Z ##[group]Installed versions
+2026-12-15T15:51:11.8152146Z (node:3952) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T15:51:11.8152991Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T15:51:11.8154466Z Successfully set up CPython (3.13.17)
+2026-12-15T15:51:11.8155422Z ##[endgroup]
+2026-12-15T15:51:11.8445830Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-15T15:51:11.8446396Z with:
+2026-12-15T15:51:11.8446630Z   node-version: 24.22.3
+2026-12-15T15:51:11.8446890Z   always-auth: false
+2026-12-15T15:51:11.8447134Z   check-latest: false
+2026-12-15T15:51:11.8451011Z   token: ***
+2026-12-15T15:51:11.8451272Z env:
+2026-12-15T15:51:11.8451506Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:11.8451786Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:11.8452109Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:11.8452670Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:51:11.8453234Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:11.8454222Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:11.8454724Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:11.8455086Z ##[endgroup]
+2026-12-15T15:51:12.0110063Z Attempting to download 24.22.3...
+2026-12-15T15:51:12.0278060Z (node:3872) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T15:51:12.0279099Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T15:51:12.5520841Z Acquiring 24.22.3 - x64 from https://github.com/actions/node-versions/releases/download/24.22.3-43134179821/node-24.22.3-win32-x64.7z
+2026-12-15T15:51:12.9924676Z Extracting ...
+2026-12-15T15:51:14.8035497Z Adding to the cache ...
+2026-12-15T15:51:18.3693549Z ##[group]Environment details
+2026-12-15T15:51:20.3653720Z node: v24.22.3
+2026-12-15T15:51:20.3654029Z npm: 11.19.1
+2026-12-15T15:51:20.3654216Z yarn: 1.22.22
+2026-12-15T15:51:20.3654810Z ##[endgroup]
+2026-12-15T15:51:20.3930746Z ##[group]Run actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+2026-12-15T15:51:20.3931207Z with:
+2026-12-15T15:51:20.3931416Z   global-json-file: Sorgenti/global.json
+2026-12-15T15:51:20.3931678Z   cache: false
+2026-12-15T15:51:20.3931852Z env:
+2026-12-15T15:51:20.3932028Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:20.3932251Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:20.3932525Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:20.3932991Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:51:20.3933454Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:20.3933881Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:20.3935073Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:20.3935396Z ##[endgroup]
+2026-12-15T15:51:20.5501111Z (node:1180) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T15:51:20.5502071Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T15:51:20.6720745Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\67a3573c9a986a3f9c594539f4ab511d57bb3ce9\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Runtime dotnet -Channel LTS
+2026-12-15T15:51:22.6143715Z dotnet-install: Downloaded file https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.16/dotnet-runtime-10.0.16-win-x64.zip size is 36983775 bytes.
+2026-12-15T15:51:22.6145923Z dotnet-install: Either downloaded or local package size can not be measured. One of them may be corrupted.
+2026-12-15T15:51:22.6172727Z dotnet-install: Extracting the archive.
+2026-12-15T15:51:23.4617570Z dotnet-install: Note that the script does not ensure your Windows version is supported during the installation.
+2026-12-15T15:51:23.4623521Z dotnet-install: To check the list of supported versions, go to https://learn.microsoft.com/dotnet/core/install/windows#supported-versions
+2026-12-15T15:51:23.4629330Z dotnet-install: Installed version is 10.0.16
+2026-12-15T15:51:23.4635649Z dotnet-install: Installation finished
+2026-12-15T15:51:23.6214103Z [command]"C:\Program Files\PowerShell\7\pwsh.exe" -NoLogo -Sta -NoProfile -NonInteractive -ExecutionPolicy Unrestricted -Command & 'D:\a\_actions\actions\setup-dotnet\67a3573c9a986a3f9c594539f4ab511d57bb3ce9\externals\install-dotnet.ps1' -SkipNonVersionedFiles -Channel 10.0
+2026-12-15T15:51:29.8308133Z dotnet-install: Downloaded file https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-win-x64.zip size is 303609984 bytes.
+2026-12-15T15:51:29.8316238Z dotnet-install: Either downloaded or local package size can not be measured. One of them may be corrupted.
+2026-12-15T15:51:29.8344328Z dotnet-install: Extracting the archive.
+2026-12-15T15:51:49.2516688Z dotnet-install: Note that the script does not ensure your Windows version is supported during the installation.
+2026-12-15T15:51:49.2521409Z dotnet-install: To check the list of supported versions, go to https://learn.microsoft.com/dotnet/core/install/windows#supported-versions
+2026-12-15T15:51:49.2527234Z dotnet-install: Installed version is 10.0.405
+2026-12-15T15:51:49.2533977Z dotnet-install: Installation finished
+2026-12-15T15:51:49.3153020Z ##[group]Run dotnet --info
+2026-12-15T15:51:49.3153372Z [36;1mdotnet --info[0m
+2026-12-15T15:51:49.3153656Z [36;1mpython -B -I tools/manifest_sorgente.py .[0m
+2026-12-15T15:51:49.3168586Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:51:49.3168985Z env:
+2026-12-15T15:51:49.3169172Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:49.3169428Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:49.3169728Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:49.3170212Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:51:49.3170691Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:49.3171104Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:49.3171523Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:49.3171859Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:51:49.3172146Z ##[endgroup]
+2026-12-15T15:51:49.8425843Z .NET SDK:
+2026-12-15T15:51:49.8426325Z  Version:           10.0.405
+2026-12-15T15:51:49.8426974Z  Commit:            13555f31c6
+2026-12-15T15:51:50.1077412Z  Workload version:  10.0.400-manifests.ad9f6d83
+2026-12-15T15:51:50.1090773Z  MSBuild version:   18.9.25+13555f31c
+2026-12-15T15:51:50.1091107Z 
+2026-12-15T15:51:50.1091867Z Runtime Environment:
+2026-12-15T15:51:50.1101863Z  OS Name:     Windows
+2026-12-15T15:51:50.1102302Z  OS Version:  10.0.20348
+2026-12-15T15:51:50.1112521Z  OS Platform: Windows
+2026-12-15T15:51:50.1178169Z  RID:         win-x64
+2026-12-15T15:51:50.1178715Z  Base Path:   C:\Program Files\dotnet\sdk\10.0.405\
+2026-12-15T15:51:50.1179131Z 
+2026-12-15T15:51:50.1179418Z .NET workloads installed:
+2026-12-15T15:51:50.4548885Z  [maui-windows]
+2026-12-15T15:51:50.4551984Z    Installation Source: VS 17.14.37906.3
+2026-12-15T15:51:50.4577520Z    Manifest Version:    10.0.0/10.0.100
+2026-12-15T15:51:50.4578944Z    Manifest Path:       C:\Program Files\dotnet\sdk-manifests\10.0.100\microsoft.net.sdk.maui\10.0.0\WorkloadManifest.json
+2026-12-15T15:51:50.4579728Z    Install Type:        FileBased
+2026-12-15T15:51:50.4579919Z 
+2026-12-15T15:51:50.4580026Z  [maccatalyst]
+2026-12-15T15:51:50.4580280Z    Installation Source: VS 17.14.37906.3
+2026-12-15T15:51:50.4580597Z    Manifest Version:    26.0.11017/10.0.100
+2026-12-15T15:51:50.4581271Z    Manifest Path:       C:\Program Files\dotnet\sdk-manifests\10.0.100\microsoft.net.sdk.maccatalyst\26.0.11017\WorkloadManifest.json
+2026-12-15T15:51:50.4581898Z    Install Type:        FileBased
+2026-12-15T15:51:50.4582066Z 
+2026-12-15T15:51:50.4582145Z  [ios]
+2026-12-15T15:51:50.4582366Z    Installation Source: VS 17.14.37906.3
+2026-12-15T15:51:50.4582676Z    Manifest Version:    26.0.11017/10.0.100
+2026-12-15T15:51:50.4583276Z    Manifest Path:       C:\Program Files\dotnet\sdk-manifests\10.0.100\microsoft.net.sdk.ios\26.0.11017\WorkloadManifest.json
+2026-12-15T15:51:50.4583857Z    Install Type:        FileBased
+2026-12-15T15:51:50.4584021Z 
+2026-12-15T15:51:50.4584108Z  [android]
+2026-12-15T15:51:50.4584332Z    Installation Source: VS 17.14.37906.3
+2026-12-15T15:51:50.4584628Z    Manifest Version:    36.1.2/10.0.100
+2026-12-15T15:51:50.4585222Z    Manifest Path:       C:\Program Files\dotnet\sdk-manifests\10.0.100\microsoft.net.sdk.android\36.1.2\WorkloadManifest.json
+2026-12-15T15:51:50.4585803Z    Install Type:        FileBased
+2026-12-15T15:51:50.4585963Z 
+2026-12-15T15:51:50.4586067Z  [wasm-tools]
+2026-12-15T15:51:50.4586313Z    Installation Source: VS 17.14.37906.3
+2026-12-15T15:51:50.4586598Z    Manifest Version:    10.0.115/10.0.100
+2026-12-15T15:51:50.4587325Z    Manifest Path:       C:\Program Files\dotnet\sdk-manifests\10.0.100\microsoft.net.workload.mono.toolchain.current\10.0.115\WorkloadManifest.json
+2026-12-15T15:51:50.4587997Z    Install Type:        FileBased
+2026-12-15T15:51:50.4588152Z 
+2026-12-15T15:51:50.4590526Z Configured to use workload sets when installing new manifests.
+2026-12-15T15:51:50.4591261Z No workload sets are installed. Run "dotnet workload restore" to install a workload set.
+2026-12-15T15:51:51.0872034Z 
+2026-12-15T15:51:51.0872507Z Host:
+2026-12-15T15:51:51.0872859Z   Version:      11.0.0
+2026-12-15T15:51:51.0873230Z   Architecture: x64
+2026-12-15T15:51:51.0873579Z   Commit:       297acf930f
+2026-12-15T15:51:51.0873847Z 
+2026-12-15T15:51:51.0874027Z .NET SDKs installed:
+2026-12-15T15:51:51.0874409Z   8.0.134 [C:\Program Files\dotnet\sdk]
+2026-12-15T15:51:51.0874868Z   8.0.206 [C:\Program Files\dotnet\sdk]
+2026-12-15T15:51:51.0875325Z   8.0.319 [C:\Program Files\dotnet\sdk]
+2026-12-15T15:51:51.0875782Z   8.0.428 [C:\Program Files\dotnet\sdk]
+2026-12-15T15:51:51.0876243Z   9.0.124 [C:\Program Files\dotnet\sdk]
+2026-12-15T15:51:51.0876687Z   9.0.205 [C:\Program Files\dotnet\sdk]
+2026-12-15T15:51:51.0877500Z   9.0.321 [C:\Program Files\dotnet\sdk]
+2026-12-15T15:51:51.0877954Z   10.0.115 [C:\Program Files\dotnet\sdk]
+2026-12-15T15:51:51.0878424Z   10.0.204 [C:\Program Files\dotnet\sdk]
+2026-12-15T15:51:51.0878910Z   10.0.303 [C:\Program Files\dotnet\sdk]
+2026-12-15T15:51:51.0879382Z   10.0.404 [C:\Program Files\dotnet\sdk]
+2026-12-15T15:51:51.0879836Z   10.0.405 [C:\Program Files\dotnet\sdk]
+2026-12-15T15:51:51.0880291Z   11.0.100 [C:\Program Files\dotnet\sdk]
+2026-12-15T15:51:51.0880668Z 
+2026-12-15T15:51:51.0881172Z .NET runtimes installed:
+2026-12-15T15:51:51.0881911Z   Microsoft.AspNetCore.App 6.0.48 [C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App]
+2026-12-15T15:51:51.0883029Z   Microsoft.AspNetCore.App 8.0.6 [C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App]
+2026-12-15T15:51:51.0884129Z   Microsoft.AspNetCore.App 8.0.22 [C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App]
+2026-12-15T15:51:51.0885222Z   Microsoft.AspNetCore.App 8.0.34 [C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App]
+2026-12-15T15:51:51.0886317Z   Microsoft.AspNetCore.App 9.0.6 [C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App]
+2026-12-15T15:51:51.0887385Z   Microsoft.AspNetCore.App 9.0.23 [C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App]
+2026-12-15T15:51:51.0888592Z   Microsoft.AspNetCore.App 10.0.8 [C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App]
+2026-12-15T15:51:51.0889749Z   Microsoft.AspNetCore.App 10.0.11 [C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App]
+2026-12-15T15:51:51.0890923Z   Microsoft.AspNetCore.App 10.0.15 [C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App]
+2026-12-15T15:51:51.0892079Z   Microsoft.AspNetCore.App 10.0.16 [C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App]
+2026-12-15T15:51:51.0893320Z   Microsoft.AspNetCore.App 11.0.0 [C:\Program Files\dotnet\shared\Microsoft.AspNetCore.App]
+2026-12-15T15:51:51.0894429Z   Microsoft.NETCore.App 6.0.48 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+2026-12-15T15:51:51.0895529Z   Microsoft.NETCore.App 8.0.6 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+2026-12-15T15:51:51.0896551Z   Microsoft.NETCore.App 8.0.22 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+2026-12-15T15:51:51.0899017Z   Microsoft.NETCore.App 8.0.34 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+2026-12-15T15:51:51.0900515Z   Microsoft.NETCore.App 9.0.6 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+2026-12-15T15:51:51.0901833Z   Microsoft.NETCore.App 9.0.23 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+2026-12-15T15:51:51.0903417Z   Microsoft.NETCore.App 10.0.8 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+2026-12-15T15:51:51.0904729Z   Microsoft.NETCore.App 10.0.11 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+2026-12-15T15:51:51.0905977Z   Microsoft.NETCore.App 10.0.15 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+2026-12-15T15:51:51.0907184Z   Microsoft.NETCore.App 10.0.16 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+2026-12-15T15:51:51.0908522Z   Microsoft.NETCore.App 11.0.0 [C:\Program Files\dotnet\shared\Microsoft.NETCore.App]
+2026-12-15T15:51:51.0910758Z   Microsoft.WindowsDesktop.App 8.0.6 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+2026-12-15T15:51:51.0912046Z   Microsoft.WindowsDesktop.App 8.0.22 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+2026-12-15T15:51:51.0913248Z   Microsoft.WindowsDesktop.App 8.0.34 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+2026-12-15T15:51:51.0914490Z   Microsoft.WindowsDesktop.App 9.0.6 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+2026-12-15T15:51:51.0915679Z   Microsoft.WindowsDesktop.App 9.0.23 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+2026-12-15T15:51:51.0916877Z   Microsoft.WindowsDesktop.App 10.0.8 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+2026-12-15T15:51:51.0918150Z   Microsoft.WindowsDesktop.App 10.0.11 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+2026-12-15T15:51:51.0919422Z   Microsoft.WindowsDesktop.App 10.0.15 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+2026-12-15T15:51:51.0920661Z   Microsoft.WindowsDesktop.App 10.0.16 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+2026-12-15T15:51:51.0921888Z   Microsoft.WindowsDesktop.App 11.0.0 [C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App]
+2026-12-15T15:51:51.0922565Z 
+2026-12-15T15:51:51.0922762Z Other architectures found:
+2026-12-15T15:51:51.0923185Z   x86   [C:\Program Files (x86)\dotnet]
+2026-12-15T15:51:51.0924837Z     registered at [HKLM\SOFTWARE\dotnet\Setup\InstalledVersions\x86\InstallLocation]
+2026-12-15T15:51:51.0925413Z 
+2026-12-15T15:51:51.0925604Z Environment variables:
+2026-12-15T15:51:51.0926043Z   DOTNET_CLI_TELEMETRY_OPTOUT              [1]
+2026-12-15T15:51:51.0926582Z   DOTNET_MULTILEVEL_LOOKUP                 [0]
+2026-12-15T15:51:51.0927088Z   DOTNET_NOLOGO                            [1]
+2026-12-15T15:51:51.0927692Z   DOTNET_ROOT                              [C:\Program Files\dotnet]
+2026-12-15T15:51:51.0928319Z   DOTNET_SKIP_FIRST_TIME_EXPERIENCE        [1]
+2026-12-15T15:51:51.0928663Z 
+2026-12-15T15:51:51.0928820Z global.json file:
+2026-12-15T15:51:51.0929254Z   D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\global.json
+2026-12-15T15:51:51.0929634Z 
+2026-12-15T15:51:51.0929763Z Learn more:
+2026-12-15T15:51:51.0930092Z   https://aka.ms/dotnet/info
+2026-12-15T15:51:51.0930351Z 
+2026-12-15T15:51:51.0930487Z Download .NET:
+2026-12-15T15:51:51.0930857Z   https://aka.ms/dotnet/download
+2026-12-15T15:51:53.5424866Z 839390502497b81a591f00fa7324f0faeb909eecd265bab6dd02b6e7c9d77bc8
+2026-12-15T15:51:53.6414298Z ##[group]Run python -m pip install --no-input -r tools/requirements-fixture.txt
+2026-12-15T15:51:53.6415000Z [36;1mpython -m pip install --no-input -r tools/requirements-fixture.txt[0m
+2026-12-15T15:51:53.6415463Z [36;1mpython tools/ensure_fixture.py[0m
+2026-12-15T15:51:53.6430739Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:51:53.6431144Z env:
+2026-12-15T15:51:53.6431331Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:53.6431570Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:53.6431851Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:53.6432318Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:51:53.6432773Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:53.6433199Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:53.6433659Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:53.6433996Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:51:53.6434239Z ##[endgroup]
+2026-12-15T15:51:56.8462586Z Collecting pyproj==3.7.2 (from -r tools/requirements-fixture.txt (line 2))
+2026-12-15T15:51:56.8864510Z   Downloading pyproj-3.7.2-cp313-cp313-win_amd64.whl.metadata (31 kB)
+2026-12-15T15:51:56.9580394Z Collecting certifi (from pyproj==3.7.2->-r tools/requirements-fixture.txt (line 2))
+2026-12-15T15:51:56.9667431Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-15T15:51:56.9982607Z Downloading pyproj-3.7.2-cp313-cp313-win_amd64.whl (6.3 MB)
+2026-12-15T15:51:57.1141142Z    ---------------------------------------- 6.3/6.3 MB 59.6 MB/s  0:00:00
+2026-12-15T15:51:57.1192485Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-15T15:51:57.3254741Z Installing collected packages: certifi, pyproj
+2026-12-15T15:51:57.6402258Z 
+2026-12-15T15:51:57.6415753Z Successfully installed certifi-2026.11.20 pyproj-3.7.2
+2026-12-15T15:51:57.6438080Z 
+2026-12-15T15:51:57.6440760Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-15T15:51:57.6441660Z [notice] To update, run: python.exe -m pip install --upgrade pip
+2026-12-15T15:51:57.7918836Z Fixture presente: D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\fixtures\management_synthetic_2025.sqlite
+2026-12-15T15:51:57.8146049Z ##[group]Run npm ci --no-audit --no-fund
+2026-12-15T15:51:57.8146467Z [36;1mnpm ci --no-audit --no-fund[0m
+2026-12-15T15:51:57.8146772Z [36;1mnpm run build[0m
+2026-12-15T15:51:57.8162004Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:51:57.8162405Z env:
+2026-12-15T15:51:57.8162592Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:51:57.8162827Z   DOTNET_NOLOGO: 1
+2026-12-15T15:51:57.8163119Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:57.8163753Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:51:57.8164232Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:57.8164660Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:57.8165074Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:51:57.8165420Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:51:57.8165696Z ##[endgroup]
+2026-12-15T15:52:05.7018622Z 
+2026-12-15T15:52:05.7019204Z added 86 packages in 7s
+2026-12-15T15:52:05.7030971Z npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+2026-12-15T15:52:05.7031737Z npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+2026-12-15T15:52:05.7032170Z npm warn install-scripts
+2026-12-15T15:52:05.7032816Z npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-12-15T15:52:07.5821729Z 
+2026-12-15T15:52:07.5822410Z > swissfm-geo-maplibre-net10@0.4.44-dev.24 build
+2026-12-15T15:52:07.5824017Z > node -e "require('fs').mkdirSync('public/assets',{recursive:true});require('fs').copyFileSync('node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs','public/assets/maplibre-gl-worker.mjs')" && tsc --noEmit && vite build
+2026-12-15T15:52:07.5825063Z 
+2026-12-15T15:52:11.8787873Z [36mvite v7.3.7 [32mbuilding client environment for production...[36m[39m
+2026-12-15T15:52:11.9909734Z transforming...
+2026-12-15T15:52:18.1855050Z [32m✓[39m 1166 modules transformed.
+2026-12-15T15:52:18.5448644Z rendering chunks...
+2026-12-15T15:52:19.1648305Z computing gzip size...
+2026-12-15T15:52:19.2097910Z [2mdist/[22m[32mindex.html                      [39m[1m[2m  101.69 kB[22m[1m[22m[2m │ gzip:  21.66 kB[22m
+2026-12-15T15:52:19.2100260Z [2mdist/[22m[35massets/index-DDQG-Iqo.css       [39m[1m[2m  266.54 kB[22m[1m[22m[2m │ gzip:  46.75 kB[22m
+2026-12-15T15:52:19.2102624Z [2mdist/[22m[36massets/visual-data-BiozceLg.js  [39m[1m[2m    0.62 kB[22m[1m[22m[2m │ gzip:   0.36 kB[22m
+2026-12-15T15:52:19.2104777Z [2mdist/[22m[36massets/expression-Bl_GL2tO.js   [39m[1m[2m    1.19 kB[22m[1m[22m[2m │ gzip:   0.51 kB[22m
+2026-12-15T15:52:19.2105874Z [33m
+2026-12-15T15:52:19.2106543Z (!) Some chunks are larger than 500 kB after minification. Consider:
+2026-12-15T15:52:19.2107507Z - Using dynamic import() to code-split the application
+2026-12-15T15:52:19.2109047Z - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+2026-12-15T15:52:19.2110699Z - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+2026-12-15T15:52:19.2112137Z [2mdist/[22m[36massets/webgpu-CP-1ZgY3.js       [39m[1m[2m   16.75 kB[22m[1m[22m[2m │ gzip:   5.00 kB[22m
+2026-12-15T15:52:19.2113622Z [2mdist/[22m[36massets/webgl-DuoozcxI.js        [39m[1m[2m   19.03 kB[22m[1m[22m[2m │ gzip:   6.67 kB[22m
+2026-12-15T15:52:19.2115243Z [2mdist/[22m[36massets/proximity-skHYp-od.js    [39m[1m[2m  292.14 kB[22m[1m[22m[2m │ gzip:  67.18 kB[22m
+2026-12-15T15:52:19.2117396Z [2mdist/[22m[36massets/map-effects-DZzrfhn0.js  [39m[1m[33m  833.89 kB[39m[22m[2m │ gzip: 233.36 kB[22m
+2026-12-15T15:52:19.2118437Z [2mdist/[22m[36massets/index-Bf-cG2xK.js        [39m[1m[33m1,587.85 kB[39m[22m[2m │ gzip: 458.12 kB[22m
+2026-12-15T15:52:19.2121028Z [32m✓ built in 7.35s[39m
+2026-12-15T15:52:19.4843123Z ##[group]Run dotnet restore SwissFm.sln
+2026-12-15T15:52:19.4843499Z [36;1mdotnet restore SwissFm.sln[0m
+2026-12-15T15:52:19.4858104Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:52:19.4858510Z env:
+2026-12-15T15:52:19.4858705Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:52:19.4858941Z   DOTNET_NOLOGO: 1
+2026-12-15T15:52:19.4859220Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:19.4859859Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:52:19.4860330Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:19.4860751Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:19.4861167Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:19.4861504Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:52:19.4861752Z ##[endgroup]
+2026-12-15T15:52:20.9558862Z   Determining projects to restore...
+2026-12-15T15:52:21.7740553Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Domain\SwissFm.Domain.csproj (in 135 ms).
+2026-12-15T15:52:21.7748966Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Analisi\SwissFm.Analisi.csproj (in 135 ms).
+2026-12-15T15:52:29.4725446Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Geo\SwissFm.Geo.csproj (in 7.86 sec).
+2026-12-15T15:52:29.4738810Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Application\SwissFm.Application.csproj (in 7.66 sec).
+2026-12-15T15:52:29.4740323Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Api\SwissFm.Api.csproj (in 7.86 sec).
+2026-12-15T15:52:29.4741713Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Collector\SwissFm.Collector.csproj (in 7.66 sec).
+2026-12-15T15:52:29.4834584Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Infrastructure\SwissFm.Infrastructure.csproj (in 5 ms).
+2026-12-15T15:52:29.4866784Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\tests\SwissFm.ContractChecks\SwissFm.ContractChecks.csproj (in 7 ms).
+2026-12-15T15:52:29.5412730Z ##[group]Run powershell -ExecutionPolicy Bypass -File tools/verify_dependencies.ps1
+2026-12-15T15:52:29.5413430Z [36;1mpowershell -ExecutionPolicy Bypass -File tools/verify_dependencies.ps1[0m
+2026-12-15T15:52:29.5558319Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-15T15:52:29.5558817Z env:
+2026-12-15T15:52:29.5559101Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:52:29.5559434Z   DOTNET_NOLOGO: 1
+2026-12-15T15:52:29.5559832Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:29.5560513Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:52:29.5561245Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:29.5561854Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:29.5562453Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:29.5563158Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:52:29.5563513Z ##[endgroup]
+2026-12-15T15:52:34.5463608Z   Determining projects to restore...
+2026-12-15T15:52:35.1072012Z   All projects are up-to-date for restore.
+2026-12-15T15:52:36.3852880Z PASS native SQLite NuGet dependency: SQLitePCLRaw.lib.e_sqlite3/2.1.14
+2026-12-15T15:52:36.4242126Z PASS native SQLite NuGet dependency: SQLitePCLRaw.lib.e_sqlite3/2.1.14
+2026-12-15T15:52:36.4289220Z PASS native SQLite NuGet dependency: SQLitePCLRaw.lib.e_sqlite3/2.1.14
+2026-12-15T15:52:36.4342488Z PASS native SQLite NuGet dependency: SQLitePCLRaw.lib.e_sqlite3/2.1.14
+2026-12-15T15:52:36.4401142Z PASS native SQLite NuGet dependency: SQLitePCLRaw.lib.e_sqlite3/2.1.14
+2026-12-15T15:52:36.4431958Z PASS native SQLite NuGet dependency: SQLitePCLRaw.lib.e_sqlite3/2.1.14
+2026-12-15T15:52:36.4446523Z PASS no SQLitePCLRaw.lib.e_sqlite3 <= 2.1.11 in resolved graph
+2026-12-15T15:52:36.4455845Z Run dotnet list SwissFm.sln package --vulnerable --include-transitive for the full advisory scan.
+2026-12-15T15:52:36.7140170Z ##[group]Run dotnet build SwissFm.sln -c Release --no-restore -warnaserror
+2026-12-15T15:52:36.7140854Z [36;1mdotnet build SwissFm.sln -c Release --no-restore -warnaserror[0m
+2026-12-15T15:52:36.7155785Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:52:36.7156185Z env:
+2026-12-15T15:52:36.7156366Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:52:36.7156755Z   DOTNET_NOLOGO: 1
+2026-12-15T15:52:36.7157485Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:36.7158345Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:52:36.7159177Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:36.7159923Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:36.7160582Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:52:36.7160928Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:52:36.7161217Z ##[endgroup]
+2026-12-15T15:52:41.5479409Z   SwissFm.Domain -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Domain\bin\Release\net10.0\SwissFm.Domain.dll
+2026-12-15T15:52:41.6629958Z   SwissFm.Analisi -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Analisi\bin\Release\net10.0\SwissFm.Analisi.dll
+2026-12-15T15:52:42.3537089Z   SwissFm.Infrastructure -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Infrastructure\bin\Release\net10.0\SwissFm.Infrastructure.dll
+2026-12-15T15:52:45.1785135Z   SwissFm.Geo -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Geo\bin\Release\net10.0\SwissFm.Geo.dll
+2026-12-15T15:52:45.9252524Z   SwissFm.Application -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Application\bin\Release\net10.0\SwissFm.Application.dll
+2026-12-15T15:53:27.5471914Z   SwissFm.Api -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Api\bin\Release\net10.0\SwissFm.Api.dll
+2026-12-15T15:53:27.5814536Z   SwissFm.Collector -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Collector\bin\Release\net10.0\SwissFm.Raccoglitore.dll
+2026-12-15T15:53:27.6626245Z   SwissFm.ContractChecks -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\tests\SwissFm.ContractChecks\bin\Release\net10.0\SwissFm.ContractChecks.dll
+2026-12-15T15:53:27.6968743Z 
+2026-12-15T15:53:27.6977235Z Build succeeded.
+2026-12-15T15:53:27.6978509Z     0 Warning(s)
+2026-12-15T15:53:27.6978910Z     0 Error(s)
+2026-12-15T15:53:27.6981358Z 
+2026-12-15T15:53:27.6981877Z Time Elapsed 00:00:50.71
+2026-12-15T15:53:27.7447713Z ##[group]Run dotnet run -c Release --no-build --project tests/SwissFm.ContractChecks
+2026-12-15T15:53:27.7448409Z [36;1mdotnet run -c Release --no-build --project tests/SwissFm.ContractChecks[0m
+2026-12-15T15:53:27.7464651Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T15:53:27.7465437Z env:
+2026-12-15T15:53:27.7465743Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T15:53:27.7466160Z   DOTNET_NOLOGO: 1
+2026-12-15T15:53:27.7466652Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:27.7467497Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T15:53:27.7468358Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:27.7469125Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:27.7469903Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T15:53:27.7470575Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T15:53:27.7471019Z ##[endgroup]
+2026-12-15T15:53:28.8666864Z PASS Money 100.00 => 10000 rappen
+2026-12-15T15:53:28.8669231Z PASS Money CHF separators
+2026-12-15T15:53:28.8675221Z PASS Money rejects milli-rappen
+2026-12-15T15:53:28.8677851Z PASS Money rejects negative unless credit
+2026-12-15T15:53:28.8678482Z PASS Money handles credit notes
+2026-12-15T15:53:28.8782926Z PASS Unicode MÜLLER=Müller
+2026-12-15T15:53:28.8783722Z PASS Unicode Straße=STRASSE
+2026-12-15T15:53:28.8846944Z PASS Unicode fullwidth NFKC
+2026-12-15T15:53:28.8865487Z PASS Unicode golden cases
+2026-12-15T15:53:28.9812163Z PASS Certified ledger signature byte parity
+2026-12-15T15:53:29.0579036Z PASS Portfolio overview null-vs-zero and certified 100 CHF
+2026-12-15T15:53:29.0606932Z PASS Cross-portfolio access denied by membership
+2026-12-15T15:53:29.0693272Z PASS Cartography LV95 entry accepts Swiss digit-grouping
+2026-12-15T15:53:29.0704605Z PASS Cartography WGS84 supports both input orders
+2026-12-15T15:53:29.0709204Z PASS Cartography invalid and ambiguous coordinates rejected
+2026-12-15T15:53:29.0712572Z SKIP Cartography bbox category totals conserve REA point population: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:29.0726112Z PASS REA map filter validation rejects inconsistent numeric ranges
+2026-12-15T15:53:29.0727871Z SKIP REA viewport filter count matches area summary after construction/SUP/category filtering: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:29.0729828Z SKIP REA points include real construction year and null-safe SUP metadata: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:29.0731266Z PASS Swiss map approximation for sample LV95
+2026-12-15T15:53:29.2408589Z PASS SQLite busy lock and concurrent meter insert
+2026-12-15T15:53:29.7459790Z PASS Existing Python scrypt password is NOT silently accepted
+2026-12-15T15:53:29.7461272Z SKIP GeoPackage read-only status / 197857 buildings: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:29.7462887Z SKIP Geo viewport GRID covers all visible buildings: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:29.7464602Z SKIP Geo viewport and area summary use identical WGS84 membership: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:29.7466374Z SKIP Small cluster limit never hides visible REA buildings: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:29.7467924Z SKIP Geo viewport BUILDINGS returns EGIDs at high zoom: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:29.7470192Z PASS REA civic key normalizes suffix and punctuation
+2026-12-15T15:53:29.7471453Z SKIP REA professional search Via Casoro 14 -> EGID 728736: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:29.7473000Z SKIP REA professional search Via Campagna 15 Camorino: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:29.7474565Z SKIP REA EGID exact search returns street and house number: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:29.7478451Z SKIP REA fuzzy Lugao proposes Lugano: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:29.7479893Z SKIP REA address pagination and count invariants: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:29.7495498Z PASS REA search rejects invalid page and blank request
+2026-12-15T15:53:29.7538642Z PASS Geo viewport rejects invalid coordinates
+2026-12-15T15:53:35.6547689Z PASS Fresh installation: admin bootstrap + session + second bootstrap denied
+2026-12-15T15:53:35.8202207Z PASS Same building in two portfolios never shares private document scope
+2026-12-15T15:53:35.8216995Z   runtime sqlite_version()=3.54.0
+2026-12-15T15:53:35.8218615Z PASS Native SQLite runtime >= 3.50.2
+2026-12-15T15:53:35.8257655Z PASS Login limiter stops concurrent bursts per user
+2026-12-15T15:53:36.5411474Z PASS Password reset revokes .NET sessions, including previous valid token
+2026-12-15T15:53:36.7030588Z PASS Invoice: scope, rappen, four eyes, idempotency and review
+2026-12-15T15:53:36.7032121Z SKIP Building dossier: EGID, official Casoro 14 and municipal identity: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:36.7034053Z SKIP Building dossier: category/status translated from official REA codes: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:36.7035944Z SKIP Building dossier: estimated SUP/SP and registered SAB are not certified: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:36.7037879Z SKIP Building dossier: dwelling aggregation does not expose unit identities: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:36.7039528Z SKIP Building dossier: energy codes, origin and date: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:36.7041097Z SKIP Building dossier: data quality, geometry and source provenance: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:36.7043218Z SKIP Building dossier: idempotent GET and coherent address membership: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:36.7066398Z PASS Building dossier: bad EGID rejected
+2026-12-15T15:53:36.7067458Z SKIP Building dossier: missing EGID rejected: trusted GeoPackage absent (source-only build)
+2026-12-15T15:53:37.2354943Z PASS FM 0.3.0 maintenance state machine, idempotency, 4-eyes and ACL
+2026-12-15T15:53:37.4101704Z PASS FM 0.3.0 separate budget approvals and evidence integrity
+2026-12-15T15:53:37.6866107Z PASS FM 0.3.0 asset specs, contract terms and meter indexes
+2026-12-15T15:53:37.7739900Z PASS FM 0.3.0 completed controls are not overdue
+2026-12-15T15:53:38.1119029Z PASS FM 0.3.1 telemetry integration: devices, channels, samples, ACL, UTC and consumption
+2026-12-15T15:53:38.5765469Z PASS FM 0.3.2 approved alarms, rising edges, four eyes and work orders
+2026-12-15T15:53:38.8463081Z PASS FM 0.3.3 15-minute load profiles, incomplete coverage and comparability
+2026-12-15T15:53:39.7700712Z   ledger equivalence compared 1 accepted postings
+2026-12-15T15:53:40.9334979Z PASS FM 0.3.5 portfolio orders, detail, timeline, alarms, plans, controls and ACL
+2026-12-15T15:53:41.1900050Z PASS FM 0.3.6 display_name migration, validation, me endpoint and ACL
+2026-12-15T15:53:41.1913855Z PASS Swiss format CHF grouping, dates and CSV formula injection
+2026-12-15T15:53:41.5688437Z PASS FM 0.3.15 costs board: totals match confirmed OPEX, ACL non-member/analyst/anonymous
+2026-12-15T15:53:41.8415892Z PASS FM 0.4.0 energy overview: totals match SQL, ACL non-member/analyst/anonymous
+2026-12-15T15:53:41.8436604Z      scarto massimo LV95→WGS84: 0.015 m (Angolo nord-est)
+2026-12-15T15:53:41.8438083Z PASS GEO LV95→WGS84: 14 reference points within 5 cm of swisstopo REFRAME
+2026-12-15T15:53:41.8439225Z      scarto massimo WGS84→LV95: 0.016 m (Angolo nord-est)
+2026-12-15T15:53:41.8440555Z PASS GEO WGS84→LV95: 14 reference points within 5 cm of swisstopo REFRAME
+2026-12-15T15:53:41.8451246Z      scarto massimo andata e ritorno: 1.3 mm
+2026-12-15T15:53:41.8453726Z PASS GEO round trip LV95→WGS84→LV95 stays within 5 mm on a 25 km grid over Switzerland
+2026-12-15T15:53:41.8497245Z PASS GEO coordinate input: accepted forms give the same point, with the method declared
+2026-12-15T15:53:41.8504635Z PASS GEO coordinate input: everything else is refused with a sentence, never guessed
+2026-12-15T15:53:41.8576389Z PASS GEO EGID: invalid numbers never reach the register
+2026-12-15T15:53:41.8753056Z PASS GEO EGID: a building is read as the register gives it
+2026-12-15T15:53:41.8770912Z PASS GEO EGID: not in the register → not found (null / 404), and a longer EGID that only contains the digits is ignored
+2026-12-15T15:53:41.8968045Z PASS GEO duplicates: several entrances of one EGID are one building with its official address
+2026-12-15T15:53:47.9078264Z PASS GEO duplicates: one EGID is one row in the database, shared by portfolios, never twice in the same one
+2026-12-15T15:53:47.9110598Z PASS GEO anomalies: unusable building point → entrance point, declared; both unusable → no position at all
+2026-12-15T15:53:47.9125596Z PASS GEO anomalies: impossible attributes are dropped, not repaired; missing ones stay missing
+2026-12-15T15:53:47.9275642Z PASS GEO service down: every failure is an explicit error, never 'not found' and never data
+2026-12-15T15:53:47.9338400Z PASS GEO service down: search and sheet fail the same way; a short query asks nothing
+2026-12-15T15:53:47.9353304Z PASS GEO service limits: the 16th request in a minute is refused locally (429); repeated questions cost nothing
+2026-12-15T15:53:47.9422627Z PASS GEO search: addresses are read exactly; the postal locality is never presented as the municipality
+2026-12-15T15:53:47.9429197Z PASS GEO search: what counts as an EGID
+2026-12-15T15:53:47.9514474Z PASS DIAG statistics: median, robust spread and Theil–Sen trend give the textbook values
+2026-12-15T15:53:53.7313426Z PASS DIAG empty portfolio: every rule says 'insufficient data' with its reason, and nothing is reported
+2026-12-15T15:54:00.9211199Z PASS DIAG meters: a jump is reported with value, median and threshold; normal variation and short history are not
+2026-12-15T15:54:07.5555793Z PASS DIAG missing readings: late meters, holes between periods, silent channels and thin coverage
+2026-12-15T15:54:16.8229994Z PASS DIAG unusual expenses: an invoice far above its own history, and a budget overrun; ordinary invoices and investments are not
+2026-12-15T15:54:23.1002657Z PASS DIAG repeated maintenance: three corrective orders on one asset or with one title in twelve months
+2026-12-15T15:54:29.6776838Z PASS DIAG deadlines: overdue open orders per building, punctuality below 80%, orders open far longer than usual; drafts are not counted
+2026-12-15T15:54:37.9066211Z PASS DIAG spending against use: cost up and use flat is reported; cost and use moving together is not; a half-read year gives no result
+2026-12-15T15:54:44.6767329Z PASS DIAG outside working hours: night and weekend load compared with working hours, in Swiss time
+2026-12-15T15:54:52.7115026Z PASS DIAG slow drift: a steady rise of a few percent a period is found although no single period stands out
+2026-12-15T15:55:00.3924870Z PASS DIAG billing: double entry, total against lines, over-allocation, future date, late invoice, same period twice, unverified
+2026-12-15T15:55:07.0289336Z PASS DIAG scope: one building, another portfolio, read-only users and private channels
+2026-12-15T15:55:19.3767705Z PASS DIAG volume: at most 40 findings per rule are listed, the total is still declared
+2026-12-15T15:55:19.3831276Z PASS REA compare: identical data gives no difference; values never recorded are proposed as new, not as errors
+2026-12-15T15:55:19.3843626Z PASS REA compare: each kind of change is found, with the right default and severity
+2026-12-15T15:55:19.3852149Z PASS REA compare: what the register does not give is never proposed, and never erases a stored value
+2026-12-15T15:55:25.8381508Z PASS REA service: check, apply, keep, history — and every refusal
+2026-12-15T15:55:32.2323100Z PASS INVOICE reject: a colleague rejects with a reason, the author withdraws; nothing is deleted and the number is free again
+2026-12-15T15:55:38.7740765Z PASS INVOICE window: suppliers and contracts are proposed only from this portfolio and this building
+2026-12-15T15:55:45.0565148Z PASS INVOICE duplicates: the warning finds the same number and the same amount nearby, only inside the user's portfolio
+2026-12-15T15:55:45.0586734Z PASS CONTRACT notice date: tacit renewal, term by term
+2026-12-15T15:55:45.0593079Z PASS CONTRACT notice date: notice effective at the end of a month, a quarter or a year
+2026-12-15T15:55:45.0596145Z PASS CONTRACT notice date: contracts that end, that must be renewed, that have expired
+2026-12-15T15:55:45.0602244Z PASS CONTRACT notice date: when a piece of data is missing nothing is computed, and the missing piece is named
+2026-12-15T15:55:51.5281063Z PASS CONTRACT list and editing: three groups, nothing disappears; roles and portfolios are respected
+2026-12-15T15:55:51.5300292Z PASS CONTRACT reminders: steps at 90, 30 and 7 days, exact at the boundaries
+2026-12-15T15:55:58.1109046Z PASS CONTRACT reminders in the list: counted by step; incomplete contracts counted apart; each user sees only their portfolio
+2026-12-15T15:56:05.1067947Z PASS CONTRACT decision: renew, terminate, renegotiate; a sent notice ends the contract; nothing is overwritten
+2026-12-15T15:56:11.1986429Z PASS METER reading: a date after today is refused; today and the past are accepted
+2026-12-15T15:56:17.6535462Z PASS METER reading: one entered by mistake can be annulled; a meter blocked by an old future reading works again
+2026-12-15T15:56:24.3627673Z PASS CONTRACT one rule: the number at the top equals the reminders of the list; the invoice window proposes the contracts that run today
+2026-12-15T15:56:30.4181077Z PASS MESSAGES a refused request names the field in words; a missing thing names its kind and number, the same way in another portfolio
+2026-12-15T15:56:36.3457977Z PASS MESSAGES an empty database file counts as absent; a copy never overwrites a file, and says so in Italian
+2026-12-15T15:56:43.9041405Z PASS APPROVALS full list: pages add up to the total, in the order of Oggi, own portfolio only, bad parameters refused
+2026-12-15T15:56:58.4290274Z PASS CHOICES lists of the building sheet: only this building and this portfolio, own drafts marked, another portfolio refused
+2026-12-15T15:56:58.4418875Z PASS INPUT texts: no control characters, a line break only where a text has several lines, no text without a limit
+2026-12-15T15:57:04.6627025Z PASS INPUT dates and years: at most 30 years ahead, the end of a contract 100; a sent date fits its term; lengths and allocation method
+2026-12-15T15:57:11.1670317Z PASS INPUT sent date of a notice: within the running period or the one before, not years earlier
+2026-12-15T15:57:17.1925147Z PASS V0419-5 database state: absent, empty, damaged, no base tables, to upgrade, current
+2026-12-15T15:57:23.1585737Z PASS V0419-5 start-up refuses a file without the base tables (it used to return in silence and end in "ready")
+2026-12-15T15:57:29.1827651Z PASS V0419-5 a copy that cannot be written blames the destination, in Italian, and leaves nothing behind
+2026-12-15T15:57:29.1841130Z PASS CONTRACT v0.4.19 first period from the start: 29.02 and the 31st end on the last day of the month; ordinary days unchanged
+2026-12-15T15:57:29.1853870Z PASS CONTRACT v0.4.19 previous term and oldest sending date, computed by the same function as the terms, for the four rules
+2026-12-15T15:57:36.5776364Z PASS CONTRACT v0.4.19 oldest sending date: exact day before / day of, three renewal and notice combinations and the four rules
+2026-12-15T15:57:42.7515586Z PASS CONTRACT v0.4.19/v0.4.29 late notice: needs reception date and proof, a notice received after the last day is refused, it waits for a second person; ends on that term; can be taken back
+2026-12-15T15:57:48.8355253Z PASS CONTRACT v0.4.19/v0.4.29 late notice, the term before the last one passed: refused even with reception and proof, nothing changes; the last one passed is accepted (pending)
+2026-12-15T15:57:55.3514588Z PASS CONTRACT v0.4.19 words: one word for an ended contract; a decision to let renew says nothing about sending; running flag and not yet started
+2026-12-15T15:58:01.2673920Z PASS v0.4.19 telemetry: a period ending in the future is accepted and shows the reading of today
+2026-12-15T15:58:07.2648133Z PASS v0.4.19 telemetry: an inverted period has its own sentence; a reading in the future is still refused
+2026-12-15T15:58:13.2724218Z PASS v0.4.19 telemetry: readings and dates before 2000 are refused with a sentence
+2026-12-15T15:58:19.2806788Z PASS v0.4.19 telemetry: messages name fields in words, not with internal names
+2026-12-15T15:58:25.2767305Z PASS v0.4.19 energy: 31 Swiss calendar days with the change of time pass, 32 do not, also in the comparison
+2026-12-15T15:58:31.2292736Z PASS v0.4.19 energy: an analysis ending today is cut to now, not refused
+2026-12-15T15:58:31.2320640Z PASS V0419 INPUT a byte order mark is skipped and the body checked; another charset and a body that is not JSON are refused
+2026-12-15T15:58:31.2325432Z PASS V0419 INPUT the field of a text is the one of its own level: a text after an object with a description gets no line break
+2026-12-15T15:58:31.2335074Z PASS V0419 INPUT invisible characters are refused with their own sentence; joiners, accents, emoji and other scripts are not
+2026-12-15T15:58:31.2340539Z PASS V0419 INPUT an attachment in the MIME form (lines of 76 characters) is accepted; other control characters in it are not
+2026-12-15T15:58:37.4102023Z PASS V0419 INPUT a field without words of its own is not shown with its technical name
+2026-12-15T15:58:43.3515228Z PASS V0419 INVOICE the same invoice with an invisible character or another kind of space is a duplicate
+2026-12-15T15:58:49.4462219Z PASS V0419 DATES hours worked, an inspection and an installation cannot be in the future
+2026-12-15T15:58:55.5560772Z PASS METER v0.4.19: annul, enter the right value on the same day, annul again, three times; no number is used twice
+2026-12-15T15:59:01.7790370Z PASS METER v0.4.19: a database with the v0.4.12 table and a number already reused is fixed at the first annulment, without manual steps
+2026-12-15T15:59:08.0834070Z PASS HOURS and MATERIAL v0.4.19: accepted from assigned to done; the refusal gives the real rule
+2026-12-15T15:59:14.2644641Z PASS PLAN v0.4.19: a suspended or closed plan says so, for a new intervention and for moving forward; no 'verified' state
+2026-12-15T15:59:27.4903799Z PASS V0419-6 APPROVALS after the last line seen: 57 invoices and 57 budgets in pages of 20 give every line once, in the order of Oggi
+2026-12-15T15:59:51.7246647Z PASS V0419-6 APPROVALS: lines approved by someone else between two pages are not followed by skipped lines
+2026-12-15T16:00:00.3578834Z PASS V0419-6 APPROVALS: page keys not made by the server, made for another list, or given with a page number are refused in words
+2026-12-15T16:00:07.8850249Z PASS MAP v0.4.20: every theme gives each of its classes, with the sentence and the number of the page it comes from
+2026-12-15T16:00:15.4314852Z PASS MAP v0.4.20: the class of 'Oggi' is the one of the building status; contracts, costs and condition are those of their own pages
+2026-12-15T16:00:23.0741224Z PASS MAP v0.4.20: portfolios are separate, a read-only user reads but cannot write, a restricted channel is not counted for them
+2026-12-15T16:00:36.6587853Z PASS MAP v0.4.20: the GeoJSON file is valid for QGIS (Point, [lon,lat], flat properties, UTF-8, dot decimals) and leaves out what has no position
+2026-12-15T16:00:44.5451060Z PASS POSITION v0.4.20: set with E/N and with lat/lon, round trip within 1 m, origin «manual», journal with who, before, after and note
+2026-12-15T16:00:52.3189754Z PASS POSITION v0.4.20: every refusal has a sentence in Italian and writes nothing
+2026-12-15T16:00:59.7399948Z PASS MAP v0.4.20 (1) costs: the class is the state of the Costi page (OVER, NEAR, OK, NOBUDGET), the sentence says what is pending, and the rule of the server equals costs-model.ts
+2026-12-15T16:01:06.3335294Z PASS MAP v0.4.20 (2) condition: grade 5 red, 4 amber, 1–3 not alarming, not assessed grey; the sentence of the Stato page
+2026-12-15T16:01:12.7933330Z PASS MAP v0.4.20 (3) energy: a channel is «non aggiornato» by its own sampling interval (as the telemetry sheet says), a meter never read says «mai letto»
+2026-12-15T16:01:19.7168691Z PASS MAP v0.4.20 (4) contracts: running contracts with missing data are never «nessun termine vicino»; the sentence counts the urgent terms
+2026-12-15T16:01:27.3063676Z PASS POSITION v0.4.20 (6) a building shared by two portfolios: the number of the others on the map, the answer, and a line in the journal of each one (without names)
+2026-12-15T16:01:35.0762240Z PASS POSITION v0.4.20 (7) history: GET positions (latest first, «Prima» always complete, old text lines read), and a return to the previous position is an ordinary POST
+2026-12-15T16:01:43.1075652Z PASS POSITION v0.4.20 (8) the check is a rectangle and says so; a position far from the portfolio (20 km) or from the register (2 km) needs confirm_far (409)
+2026-12-15T16:01:50.9534004Z PASS POSITION v0.4.20 (9) minor points: GeoJSON origin in Italian, the same POST twice writes one line, the building sheet says «manual» after a manual position
+2026-12-15T16:01:57.1988460Z PASS MAP v0.4.20: 500 buildings are read in one pass
+2026-12-15T16:02:03.8816279Z PASS MAP v0.4.21 (1) energy: a channel whose last reading is SUSPECT or REJECTED is WARN, with a sentence and a legend that say so
+2026-12-15T16:02:10.5508416Z PASS MAP v0.4.21 (2) contracts: a near term and a contract with missing data say both; the class does not change
+2026-12-15T16:02:16.9589151Z PASS POSITION v0.4.21 (3) the far-position refusal is a PositionFarException with a code, the name of the field and the distance; the sentence is unchanged
+2026-12-15T16:02:23.7757722Z PASS POSITION v0.4.21 (4) «inside Switzerland» for a position is the rectangle of the web (position-model.ts), and the server refuses what the web refuses
+2026-12-15T16:02:57.6694234Z PASS MAP v0.4.21 (5) numbers from 1000 up are written with the Swiss apostrophe in every sentence of the map, also in the GeoJSON
+2026-12-15T16:03:03.8568039Z PASS ALARM v0.4.22 (1) the severity filter accepts exactly what the rules store: WARNING yes, LOW and NORMAL no
+2026-12-15T16:03:10.1452328Z PASS MAP v0.4.22 (2) accepting the coordinates of the register writes a line in the journal of positions (here and in the other portfolios)
+2026-12-15T16:03:10.1461802Z PASS FORMAT v0.4.24 (1) SwissFormat.Integer and Chf give the expected text of every shared case (tools/format-cases.json) that is not webOnly
+2026-12-15T16:03:10.1466803Z PASS FORMAT v0.4.24 (2) negatives use U+2212, never ASCII '-' nor the straight apostrophe, in Integer, Chf and Measure
+2026-12-15T16:03:10.1468095Z PASS FORMAT v0.4.24 (3) Measure writes the thousands with U+2019
+2026-12-15T16:03:10.1469659Z PASS FORMAT v0.4.24 (4) Amount (the Chf text without «CHF ») works for credits and charges, with the real minus
+2026-12-15T16:03:16.4150891Z PASS DIAGNOSI v0.4.25 (1) two CAPEX invoices without a service, same supplier and building, overlapping periods: the board does not throw and reports the overlap
+2026-12-15T16:03:22.5330345Z PASS ALLARMI v0.4.25 (2a) a rule that throws does not stop the following ones: it is counted and described in the result
+2026-12-15T16:03:40.6493836Z PASS ALLARMI v0.4.25 (2b) more than 500 active rules are all evaluated, in pages of 500, without an error
+2026-12-15T16:04:19.7276440Z PASS ALLARMI v0.4.25 (2c) the list of the rules is read with the read connection: with the write lock held elsewhere the run still returns, with the failure counted
+2026-12-15T16:04:25.6468916Z PASS ALLARMI v0.4.25 (2d) the membership of the building is judged on the local day passed in, not on the UTC day of SQLite
+2026-12-15T16:04:31.3222153Z PASS FATTURE v0.4.25 (3a) a null item in Lines is a validation error (ArgumentException, Italian), not a NullReferenceException
+2026-12-15T16:04:37.1130867Z PASS FATTURE v0.4.25 (3b) a null item in Allocations is a validation error (ArgumentException, Italian), not a NullReferenceException
+2026-12-15T16:04:43.0058253Z PASS FATTURE v0.4.25 (4) the amount typed in the duplicate warning is judged without throwing and catching: same answers, no first-chance exception
+2026-12-15T16:04:48.8718810Z PASS FATTURE v0.4.25 (5a) a duplicate of an old document without a row in the identity table is still refused, and so is an ordinary duplicate
+2026-12-15T16:04:54.7732874Z PASS FATTURE v0.4.25 (5b) the in-memory comparison looks only at documents without an identity row: a document that has one is not read again
+2026-12-15T16:05:00.6359903Z PASS DATE v0.4.25 (6a) with the Thai culture (Buddhist calendar) the invoice date is written in the Gregorian calendar
+2026-12-15T16:05:06.6193006Z PASS DATE v0.4.25 (6b) with the Thai culture memberships, areas and contracts keep Gregorian dates, and the checks against the start date still work
+2026-12-15T16:05:12.4480200Z PASS v0.4.25 journal: a current database left in rollback mode is put back in WAL at start-up, and the answer says so
+2026-12-15T16:05:18.2298748Z PASS v0.4.25 index: the journal index exists on a new database and is added to a v0.4.24 one without «aggiorna database»
+2026-12-15T16:05:24.2391156Z PASS v0.4.25 prune: expired sessions and idempotency rows older than 7 days go, the others stay
+2026-12-15T16:05:30.0375269Z PASS v0.4.25 transaction: when the rollback itself fails the caller still sees the original error
+2026-12-15T16:05:35.9619276Z PASS v0.4.26 known building: added to another portfolio with no register data, saved name and position kept, shared=true
+2026-12-15T16:05:41.7833842Z PASS v0.4.26 known building: the register's values never overwrite the saved ones, even when the caller has them
+2026-12-15T16:05:47.6507095Z PASS v0.4.26 new building: created from the register facts, shared=false; no Comune from the register: refused with the old sentence (502)
+2026-12-15T16:05:53.4832521Z PASS v0.4.26 AddNeedsRegistry: only an unknown EGID needs the register; a known one, or a repeated request, does not
+2026-12-15T16:05:59.4090780Z PASS v0.4.26 already in the portfolio: 409 sentence as today; after an exit (valid_to in the past) the building can come back
+2026-12-15T16:06:05.2465450Z PASS v0.4.26 shared: a membership of another portfolio closed in the past does not make the building shared
+2026-12-15T16:06:11.3106988Z PASS v0.4.26 entry date: tomorrow and dates before the floor refused with the SetMembershipStart sentences; today, 2000-01-01 and no date accepted
+2026-12-15T16:06:17.2786555Z PASS v0.4.26 idempotency: same key and body, same answer and one membership; same key, other body, refused; key per user; key length 16-96
+2026-12-15T16:06:23.0387717Z PASS v0.4.26 permissions (v0.4.29: the manager of the portfolio may): analyst and a user of another portfolio can neither add nor ask the status; a manager only on his own portfolio
+2026-12-15T16:06:29.0964874Z PASS v0.4.26 egid-status: in this portfolio, left (valid_to past), closing today, in another portfolio, unknown
+2026-12-15T16:06:34.8893565Z PASS v0.4.26 egid-status: at most 50 EGID, invalid or missing list 400, unknown portfolio 404; 50 accepted
+2026-12-15T16:06:42.9036945Z PASS v0.4.28 FederalReaClient: no answer in 8 s = 503, unreachable = 503, broken JSON = 502, wrong shape = 502, 600 KB = 502, HTTP 500 = 502
+2026-12-15T16:06:42.9107140Z PASS v0.4.28 FederalReaClient: the 16th lookup in a minute is 429 (RegistryException), the contact sentence names SWISSFM_CONTACT, a caller's cancel stays a cancel
+2026-12-15T16:06:49.4137808Z PASS v0.4.28 users: disable ends the sessions and the login at once, enable brings it back; the last active ADMIN cannot be disabled
+2026-12-15T16:06:55.3563903Z PASS v0.4.28 users: revoke-portfolio is the mirror of grant (a user sees nothing of it afterwards); an unknown portfolio or a repeat changes nothing
+2026-12-15T16:07:01.5209505Z PASS v0.4.28 command line: the Windows user and the machine are written to the event of each command that changes users
+2026-12-15T16:07:11.5740011Z PASS v0.4.28 security log: failed login, block and refusal are written once a minute per user/route, with the reason and no password
+2026-12-15T16:07:17.5101664Z PASS v0.4.29 add: the manager adds to his own portfolio (added_by is him); another portfolio and the analyst: refused (403) in add, AddNeedsRegistry and egid-status
+2026-12-15T16:07:23.6333612Z PASS v0.4.29 remove: the manager takes out a building he added (nothing tied): it leaves the lists, stays in the database; the same membership comes back on re-adding
+2026-12-15T16:07:29.5694939Z PASS v0.4.29 remove: a membership that began today is moved to yesterday as a zero-length period (never counted); re-adding reactivates it
+2026-12-15T16:07:35.5888573Z PASS v0.4.29 remove (manager): a building the administrator added, or an old one with no author: 409 REMOVE_NOT_ADDED_BY_YOU; the administrator may
+2026-12-15T16:07:42.1372026Z PASS v0.4.29 remove (manager): interventions or costs tied to the building: 409 with the count in the sentence; the administrator may remove anyway and history stays
+2026-12-15T16:07:48.1841515Z PASS v0.4.29 remove: idempotent per user and key (same answer, other body refused), a new key on a removed building: 409 BUILDING_NOT_IN_PORTFOLIO; rights and unknown ids
+2026-12-15T16:07:53.9516462Z PASS v0.4.29 schema: added_by, removed_at, removed_by are added by an idempotent step; rows without an author stay NULL
+2026-12-15T16:07:59.7861443Z PASS CONTRACT v0.4.29 late notice, the current term: an ordinary notice for the running term is decided at once, no confirmation, no reception date
+2026-12-15T16:08:05.7787670Z PASS CONTRACT v0.4.29 late notice, the last term passed: accepted AFTER the term, with reception date and proof, pending until a second person confirms
+2026-12-15T16:08:11.7234685Z PASS CONTRACT v0.4.29 late notice: the term before the last one passed stays closed; a notice received after the last day is refused with a clear sentence; nothing changes
+2026-12-15T16:08:17.9197048Z PASS CONTRACT v0.4.29 late notice, four eyes: the proposer cannot confirm, anyone with the right can reject (with a reason), it is taken back like any decision; analysts cannot act
+2026-12-15T16:08:23.8302099Z PASS CONTRACT v0.4.29 late notice: a request whose term is no longer the last one passed cannot be confirmed (only rejected)
+2026-12-15T16:08:36.5323141Z PASS CONTRACT v0.4.29 invoices after the term: once confirmed, the contract lists the invoices of its supplier on its building dated after the term, «da contestare o stornare»
+2026-12-15T16:08:42.3189609Z PASS CONTRACT v0.4.30 live schema: a new database has the tables, and the start-up step can be repeated
+2026-12-15T16:08:42.3217927Z PASS CONTRACT v0.4.30 a message: number, JSON, nested name, clock of the sensor; what is not a reading is refused
+2026-12-15T16:08:48.3371616Z PASS CONTRACT v0.4.30 a link: exact topic only, a sensor channel only, one per channel, with the right to write and a line in the journal
+2026-12-15T16:08:54.3421928Z PASS CONTRACT v0.4.30 arrival: stored once, a repeat is not a second reading, too close is left out, an unknown topic writes nothing
+2026-12-15T16:09:00.4976465Z PASS CONTRACT v0.4.30 arrival: a clock in the future or absent means the instant of arrival; an impossible value is kept as rejected; a meter that goes down is to verify
+2026-12-15T16:09:06.4958929Z PASS CONTRACT v0.4.30 arrival: one message feeds several channels; a building taken out of the portfolio and a retired link receive nothing
+2026-12-15T16:09:06.4966929Z PASS CONTRACT v0.4.30 the connection says its state in one sentence
+2026-12-15T16:09:06.4984869Z PASS CONTRACT v0.4.30 occupancy, the formula: exact over any step, never negative, null when it cannot be computed
+2026-12-15T16:09:12.5071222Z PASS CONTRACT v0.4.30 occupancy, the model: only on a CO2 channel, a calculated restricted channel, one per channel, journal, analysts do not see it
+2026-12-15T16:09:19.4263699Z PASS CONTRACT v0.4.30 occupancy, the estimate: ten people read every five minutes are ten people; nothing across a hole; repeating writes nothing twice
+2026-12-15T16:09:25.3697902Z PASS CONTRACT v0.4.30 occupancy: readings typed by hand are used too, readings not valid are not, and a retired model stops
+2026-12-15T16:09:31.3783623Z PASS CONTRACT v0.4.30 review: the address of a sensor belongs to one portfolio (nobody receives a copy of the readings of another portfolio)
+2026-12-15T16:09:37.2076923Z PASS CONTRACT v0.4.30 review: a message the broker kept or sent again, without the clock of the sensor, is not a new reading
+2026-12-15T16:09:43.3509255Z PASS CONTRACT v0.4.30 review: a wrong value next to a right one does not hide it; a meter reading that arrives late and too high is to verify; a backlog older than a week is not believed
+2026-12-15T16:09:49.5908978Z PASS CONTRACT v0.4.30 review: occupancy also for readings that arrive late or after a sensor with its clock ahead; it stops while the building is out of the portfolio
+2026-12-15T16:09:55.2887445Z PASS CONTRACT v0.4.30 review: who retired a link cannot be rewritten; the address of the broker and the text of an error are for the administrator only
+2026-12-15T16:10:06.8443502Z PASS CONTRACT v0.4.31 collector: IngestReading writes the same row as Ingest for the same message (value, instant, quality, proof)
+2026-12-15T16:10:12.7465895Z PASS CONTRACT v0.4.34 collector: ORA_INCERTA resta SUSPECT con il suo motivo; una qualità più grave non viene abbassata
+2026-12-15T16:10:18.6914438Z PASS CONTRACT v0.4.31 collector: the value name tells the channels apart; a name nobody uses writes nothing
+2026-12-15T16:10:24.9410562Z PASS CONTRACT v0.4.31 collector: repeat, too close, building out of the portfolio, too old (arrival instant), state channel, inactive channel
+2026-12-15T16:10:30.8108566Z PASS CONTRACT v0.4.31 collector: an inactive channel receives nothing; a meter that goes down is to verify, a late higher index too
+2026-12-15T16:10:30.8122529Z PASS CONTRACT v0.4.31 collector: the four combinations of MQTT and collector give the state and the sentence
+2026-12-15T16:10:36.4929251Z PASS CONTRACT v0.4.31 collector: the address and the error of the collector are shown only to the administrator, never to a manager
+2026-12-15T16:10:36.5468830Z PASS CONTRACT v0.4.32 copertura: a complete series is 100.0 % «buona», no hole, method and version in the result
+2026-12-15T16:10:36.5475098Z PASS CONTRACT v0.4.32 copertura: no reading at all is «non calcolabile» with a sentence, never a zero
+2026-12-15T16:10:36.5503462Z PASS CONTRACT v0.4.32 copertura: one exact hole (T=300, readings at 10:00 and 11:00: the hole goes from 10:10:00 to 11:00:00, 3000 s)
+2026-12-15T16:10:36.5507357Z PASS CONTRACT v0.4.32 copertura: the reading before the period covers its start; without it the start is a hole
+2026-12-15T16:10:36.5527407Z PASS CONTRACT v0.4.32 copertura: «in servizio dal» and the first reading ever shorten the useful period (the later of the three wins)
+2026-12-15T16:10:36.5531318Z PASS CONTRACT v0.4.32 copertura: a period in the future is cut at now; one that has not begun is «non calcolabile»
+2026-12-15T16:10:36.5555599Z PASS CONTRACT v0.4.32 copertura: a mute sensor and since when (last valid reading + 2·T); the limit instant is still covered
+2026-12-15T16:10:36.5559492Z PASS CONTRACT v0.4.32 copertura: exactly 2·T between two readings is NOT a hole, 2·T + 1 s is
+2026-12-15T16:10:36.5567358Z PASS CONTRACT v0.4.32 copertura: the three classes at their edges (95.0 and 50.0), the percentage is truncated never rounded up
+2026-12-15T16:10:36.5594209Z PASS CONTRACT v0.4.32 copertura: more than 20 holes → 20 returned (the longest, longest first), the number and total are those of all
+2026-12-15T16:10:36.5600133Z PASS CONTRACT v0.4.32 copertura: excluded readings are counted and their share is given; they do not enter the coverage
+2026-12-15T16:10:36.5654893Z PASS CONTRACT v0.4.32 copertura: same input, same result; the readings handed in are never modified
+2026-12-15T16:10:36.5762091Z PASS CONTRACT v0.4.32 superamenti: equal to the threshold is not over; a good coverage with no episode is 0 episodes and 0 s (a certain result)
+2026-12-15T16:10:36.5778855Z PASS CONTRACT v0.4.32 superamenti: an episode closed by a reading under the threshold ends at that reading; extreme and number of readings
+2026-12-15T16:10:36.5801678Z PASS CONTRACT v0.4.32 superamenti: an episode followed by a hole ends at the last reading over + T, marked «chiuso da un buco»
+2026-12-15T16:10:36.5806641Z PASS CONTRACT v0.4.32 superamenti: an episode still over at the end of the useful period is «in corso» and ends at the end
+2026-12-15T16:10:36.5813730Z PASS CONTRACT v0.4.32 superamenti: an episode that began before the period is cut on the period (start = start of the period)
+2026-12-15T16:10:36.5820660Z PASS CONTRACT v0.4.32 superamenti: the minimum duration (shorter episodes are only counted, 10 min exactly counts)
+2026-12-15T16:10:36.5823830Z PASS CONTRACT v0.4.32 superamenti: «sotto» with the lowest value as extreme; equal is not under
+2026-12-15T16:10:36.5831388Z PASS CONTRACT v0.4.32 superamenti: two distinct episodes, in time order; the total is the sum of the durations
+2026-12-15T16:10:36.5839056Z PASS CONTRACT v0.4.32 superamenti: coverage under 50 % → totals null (not zero) and the episodes found are «parziali»; exactly 50.0 % is computable
+2026-12-15T16:10:36.5844090Z PASS CONTRACT v0.4.32 superamenti: the basis (period, valid readings, coverage, method) is in the result; the input is not modified; same input, same result
+2026-12-15T16:10:36.5846329Z PASS CONTRACT v0.4.32 structure: SwissFm.Analisi has no PackageReference and no ProjectReference
+2026-12-15T16:10:36.5872794Z PASS CONTRACT v0.4.32 structure: no file of SwissFm.Analisi uses SQLite, the network or the clock
+2026-12-15T16:10:36.6258117Z PASS CONTRACT v0.4.33 escluse: per motivo, per giorno locale svizzero (a cavallo della mezzanotte), per ora, serie più lunga, minimo, massimo e mediana
+2026-12-15T16:10:36.6288831Z PASS CONTRACT v0.4.33 escluse: i giorni locali nel cambio dell'ora (29.03.2026 ha 23 ore, 25.10.2026 ne ha 25) e le ore del giorno
+2026-12-15T16:10:36.6338965Z PASS CONTRACT v0.4.33 escluse: la serie più lunga si spezza con una lettura valida, vince la prima fra pari; le fuori periodo non contano; zero escluse è un risultato certo
+2026-12-15T16:10:36.6444627Z PASS CONTRACT v0.4.33 scarti: numero per motivo e per giorno locale, sempre calcolabile, solo i messaggi del periodo
+2026-12-15T16:10:36.6507158Z PASS CONTRACT v0.4.33 raffronto: una lettura rifiutata che riempie un buco: copertura «tutte» maggiore, effetto positivo
+2026-12-15T16:10:36.6540542Z PASS CONTRACT v0.4.33 raffronto: una soglia superata solo da una lettura rifiutata: 0 episodi certi, 1 con tutte; uno dei due non calcolabile: effetto nullo
+2026-12-15T16:10:36.6812120Z PASS CONTRACT v0.4.33 modello: allineamento solare (UTC+1) e legale, in inverno e in estate, qualunque sia l'anno
+2026-12-15T16:10:36.6926495Z PASS CONTRACT v0.4.33 modello: il 29 febbraio usa il 28; un file di un anno bisestile vale come uno di un anno comune
+2026-12-15T16:10:36.7217108Z PASS CONTRACT v0.4.33 modello: meno di 8'760 ore valide è rifiutato con una frase; la stessa ora due volte pure; righe non leggibili non contano
+2026-12-15T16:10:36.7746513Z PASS CONTRACT v0.4.33 modello: la colonna si trova anche in minuscolo e il formato semplice «timestamp;…» si legge (lettura del file nel Collector)
+2026-12-15T16:10:36.7780931Z PASS CONTRACT v0.4.33 energia oraria da contatore: differenza esatta; lettura più vecchia di 2·T, mancante, stessa lettura o differenza negativa: non calcolabile
+2026-12-15T16:10:36.7811772Z PASS CONTRACT v0.4.33 energia oraria da potenza: media delle letture dell'ora, copertura dell'ora sotto il 50 % non calcolabile (50.0 % sì), W convertiti in kW
+2026-12-15T16:10:36.8109543Z PASS CONTRACT v0.4.33 confronto: il modello conta solo le ore usate; scarto in kWh e %, ore usate su ore del periodo, doppio calcolo, ore con escluse a parte
+2026-12-15T16:10:36.8193495Z PASS CONTRACT v0.4.33 confronto: sotto il 50 % delle ore il totale è nullo e ciò che si è trovato è «parziale»; senza ore usate niente; il modello a zero non dà percentuale
+2026-12-15T16:10:36.8266446Z PASS CONTRACT v0.4.33 confronto: per giorno locale svizzero a cavallo della mezzanotte, con la regola del 50 % sulle ore del giorno
+2026-12-15T16:10:36.8499252Z PASS CONTRACT v0.4.33 confronto: più sensori si sommano e un'ora conta solo se TUTTI i sensori sono calcolabili; percentili su una serie nota (rango più vicino)
+2026-12-15T16:10:36.8611307Z PASS CONTRACT v0.4.33 confronto: con il modello «legale» le ore del modello seguono l'ora svizzera in estate
+2026-12-15T16:10:36.8903465Z PASS CONTRACT v0.4.33 motivo: presente se e solo se la qualità non è VALID, su una griglia di casi; la qualità è quella di LiveTelemetryService.Quality
+2026-12-15T16:10:36.8907622Z PASS CONTRACT v0.4.33 motivi: i nomi dei motivi dell'esclusione e dello scarto sono fissi (l'archivio e le pagine li usano)
+2026-12-15T16:10:36.8929171Z PASS CONTRACT v0.4.33 structure: la libreria resta senza pacchetti, progetti, SQLite, rete, orologio e senza lettura di file
+2026-12-15T16:10:36.8962856Z PASS CONTRACT v0.4.34 Host: sulla porta 80 la porta implicita e quella esplicita sono equivalenti; sulle altre porte restano obbligatorie
+2026-12-15T16:10:36.8968009Z PASS CONTRACT v0.4.34 ora incerta (15.1): senza ora del sensore, entro 30 s dal collegamento; mai con l'ora del sensore, mai prima del collegamento, mai senza collegamento
+2026-12-15T16:10:36.8987917Z PASS CONTRACT v0.4.34 ora incerta: DecidiConOra rende SUSPECT / ORA_INCERTA solo per una lettura che sarebbe VALID; Decidi (5 argomenti) non cambia
+2026-12-15T16:10:36.8997354Z PASS CONTRACT v0.4.34 ora_fonte nella biblioteca: ContaOra conta le letture con l'ora di arrivo e quelle senza origine, nel periodo e per qualità
+2026-12-15T16:10:37.0676462Z PASS CONTRACT v0.4.34 ora incerta nell'archivio: il confronto usa gli istanti esatti (un messaggio del primo secondo dopo il collegamento non sembra anteriore al collegamento)
+2026-12-15T16:10:37.2032586Z PASS CONTRACT v0.4.34 identità dell'archivio: un GUID persistente sopravvive alla riapertura senza cambiare gli ID delle letture
+2026-12-15T16:10:37.3803483Z PASS CONTRACT v0.4.34 budget delle analisi: il contesto conta nel limite; mai budget negativo, sensore vuoto ammesso con residuo zero
+2026-12-15T16:10:37.3974220Z PASS CONTRACT v0.4.34 limite delle analisi (15.3): 1 in corso, 8 in attesa, la nona attesa e' rifiutata; chi abbandona lascia la coda; chi esce libera il primo
+2026-12-15T16:10:37.4143919Z PASS CONTRACT v0.4.34 consensi in chiaro (15.4): password verso un altro computer e ascolto sulla rete, due consensi diversi, default falso, nessun segreto nella frase
+2026-12-15T16:10:37.4206311Z PASS CONTRACT v0.4.34 nomi dei file (minacce B6) e celle (minacce B4): solo caratteri sicuri, nessun nome riservato di Windows, nessuna formula
+2026-12-15T16:10:37.4212234Z PASS CONTRACT v0.4.34 modello rotto (minacce B2): la frase per la pagina non ha nomi di colonna, ne' di file, ne' il testo di un errore di sistema
+2026-12-15T16:10:37.4234566Z PASS CONTRACT v0.4.34 servizio di ricezione fermato (aspnet 12): lo stato dice STOPPED con una frase, mai CONNECTED
+2026-12-15T16:10:43.3825517Z PASS CONTRACT v0.4.34 SwissFM Geo (15.2): una seconda lettura RIFIUTATA troppo vicina a una RIFIUTATA non si scrive (too_close), una valida vicina a una rifiutata si scrive
+2026-12-15T16:10:43.3943870Z PASS CONTRACT v0.4.35 unione: cambiare punto o sensore non perde i campi che la pagina non gestisce (ascolto, chiave, consensi, modelli, stime) e il file resta indentato
+2026-12-15T16:10:43.4013491Z PASS CONTRACT v0.4.35 password: «sostituisci» e «togli»; nel testo del registro non c'è mai la password; togliere un sensore toglie anche la sua stima e tiene le letture (lo dice)
+2026-12-15T16:10:43.4216962Z PASS CONTRACT v0.4.35 vista per la pagina: mai password né chiave, solo password_impostata / chiave_impostata; i sei tipi di misura in italiano
+2026-12-15T16:10:43.4225228Z PASS CONTRACT v0.4.35 codice proposto dal nome: maiuscolo, senza accenti, spazi e segni → «-», unico, mai vuoto
+2026-12-15T16:10:43.4269500Z PASS CONTRACT v0.4.35 validazione riusata: la stessa frase dal file scritto a mano e dal modulo; la frase arriva senza il nome tecnico del campo e col campo del modulo
+2026-12-15T16:10:43.4753417Z PASS CONTRACT v0.4.35 copie datate: nome che si ordina nel tempo; si tengono le ultime 20, si tolgono le più vecchie, si lasciano stare gli altri file
+2026-12-15T16:10:43.5155481Z PASS CONTRACT v0.4.35 rifiuto: Rifiuta decide per indirizzo non loopback, Host, Origin, Sec-Fetch-Site, gettone e Content-Type (anche dove la prova col programma non può simulare)
+2026-12-15T16:10:43.5162432Z PASS CONTRACT v0.4.35 apertura del browser: mai con --senza-browser o RACCOGLITORE_SENZA_BROWSER=1, mai su Linux senza schermo
+2026-12-15T16:10:43.5193053Z PASS CONTRACT v0.4.35 categoria di un collegamento fallito: raggiungibile / rifiutato / certificato / tempo massimo / altro; mai un segreto nella frase
+2026-12-15T16:10:43.5278103Z PASS CONTRACT v0.4.35 come verrebbe letto un messaggio: numero, JSON con i nomi proposti (al massimo 20, solo numeri e vero/falso), messaggio illeggibile
+2026-12-15T16:10:43.5296994Z PASS CONTRACT v0.4.35 stato di un sensore: trasmette (letture non rifiutate nelle ultime 2·T) / muto (da quando) / mai trasmesso
+2026-12-15T16:10:43.5309663Z PASS CONTRACT v0.4.35 punto di raccolta che non risponde: «da N minuti» e cosa controllare; mai indirizzo, utente o password
+2026-12-15T16:10:43.5326370Z PASS CONTRACT v0.4.35 avvio senza configurazione: configurazione vuota valida, punto non impostato, nessun sensore, stato «da configurare»
+2026-12-15T16:10:43.5335740Z PASS CONTRACT v0.4.35 versione del Raccoglitore e della biblioteca (0.4.43.2 dal 07.12.2026; la biblioteca a tre numeri è sempre 0.4.43); i nomi delle viste nel testo della pagina
+2026-12-15T16:10:43.5356655Z PASS CONTRACT v0.4.36 (18.10) i tre passi decisi in un solo posto: 1 punto impostato, 2 almeno un sensore, 3 almeno un sensore con una lettura; il passo in corso è il primo non fatto
+2026-12-15T16:10:43.5424806Z PASS CONTRACT v0.4.36 (18.4) «Ascolta tutto», elenco: conta i messaggi per indirizzo, tiene solo l'ultimo, ordine alfabetico, ultimo messaggio di al massimo 200 caratteri resi sicuri, letto con la regola di «Prova»
+2026-12-15T16:10:43.5447575Z PASS CONTRACT v0.4.36 (18.4) «Ascolta tutto», limiti: al massimo 200 indirizzi (poi dice che ce ne sono altri), indirizzi di sistema «$…» e indirizzi non utilizzabili ignorati e contati
+2026-12-15T16:10:43.5465919Z PASS CONTRACT v0.4.36 (18.4) tipo di misura proposto dal nome del valore o dall'indirizzo: solo parole intere note, mai un'invenzione; i tipi sono quelli del modulo
+2026-12-15T16:10:43.5482342Z PASS CONTRACT v0.4.36 (18.7) «su questo computer nessun punto di raccolta risponde»: solo per localhost / 127.0.0.1 / ::1 e solo se la connessione è rifiutata; dice Mosquitto, mai un collegamento esterno
+2026-12-15T16:10:43.5505773Z PASS CONTRACT v0.4.36 (18.4) la sesta rotta di scrittura: /pagina/configurazione/ascolta-tutto è una scrittura (solo POST, stesse protezioni), mai sotto /api; le altre cinque restano
+2026-12-15T16:10:43.5514238Z PASS CONTRACT v0.4.36 (18.1, 18.2, 18.9) testi e forme della pagina: «Prima lettura: in attesa / arrivata», mai «Fatto: da fare»; «da fare» è un cerchio vuoto; il triangolo solo per avvisi; grafico con una sola lettura
+2026-12-15T16:10:43.5520399Z PASS CONTRACT v0.4.36 (18.3) motivo di «da verificare» in «Adesso»: un solo vocabolario dei motivi per tutta la pagina; la frase di ORA_INCERTA; lo stato porta il motivo dell'ultima lettura
+2026-12-15T16:10:43.5530960Z PASS CONTRACT v0.4.36 (18.5, 18.6, 18.7, 18.8, 18.10) modulo del punto di raccolta e passi: localhost e 1883 come valori, un solo pulsante «Prova e salva», «Salva lo stesso», riga fissa «broker MQTT, per esempio Mosquitto», nascosto vuol dire nascosto
+2026-12-15T16:10:43.5555063Z PASS CONTRACT v0.4.36 versione 0.4.36 per il Raccoglitore e la biblioteca; SwissFM Geo resta 0.4.34; i file del pacchetto sono ASCII con CRLF e dicono 0.4.36
+2026-12-15T16:10:43.5578861Z PASS CONTRACT v0.4.37 (SP-1) un solo limite per tutta la prova di ascolto: mai oltre 30 secondi, il collegamento mai oltre il totale, all'ascolto resta solo il tempo non ancora speso
+2026-12-15T16:10:43.5587932Z PASS CONTRACT v0.4.37 (SP-3) «Ascolta tutto» dopo il 200° indirizzo: un indirizzo non utilizzabile (ogni forma) e' ignorato e contato, mai uno degli «altri»
+2026-12-15T16:10:43.5591739Z PASS CONTRACT v0.4.37 (SP-2) «Prova e salva»: alla rotta del salvataggio vanno i dati letti PRIMA della prova, non i campi di adesso (testo della pagina)
+2026-12-15T16:10:43.5594120Z PASS CONTRACT v0.4.37 versione del Raccoglitore e della biblioteca (0.4.43 dal 06.12.2026)
+2026-12-15T16:10:43.5658869Z PASS CONTRACT v0.4.38 (20.A) «Registra entrambi», aggiunta: un sensore per valore, stesso indirizzo, codice proposto dal nome, unità e tipo dalla misura scelta, UNA riga per il registro con i codici
+2026-12-15T16:10:43.5696279Z PASS CONTRACT v0.4.38 (20.A) «Registra entrambi», rifiuti con il campo della riga: codice doppio o già usato, coppia indirizzo+valore doppia o già configurata, valore vuoto, misura non scelta, 0 o 9 sensori
+2026-12-15T16:10:43.5709246Z PASS CONTRACT v0.4.38 (20.B) il nome proposto per un sensore: la parola della misura (o il nome del valore) e l'indirizzo; per un numero solo, la misura detta dall'indirizzo oppure l'indirizzo; al massimo 200 caratteri
+2026-12-15T16:10:43.5731447Z PASS CONTRACT v0.4.38 (20.D) le parole del risultato: «Il sensore manda N numeri: co2 = 812, temperatura = 21,5. Quale registrare?», virgola per i decimali, mai «JSON»; i casi di prima restano frasi semplici
+2026-12-15T16:10:43.5743724Z PASS CONTRACT v0.4.38 (20.E) che cosa si vede in alto, deciso in un solo posto: riepilogo e viste solo con un sensore; «Collegamento» con un sensore, o col punto impostato (qualunque stato), o col servizio fermo
+2026-12-15T16:10:43.5771558Z PASS CONTRACT v0.4.38 (20.H) guasti: una frase corta (al massimo 60 caratteri) accanto alla spiegazione intera, nello stesso posto; le risposte portano frase_breve; la pagina non riscrive i testi
+2026-12-15T16:10:43.5811853Z PASS CONTRACT v0.4.38 (20.J) «Avvia con Windows», funzioni pure: contenuto del file (ASCII, CRLF, percorsi fra virgolette, % raddoppiato, --senza-browser), percorsi, decisione dello stato, quando non è disponibile
+2026-12-15T16:10:43.6006517Z PASS CONTRACT v0.4.38 (20.J) «Avvia con Windows», file in una cartella temporanea: accendere scrive solo quel file, spegnere toglie il file e il collegamento di Avvio_automatico_SI.cmd e nient'altro; i guasti hanno una frase
+2026-12-15T16:10:43.6031685Z PASS CONTRACT v0.4.38 (20.A, 20.J) le due rotte di scrittura nuove (sensori, avvio-automatico): solo POST sotto /pagina/configurazione/, stesse protezioni, mai sotto /api; dalla richiesta dell'avvio arriva solo acceso/spento
+2026-12-15T16:10:43.6045219Z PASS CONTRACT v0.4.38 (20.B, 20.C, 20.D, 20.F, 20.G, 20.I, 20.J) i testi e le regole della pagina: ordine dei campi, pulsanti, aiuto di una riga, «Dettagli», una riga di viste che scorre, «Persone presenti», interruttore
+2026-12-15T16:10:43.6055351Z PASS CONTRACT v0.4.38 versione 0.4.38 per il Raccoglitore e la biblioteca; SwissFM Geo resta 0.4.34; LEGGIMI con le novità della 0.4.38 sopra quelle della 0.4.37, ASCII con CRLF
+2026-12-15T16:10:43.6117041Z PASS CONTRACT v0.4.39 (21.1) contatore v1, esempio A: ogni coppia di letture ha UNA classe (certo, calo, fuori limite); un calo non è mai un consumo negativo; le letture date non cambiano
+2026-12-15T16:10:43.6120105Z PASS CONTRACT v0.4.39 (21.2) limite orario: fuori se il ritmo è sotto il minimo o sopra il massimo, uguale al limite è dentro; solo numeri interi (aumento × 3600 contro limite × secondi)
+2026-12-15T16:10:43.6183590Z PASS CONTRACT v0.4.39 (21.3) totali v1, esempio A: con tutte le letture 42.0 kWh e copertura 91.6 %; con le sole valide «non calcolabile» (33.3 %), parziale 14.0 kWh, mai uno zero al posto del totale
+2026-12-15T16:10:43.6193839Z PASS CONTRACT v0.4.39 (21.3) totali v1, esempio B: un aumento su un buco a cavallo della mezzanotte non conta in nessuno dei due giorni, è riferito a parte per entrambi e conta nel mese
+2026-12-15T16:10:43.6749899Z PASS CONTRACT v0.4.39 (21.3) totali v1, esempio C: il 29.03.2026 dura 23 ore (23.0 kWh), il 25.10.2026 ne dura 25 (25.0 kWh); marzo 743 ore, ottobre 745; 11 ore su 23 «non calcolabile», 12 su 23 calcolabile
+2026-12-15T16:10:43.6799626Z PASS CONTRACT v0.4.39 (21.3) min-media-max v1, esempio D: minimo 400, massimo 1200, media 483.333 (aritmetica, arrotondata); sotto il 50 % di copertura «non calcolabile» con minimo e massimo trovati «parziali»
+2026-12-15T16:10:43.6838231Z PASS CONTRACT v0.4.39 (21.4) freschezza v1, esempio E: aggiornato entro 2·T, in ritardo entro 6·T, molto in ritardo entro 12·T, poi fermo; ora nel futuro oltre 60 secondi; accordo con «trasmette / muto / mai»
+2026-12-15T16:10:43.6941936Z PASS CONTRACT v0.4.39 (21.5) superamenti v2, esempio F: tre episodi, due eventi con pausa 30 minuti; il tempo oltre soglia resta 47 minuti; pausa 0 = ogni episodio è un evento; superamenti v1 non cambia
+2026-12-15T16:10:43.6970768Z PASS CONTRACT v0.4.39 (21.5) silenzio v1, esempio F: nessuna lettura valida da più di N; N = silenzio_minuti oppure 12·T; comincia N dopo l'ultima lettura valida; «in corso» alla fine del periodo utile
+2026-12-15T16:10:43.7125164Z PASS CONTRACT v0.4.39 (21.6) riduzione v1 (Largest-Triangle-Three-Buckets): al più N punti, primo e ultimo tenuti, un picco isolato resta, una serie più corta di N torna com'è, i buchi non sono scavalcati
+2026-12-15T16:10:43.7167044Z PASS CONTRACT v0.4.39 (21.7) campi nuovi di sensori.json, tutti facoltativi: limite_orario_min/max solo per un contatore, silenzio_minuti almeno 2·T, pausa_minuti da 0 a 1440; un file di prima resta valido
+2026-12-15T16:10:43.7254404Z PASS CONTRACT v0.4.39 (21.7) il modulo della pagina: la vista porta i campi nuovi; un campo mandato è scritto, vuoto è tolto, non mandato resta com'è; la validazione è quella del file
+2026-12-15T16:10:43.7309236Z PASS CONTRACT v0.4.39 (21.1, 21.2) un solo registro dei motivi: i codici degli aumenti sono in MotiviEsclusione ma non nell'elenco fisso dei motivi delle letture; le parole stanno in un solo posto della pagina
+2026-12-15T16:10:43.7322826Z PASS CONTRACT v0.4.39 (21.3–21.6) presentazione: rotte di sola lettura nuove sotto /api e /pagina, GET /api/letture intatta, quattro file del rapporto con la loro famiglia, la pagina dice freschezza, totali, eventi, silenzi e «grafico ridotto»
+2026-12-15T16:10:43.7339124Z PASS CONTRACT v0.4.39 versione del Raccoglitore e della biblioteca (0.4.43 dal 06.12.2026); SwissFM Geo resta 0.4.34; LEGGIMI con le novità della 0.4.39 sopra quelle della 0.4.38, ASCII con CRLF; i tre file .cmd dicono 0.4.42
+2026-12-15T16:10:43.7363067Z PASS CONTRACT v0.4.40 (22.2) EnergyPlus, esempio A: «01/21  14:00:00» è la FINE dell'intervallo, quindi l'ora 13 del 21 gennaio (chiave 493); «24:00:00» è l'ora 23 dello stesso giorno; l'anno non conta; solo ore intere
+2026-12-15T16:10:43.7378557Z PASS CONTRACT v0.4.40 (22.2) EnergyPlus: l'unità è nel nome della colonna e i valori vanno a kWh (J ÷ 3'600'000, kJ ÷ 3'600, MJ ÷ 3.6, GJ × 1000 ÷ 3.6, Wh ÷ 1000, MWh × 1000); senza unità nulla è indovinato
+2026-12-15T16:10:43.8654802Z PASS CONTRACT v0.4.40 (22.2) il file: un CSV orario di EnergyPlus è accettato come modello (formato riconosciuto dal file e dichiarato), un file di CityEnergyAnalyst si legge esattamente come prima; i rifiuti hanno una frase
+2026-12-15T16:10:43.8700487Z PASS CONTRACT v0.4.40 (22.1) gradini v1, esempio B: un contatore è disegnato come consumo all'ora fra due letture valide vicine; su un buco nessun gradino (contato); la riduzione unisce gradini consecutivi, mai attraverso il vuoto
+2026-12-15T16:10:43.8725255Z PASS CONTRACT v0.4.40 (22.1) tessera v1: minimo, media aritmetica (tre decimali) e massimo delle letture valide della finestra; i periodi e i limiti della vista sono dichiarati
+2026-12-15T16:10:43.8743335Z PASS CONTRACT v0.4.40 (22.2) curva del modello v1, esempio C: un gradino per ogni ora intera UTC che tocca la finestra; in W il valore è per mille; dove il modello non ha un valore resta vuoto (nessuna interpolazione)
+2026-12-15T16:10:43.9350209Z PASS CONTRACT v0.4.40 (22.3 regola 1) sensori finti v1, esempio D: il generatore è una funzione pura di seme, origine e istante; di notte CO₂ fra 405 e 435 ppm e il contatore sale di 3.0 kWh all'ora (v3: un piccolo ufficio); il modello inventato prevede il 10 % in meno
+2026-12-15T16:10:43.9411165Z PASS CONTRACT v0.4.40 (22.3 regole 1 e 2) le quattro stranezze volute e gli istanti: «da verificare» alle 03:17, «rifiutata» alle 04:42, buco della potenza 02:00–02:19, superamento della CO₂; passato di 21 giorni al minuto; dal vivo ogni 5 secondi
+2026-12-15T16:10:43.9446868Z PASS CONTRACT v0.4.40 (22.3 regola 3) il prefisso «PROVA-» è riservato: la validazione di sensori.json rifiuta un sensore o un modello vero con quel prefisso; il codice proposto dalla pagina non lo usa mai; i quattro sensori di prova lo hanno tutti
+2026-12-15T16:10:47.6472241Z PASS CONTRACT v0.4.40 (22.3 regole 3, 6, 7) file separati e rimozione: avviare crea prova.json, prova.sqlite e prova_modello.csv e nient'altro; un secondo avvio è rifiutato; il riavvio li ritrova; togliere cancella tutto; l'archivio vero non accetta letture generate
+2026-12-15T16:10:47.6486396Z PASS CONTRACT v0.4.40 (22.3 regola 9) due rotte di scrittura in più (dieci in tutto), solo sotto /pagina/configurazione/: dalla richiesta non arriva nulla che non sia la conferma
+2026-12-15T16:10:47.6493673Z PASS CONTRACT v0.4.40 (22.3 regola 5) GET /api/letture non cambia e legge solo l'archivio vero; le altre rotte vedono i sensori finti solo per la pagina o con «finti=si»; il rapporto dei sensori finti è un file a parte
+2026-12-15T16:10:47.6514919Z PASS CONTRACT v0.4.40 (22.1, 22.3, 22.4) la pagina: sei viste con «Grafici», periodi 15 minuti … 7 giorni con 1 ora scelta, fermo/ripresa, una sola zona annunciata nella vista, avviso «DATI INVENTATI», conferma scritta nella pagina, nessuna animazione, tabelle a schede sul telefono
+2026-12-15T16:10:47.6533753Z PASS CONTRACT v0.4.40 versione 0.4.40 per il Raccoglitore e la biblioteca; SwissFM Geo resta 0.4.34; LEGGIMI con le novità della 0.4.40 sopra quelle della 0.4.39 e «Prova con sensori finti» nei primi passi, ASCII con CRLF; disegno, sezione 22
+2026-12-15T16:10:47.6570203Z PASS CONTRACT v0.4.41 (23.1) albero v1, esempio G: nessun ciclo, al più 4 livelli, mai padre di sé stesso; i candidati validi escludono sé stesso, i discendenti e ciò che supererebbe i livelli
+2026-12-15T16:10:47.6609232Z PASS CONTRACT v0.4.41 (23.1, 23.3, 23.4, 23.7) i campi nuovi di sensori.json sono facoltativi e controllati in un solo posto: padre (contatore, stessa unità, niente cicli, 4 livelli, mai un PROVA-), resto massimo, contatore associato (kWh, una sola potenza), zona
+2026-12-15T16:10:47.6714704Z PASS CONTRACT v0.4.41 (23.2) bilancio v1, esempio A: principale 240.0, sottocontatori 96.0 + 72.0 + 60.0, resto 12.0 kWh = 5.0 % del principale; «resto alto» solo oltre il limite indicato (uguale è dentro)
+2026-12-15T16:10:47.6741135Z PASS CONTRACT v0.4.41 (23.2) bilancio v1, esempio B: un sottocontatore non calcolabile rende il bilancio «non calcolabile» e ne è la causa dichiarata; il resto non si calcola da dati parziali e il totale mancante non vale zero
+2026-12-15T16:10:47.6759033Z PASS CONTRACT v0.4.41 (23.2) bilancio v1, esempio C: resto negativo oltre la tolleranza (0.5 + 2 % del principale) = «i sottocontatori superano il principale», mai portato a zero; dentro la tolleranza resta negativo con una nota
+2026-12-15T16:10:47.6769325Z PASS CONTRACT v0.4.41 (23.2) bilancio v1, esempio D: ciascun contatore con la sua regola; la copertura più bassa è scritta nella riga; il gemello «tutte le letture» sta nel raffronto con l'effetto delle escluse
+2026-12-15T16:10:47.6851087Z PASS CONTRACT v0.4.41 (23.3) coerenza v1, esempio F: potenza tenuta ferma fra due letture, 34.300 kWh contro 34.500 del contatore: −0.200 kWh (−0.6 %), tolleranza 4.8 % + 0.2 kWh = 1.856: «coerenti»; con il contatore al 110 % «da controllare»; sotto il 50 % «non calcolabile»
+2026-12-15T16:10:47.6891007Z PASS CONTRACT v0.4.41 (23.3) coerenza v1: un buco non si attraversa e non è coperto; solo le letture valide; in W l'energia è mille volte più piccola; la tolleranza segue gli intervalli, il periodo e la copertura
+2026-12-15T16:10:47.6904585Z PASS CONTRACT v0.4.41 (23.4) zone: i tre gruppi del riepilogo vengono da freschezza v1, decisi nel programma; le zone usate sono proposte una volta sola, in ordine
+2026-12-15T16:10:47.6955469Z PASS CONTRACT v0.4.41 (23.5) sensori finti v3: sette sensori, tre sottocontatori ogni 5 minuti; principale = somma dei tre + 5 %; il clima segna il 12 % in meno dalle 13 alle 16; nei giorni pari la potenza segna il 60 % in più dalle 10 alle 11
+2026-12-15T16:10:47.7522873Z PASS CONTRACT v0.4.41 (23.5, 23.8 E e H) sensori finti v3, un giorno intero: il resto del bilancio segue la formula (5 % voluto + finestra del 12 %); la coerenza dice «coerenti» nel giorno dispari e «da controllare» nel giorno pari
+2026-12-15T16:10:47.7631935Z PASS CONTRACT v0.4.41 (23.6, 23.7) il modulo: i campi dei legami sono scritti, tolti se vuoti e lasciati se non mandati; i candidati sono decisi dal programma; un sensore usato da un altro non si toglie
+2026-12-15T16:10:47.7726400Z PASS CONTRACT v0.4.41 (23.6) presentazione: tre rotte di sola lettura in più sotto /api e /pagina; GET /api/letture intatta; nessuna rotta di scrittura nuova; tre file del rapporto solo se ci sono legami, ciascuno con la sua famiglia; la pagina ha le due sezioni e la riga della tessera
+2026-12-15T16:10:47.7748985Z PASS CONTRACT v0.4.41 versione 0.4.43 (dal 06.12.2026) per il Raccoglitore e la biblioteca; SwissFM Geo resta 0.4.34; LEGGIMI con le novità della 0.4.41 sopra quelle della 0.4.40, ASCII con CRLF; i tre file .cmd; disegno, sezione 23, scritta con le scelte non decise dal proprietario
+2026-12-15T16:10:47.7792357Z PASS CONTRACT v0.4.41 (23.10 punto 1, SP-1) bilancio e coerenza: tutti i sensori devono coprire lo STESSO periodo intero; un contatore che comincia tardi rende il periodo «non calcolabile» e la frase dice quale e da quando (le tre riproduzioni della revisione)
+2026-12-15T16:10:47.7798396Z PASS CONTRACT v0.4.41 (23.10 punto 2, SP-2) «resto alto» confronta la STESSA quota arrotondata che si mostra: 12.040 su 240.000 è 5.0 % e con limite 5 non è alto
+2026-12-15T16:10:47.7831380Z PASS CONTRACT v0.4.41 (23.10 punto 3, SP-3 e ST-1) un solo posto per «chi usa questo sensore»: codici confrontati dopo lo stesso Trim; TogliSensore lo usa e rifiuta anche con "padre": " G "
+2026-12-15T16:10:47.7920351Z PASS CONTRACT v0.4.41 (23.10 punto 4, SP-4) il rifacimento dell'archivio finto che fallisce lo dice (FALLITO e perché), non risulta attivo, non tocca l'archivio vero né sensori.json; riuscito, lo dice come prima
+2026-12-15T16:10:47.7937588Z PASS CONTRACT v0.4.41 (23.10 punto 5 e 10) la zona: «Senza zona» è riservato (maiuscole indifferenti), niente caratteri bidirezionali né separatori di riga; __proto__, constructor, toString sono nomi come gli altri
+2026-12-15T16:10:48.4995119Z PASS CONTRACT v0.4.41 (23.10 punto 6, SP-6) altezze e livelli una volta per richiesta: con 2'000 contatori i candidati di tutta la vista si calcolano in meno di 3 secondi e coincidono con quelli di ogni singolo sensore
+2026-12-15T16:10:48.5035283Z PASS CONTRACT v0.4.41 (23.10 punto 7) la tessera ingrandita: un archivio troppo grande per un'analisi dà la frase semplice, mai un errore; ogni altro errore non è nascosto
+2026-12-15T16:10:48.5040395Z PASS CONTRACT v0.4.41 (23.10 punto 8) la tolleranza del confine del contatore nel giorno in corso usa i secondi davvero confrontati, non quelli del giorno intero
+2026-12-15T16:10:48.5060474Z PASS CONTRACT v0.4.41 (23.10 punto 9) i giorni di 23 e di 25 ore: bilancio e coerenza con i numeri a mano (29.03.2026 e 25.10.2026)
+2026-12-15T16:10:48.5066613Z PASS CONTRACT v0.4.41 (23.10 punto 11) la pagina: le energie con tre decimali sotto 10 e uno da 10 in su (stesso testo in albero, bilancio, coerenza e tessera); il nome del principale una volta sola; il CSV a precisione piena
+2026-12-15T16:10:48.5192988Z PASS CONTRACT v0.4.42 (24.3) NMBE e CV(RMSE) calcolati a mano: segno misurato − modello, n e non n − 1 (p = 0), un decimale, il limite è dentro
+2026-12-15T16:10:48.5279739Z PASS CONTRACT v0.4.42 (24.4) campione minimo e media non positiva: «non calcolabile» con il motivo; le tre parole
+2026-12-15T16:10:48.5872609Z PASS CONTRACT v0.4.42 (24.2) giorni di 23 e 25 ore (29.03.2026, 25.10.2026): un giorno conta con almeno la metà delle SUE ore; un mese con almeno la metà dei suoi giorni
+2026-12-15T16:10:48.5977428Z PASS CONTRACT v0.4.42 (24.4, esempi E e F) verdetto complessivo: mesi se calcolabili, altrimenti giorni provvisori, altrimenti non calcolabile
+2026-12-15T16:10:48.6173522Z PASS CONTRACT v0.4.42 (24.5) indizi con serie costruite: fattore d'unità, spostamento d'ora, segno per stagione; non cambiano il verdetto
+2026-12-15T16:10:48.6267196Z PASS CONTRACT v0.4.42 (24.2, 24.9) «confronto v1» non cambia: l'esempio della 0.4.33 dà gli stessi numeri e le sue ore sono quelle che legge il verdetto
+2026-12-15T16:10:48.6371435Z PASS CONTRACT v0.4.42 (24.6) ancora dieci rotte di scrittura (conteggio vero nel codice); il CSV comincia con il titolo (con le righe dei dati inventati solo per il modello finto); le rotte, /api/letture e il rapporto sono provati sul programma vero (tools/test_verdetto_v0442.py)
+2026-12-15T16:10:48.6381617Z PASS CONTRACT v0.4.42 (24.6) la vista «Misure contro modello»: pulsante, sezione, script dopo analisi.js, nulla in linea né da fuori; forma e parola, tratti corti per il modello; schede sul telefono
+2026-12-15T16:10:48.6400087Z PASS CONTRACT v0.4.42 versione 0.4.42 per il Raccoglitore e la biblioteca; SwissFM Geo resta 0.4.34; LEGGIMI con le novità della 0.4.42 sopra quelle della 0.4.41, ASCII con CRLF; i tre file .cmd; disegno, sezione 24
+2026-12-15T16:10:48.6502540Z PASS CONTRACT v0.4.42 (ST-1) le righe «# …» del CSV del verdetto sono UNA cella sicura ciascuna: un nome di modello con «;=», «+», «-», «@», tabulazione o a capo non apre nessuna cella che cominci come una formula
+2026-12-15T16:10:48.6581247Z PASS CONTRACT v0.4.42 (SP-1, 23.10 punto 1) l'albero e il bilancio: un contatore che comincia più di 2·T dopo l'inizio del giorno è «non calcolabile» CON la frase, mai un numero con copertura 100 % (stesso esito nel JSON che legge la pagina)
+2026-12-15T16:10:48.6629556Z PASS CONTRACT v0.4.42 (SP-3) la parità dell'indizio di spostamento: vince |k| più piccolo, poi il k positivo; un profilo simmetrico dà «12 ore dopo»
+2026-12-15T16:10:48.7021192Z PASS CONTRACT v0.4.42 (ST-2, regola 13) il separatore svizzero nelle frasi degli indizi: «su 7’353 ore», non «7353»
+2026-12-15T16:10:48.7029249Z PASS CONTRACT v0.4.42 (24.3, 24.8 A e C) n e non n − 1; il limite si confronta con il numero ARROTONDATO: 5.04 → 5.0 «coerente», 5.05 → 5.1 «da rivedere»
+2026-12-15T16:10:48.8435321Z PASS CONTRACT v0.4.42 (punto 9) sensori finti v4: origine 21 giorni prima, passato di 21 giorni, somme prefisse = somma ora per ora; il verdetto sui giorni è calcolabile subito, quello sui mesi no
+2026-12-15T16:10:49.0800649Z   causa riprodotta: C1;Contatore;kWh;contatore;mese;2026-12;2026-11-30T23:00:00Z;2026-12-31T23:00:00Z;calcolabile;97.9;129;;;;129;0;0;  <>  C1;Contatore;kWh;contatore;mese;2026-12;2026-11-30T23:00:00Z;2026-12-31T23:00:00Z;calcolabile;97.8;129;;;;129;0;0;
+2026-12-15T16:10:49.0804453Z PASS CONTRACT v0.4.43 (G00-C05, T3) la causa dell'intermittente (riprodotta sulla 0.4.42 prima della correzione): lo stesso archivio fermo, due «adesso» a 7 secondi di distanza, dà due totali.csv diversi nel mese in corso; è per questo che serve UNA istantanea
+2026-12-15T16:10:49.2645981Z PASS CONTRACT v0.4.43 (G00-C05, E11) una sola istantanea: lo stesso testo dà gli stessi byte in ogni file anche se intanto arrivano letture (anche con l'orario dentro il passato), e un'istantanea nuova le vede
+2026-12-15T16:10:49.4179362Z PASS CONTRACT v0.4.43 (G00-C05) il registro degli scarti segue la stessa istantanea: gli scarti arrivati dopo il taglio non si contano
+2026-12-15T16:10:49.8629273Z PASS CONTRACT v0.4.43 (G00-C08) l'impronta logica v1: quella calcolata a mano dal testo della definizione, uguale dopo VACUUM e con le righe inserite in un altro ordine, diversa se cambia una cella
+2026-12-15T16:10:50.2609223Z PASS CONTRACT v0.4.43 (G00-C08, G02-C09) la copia di sicurezza è lo stato dell'archivio all'istante della lettura: righe scritte mentre si copia non entrano, conteggi e impronta uguali; ripristino con le stesse righe
+2026-12-15T16:10:50.2611714Z PASS CONTRACT v0.4.43 (O-2) la nota dei sensori finti dice che il verdetto dimostrativo puo' essere «coerente» o «da rivedere» secondo la data di creazione; il resto della nota non cambia
+2026-12-15T16:10:50.6386435Z PASS CONTRACT v0.4.43 (G00-C08) una copia rovinata si rifiuta (byte cambiato, troncata, riferimento illeggibile); i sensori finti e il loro nome si escludono; mai nell'archivio vero
+2026-12-15T16:10:51.4985735Z PASS CONTRACT v0.4.43 (SP-1) l'istantanea lega la configurazione e i file dei modelli: se cambiano (soglia, intervallo, sensore tolto o aggiunto, voce o file del modello) lo stesso rapporto non si rifà (409 con la frase che dice che cosa), se non cambiano si rifà identico
+2026-12-15T16:10:51.6877936Z PASS CONTRACT v0.4.43 (SP-1) la potatura degli scarti: il minimo id degli scarti sta nell'istantanea; se il registro è stato potato dopo, lo stesso rapporto non si rifà (409), mai un contenuto diverso
+2026-12-15T16:10:51.8141414Z PASS CONTRACT v0.4.43 (SP-4) un'istantanea con istante futuro, prima del 2000, o che non va d'accordo con gli id (prima dell'arrivo dell'ultima lettura o dopo l'arrivo della successiva) si rifiuta
+2026-12-15T16:10:52.3494573Z PASS CONTRACT v0.4.43 (SP-2) il ripristino dà una IDENTITÀ NUOVA: l'istantanea presa prima non vale più (409), le letture riusano gli id ma l'archivio_id è diverso, e il registro dei ripristini (solo in aggiunta) tiene l'id di prima e l'istante
+2026-12-15T16:10:52.8553349Z PASS CONTRACT v0.4.43 (SP-3) una copia senza riferimento, di 0 byte, estranea (un altro SQLite), con schema sbagliato, con riferimento che non torna o con le righe cambiate: --verifica-copia e --ripristina la rifiutano (uscita 1) con la frase; non entra nessun dato inventato
+2026-12-15T16:10:53.1289144Z PASS CONTRACT v0.4.43 (SP-6) come destinazione o sorgente si rifiutano sensori.json, prova.*, l'archivio vivo e i suoi -wal/-shm/-journal/.lock, una cartella, un file che esiste e non è una copia (anche con --sovrascrivi); si sostituisce solo una copia precedente (con il suo riferimento)
+2026-12-15T16:10:53.3210180Z PASS CONTRACT v0.4.43 (SP-7, SP-8) percorsi sbagliati (vuoto, NUL, sotto un file, troppo lungo, una cartella al posto del file) e file vuoti o estranei danno UNA frase (mai un'eccezione) e nessun provvisorio o -journal resta
+2026-12-15T16:10:54.0514823Z PASS CONTRACT v0.4.43 (SP-5) il blocco sull'archivio: chi lo tiene (il programma acceso, con qualunque configurazione o porta) impedisce il ripristino con uscita 4 e senza toccare nulla; anche un altro processo che ha l'archivio aperto, senza blocco, lo impedisce; a blocco libero il ripristino riesce
+2026-12-15T16:10:54.8440456Z PASS CONTRACT v0.4.43 (ciclo 2, N-3, N-4, N-5) l'impronta dei modelli: il NOME del file entra (è nel rapporto), il contenuto è quello dei byte LETTI (non quello del disco adesso), A poi B poi A si vede; indirizzo MQTT, chiave del valore e intervallo minimo NON entrano e il rapporto è identico byte per byte
+2026-12-15T16:10:55.2740377Z PASS CONTRACT v0.4.43 (ciclo 2, N-1) il ripristino sopra un archivio guasto (byte a caso), di 0 byte o senza identità riesce: il file guasto resta accanto, identico byte per byte, come «.guasto-…»; la frase nomina QUALE file (l'archivio, non la copia) ed è corretta; una copia illeggibile si rifiuta e nomina la copia
+2026-12-15T16:10:57.7950843Z PASS CONTRACT v0.4.43 (ciclo 2, N-6) blocco e controlli «stesso file» sul percorso VERO: un collegamento al file o alla cartella dà lo stesso blocco; il ripristino attraverso un collegamento al file è rifiutato con una frase (il file vero non cambia); attraverso una cartella-collegamento sostituisce il file vero; con il .lock cancellato un archivio aperto da un altro processo è comunque riconosciuto
+2026-12-15T16:10:58.2071781Z PASS CONTRACT v0.4.43 (ciclo 2, N-7) i file «.ripristino-…» di un ripristino interrotto si tolgono al ripristino successivo (solo il nome esatto, accanto all'archivio); dopo ogni ripristino la frase dice quante copie «prima-del-ripristino» ci sono e quanto spazio occupano e che le cancella chi gestisce il computer
+2026-12-15T16:10:58.2085073Z PASS CONTRACT v0.4.43 (ST-7) il campo R dell'impronta logica: testo decimale posizionale, il più corto che rilegge lo stesso numero, senza esponente, con punto e almeno una cifra per parte (esempi calcolati a mano)
+2026-12-15T16:10:58.3714836Z PASS CONTRACT v0.4.43.1 DET-001 stesso input e stessa istantanea danno lo stesso risultato logico: ogni file e istantanea.json uguali byte per byte, con l'orologio spostato di giorni fra le due prove
+2026-12-15T16:10:58.5701543Z PASS CONTRACT v0.4.43.1 DET-002 nuove misure (anche dentro il periodo e già nel passato) e nuovi scarti arrivati dopo l'istantanea non la alterano; un'istantanea nuova li vede
+2026-12-15T16:10:58.7394916Z PASS CONTRACT v0.4.43.1 DET-003 ripetizione dopo il riavvio: archivio riaperto, configurazione riletta dal testo e registro dei modelli nuovo, con la sola identità scritta nel file: stesso contenuto (il processo vero è provato da tools/test_analisi_v0439.py: --rapporto --istantanea di un altro processo)
+2026-12-15T16:10:58.9021764Z PASS CONTRACT v0.4.43.1 DET-004 passaggio della mezzanotte svizzera: l'istantanea presa alle 23:59:59 locali e rifatta dopo la mezzanotte è la stessa; una nuova dopo la mezzanotte porta il nuovo istante
+2026-12-15T16:10:59.0540510Z PASS CONTRACT v0.4.43.1 DET-005 cambio del mese: l'istantanea presa alle 22:59:59Z del 30.11 e quella nuova delle 23:00:01Z (mezzanotte locale del 01.12) hanno gli stessi mesi (i mesi sono quelli dei giorni chiesti, non dell'orologio); la stessa istantanea attraverso il cambio dà gli stessi byte
+2026-12-15T16:10:59.2188887Z PASS CONTRACT v0.4.43.1 DET-006 cambio dell'anno: i mesi (dicembre 2026 e gennaio 2027) sono quelli dei giorni chiesti, prima e dopo la mezzanotte locale del 01.01.2027; la stessa istantanea attraverso il cambio dà gli stessi byte
+2026-12-15T16:10:59.3823424Z PASS CONTRACT v0.4.43.1 DET-007 anno bisestile (29.02.2028): il giorno esiste (24 ore dal 28.02 23:00Z), febbraio ha 29 giorni, un'istantanea presa il 29.02 alle 12:00Z si rifà identica dopo il 01.03
+2026-12-15T16:10:59.6862615Z PASS CONTRACT v0.4.43.1 DET-008 giornata svizzera di 23 ore (28.03.2027): il giorno va da 27.03 23:00Z a 28.03 22:00Z, anche nelle ore del modello (23 ore del giorno); la stessa istantanea attraverso il cambio dell'ora dà gli stessi byte
+2026-12-15T16:10:59.8499025Z PASS CONTRACT v0.4.43.1 DET-009 giornata svizzera di 25 ore (31.10.2027): il giorno va da 30.10 22:00Z a 31.10 23:00Z; la stessa istantanea attraverso il cambio dell'ora dà gli stessi byte
+2026-12-15T16:11:00.0107026Z PASS CONTRACT v0.4.43.1 DET-010 configurazione cambiata durante l'elaborazione: con l'istantanea data è 409 con la frase (la configurazione dei sensori è cambiata); dentro la generazione è l'eccezione «istantanea cambiata» e nessun file; una soglia nuova dà un'istantanea nuova con un'impronta diversa
+2026-12-15T16:11:00.3075384Z PASS CONTRACT v0.4.43.1 DET-011 modello energetico cambiato: l'istantanea data dà 409 («Un file di modello è cambiato»), la nuova ha un'altra impronta dei modelli e un altro sha256 nell'identità, e il confronto cambia
+2026-12-15T16:11:00.4681790Z PASS CONTRACT v0.4.43.1 DET-012 algoritmo cambiato: l'identità dice le versioni usate; un rapporto fatto con altre versioni (copertura v2 al posto di v1) non si rifà come uguale (409 che le nomina), la sola versione del programma no (è una nota)
+2026-12-15T16:11:00.7423986Z PASS CONTRACT v0.4.43.1 DET-013 esportazioni concorrenti: otto rapporti insieme sulla stessa istantanea mentre un altro filo scrive letture e scarti: tutti uguali byte per byte, e uguali a quello fatto prima
+2026-12-15T16:11:01.0502496Z PASS CONTRACT v0.4.43.1 DET-014 snapshot riferito a un archivio ripristinato: dopo copia e ripristino l'archivio ha un'identità nuova e l'istantanea (e l'identità) di prima sono rifiutate con 409 e la frase, anche con le stesse righe; un rapporto nuovo sull'archivio ripristinato ha le stesse righe (impronta dei dati) ma un'altra identità
+2026-12-15T16:11:01.3233409Z PASS CONTRACT v0.4.43.1 DET-015 snapshot non più riproducibile, detto in modo esplicito: scarti potati, istante nel futuro, dati cambiati (impronta dei dati: solo con l'identità; con il solo testo NON si vede: limite dichiarato), formato sconosciuto
+2026-12-15T16:11:01.4698008Z PASS CONTRACT v0.4.43.1 DET-IDENT l'identità «istantanea v2»: ogni campo richiesto c'è (archivio, intervallo, ultima lettura inclusa, configurazione, modelli, algoritmi, schema dei dati, impronta dei dati, data UTC, programma), la riga è in OGNI file, il JSON si rilegge uguale, l'orologio di prova è dichiarato, e dice cosa NON è garantito (zip binario)
+2026-12-15T16:11:01.5179540Z PASS CONTRACT v0.4.43.1 MAT431-001 copertura effettiva del 25 %: febbraio 2026 (28 giorni, 672 ore), le ore locali pari di 14 giorni (12 ore su 24 ciascuno) → 168 ore su 672 = 25.0 %: v1 giudica sui giorni (14 giorni contati, il buco), v2 dice «non calcolabile» con la frase della copertura; lo stesso con tre mesi (552 su 2159 = 25.6 %)
+2026-12-15T16:11:01.5229021Z PASS CONTRACT v0.4.43.1 MAT431-002 copertura nulla: gennaio 2026 (744 ore) senza un'ora misurata → 0 ore comparabili, 0.0 %, un solo buco di 744 ore (100.0 % delle ore mancanti), 0 giorni su 31, 0 mesi su 1; v1 e v2 «non calcolabile», v2 con la frase della copertura
+2026-12-15T16:11:01.5245865Z PASS CONTRACT v0.4.43.1 MAT431-003 copertura completa: febbraio 2026 con tutte le 672 ore → 100.0 %, nessun buco (nessuna quota), 28 giorni su 28, 1 mese su 1, 672 osservazioni; v2 giudica (sui giorni: 1 solo mese) e con misure uguali al modello dice «coerente»
+2026-12-15T16:11:01.5402286Z PASS CONTRACT v0.4.43.1 MAT431-004 copertura esattamente sulla soglia: 14 giorni interi su 28 = 336 su 672 = 50.0 % → raggiunta (≥), v2 giudica; 14 giorni con 23 ore su 24 = 322 su 672 = 47.9 % → sotto, v1 giudica e v2 no; 1000 su 2000 sì, 999 su 2000 (49.95 %, mostrato 50.0) no
+2026-12-15T16:11:01.5409544Z PASS CONTRACT v0.4.43.1 MAT431-005 lacune concentrate: 48 ore con le 24 ore 12–35 mancanti di fila → copertura 50.0 %, 1 buco, il più lungo 24 ore, quota 100.0 % delle ore mancanti
+2026-12-15T16:11:01.5414639Z PASS CONTRACT v0.4.43.1 MAT431-006 lacune distribuite: le stesse 48 ore con le ore dispari mancanti → la stessa copertura (50.0 %), ma 24 buchi da 1 ora, il più lungo 1, quota 1/24 = 4.2 %; la soglia complessiva giudica la copertura, non la forma delle lacune (la distribuzione è mostrata, non decide)
+2026-12-15T16:11:01.5444920Z PASS CONTRACT v0.4.43.1 MAT431-007 media osservata nulla: tre mesi (0;5): Σm = 0, media 0 → né NMBE né CV(RMSE) (v1 e v2), la risoluzione è «non calcolabile» con «zero o negativa»; febbraio con tutte le ore misurate a 0.0 → «non calcolabile», nessun numero
+2026-12-15T16:11:01.5454240Z PASS CONTRACT v0.4.43.1 MAT431-008 denominatore nullo: n = 0 → niente; Σm = 0 con valori che si annullano (5;0) (−5;0) → nessuna NMBE; con n = 1 il divisore n−1 vale 0 → CV(RMSE) di v2 non calcolabile (null), la NMBE sì (+10.0), v1 dà |d|/media = 10.0
+2026-12-15T16:11:01.5473142Z PASS CONTRACT v0.4.43.1 MAT431-009 osservazioni insufficienti: due mesi contati → «non calcolabile» sui mesi (ne servono 3), 13 giorni → «non calcolabile» sui giorni (ne servono 14), anche con v2 e con la copertura piena; 14 giorni calcolabile; febbraio con 13 giorni interi → v2 non calcolabile con i due motivi
+2026-12-15T16:11:01.5572384Z PASS CONTRACT v0.4.43.1 MAT431-010 valori negativi, secondo la semantica della grandezza: l'energia consumata non è negativa (un contatore che cala è escluso a monte, non è un valore del verdetto); se la media del misurato è negativa il verdetto non si calcola; un valore negativo dentro una somma positiva conta col segno: (300;100) (−50;100) (300;100): d = 200, −150, 200, Σd = 250, Σm = 550 → NMBE 45.5; un modello negativo è un file rifiutato
+2026-12-15T16:11:01.6194611Z PASS CONTRACT v0.4.43.1 MAT431-011 NaN e infinito: una riga del modello con NaN, Infinity, −Infinity o 1e999 non è leggibile (mai uno zero in silenzio): con quella ora il file è rifiutato e la riga è contata; le metriche del verdetto non sono mai NaN né infinite: sono un numero decimale o null
+2026-12-15T16:11:01.6214891Z PASS CONTRACT v0.4.43.1 MAT431-012 overflow numerico: tre mesi (1e15;0) → d² = 1e30 supera il limite di 7.9e28 dell'aritmetica decimale: nessuna eccezione, le metriche sono «non calcolabili» con la frase «troppo grandi»; la somma delle misure oltre il limite lo stesso; con 1e13 (d² = 1e26) il calcolo riesce
+2026-12-15T16:11:01.6228907Z PASS CONTRACT v0.4.43.1 MAT431-013 valori subito sotto e sopra le soglie, sui numeri non arrotondati: NMBE 5.04 (v1 mostra 5.0 «coerente», v2 «da rivedere» con la frase dell'arrotondamento), 5.05 (entrambi «da rivedere», mostrato 5.1), 5.00 e −5.00 (dentro), CV(RMSE) 15.04 (v1 12.3 dentro, v2 mostrato 15.0 ma 15.04 oltre), giorni NMBE 10.04 (v1 dentro, v2 oltre)
+2026-12-15T16:11:01.6237432Z PASS CONTRACT v0.4.43.1 MAT431-014 differenze fra le convenzioni statistiche n, n−1, n−p: (100;90) (100;110) (100;100): Σd² = 200 → n: √(200/3) = 8.165 → 8.2; n−1: √(200/2) = 10.0; con n = 2: n 10.0, n−1 14.1; con p = 0 il divisore è n (v1), con p = 1 è n−1 (v2): lo scarto fra i due è √(n/(n−1)); NMBE uguale (n si semplifica); la versione e il divisore sono nel risultato
+2026-12-15T16:11:01.6276731Z PASS CONTRACT v0.4.43.1 MAT431-015 confronto con un calcolo indipendente: 40 serie (generatore con seme fisso) di 3–60 periodi: NMBE e CV(RMSE) di v1 e v2 uguali a quelli di una formula scritta qui in aritmetica double (due passate: media, poi scarti), scarto relativo < 1e-9 (decimale esatto contro double); il ricalcolo dal CSV del programma vero è in tools/test_verdetto_v04431.py
+2026-12-15T16:11:01.6612493Z PASS CONTRACT v0.4.43.1 MAT431-016 anni climatici differenti: un modello è un anno tipo e il suo anno scritto nel file non conta: lo stesso file con le righe datate 2001 o 2004 (bisestile, con le righe del 29.02 messe da parte) dà gli stessi 8760 valori; il 29.02.2028 usa il 28.02 (22.810 kWh alle 10 solari); due modelli diversi (1.0 e 1.1 kWh) danno verdetti diversi sulle stesse misure, ciascuno ripetibile
+2026-12-15T16:11:01.6639506Z PASS CONTRACT v0.4.43.1 MAT431-017 intervalli temporali non coincidenti: un periodo di febbraio (672 ore) con coppie solo per le prime 100 ore → le ore teoriche sono 672 (dall'intervallo, non dalle coppie) e le altre 572 sono un buco; un periodo che finisce a metà giorno (adesso = 12:00 locali del 1° febbraio) ha 12 ore teoriche e il giorno conta con 12 su 24 (la metà), con 11 ore (adesso = 11:00) no, e la frase dice che una parte del giorno non è ancora passata; il mese di 29.02.2028 ha 24 ore
+2026-12-15T16:11:01.6935060Z PASS CONTRACT v0.4.43.1 MAT431-018 valori estremi ma validi: energie di 1e12 kWh con scarto 1 kWh → NMBE ≈ 1e-10 % (mostrata 0.0), nessun errore; energie di 0.001 kWh con modello 0.002 → NMBE −100.0 %; una sola ora con un valore enorme fra ore normali non rompe il conteggio; 8760 coppie (un anno) si calcolano
+2026-12-15T16:11:01.8107019Z PASS CONTRACT v0.4.43.1 MAT431-019 riproducibilità dei risultati: lo stesso input dà la stessa frase, le stesse metriche, la stessa copertura e lo stesso elenco di periodi, anche con le coppie in un altro ordine e con otto calcoli in parallelo; verdetto v1 e v2 non si influenzano (nessuno stato condiviso). Il rapporto JSON/CSV/pagina sullo stesso input è provato in tools/test_verdetto_v04431.py
+2026-12-15T16:11:01.8166489Z PASS CONTRACT v0.4.43.1 MAT431-020 assenza di regressioni nelle analisi precedenti: l'esempio E di 24.8 con verdetto v1 dà ancora i numeri della 0.4.42 (modello 0.9 / 1.0 / 1.1 kWh all'ora in gen/feb/mar, misure 1.0: mesi NMBE 0.0, CV(RMSE) 8.4, «coerente»; giorni CV 8.3), con v2 solo il CV(RMSE) cambia (10.3, ×√(3/2)); i limiti, i minimi e il conteggio dei periodi sono quelli di prima; il resto (confronto, totali, copertura, superamenti) è nei test delle versioni precedenti, tutti nel giro completo
+2026-12-15T16:11:01.8225292Z PASS CONTRACT v0.4.43.1 F-6 frase di v2 sotto la soglia: 1079 ore misurate su 2160 sono 49.9537 %: arrotondate a un decimale darebbero «50.0 %», uguale alla soglia, e la frase sarebbe «50.0 %, sotto la soglia di 50 %»; si mostrano i decimali che servono (49.95 %), 1080 su 2160 (50 % esatto) e' sopra la soglia e non e' «non calcolabile»; PctCopertura mai uguale alla soglia quando e' sotto
+2026-12-15T16:11:01.8292725Z PASS CONTRACT v0.4.43.1 F-6 nessun frammento vuoto «Mesi:  Giorni: »: tre mesi calcolabili ma con il 25.6 % di copertura (552 ore su 2159) e giorni calcolabili: la frase di v2 non contiene «Mesi:» ne' «Giorni:»; se solo i mesi non bastano compare solo «Mesi: …» con la sua ragione; se nessuna risoluzione basta compaiono tutte e due con le loro ragioni
+2026-12-15T16:11:02.0888231Z PASS CONTRACT v0.4.43.1 DB-001 PRAGMA integrity_check a ogni passo: copia di sicurezza di un archivio con pagine rovinate rifiutata (nessun file, nessun residuo); verifica di una copia rovinata con il riferimento riscritto per dire sha e dimensione nuovi (resta solo l'integrità) rifiutata con «danneggiata»; il ripristino di quella copia rifiutato e l'archivio vivo com'era; le copie sane lo dicono
+2026-12-15T16:11:02.3431985Z PASS CONTRACT v0.4.43.1 DB-002 PRAGMA foreign_key_check: un archivio con una tabella in più che punta a una riga che non c'è (chiave esterna violata, integrity_check dice «ok») non si copia: la frase nomina la tabella; l'archivio senza violazioni sì
+2026-12-15T16:11:03.3890616Z PASS CONTRACT v0.4.43.1 DB-006 accesso concorrente di un processo esterno, in-process: un lettore con la transazione aperta su un archivio in modo DELETE ora si vede (BEGIN EXCLUSIVE non riesce: ripristino rifiutato con uscita 4, archivio com'era); un lettore con la connessione aperta ma ferma non si vede (limite dichiarato, il ripristino riesce); in modo WAL un lettore con la transazione aperta si vede (il passaggio a DELETE non riesce)
+2026-12-15T16:11:11.0080845Z PASS CONTRACT v0.4.43.1 DB-007 database occupato: un'altra connessione con il blocco esclusivo (modo DELETE) → la copia attende al più il tempo previsto (5 s), poi è rifiutata con una frase e non lascia nulla; con un scrittore in WAL con una transazione non conclusa la copia riesce e NON contiene la riga non confermata
+2026-12-15T16:11:11.2233395Z PASS CONTRACT v0.4.43.1 DB-010 backup con WAL attivo: l'archivio è aperto dal programma (modo WAL, file -wal con dati non ancora riportati nel file), la copia ha tutte le righe confermate, è un file solo (niente -wal), supera la verifica, e una riga scritta fra la lettura e la copia NON c'è
+2026-12-15T16:11:11.4462709Z PASS CONTRACT v0.4.43.1 DB-011 copia incompleta: copia tagliata a metà, a 100 byte, a 0 byte, senza file di riferimento, con il riferimento tagliato: la verifica la rifiuta ogni volta con una frase; il ripristino la rifiuta e l'archivio vivo resta identico
+2026-12-15T16:11:11.7254879Z PASS CONTRACT v0.4.43.1 DB-012 copia corrotta: un byte cambiato in una pagina → la verifica dice che non è più quella scritta (sha); con il riferimento riscritto → «danneggiata» (integrità); con un valore cambiato ma pagine sane e riferimento riscritto (le righe non sono quelle registrate) → conteggi o impronta diversi; il ripristino rifiuta tutte e tre, l'archivio vivo resta com'era
+2026-12-15T16:11:15.9505809Z PASS CONTRACT v0.4.43.1 DB-013 ripristino interrotto: un guasto provocato in ognuno dei 7 punti (preimmagine, dopo-verifica, dopo-temporaneo, dopo-copia-vecchio, dopo-sospensione, dopo-spostamento, dopo-verifica-finale), su un archivio sano e su uno guasto con il file -wal accanto: il ripristino fallisce (dal quarto punto in poi con la frase «rimesso com'era (controllato…)», i primi tre sono prima del primo tocco dell'archivio), l'archivio ha la stessa firma (righe, schema, identità) o gli stessi byte, il -wal e il -shm sono tornati, e non resta nessun file di questo ripristino; senza guasto il ripristino riesce
+2026-12-15T16:11:16.4346030Z PASS CONTRACT v0.4.43.1 DB-014 ripristino di una versione precedente: copie A (100 righe) e B (150 righe); ripristino di A sopra l'archivio di 200: righe di A, identità nuova, la versione di 200 righe si tiene in «prima-del-ripristino» e si verifica; poi il ripristino di B: righe di B, il registro dei ripristini ha due voci in ordine e conserva la prima; ogni ripristino cambia l'identità
+2026-12-15T16:11:16.7215477Z PASS CONTRACT v0.4.43.1 DB-015 conservazione delle configurazioni: sensori.json (e il file del modello) hanno gli stessi byte prima e dopo copia, verifica e ripristino; come destinazione della copia o come archivio da ripristinare il file di configurazione è rifiutato e resta com'è
+2026-12-15T16:11:17.0480336Z PASS CONTRACT v0.4.43.1 DB-016 confronto del numero di record: la copia e il ripristino dicono i conteggi per tabella e sono uguali a quelli dell'archivio (200 letture); una copia a cui è stata tolta una riga (riferimento riscritto per sha e dimensione) è rifiutata per i conteggi; il ripristino conta le righe e lo dice
+2026-12-15T16:11:17.4165663Z PASS CONTRACT v0.4.43.1 DB-017 confronto degli hash logici, non dei byte: dopo un VACUUM dell'archivio (pagine in un altro ordine, file di un'altra dimensione) la nuova copia ha un'altra impronta di file ma la STESSA impronta logica della prima; due copie con un solo valore diverso hanno impronte logiche diverse
+2026-12-15T16:11:17.7280173Z PASS CONTRACT v0.4.43.1 DB-018 percorsi con spazi e caratteri Unicode: cartella «con spazi è ü ñ 日本 d'arte» e archivio «arch ivio è ü.sqlite»: copia, verifica e ripristino riescono; i file di servizio (riferimento, prima-del-ripristino, .lock) hanno il nome dell'archivio; la frase riporta il percorso com'è
+2026-12-15T16:11:17.7289482Z PASS CONTRACT v0.4.43.1 DB-020 comportamento del filesystem Linux: i nomi che differiscono per le maiuscole sono archivi diversi (due .lock, due prese); la copia, il riferimento, la copia «prima-del-ripristino» e il file «.guasto» sono leggibili e scrivibili solo dal proprietario (0600); un archivio sostituito conserva il modo che aveva (0644 resta 0644); un collegamento all'archivio è rifiutato dal ripristino; un file di servizio con un nome simile non è toccato dalla pulizia
+2026-12-15T16:11:17.9808540Z PASS CONTRACT v0.4.43.1 R-1 un archivio guasto con -wal, -shm e -journal accanto è messo da parte BYTE PER BYTE: i file «.guasto-…» hanno lo stesso sha256 dell'archivio, del -wal, del -shm e del -journal com'erano prima del ripristino (copiati prima di ogni apertura di SQLite), l'archivio guasto non è stato aperto in lettura-scrittura (nessun file «-wal» creato da SQLite, il -journal «caldo» resta com'era), e il ripristino va avanti
+2026-12-15T16:11:17.9865055Z PASS CONTRACT v0.4.43.2 MAT-001 copertura nulla: gennaio 2026 (744 ore) senza un'ora misurata → classe «insufficiente», 0.0 %, un buco di 744 ore (fascia «oltre 168 ore»), nessun mese contato, nessun declassamento; v1 e v2 «non calcolabile»
+2026-12-15T16:11:17.9901885Z PASS CONTRACT v0.4.43.2 MAT-002 copertura del 25 %: febbraio 2026, ore pari dei primi 14 giorni (168 su 672 = 25.0 %) → «insufficiente»; il mese conta (14 giorni su 28) ma la sua copertura propria è sotto il 50 %: è nominato (2026-02); v2 «non calcolabile», v1 giudica sui giorni
+2026-12-15T16:11:18.0154138Z PASS CONTRACT v0.4.43.2 MAT-003 copertura del 49.99 %: 4999 ore su 10000 → «insufficiente» anche se mostrata come 50.0 % (la classe si decide sui numeri interi, mai sul numero arrotondato); 5000 su 10000 → «parziale»
+2026-12-15T16:11:18.0156983Z PASS CONTRACT v0.4.43.2 MAT-004 copertura del 50 %: 1 su 2, 5000 su 10000, 336 su 672 → «parziale, con riserva» (50 % compreso, ≥); 49 su 100 → «insufficiente»
+2026-12-15T16:11:18.0161105Z PASS CONTRACT v0.4.43.2 MAT-005 copertura dell'80 %: 80 su 100 e 1600 su 2000 → «buona» (80 % compreso); 7999 su 10000 (79.99 %) → «parziale»; gli intervalli non si sovrappongono: ogni percentuale intera da 0 a 100 ha UNA sola classe e le classi non calano mai al salire della copertura
+2026-12-15T16:11:18.0163642Z PASS CONTRACT v0.4.43.2 MAT-006 copertura del 95 %: 95 su 100 → «alta» (95 % compreso); 9499 su 10000 (94.99 %) → «buona»; 94 su 100 → «buona»
+2026-12-15T16:11:18.0195644Z PASS CONTRACT v0.4.43.2 MAT-007 copertura completa: febbraio 2026 con tutte le 672 ore → «alta», 100.0 %, nessun buco (tutte le fasce a 0), 24 ore del giorno al 100 %, 28 giorni «alta»; il verdetto è quello di sempre (coerente per misure uguali al modello)
+2026-12-15T16:11:18.0284781Z PASS CONTRACT v0.4.43.2 MAT-008 mesi con coperture differenti: gennaio e febbraio completi, marzo con 16 giorni e 20 ore su 24 (43.1 % delle sue ore): la copertura complessiva è 80.4 % («buona») ma marzo, che conta, è «insufficiente»: la qualificazione è declassata a «parziale, con riserva» e la frase nomina 2026-03; i numeri e la parola del verdetto sono quelli senza qualificazione
+2026-12-15T16:11:18.0300540Z PASS CONTRACT v0.4.43.2 MAT-009 lacune concentrate: 48 ore con le ore 12–35 mancanti di fila → 50.0 %, «parziale», un solo buco di 24 ore nella fascia «7-24 ore»
+2026-12-15T16:11:18.0327578Z PASS CONTRACT v0.4.43.2 MAT-010 lacune distribuite: le stesse 48 ore con le ore dispari mancanti → la stessa copertura e la stessa classe, ma 24 buchi nella fascia «1 ora»; la distribuzione è riportata, non decide la classe
+2026-12-15T16:11:18.0419337Z PASS CONTRACT v0.4.43.2 MAT-011 intervalli temporali incompatibili: periodo capovolto (da dopo a) e periodo nel futuro → 0 ore, classe «insufficiente», nessun mese, nessuna divisione per zero; coppie di un altro periodo (marzo per un periodo di febbraio) → 0 ore comparabili e un buco, mai ore «non del periodo»
+2026-12-15T16:11:18.0423869Z PASS CONTRACT v0.4.43.2 MAT-012 osservazioni insufficienti: due mesi contati → mesi «non calcolabili» (ne servono 3); un solo periodo con v2 → gradi di libertà 0, CV(RMSE) e RMSE assenti (mai un numero), MAE e scarto medio riportati; v1 con n = 1: gradi di libertà 1
+2026-12-15T16:11:18.0604324Z PASS CONTRACT v0.4.43.2 MAT-013 media nulla: tre mesi misurati a 0 → NMBE e CV(RMSE) assenti con la frase «zero o negativa» (v1 e v2); MAE, RMSE e scarto medio restano riportati (non dividono per la media); la classe di copertura descrive i dati, non la qualità del modello (100 % → «alta»)
+2026-12-15T16:11:18.0613823Z PASS CONTRACT v0.4.43.2 MAT-014 denominatore nullo: n = 0 → nessuna metrica e nessuna eccezione (gradi di libertà 0); Σm = 0 con valori che si annullano (5;0) (−5;0) → nessuna NMBE; 0 ore teoriche → 0.0 % senza divisione per zero e classe «insufficiente»
+2026-12-15T16:11:18.0619390Z PASS CONTRACT v0.4.43.2 MAT-015 valori non finiti: l'aritmetica decimale non ha NaN né infinito; dove i numeri sono troppo grandi (somma dei quadrati oltre 7.9e28: tre mesi (1e15;0)) NMBE, CV(RMSE), RMSE, MAE e scarto medio sono assenti con il motivo, nessuna eccezione, nessun numero inventato; il rifiuto di NaN e Infinity nel file del modello è provato da MAT431-011
+2026-12-15T16:11:18.0651292Z PASS CONTRACT v0.4.43.2 MAT-016 confronto con calcolo indipendente: 40 serie (seme fisso) di 3–60 periodi, RMSE, MAE e scarto medio uguali (a 0.001 kWh) a un calcolo in doppia precisione scritto qui senza il codice del programma, per v1 (n) e v2 (n−1); gradi di libertà e parametri stimati dichiarati. Il ricalcolo dalle LETTURE GREZZE è in tools/test_matematica_v04432.py
+2026-12-15T16:11:18.0655112Z PASS CONTRACT v0.4.43.2 MAT-017 compatibilità del metodo V1: (100;90) (100;110) (100;100): v1 ha NMBE 0.0 e CV(RMSE) con divisore n = √(200/3)/100 = 8.2 (8.165 non arrotondato), nomi, parole e testo dei limiti di «verdetto v1» identici a quelli della 0.4.43.1 (impronta sha256 del testo)
+2026-12-15T16:11:18.1122296Z PASS CONTRACT v0.4.43.2 MAT-018 riproducibilità del metodo V2: lo stesso input (anche in ordine diverso) dà lo stesso risultato campo per campo (serializzazione JSON identica) e la stessa qualificazione; i numeri di v2 non dipendono dalla qualificazione (stessi numeri con coppie a copertura piena)
+2026-12-15T16:11:18.1167645Z PASS CONTRACT v0.4.43.2 MAT-019 cambio dell'ora legale: periodo a cavallo del 29.03.2026 (giorno di 23 ore) e del 25.10.2026 (25 ore): i giorni hanno 23 e 25 ore, tutte comparabili (100 %, «alta»), le ore teoriche sono quelle del calendario (24·giorni ∓ 1), il mese di marzo ha 743 ore e quello di ottobre 745, l'ora locale 02 ha un'ora in meno nel giorno di marzo e due in ottobre
+2026-12-15T16:11:18.1245529Z LIMITE_NOTO MAT-020 NESSUNO {"anno":"tipo","verdetto_clima_reale":"da rivedere","verdetto_clima_tipico":"coerente"}
+2026-12-15T16:11:18.1250086Z PASS CONTRACT v0.4.43.2 MAT-020 anno climatico reale e anno tipo: il modello è un anno tipo; le misure di un anno più freddo (gennaio e febbraio +30 %) danno «da rivedere» contro lo stesso modello che con misure tipiche è «coerente», e la copertura è «alta» in entrambi i casi: il verdetto non sa separare il clima dal difetto del modello (LIMITE NOTO, scritto nei limiti del verdetto: «anno tipo con il suo clima, non il clima reale»)
+2026-12-15T16:11:18.1560102Z PASS CONTRACT v0.4.43.2 MAT431-REGRESSIONE le classi di copertura non cambiano nessun numero di v1 e di v2: su 6 serie diverse (coperture da 0 % a 100 %) il verdetto con la qualificazione ha le stesse parole, basi e metriche del calcolo dei soli numeri (Risoluzione su somme esatte)
+2026-12-15T16:11:18.1627456Z PASS CONTRACT v0.4.43.2 MAT-008 un mese senza nessuna misura declassa (G-16): 12 mesi del 2025, giugno vuoto e gli altri completi, copertura complessiva 91.8 % («buona»): la classe finale è «parziale, con riserva», giugno è nominato come «senza nessuna misura» (0.0 %) e non fra i mesi contati sotto il 50 %
+2026-12-15T16:11:18.1723297Z PASS CONTRACT v0.4.43.2 MAT-008 senza mesi vuoti la qualificazione e la frase restano quelle di prima (G-16 è additiva): 12 mesi completi → «alta», nessun elenco di mesi senza misure, nessuna parola nuova nella frase
+2026-12-15T16:11:18.1999752Z PASS CONTRACT v0.4.43.2 MAT-008 limiti della regola del mese vuoto (G-16): un mese di 24 ore senza misure (un giorno intero) declassa; di 23 ore no; con UNA sola ora misurata non è «senza misure»; un totale già «parziale» o «insufficiente» non cambia
+2026-12-15T16:11:18.2199054Z PASS CONTRACT v0.4.43.2 MAT-008 il verdetto non cambia per il mese vuoto (G-16): su 12 mesi con uno vuoto i numeri e la parola di v1 e di v2 sono quelli del calcolo dei soli mesi contati
+2026-12-15T16:11:18.2208850Z PASS CONTRACT v0.4.43.3 G16-001 la lunghezza vera dei mesi svizzeri (ore): 672, 696 (2028 bisestile), 720, 744, e 743 / 745 con il cambio dell'ora
+2026-12-15T16:11:18.2622186Z PASS CONTRACT v0.4.43.3 G16-002 il gradino a 24 ore: undici mesi completi e 23 / 24 / 25 / 48 ore vuote di dicembre (bordo del periodo): v1 declassa da 24 ore in su, v2 non declassa (il mese e' una scheggia) e la nomina
+2026-12-15T16:11:18.2822964Z PASS CONTRACT v0.4.43.3 G16-003 la soglia e' la meta' delle ore del mese: dicembre (744 ore) con 371 ore vuote non declassa, con 372 si (v2); v1 declassa in tutti e due i casi
+2026-12-15T16:11:18.3025654Z PASS CONTRACT v0.4.43.3 G16-004 il gradino fra 0 e 1 ora misurata sparisce: dicembre intero (372 ore del periodo) con 0 ore misurate e con 1 ora misurata dichiara lo stesso (v2); in v1 con 1 ora misurata non declassava
+2026-12-15T16:11:18.3252331Z PASS CONTRACT v0.4.43.3 G16-005 buchi concentrati e distribuiti: dicembre intero con 7 ore al giorno misurate (distribuito, nessun giorno conta, 30 %) declassa in v2 e non in v1; con i primi 20 giorni pieni e gli ultimi 11 vuoti (concentrato, 64 %, il mese conta) non declassa in nessuna
+2026-12-15T16:11:18.3309449Z PASS CONTRACT v0.4.43.3 G16-006 mesi parziali ai bordi del periodo e un dicembre che comincia a meta': il mese e' giudicato se almeno meta' delle sue ore e' nel periodo (2028, anno bisestile: febbraio 696 ore, soglia 348)
+2026-12-15T16:11:18.3417254Z PASS CONTRACT v0.4.43.3 G16-007 giorni di 23 e di 25 ore: marzo 2026 ha 743 ore (soglia 372), ottobre 2026 ne ha 745 (soglia 373); la soglia segue le ore vere del mese, non 24 · giorni
+2026-12-15T16:11:18.3564621Z PASS CONTRACT v0.4.43.3 G16-008 un intervallo stagionale (settembre-marzo) con tutti i mesi misurati non declassa in nessuna regola; con un mese morto in mezzo declassa in tutte e due; i mesi fuori dall'intervallo non esistono
+2026-12-15T16:11:18.3973563Z PASS CONTRACT v0.4.43.3 G16-009 senza una situazione nuova la frase di v2 e' quella di v1, parola per parola: anno completo, mese vuoto a meta' periodo, totale gia' parziale (senza mesi parziali non contati) e mese CONTATO sotto il 50 % (tutti uguali)
+2026-12-15T16:11:18.4504073Z PASS CONTRACT v0.4.43.3 G16-010 il verdetto non cambia con la regola: stessi numeri, stessa parola, stessa frase, stesse metriche, con v1 e con v2, su un anno con un dicembre per meta' vuoto
+2026-12-15T16:11:18.4706111Z PASS CONTRACT v0.4.43.3 G16-011 i quattro concetti restano separati: qualita' della copertura (classi), affidabilita' statistica (mesi contati e minimi), coerenza energetica (la parola del verdetto) e disponibilita' dei dati (mesi senza misure, ai margini) sono campi diversi; la regola non tocca ne' le classi dei mesi ne' i buchi
+2026-12-15T16:11:18.4713250Z PASS CONTRACT v0.4.43.3 PRE-L1 l'impronta della configurazione (testo del programma; la prova vera e' tools/test_precondizione_v04433.py): SHA-256 del testo, primi 32 caratteri esadecimali minuscoli, «vuota» senza file; controllata sotto lo stesso blocco della scrittura, dopo il controllo del file non valido; le scritture senza intestazione non cambiano
+2026-12-15T16:11:18.4718736Z PASS CONTRACT v0.4.43.3 PRE-L2 (H-8) la configurazione e l'impronta che una scrittura restituisce sono prese DENTRO la sezione critica della scrittura (EsitoModifica.Dopo), nel successo e nel conflitto; le rotte non rileggono l'impronta fuori dal blocco (testo del programma; la prova sul programma e' in tools/test_precondizione_v04433.py)
+2026-12-15T16:11:18.4723806Z PASS CONTRACT v0.4.43.3 UX-T1 la pagina delle impostazioni (testo): macchina a stati, numero di sequenza e AbortController delle letture, limite di 15 secondi, impronta, conflitto, beforeunload e nessuna perdita silenziosa
+2026-12-15T16:11:18.4735816Z PASS V044415 PAGE valid gaps
+2026-12-15T16:11:18.4736618Z PASS V044415 PAGE duplicate
+2026-12-15T16:11:18.4736991Z PASS V044415 PAGE reverse
+2026-12-15T16:11:18.4737308Z PASS V044415 PAGE old row
+2026-12-15T16:11:18.4737627Z PASS V044415 PAGE missing id
+2026-12-15T16:11:18.4737990Z PASS V044415 PAGE phantom cursor
+2026-12-15T16:11:18.4738346Z PASS V044415 PAGE empty jump
+2026-12-15T16:11:18.4738712Z PASS V044415 PAGE empty continuation
+2026-12-15T16:11:18.4739122Z PASS V044415 PAGE short continuation
+2026-12-15T16:11:18.4739478Z PASS V044415 PAGE oversize
+2026-12-15T16:11:18.4739811Z PASS V044415 PAGE empty stable
+2026-12-15T16:11:18.4740152Z PASS V044415 PAGE legacy rewind
+2026-12-15T16:11:18.4740519Z PASS V044415 PAGE identified rewind
+2026-12-15T16:11:18.4740886Z PASS V044415 PAGE fractional ID
+2026-12-15T16:11:18.4746463Z PASS V044416 fingerprint UTF-8 canonical test vector
+2026-12-15T16:11:24.2901664Z PASS V044416 checkpoint initialization and pin
+2026-12-15T16:11:30.1210771Z PASS V044416 preview does not pin an unverified source
+2026-12-15T16:11:35.8795145Z PASS V044416 initial 90 day bound
+2026-12-15T16:11:41.7000369Z PASS V044416 resume window stays pinned after long downtime
+2026-12-15T16:11:41.7004328Z PASS V044416 archive and anchor high-water contract
+2026-12-15T16:11:41.7007284Z PASS V044416 original historical timestamp with bound
+2026-12-15T16:11:47.7153065Z PASS V044416 real ingestion and checkpoint atomic on stale CAS
+2026-12-15T16:11:53.5449709Z PASS V044416 no retroactive link and unknown topic disposition
+2026-12-15T16:11:59.3986843Z PASS V044422 native batch commit and receipts
+2026-12-15T16:12:05.2745013Z PASS V044422 native batch rollback on second receipt failure
+2026-12-15T16:12:11.1240557Z PASS V044422 native batch pre-cancelled leaves archive untouched
+2026-12-15T16:12:16.9594765Z PASS V044422 native invalid later row rejects whole batch
+2026-12-15T16:12:22.9474853Z PASS V044422 native unmatched receipt is recorded
+2026-12-15T16:12:22.9475408Z TOTAL PASSED=524 FAILED=0 SKIPPED=21
+2026-12-15T16:12:22.9975291Z ##[group]Run dotnet run -c Release --project tests/SwissFm.ExperimentalChecks
+2026-12-15T16:12:22.9976003Z [36;1mdotnet run -c Release --project tests/SwissFm.ExperimentalChecks[0m
+2026-12-15T16:12:22.9991253Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T16:12:22.9991726Z env:
+2026-12-15T16:12:22.9992002Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T16:12:22.9992298Z   DOTNET_NOLOGO: 1
+2026-12-15T16:12:22.9992652Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T16:12:22.9993197Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T16:12:22.9993738Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T16:12:22.9994221Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T16:12:22.9994694Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T16:12:22.9995187Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T16:12:22.9995501Z ##[endgroup]
+2026-12-15T16:12:31.8649222Z PASS topology terminal leaves
+2026-12-15T16:12:31.8734944Z PASS topology to LoC
+2026-12-15T16:12:31.8738135Z PASS topology overlapping meters rejected
+2026-12-15T16:12:31.8738959Z PASS topology disconnected cycle rejected
+2026-12-15T16:12:31.8768700Z PASS conservative residual bounds
+2026-12-15T16:12:31.8769411Z PASS unknown bounds not zero
+2026-12-15T16:12:31.8795556Z PASS G01 17 unità
+2026-12-15T16:12:31.8800298Z PASS G01 m3/L
+2026-12-15T16:12:31.8800775Z PASS G01 kWh/MJ
+2026-12-15T16:12:31.8801167Z PASS G01 C/K
+2026-12-15T16:12:31.8801565Z PASS G01 delta
+2026-12-15T16:12:31.8802455Z PASS G01 delta non assoluto
+2026-12-15T16:12:31.8803039Z PASS G01 dimensioni
+2026-12-15T16:12:31.8803515Z PASS G01 pH non lineare
+2026-12-15T16:12:31.8804043Z PASS G01 Kelvin negativo
+2026-12-15T16:12:31.8821961Z PASS G01 overflow
+2026-12-15T16:12:31.8822490Z PASS G01 precisione stretta
+2026-12-15T16:12:31.8823123Z PASS G01 arrotondamento legacy
+2026-12-15T16:12:31.8831240Z PASS G01 quantizzazione con residuo
+2026-12-15T16:12:31.8831917Z PASS G01 quantizzazione non autorizzata
+2026-12-15T16:12:31.8832441Z PASS G01 dominio prima di arrotondare
+2026-12-15T16:12:31.8832773Z PASS G01 zero assoluto
+2026-12-15T16:12:31.8833096Z PASS G01 passo nullo
+2026-12-15T16:12:31.8833451Z PASS G01 valore esatto senza divisione overflow
+2026-12-15T16:12:31.8887913Z PASS G02 reset: 14 unità note, buco esplicito
+2026-12-15T16:12:31.8888580Z PASS G02 rollover esplicito
+2026-12-15T16:12:31.8889148Z PASS G02 calo non inferito come rollover
+2026-12-15T16:12:31.8905270Z PASS G02 segmented period partial
+2026-12-15T16:12:31.8905875Z PASS G02 period complete
+2026-12-15T16:12:31.8906403Z PASS G02 no interpolation at edge
+2026-12-15T16:12:31.8906937Z PASS G02 gap rejected
+2026-12-15T16:12:31.8911418Z PASS G02 rate limit
+2026-12-15T16:12:31.8913849Z PASS G02 nonvalid excluded
+2026-12-15T16:12:31.8927625Z PASS G01 calibration and uncertainty
+2026-12-15T16:12:31.8928229Z PASS G01 no extrapolation
+2026-12-15T16:12:31.8928735Z PASS G01 no NaN uncertainty
+2026-12-15T16:12:31.8930332Z PASS G01 nonlinear forbidden
+2026-12-15T16:12:31.8930845Z PASS G01 invalid gain
+2026-12-15T16:12:31.8931557Z PASS G01 immutabilità catalogo
+2026-12-15T16:12:31.8936092Z PASS G03/G06 LoC B distinguishes virtual and physical
+2026-12-15T16:12:31.8944364Z PASS LoC B threshold 50
+2026-12-15T16:12:31.8944865Z PASS LoC B threshold 50.01
+2026-12-15T16:12:31.8945361Z PASS LoC B threshold 75
+2026-12-15T16:12:31.8945809Z PASS LoC B threshold 75.01
+2026-12-15T16:12:31.8946279Z PASS LoC B threshold 100
+2026-12-15T16:12:31.8948434Z PASS LoC no overlap
+2026-12-15T16:12:31.8950060Z PASS LoC denominator reconciliation
+2026-12-15T16:12:31.8951536Z PASS LoC no power units
+2026-12-15T16:12:31.8976604Z PASS Virtual meter correct residue
+2026-12-15T16:12:31.8979830Z PASS Virtual meter negative not clamped
+2026-12-15T16:12:31.8983226Z PASS Virtual meter partial total refused
+2026-12-15T16:12:31.8990442Z PASS Virtual meter overlap refused
+2026-12-15T16:12:31.8991267Z PASS Virtual meter different units refused
+2026-12-15T16:12:31.8991946Z PASS Virtual meter actual reset result refused
+2026-12-15T16:12:31.8993918Z PASS Virtual meter different period refused
+2026-12-15T16:12:31.9315241Z PASS G02 strict validation missing model
+2026-12-15T16:12:31.9323011Z PASS G01/G02 degraded config and exact resolution
+2026-12-15T16:12:31.9345544Z PASS G02 no model result while absent
+2026-12-15T16:12:31.9356026Z PASS G02 model stays disabled pending validated reload
+2026-12-15T16:12:31.9391239Z PASS G02 invalid present model not bypassed
+2026-12-15T16:12:31.9393823Z PASS G01 unsupported resolution rejected
+2026-12-15T16:12:32.1404413Z PASS v044424 default Collector schema has no DEV tables
+2026-12-15T16:12:32.2064718Z PASS G02 durable admission
+2026-12-15T16:12:32.2281334Z PASS G02 restart replay
+2026-12-15T16:12:32.2964300Z PASS G02 mapping captured and consumed
+2026-12-15T16:12:32.2965205Z PASS G02 no second effect
+2026-12-15T16:12:32.3081030Z PASS G02 conflicting duplicate detected
+2026-12-15T16:12:32.3087785Z PASS G02 marcatore persistente
+2026-12-15T16:12:32.3179964Z PASS G02 malformed identity quarantined
+2026-12-15T16:12:32.3184802Z PASS G02 quarantine repeat idempotent
+2026-12-15T16:12:32.3334900Z PASS G01 captured resolution rejects off-grid despite config change
+2026-12-15T16:12:32.3426350Z PASS G02 ammissione ID produttore
+2026-12-15T16:12:32.3428800Z PASS G02 duplicato prima del replay
+2026-12-15T16:12:32.3479204Z PASS G02 elaborazione identificata
+2026-12-15T16:12:32.3481329Z PASS G02 duplicato dopo replay
+2026-12-15T16:12:32.3555094Z PASS G02 conflitto identità non sovrascrive
+2026-12-15T16:12:32.3623310Z PASS G02 sorgenti distinte
+2026-12-15T16:12:32.3706096Z PASS G02 backup legacy rifiutato
+2026-12-15T16:12:32.3712931Z PASS G02 conflict quarantined
+2026-12-15T16:12:32.5029781Z PASS v044424 first identified DUP without clock admitted
+2026-12-15T16:12:32.5100397Z PASS v044424 first identified DUP without clock stored
+2026-12-15T16:12:32.5102273Z PASS v044424 same identified DUP not stored twice
+2026-12-15T16:12:32.5206864Z PASS v044424 anonymous DUP without clock remains conservative
+2026-12-15T16:12:32.5332988Z PASS v044424 retained message without clock remains conservative
+2026-12-15T16:12:32.7299903Z PASS REV6 prima del commit, ora e ID: new session is known
+2026-12-15T16:12:32.7465246Z PASS REV6 prima del commit, ora e ID: resumed session still known after restart
+2026-12-15T16:12:32.7689827Z PASS REV6 prima del commit, ora e ID: exactly one reading after redelivery (DUP)
+2026-12-15T16:12:32.7691428Z PASS REV6 prima del commit, ora e ID: first effective delivery not discarded as repeated
+2026-12-15T16:12:32.7699616Z PASS REV6 prima del commit, ora e ID: second redelivery has no effect
+2026-12-15T16:12:32.9066915Z PASS REV6 prima del commit, solo ID: new session is known
+2026-12-15T16:12:32.9249961Z PASS REV6 prima del commit, solo ID: resumed session still known after restart
+2026-12-15T16:12:32.9500218Z PASS REV6 prima del commit, solo ID: exactly one reading after redelivery (DUP)
+2026-12-15T16:12:32.9501990Z PASS REV6 prima del commit, solo ID: first effective delivery not discarded as repeated
+2026-12-15T16:12:32.9511874Z PASS REV6 prima del commit, solo ID: second redelivery has no effect
+2026-12-15T16:12:33.0841420Z PASS REV6 prima del commit, senza ora e ID: new session is known
+2026-12-15T16:12:33.0983468Z PASS REV6 prima del commit, senza ora e ID: resumed session still known after restart
+2026-12-15T16:12:33.1206356Z PASS REV6 prima del commit, senza ora e ID: exactly one reading after redelivery (DUP)
+2026-12-15T16:12:33.1207864Z PASS REV6 prima del commit, senza ora e ID: first effective delivery not discarded as repeated
+2026-12-15T16:12:33.1214324Z PASS REV6 prima del commit, senza ora e ID: second redelivery has no effect
+2026-12-15T16:12:33.2547061Z PASS REV6 dopo il commit, ora e ID: new session is known
+2026-12-15T16:12:33.2601279Z PASS REV6 dopo il commit, ora e ID: first delivery committed
+2026-12-15T16:12:33.2757975Z PASS REV6 dopo il commit, ora e ID: resumed session still known after restart
+2026-12-15T16:12:33.2769865Z PASS REV6 dopo il commit, ora e ID: exactly one reading after redelivery (DUP)
+2026-12-15T16:12:33.2771308Z PASS REV6 dopo il commit, ora e ID: redelivery recognised as duplicate
+2026-12-15T16:12:33.2781875Z PASS REV6 dopo il commit, ora e ID: second redelivery has no effect
+2026-12-15T16:12:33.4039647Z PASS REV6 dopo il commit, solo ID: new session is known
+2026-12-15T16:12:33.4088528Z PASS REV6 dopo il commit, solo ID: first delivery committed
+2026-12-15T16:12:33.4200923Z PASS REV6 dopo il commit, solo ID: resumed session still known after restart
+2026-12-15T16:12:33.4209536Z PASS REV6 dopo il commit, solo ID: exactly one reading after redelivery (DUP)
+2026-12-15T16:12:33.4210654Z PASS REV6 dopo il commit, solo ID: redelivery recognised as duplicate
+2026-12-15T16:12:33.4217599Z PASS REV6 dopo il commit, solo ID: second redelivery has no effect
+2026-12-15T16:12:33.5405109Z PASS REV6 dopo il commit, senza ora e ID: new session is known
+2026-12-15T16:12:33.5468182Z PASS REV6 dopo il commit, senza ora e ID: first delivery committed
+2026-12-15T16:12:33.5583758Z PASS REV6 dopo il commit, senza ora e ID: resumed session still known after restart
+2026-12-15T16:12:33.5591174Z PASS REV6 dopo il commit, senza ora e ID: exactly one reading after redelivery (DUP)
+2026-12-15T16:12:33.5592382Z PASS REV6 dopo il commit, senza ora e ID: redelivery recognised as duplicate
+2026-12-15T16:12:33.5598528Z PASS REV6 dopo il commit, senza ora e ID: second redelivery has no effect
+2026-12-15T16:12:33.7064440Z PASS REV6 ordinary: identified event stored
+2026-12-15T16:12:33.7075989Z PASS REV6 ordinary: identical producer duplicate ignored (new packet, no DUP)
+2026-12-15T16:12:33.7172815Z PASS REV6 ordinary: discordant producer duplicate not stored
+2026-12-15T16:12:33.7178644Z PASS REV6 ordinary: original measurement unchanged
+2026-12-15T16:12:33.7184725Z PASS REV6 ordinary: conflict kept in quarantine
+2026-12-15T16:12:33.7198020Z PASS REV6 ordinary: quarantine idempotent on redelivery
+2026-12-15T16:12:33.7243250Z PASS REV6 ordinary: other source, same instant, is a measurement duplicate only
+2026-12-15T16:12:33.7250664Z PASS REV6 ordinary: receipts qualified by source
+2026-12-15T16:12:33.7320966Z PASS REV6 ordinary: malformed identity never becomes a measurement
+2026-12-15T16:12:33.7325520Z PASS REV6 ordinary ledger refuses switch to the experimental spool
+2026-12-15T16:12:33.8748309Z PASS REV6 retained without clock not stored
+2026-12-15T16:12:33.8757216Z PASS REV6 retained without clock does not consume the ID
+2026-12-15T16:12:33.8804255Z PASS REV6 live delivery after retained stored
+2026-12-15T16:12:33.8816298Z PASS REV6 retained copy after live delivery is a duplicate
+2026-12-15T16:12:34.0144464Z PASS REV6 resumed session never observed is unknown
+2026-12-15T16:12:34.0186168Z PASS REV6 anonymous DUP in unknown session discarded as repeated
+2026-12-15T16:12:34.0188082Z PASS REV6 another broker is another session
+2026-12-15T16:12:34.1592755Z PASS REV6 limit: first anonymous message on packet 5
+2026-12-15T16:12:34.1716578Z PASS REV6 LIMITE NOTO: anonymous identical payload on a reused packet number taken as duplicate
+2026-12-15T16:12:34.3247672Z PASS REV6 with a producer ID the reused packet number is not ambiguous
+2026-12-15T16:12:34.4637152Z PASS REV6 receipt ledger near the limit is reported
+2026-12-15T16:12:34.4724321Z PASS REV6 last receipt below the limit accepted
+2026-12-15T16:12:34.4846377Z PASS REV6 receipt limit: refused atomically, nothing written
+2026-12-15T16:12:34.4847614Z PASS REV6 at the limit a known duplicate is still recognised
+2026-12-15T16:12:34.5009250Z PASS REV6 at the limit anonymous messages are still stored
+2026-12-15T16:12:34.5145008Z PASS REV6 warning uses the Swiss separator
+2026-12-15T16:12:34.5146982Z PASS REV6 early warning shown while connected
+2026-12-15T16:12:34.5149326Z PASS REV6 full ledger sentence wins over the warning
+2026-12-15T16:12:34.5150012Z PASS REV6 warning cleared
+2026-12-15T16:12:34.5150575Z PASS REV6 sentences without internal names
+2026-12-15T16:12:34.6228252Z PASS REV6 empty ledger reports zero without alert
+2026-12-15T16:12:34.6240596Z PASS REV6 reading the ledger state writes nothing
+2026-12-15T16:12:34.7566232Z PASS REV7 opening the archive does not create the delivery table
+2026-12-15T16:12:34.7720857Z PASS REV7 MQTT deliveries leave archivio_meta with the identity only
+2026-12-15T16:12:34.7726906Z PASS REV7 session, slots, receipt and counter are in the delivery table
+2026-12-15T16:12:34.8395075Z PASS REV7 legacy backup of an archive with ordinary MQTT deliveries succeeds
+2026-12-15T16:12:34.8434025Z PASS REV7 logical hash v1: one row of archivio_meta, delivery table not part of it
+2026-12-15T16:12:34.8439156Z PASS REV7 the copy of the file carries the receipts of its own snapshot
+2026-12-15T16:12:35.0094798Z PASS REV7 ledger use readable before the migration
+2026-12-15T16:12:35.0095921Z PASS REV7 unmigrated ordinary ledger still refuses the experimental spool
+2026-12-15T16:12:35.0285879Z PASS REV7 REV5/REV6 keys moved out of archivio_meta
+2026-12-15T16:12:35.0293545Z PASS REV7 a migrated receipt still recognises its redelivery
+2026-12-15T16:12:35.0911979Z ##[group]Run dotnet publish src/SwissFm.Api -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish
+2026-12-15T16:12:35.0915005Z [36;1mdotnet publish src/SwissFm.Api -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish[0m
+2026-12-15T16:12:35.0936903Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-15T16:12:35.0937558Z env:
+2026-12-15T16:12:35.0937845Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T16:12:35.0938218Z   DOTNET_NOLOGO: 1
+2026-12-15T16:12:35.0938684Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T16:12:35.0939470Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T16:12:35.0940303Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T16:12:35.0941038Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T16:12:35.0941731Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T16:12:35.0942304Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T16:12:35.0942699Z ##[endgroup]
+2026-12-15T16:12:35.8367271Z   Determining projects to restore...
+2026-12-15T16:12:42.9762093Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Geo\SwissFm.Geo.csproj (in 6.6 sec).
+2026-12-15T16:12:42.9763886Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Domain\SwissFm.Domain.csproj (in 6.6 sec).
+2026-12-15T16:12:42.9765738Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Infrastructure\SwissFm.Infrastructure.csproj (in 6.6 sec).
+2026-12-15T16:12:42.9778457Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Api\SwissFm.Api.csproj (in 6.6 sec).
+2026-12-15T16:12:42.9905051Z   Restored D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Application\SwissFm.Application.csproj (in 8 ms).
+2026-12-15T16:12:44.5103067Z   SwissFm.Domain -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Domain\bin\Release\net10.0\SwissFm.Domain.dll
+2026-12-15T16:12:45.3433722Z   SwissFm.Infrastructure -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Infrastructure\bin\Release\net10.0\SwissFm.Infrastructure.dll
+2026-12-15T16:13:01.6444614Z   SwissFm.Geo -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Geo\bin\Release\net10.0\SwissFm.Geo.dll
+2026-12-15T16:13:19.6375861Z   SwissFm.Application -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Application\bin\Release\net10.0\SwissFm.Application.dll
+2026-12-15T16:13:23.1429287Z   SwissFm.Api -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\src\SwissFm.Api\bin\Release\net10.0\win-x64\SwissFm.Api.dll
+2026-12-15T16:13:28.9192992Z   SwissFm.Api -> D:\a\SwissFM_Geo\SwissFM_Geo\Sorgenti\publish\
+2026-12-15T16:13:28.9840232Z ##[group]Run pwsh -File tools/smoke_package_windows.ps1 -Exe publish/SwissFm.Api.exe
+2026-12-15T16:13:28.9840949Z [36;1mpwsh -File tools/smoke_package_windows.ps1 -Exe publish/SwissFm.Api.exe[0m
+2026-12-15T16:13:28.9882714Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-15T16:13:28.9883082Z env:
+2026-12-15T16:13:28.9883277Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+2026-12-15T16:13:28.9883536Z   DOTNET_NOLOGO: 1
+2026-12-15T16:13:28.9883856Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T16:13:28.9884342Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-15T16:13:28.9884805Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T16:13:28.9885265Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T16:13:28.9885722Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-15T16:13:28.9886094Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-15T16:13:28.9886349Z ##[endgroup]
+2026-12-15T16:13:30.2755438Z PASS --help elenca i comandi
+2026-12-15T16:13:30.5200578Z PASS --status senza banca dati
+2026-12-15T16:13:36.3945524Z PASS --prepare crea la banca dati
+2026-12-15T16:13:36.6887976Z PASS --status: aggiornata
+2026-12-15T16:13:36.9619542Z PASS --prepare ripetuto non cambia nulla
+2026-12-15T16:13:37.3339643Z PASS --backup scrive la copia
+2026-12-15T16:13:37.5645867Z PASS comando sconosciuto: codice d'uscita diverso da zero
+2026-12-15T16:13:38.5216052Z PASS il programma parte e risponde su /api/health
+2026-12-15T16:13:38.5388412Z PASS serve l'interfaccia
+2026-12-15T16:13:38.5701354Z PASS senza GeoPackage: registro online
+2026-12-15T16:13:38.6942008Z PASS senza accesso: 401
+2026-12-15T16:13:39.2164052Z PASS secondo avvio rifiutato con una frase
+2026-12-15T16:13:39.2450610Z PASS il programma si ferma
+2026-12-15T16:13:39.2475547Z PASS avviso: un solo utente o nessuno puo' approvare
+2026-12-15T16:13:39.2651883Z TOTALE FALLITI=0
+2026-12-15T16:13:39.4288657Z Post job cleanup.
+2026-12-15T16:13:39.5665609Z (node:4608) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T16:13:39.5666551Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T16:13:39.5903022Z Post job cleanup.
+2026-12-15T16:13:39.7357736Z (node:5148) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T16:13:39.7358809Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T16:13:39.7621447Z Post job cleanup.
+2026-12-15T16:13:39.9188892Z (node:2560) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T16:13:39.9189739Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T16:13:39.9363179Z Cleaning up orphan processes
+2026-12-15T16:13:39.9644894Z Terminate orphan process: pid (5840) (dotnet)
+2026-12-15T16:13:39.9759099Z Terminate orphan process: pid (2884) (conhost)
+2026-12-15T16:13:39.9806739Z Terminate orphan process: pid (4532) (dotnet)
+2026-12-15T16:13:39.9988468Z Terminate orphan process: pid (5716) (conhost)
+2026-12-15T16:13:40.0045743Z Terminate orphan process: pid (5516) (dotnet)
+2026-12-15T16:13:40.0167307Z Terminate orphan process: pid (900) (conhost)
+2026-12-15T16:13:40.0274233Z Terminate orphan process: pid (2872) (VBCSCompiler)
+2026-12-15T16:13:40.0401235Z Terminate orphan process: pid (2636) (conhost)
+2026-12-15T16:13:40.0467184Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

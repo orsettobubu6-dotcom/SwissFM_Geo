@@ -1,0 +1,10 @@
+# ambiente della corsa g00_20261215_154254_oo3jQ4 (scritto da tools/baseline_g00.sh)
+sistema_operativo=Linux 6.18.44-fc-v1782
+architettura=x86_64
+dotnet=10.0.100
+python=Python 3.13.18
+node=v22.23.5
+amqtt=0.12.2
+paho-mqtt=2.2.0
+chrome=Google Chrome for Testing 158.0.8127.88 
+host_hash=14ef8261452b654f88e7ff934a63df731fee27ded19b42d4f63cc5cf9fdbef30
