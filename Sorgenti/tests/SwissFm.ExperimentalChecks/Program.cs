@@ -179,5 +179,7 @@ try
     }
     // REV6 · ordinary MQTT receipt ledger (REV5), offline.
     RicevuteOrdinarieRev6.Esegui((ok,name)=>Check(ok,name),dir);
+    // R0 REV11 · the backup covers the ordinary MQTT delivery state («stato consegne v1»).
+    ImprontaConsegneRev11.Esegui((ok,name)=>Check(ok,name),dir);
 }
 finally{Directory.Delete(dir,true);}

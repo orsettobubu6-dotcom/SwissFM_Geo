@@ -19,7 +19,8 @@ public sealed record Impronta(IReadOnlyList<(string Tabella,long Righe,string Ha
 }
 
 /// <summary>What the commands of the backup say: the lines to print and whether it worked (exit code 0 or 1). Never an exception for a normal refusal.</summary>
-public sealed record EsitoCopia(bool Riuscito,IReadOnlyList<string> Righe,Impronta? Impronta=null,string? Istantanea=null,int Uscita=-1)
+/// <param name="Consegne">R0 REV11 · The fingerprint of the MQTT delivery state («stato consegne v1») when the archive or the copy has a delivery table and (for a verification) the reference records it; otherwise null.</param>
+public sealed record EsitoCopia(bool Riuscito,IReadOnlyList<string> Righe,Impronta? Impronta=null,string? Istantanea=null,int Uscita=-1,Impronta? Consegne=null)
 {
     /// <summary>The exit code of the command: 0 done; 1 refused or failed; 4 the archive is held by a running program (or another process); «Uscita» says it when it is not the plain 1.</summary>
     public int Codice=>Uscita>=0?Uscita:Riuscito?0:1;
@@ -136,6 +137,50 @@ public static class Copia
         foreach(var (n,r,h) in tables)text.Append(n).Append(' ').Append(r.ToString(Inv)).Append(' ').Append(h).Append('\n');
         return new Impronta(tables,Hex(SHA256.HashData(Encoding.ASCII.GetBytes(text.ToString()))));
     }
+
+    // R0 REV11 · The fingerprint of the MQTT DELIVERY STATE, «stato consegne v1»: a SECOND fingerprint, stored separately in the reference file (object «stato_consegne»). The «impronta logica v1» above is
+    // unchanged, byte for byte: a table added to it would be a new version of it, and every reference written so far would stop being readable. Definition (no programming language needed to redo it):
+    // for each table of TabelleConsegne that EXISTS, in that fixed order, SHA-256 of: the line «tabella <name>\n»; one line with the names of its columns as text fields («T<bytes>:<name>», UTF-8), the columns
+    // being the ones «PRAGMA table_info» lists (never a fixed list: a column added later is covered) sorted by name, byte order; one line per row with the fields of those columns in that order, encoded as in the
+    // logical hash («N0:» null, «I» integer, «T» text, «B» blob, «R» real, then the number of bytes, «:», the bytes; a line feed ends the row), the rows sorted by all those columns in that order (the order of
+    // SQLite between values: NULL, numbers, text, blob; text byte by byte, «COLLATE BINARY»); the line «fine <name> <rows>\n». The fingerprint is the SHA-256 of «stato consegne v1\n» followed by one line
+    // «<name> <rows> <hash>\n» per existing table. An archive with NO delivery table (MQTT never used) has NO such fingerprint: its copy and its reference are exactly what they were before.
+    public const string VersioneConsegne="stato consegne v1";
+    /// <summary>R0 REV11 · The tables that hold the ordinary MQTT delivery state, in the fixed order of the definition.</summary>
+    internal static readonly string[] TabelleConsegne={Archivio.TabellaConsegne};
+    private static string Nome(string identifier)=>"\""+identifier.Replace("\"","\"\"")+"\"";
+    /// <summary>R0 REV11 · The fingerprint «stato consegne v1» of the archive seen by <paramref name="c"/> (inside <paramref name="tx"/> if given); null when no delivery table exists.</summary>
+    public static Impronta? CalcolaConsegne(SqliteConnection c,SqliteTransaction? tx)
+    {
+        var tables=new List<(string,long,string)>();
+        foreach(string name in TabelleConsegne)
+        {
+            if(!HasTable(c,tx,name))continue;
+            var columns=new List<string>();
+            using(var k=Archivio.Cmd(c,tx,"SELECT name FROM pragma_table_info(@p0)",name))using(var r=k.ExecuteReader())while(r.Read())columns.Add(r.GetString(0));
+            columns.Sort(StringComparer.Ordinal);
+            using var sha=SHA256.Create();
+            using var cs=new CryptoStream(Stream.Null,sha,CryptoStreamMode.Write);
+            var head=new MemoryStream();
+            head.Write(Encoding.ASCII.GetBytes("tabella "+name+"\n"));
+            foreach(string col in columns){var b=new UTF8Encoding(false).GetBytes(col);head.Write(Encoding.ASCII.GetBytes("T"+b.Length.ToString(Inv)+":"));head.Write(b);}
+            head.WriteByte((byte)'\n');
+            cs.Write(head.GetBuffer(),0,(int)head.Length);
+            long rows=0;
+            // R0 REV11 · the table name is a constant of this program; the column names come from the schema of the file and are quoted as identifiers
+            using(var k2=Archivio.Cmd(c,tx,"SELECT "+string.Join(",",columns.Select(Nome))+" FROM "+Nome(name)+" ORDER BY "+string.Join(",",columns.Select(col=>Nome(col)+" COLLATE BINARY"))))
+            using(var r2=k2.ExecuteReader())
+                while(r2.Read()){ScriviRiga(cs,r2,columns.Count);rows++;}
+            var tail=Encoding.ASCII.GetBytes("fine "+name+" "+rows.ToString(Inv)+"\n");cs.Write(tail,0,tail.Length);
+            cs.FlushFinalBlock();
+            tables.Add((name,rows,Hex(sha.Hash!)));
+        }
+        return tables.Count==0?null:new Impronta(tables,HashDaTabelle(tables,VersioneConsegne));
+    }
+    /// <summary>R0 REV11 · Two delivery states are the same: both absent, or both present and equal.</summary>
+    internal static bool StesseConsegne(Impronta? a,Impronta? b)=>a is null?b is null:b is not null&&a.Uguale(b);
+    private const string FraseConsegne="stato delle consegne MQTT";
+    private static string RigaConsegne(Impronta d)=>"  "+FraseConsegne+" ("+VersioneConsegne+"): "+d.Hash+", "+d.TotaleRighe.ToString(Inv)+(d.TotaleRighe==1?" riga":" righe");
 
     private static SqliteConnection Open(string path,SqliteOpenMode mode,int busyMs=5000)
     {
@@ -346,7 +391,7 @@ public static class Copia
         return list;
     }
 
-    private static string Riferimento(Impronta i,string fileSha,long size,string archiveId,string istantanea,string program,DateTime nowUtc)
+    private static string Riferimento(Impronta i,string fileSha,long size,string archiveId,string istantanea,string program,DateTime nowUtc,Impronta? consegne=null)
     {
         var sb=new StringBuilder("{\n");
         sb.Append("  \"impronta_versione\": \"").Append(VersioneImpronta).Append("\",\n");
@@ -361,13 +406,26 @@ public static class Copia
             sb.Append("    \"").Append(i.Tabelle[k].Tabella).Append("\": { \"righe\": ").Append(i.Tabelle[k].Righe.ToString(Inv)).Append(", \"hash\": \"").Append(i.Tabelle[k].Hash).Append("\" }").Append(k<i.Tabelle.Count-1?",":"").Append('\n');
         sb.Append("  },\n");
         sb.Append("  \"file_sha256\": \"").Append(fileSha).Append("\",\n");
-        sb.Append("  \"file_byte\": ").Append(size.ToString(Inv)).Append('\n');
+        sb.Append("  \"file_byte\": ").Append(size.ToString(Inv)).Append(consegne is null?"":",").Append('\n');
+        if(consegne is not null)
+        {
+            // R0 REV11 · added AFTER everything the reference had: without a delivery table the text is the one of before, and a program of before reads this reference and ignores the object
+            sb.Append("  \"stato_consegne\": {\n");
+            sb.Append("    \"versione\": \"").Append(VersioneConsegne).Append("\",\n");
+            sb.Append("    \"righe_totali\": ").Append(consegne.TotaleRighe.ToString(Inv)).Append(",\n");
+            sb.Append("    \"impronta\": \"").Append(consegne.Hash).Append("\",\n");
+            sb.Append("    \"tabelle\": {\n");
+            for(int k=0;k<consegne.Tabelle.Count;k++)
+                sb.Append("      \"").Append(consegne.Tabelle[k].Tabella).Append("\": { \"righe\": ").Append(consegne.Tabelle[k].Righe.ToString(Inv)).Append(", \"hash\": \"").Append(consegne.Tabelle[k].Hash).Append("\" }").Append(k<consegne.Tabelle.Count-1?",":"").Append('\n');
+            sb.Append("    }\n");
+            sb.Append("  }\n");
+        }
         sb.Append("}\n");
         return sb.ToString();
     }
 
     /// <summary>What the reference file says (null when the file is missing or is not what this program writes).</summary>
-    private sealed record Rif(Impronta Impronta,string FileSha,long Byte,string Istantanea,string ArchivioId,long RigheTotali);
+    private sealed record Rif(Impronta Impronta,string FileSha,long Byte,string Istantanea,string ArchivioId,long RigheTotali,Impronta? Consegne=null,long RigheConsegne=0);
     private static Rif? LeggiRiferimento(string path)
     {
         try
@@ -379,15 +437,27 @@ public static class Copia
             var tables=new List<(string,long,string)>();
             var t=root.GetProperty("tabelle");
             foreach(var (name,_,_) in Definizione){var x=t.GetProperty(name);tables.Add((name,x.GetProperty("righe").GetInt64(),x.GetProperty("hash").GetString()!));}
+            // R0 REV11 · the delivery state, if the reference records it (a reference of an earlier revision, or of an archive without MQTT, has none). An object that is there but is not the one this
+            // program writes (another version, an unknown table, no table, a missing field) makes the whole reference unreadable: it is never silently skipped.
+            Impronta? consegne=null;long righeConsegne=0;
+            if(root.TryGetProperty("stato_consegne",out var sc))
+            {
+                if(sc.GetProperty("versione").GetString()!=VersioneConsegne)return null;
+                var dt=sc.GetProperty("tabelle");
+                var dtables=new List<(string,long,string)>();
+                foreach(string name in TabelleConsegne)if(dt.TryGetProperty(name,out var x))dtables.Add((name,x.GetProperty("righe").GetInt64(),x.GetProperty("hash").GetString()!));
+                if(dtables.Count==0||dt.EnumerateObject().Count()!=dtables.Count)return null;
+                consegne=new Impronta(dtables,sc.GetProperty("impronta").GetString()!);righeConsegne=sc.GetProperty("righe_totali").GetInt64();
+            }
             return new Rif(new Impronta(tables,root.GetProperty("impronta").GetString()!),root.GetProperty("file_sha256").GetString()!,root.GetProperty("file_byte").GetInt64(),root.GetProperty("istantanea").GetString()!,
-                root.GetProperty("archivio_id").GetString()!,root.GetProperty("righe_totali").GetInt64());
+                root.GetProperty("archivio_id").GetString()!,root.GetProperty("righe_totali").GetInt64(),consegne,righeConsegne);
         }
         catch(Exception ex) when(ex is System.Text.Json.JsonException or KeyNotFoundException or InvalidOperationException or IOException or FormatException or UnauthorizedAccessException){return null;}
     }
     /// <summary>The hash that follows from the table hashes written in a reference (a reference edited by hand in one place only does not agree with itself).</summary>
-    private static string HashDaTabelle(IEnumerable<(string Tabella,long Righe,string Hash)> tables)
+    private static string HashDaTabelle(IEnumerable<(string Tabella,long Righe,string Hash)> tables,string versione=VersioneImpronta)
     {
-        var text=new StringBuilder(VersioneImpronta+"\n");
+        var text=new StringBuilder(versione+"\n");
         foreach(var (n,r,h) in tables)text.Append(n).Append(' ').Append(r.ToString(Inv)).Append(' ').Append(h).Append('\n');
         return Hex(SHA256.HashData(Encoding.ASCII.GetBytes(text.ToString())));
     }
@@ -428,7 +498,7 @@ public static class Copia
             if(!string.IsNullOrEmpty(folder))Directory.CreateDirectory(folder);
             tmp=dst+".parziale-"+Guid.NewGuid().ToString("N");refTmp=reference+".parziale-"+Guid.NewGuid().ToString("N");
             var now=adessoUtc??DateTime.UtcNow;
-            Impronta original;string archiveId,snapshot;
+            Impronta original;string archiveId,snapshot;Impronta? originalDelivery;
             using(var from=Open(src,SqliteOpenMode.ReadOnly))
             {
                 using var tx=from.BeginTransaction();   // deferred: the first read below pins the snapshot (WAL); the writer goes on, this connection does not see it
@@ -438,6 +508,7 @@ public static class Copia
                 if(codiceRiservato is not null&&CodiciLetture(from,tx).Any(codiceRiservato))
                     return Rifiuto("L'archivio contiene letture di sensori finti (codici riservati): un archivio vero non deve averne. Nessuna copia è stata fatta; va capito prima come ci sono arrivate.");
                 original=Calcola(from,tx);
+                originalDelivery=CalcolaConsegne(from,tx);   // R0 REV11 · in the SAME read transaction as the readings and the copy
                 long reads=0,discards=0;
                 using(var k=Archivio.Cmd(from,tx,"SELECT MAX(id) FROM letture"))if(k.ExecuteScalar() is long a)reads=a;
                 if(HasTable(from,tx,"scarti"))using(var k=Archivio.Cmd(from,tx,"SELECT MAX(id) FROM scarti"))if(k.ExecuteScalar() is long b)discards=b;
@@ -458,12 +529,13 @@ public static class Copia
                 if(bad is not null)return Rifiuto("La copia non supera il controllo di integrità di SQLite ("+bad+"): non è stata tenuta.");
                 var copy=Calcola(check,null);
                 if(!copy.Uguale(original))return Rifiuto("La copia non ha le stesse righe dell'originale (impronta diversa): non è stata tenuta.");
+                if(!StesseConsegne(originalDelivery,CalcolaConsegne(check,null)))return Rifiuto("La copia non ha lo stesso "+FraseConsegne+" dell'originale (impronta dello stato diversa): non è stata tenuta.");
             }
             Togli(tmp+"-journal");
             Sincronizza(tmp);
             string sha=Sha256File(tmp);long size=new FileInfo(tmp).Length;
             CreaRiservato(refTmp);
-            File.WriteAllText(refTmp,Riferimento(original,sha,size,archiveId,snapshot,programma,now),new UTF8Encoding(false));
+            File.WriteAllText(refTmp,Riferimento(original,sha,size,archiveId,snapshot,programma,now,originalDelivery),new UTF8Encoding(false));
             Sincronizza(refTmp);
             Punto("copia-prima-del-nome");
             File.Move(tmp,dst,true);          // the copy first, then its reference: a stop between the two leaves a copy that does not agree with its (old) reference, which the verification refuses
@@ -471,8 +543,9 @@ public static class Copia
             done=true;
             var lines=new List<string>{"Copia scritta: "+destinazione,"Istantanea della copia: "+snapshot,"Righe copiate, uguali a quelle dell'archivio nello stesso istante: "+original.TotaleRighe.ToString(Inv)};
             lines.AddRange(Conteggi(original));
+            if(originalDelivery is not null)lines.Add(RigaConsegne(originalDelivery));
             lines.Add("Riferimento per la verifica: "+reference);
-            return new(true,lines,original,snapshot);
+            return new(true,lines,original,snapshot,-1,originalDelivery);
         }
         catch(Exception ex){return Rifiuto(FraseErrore(ex,"La copia","L'archivio da copiare"));}
         finally{if(!done){if(tmp.Length>0)Togli(tmp);if(refTmp.Length>0)Togli(refTmp);}}
@@ -498,6 +571,8 @@ public static class Copia
             if(reference is null)return Rifiuto("Il file di riferimento ("+refPath+") non è leggibile o non è quello che scrive questo programma: la copia non si può confrontare. Non è stata usata.");
             if(HashDaTabelle(reference.Impronta.Tabelle)!=reference.Impronta.Hash||reference.Impronta.TotaleRighe!=reference.RigheTotali)
                 return Rifiuto("Il file di riferimento non è coerente con sé stesso (l'impronta non corrisponde alle sue tabelle): è stato cambiato. La copia non è stata usata.");
+            if(reference.Consegne is not null&&(HashDaTabelle(reference.Consegne.Tabelle,VersioneConsegne)!=reference.Consegne.Hash||reference.Consegne.TotaleRighe!=reference.RigheConsegne))
+                return Rifiuto("Il file di riferimento non è coerente con sé stesso (l'impronta dello "+FraseConsegne+" non corrisponde alle sue tabelle): è stato cambiato. La copia non è stata usata.");
             if(new FileInfo(copia).Length!=reference.Byte||Sha256File(copia)!=reference.FileSha)
                 return Rifiuto("La copia non è più quella che è stata scritta (dimensione o impronta del file diverse da quelle registrate): è stata cambiata o è danneggiata. Non è stata usata.");
             using var c=Open(copia,SqliteOpenMode.ReadOnly);
@@ -509,9 +584,13 @@ public static class Copia
             if(codiceRiservato is not null&&CodiciLetture(c,null).Any(codiceRiservato))return Rifiuto("La copia contiene letture di sensori finti (codici riservati): l'archivio vero non le riceve. Non è stata usata.");
             var i=Calcola(c,null);
             if(!i.Uguale(reference.Impronta))return Rifiuto("Le righe della copia non sono quelle registrate al momento della copia (conteggi o impronta logica diversi). Non è stata usata.");
+            // R0 REV11 · a reference that records the delivery state binds the copy to it; one that does not (earlier revisions, or no MQTT) is verified exactly as before
+            if(reference.Consegne is not null&&!StesseConsegne(reference.Consegne,CalcolaConsegne(c,null)))
+                return Rifiuto("Lo "+FraseConsegne+" nella copia non corrisponde a quello registrato al momento della copia (righe o impronta dello stato diverse). Non è stata usata.");
             var lines=new List<string>{"Copia verificata: "+copia,"Istantanea della copia: "+reference.Istantanea,"Dimensione, impronta del file, integrità, tipo di archivio, conteggi e impronta logica coincidono con quanto registrato al momento della copia."};
             lines.AddRange(Conteggi(i));
-            return new(true,lines,i,reference.Istantanea);
+            if(reference.Consegne is not null)lines.Add(RigaConsegne(reference.Consegne));
+            return new(true,lines,i,reference.Istantanea,-1,reference.Consegne);
         }
         catch(Exception ex){return Rifiuto(FraseErrore(ex,"La verifica","La copia"));}
     }
@@ -623,7 +702,9 @@ public static class Copia
             if(File.Exists(dst)&&!sovrascrivi)return Rifiuto("L'archivio esiste già e non è stato toccato: "+archivio+". Per sostituirlo con la copia scrivere anche --sovrascrivi (prima ne viene tenuta una copia accanto; se è guasto, viene messo da parte com'è).");
             var check=Verifica(copia,configurazione,dst,codiceRiservato);
             if(!check.Riuscito)return new(false,check.Righe.Prepend("Il ripristino non è stato fatto: la copia non passa la verifica.").ToList());
-            string copyId;using(var cc=Open(copia,SqliteOpenMode.ReadOnly)){SchemaFrase(cc,null,out var cid);copyId=cid!;}
+            string copyId;Impronta? copyDelivery;using(var cc=Open(copia,SqliteOpenMode.ReadOnly)){SchemaFrase(cc,null,out var cid);copyId=cid!;copyDelivery=CalcolaConsegne(cc,null);}
+            // R0 REV11 · the delivery state the restored archive must have is the one of the copy; if the reference records one, it is the one that was just verified
+            if(check.Consegne is not null&&!StesseConsegne(check.Consegne,copyDelivery))return Rifiuto("Il ripristino non è stato fatto: lo "+FraseConsegne+" nella copia non è più quello appena verificato. Non è stato toccato nulla.");
             // the lock on the archive, then the question to SQLite: nobody else may hold it (SP-5)
             block=BloccoArchivio.Prendi(dst);
             if(block is null)return Rifiuto("Un altro programma tiene aperto l'archivio ("+archivio+"): di solito è il Raccoglitore acceso. Fermarlo prima di ripristinare. Non è stato toccato nulla.",4);
@@ -697,8 +778,8 @@ public static class Copia
             }
             // the state to give back if the restore stops: the archive as it is now (for a healthy one: its fingerprint and schema; for any: the bytes of the file)
             string? beforeSha=File.Exists(dst)?Sha256File(dst):null;
-            Impronta? beforePrint=null;string? beforeSchema=null;
-            if(File.Exists(dst)&&damaged is null)using(var c0=Open(dst,SqliteOpenMode.ReadOnly)){beforePrint=Calcola(c0,null);beforeSchema=SchemaImpronta(c0);}
+            Impronta? beforePrint=null;string? beforeSchema=null;Impronta? beforeDelivery=null;
+            if(File.Exists(dst)&&damaged is null)using(var c0=Open(dst,SqliteOpenMode.ReadOnly)){beforePrint=Calcola(c0,null);beforeSchema=SchemaImpronta(c0);beforeDelivery=CalcolaConsegne(c0,null);}
             Punto("dopo-verifica");
             string? folder=Path.GetDirectoryName(dst);
             if(!string.IsNullOrEmpty(folder))Directory.CreateDirectory(folder);
@@ -730,6 +811,7 @@ public static class Copia
                 string? bad=IntegritaFrase(restored);   // integrity_check and foreign_key_check
                 if(bad is not null)return Rifiuto("L'archivio ripristinato non supera il controllo di integrità ("+bad+"): il ripristino non è stato fatto.");
                 if(!StessoSalvoIdentita(tmp,check.Impronta!,Calcola(restored,null),copia,newId))return Rifiuto("L'archivio ripristinato non ha le righe della copia (impronta diversa): il ripristino non è stato fatto.");
+                if(!StesseConsegne(copyDelivery,CalcolaConsegne(restored,null)))return Rifiuto("L'archivio ripristinato non ha lo "+FraseConsegne+" della copia (impronta dello stato diversa): il ripristino non è stato fatto.");
                 if(SchemaImpronta(restored)!=copySchema)return Rifiuto("L'archivio ripristinato non ha lo schema della copia (tabelle, indici o trigger diversi): il ripristino non è stato fatto.");
             }
             Togli(tmp+"-journal");
@@ -808,6 +890,8 @@ public static class Copia
                 string? badLast=IntegritaFrase(last);
                 if(badLast is not null)throw new IOException("dopo il ripristino l'archivio non supera il controllo di integrità ("+badLast+")");
                 if(!StessoSalvoIdentita(dst,check.Impronta!,again,copia,newId))throw new IOException("dopo il ripristino l'archivio non ha le righe della copia");
+                var deliveryAgain=CalcolaConsegne(last,null);
+                if(!StesseConsegne(copyDelivery,deliveryAgain))throw new IOException("dopo il ripristino l'archivio non ha lo "+FraseConsegne+" della copia");
                 if(SchemaImpronta(last)!=copySchema)throw new IOException("dopo il ripristino l'archivio non ha lo schema della copia");
                 Punto("dopo-verifica-finale");
                 done=true;
@@ -817,9 +901,10 @@ public static class Copia
                 lines.Add("Nuova identità dell'archivio: "+newId+" (prima: "+oldId+"; la copia era di: "+copyId+"). Le istantanee dei rapporti e il cursore di chi legge le letture (SwissFM Geo) dell'archivio di prima non valgono più per questo.");
                 lines.Add("Righe ripristinate, uguali a quelle della copia: "+again.TotaleRighe.ToString(Inv)+"; schema uguale a quello della copia; controllo di integrità e delle chiavi esterne superato.");
                 lines.AddRange(Conteggi(again));
+                if(check.Consegne is not null&&deliveryAgain is not null)lines.Add(RigaConsegne(deliveryAgain));
                 if(leftovers>0)lines.Add("Tolti "+leftovers.ToString(Inv)+(leftovers==1?" file provvisorio":" file provvisori")+" («.ripristino-…») lasciati da un ripristino interrotto.");
                 lines.AddRange(FraseAccumulo(dst));
-                return new(true,lines,again,check.Istantanea);
+                return new(true,lines,again,check.Istantanea,-1,check.Consegne is null?null:deliveryAgain);
             }
             catch(Exception stop)
             {
@@ -833,7 +918,7 @@ public static class Copia
                     if(damaged is null&&beforeSha is not null)
                     {
                         using var c1=Open(dst,SqliteOpenMode.ReadOnly);
-                        same=IntegritaFrase(c1) is null&&Calcola(c1,null).Uguale(beforePrint!)&&SchemaImpronta(c1)==beforeSchema&&Meta(dst).GetValueOrDefault("archivio_id")==oldId;
+                        same=IntegritaFrase(c1) is null&&Calcola(c1,null).Uguale(beforePrint!)&&StesseConsegne(beforeDelivery,CalcolaConsegne(c1,null))&&SchemaImpronta(c1)==beforeSchema&&Meta(dst).GetValueOrDefault("archivio_id")==oldId;
                     }
                     outcome=same?"L'archivio è stato rimesso com'era (controllato: "+(damaged is not null?"stessi byte":"stesse righe, stesso schema, stessa identità")+")."
                               :"ATTENZIONE: dopo aver rimesso a posto l'archivio non risulta uguale a prima: controllare "+archivio+(movedAside is not null?" (la copia byte per byte è "+movedAside+")":"")+".";

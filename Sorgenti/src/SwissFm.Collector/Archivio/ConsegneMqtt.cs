@@ -30,6 +30,7 @@ public sealed partial class Archivio
     // created only when an MQTT session is opened or a QoS 1 delivery is recorded, never by Apri(): the static schema is unchanged.
     // It is not part of the logical hash v1 (like «ripristini»); the copy is a copy of the file, so it travels with it, consistent
     // with the readings of the same snapshot.
+    // R0 REV11 · The backup covers it with a second fingerprint, «stato consegne v1» (Copia.CalcolaConsegne), recorded next to the v1 hash in the reference file.
     internal const string TabellaConsegne="consegne_mqtt";
     internal const string SchemaConsegne="CREATE TABLE IF NOT EXISTS consegne_mqtt(chiave TEXT PRIMARY KEY, valore TEXT NOT NULL) WITHOUT ROWID";
     private SqliteConnection? consegnePronte;   // the connection on which the table was ensured (a new connection ensures again)
