@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "qualification": "NONE",
+  "source": "synthetic native Collector only",
+  "cycles_requested": 4,
+  "events_per_cycle": 64,
+  "cycles_completed": 4,
+  "observations": [
+    {
+      "cycle": 1,
+      "receipts": 64,
+      "readings": 64,
+      "pages": 5,
+      "collector_rss_kib": 96600,
+      "database_bytes": 4096,
+      "wal_bytes": 2879912,
+      "elapsed_s": 6.9
+    },
+    {
+      "cycle": 2,
+      "receipts": 128,
+      "readings": 128,
+      "pages": 9,
+      "collector_rss_kib": 95192,
+      "database_bytes": 147456,
+      "wal_bytes": 2826352,
+      "elapsed_s": 12.553
+    },
+    {
+      "cycle": 3,
+      "receipts": 192,
+      "readings": 192,
+      "pages": 13,
+      "collector_rss_kib": 102556,
+      "database_bytes": 200704,
+      "wal_bytes": 4136512,
+      "elapsed_s": 22.458
+    },
+    {
+      "cycle": 4,
+      "receipts": 256,
+      "readings": 256,
+      "pages": 17,
+      "collector_rss_kib": 111876,
+      "database_bytes": 233472,
+      "wal_bytes": 4136512,
+      "elapsed_s": 27.545
+    }
+  ],
+  "expected_version": "0.4.44.24",
+  "collector_dll_sha256": "2d8afec275a62cfdc0b4c6af05c96b1565a2f647c1e55038617f35e3a902dbd7",
+  "source_tree_sha256": "aa5745a4a1babe9ea08c37dfda13950673aa3199f9e56b7236cc23789831d660",
+  "elapsed_s": 27.675
+}
