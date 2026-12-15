@@ -12,6 +12,18 @@ using static V0443Checks1;
 static class V0443Checks2
 {
     private const string Sensori = "\"sensori\": [ { \"codice\": \"C1\", \"nome\": \"Contatore\", \"indirizzo\": \"t/c1\", \"unita\": \"kWh\", \"tipo\": \"CUMULATIVE\", \"intervallo_atteso_secondi\": 3600, \"in_servizio_dal\": \"2026-01-01\", \"soglie\": [ { \"codice\": \"S\", \"nome\": \"Soglia\", \"confronto\": \"sopra\", \"valore\": 100, \"durata_minima_minuti\": 0 } ] } ]";
+    // Windows: SQLite keeps the archive open for writing, so a plain File.ReadAllBytes (FileShare.Read) is refused there.
+    private static byte[] SharedBytes(string path)
+    {
+        using var f = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        using var m = new MemoryStream(); f.CopyTo(m); return m.ToArray();
+    }
+    private static bool CaseSensitiveNames(string dir)
+    {
+        string probe = Path.Combine(dir, "maiuscole-" + Guid.NewGuid().ToString("N"));
+        File.WriteAllText(probe, "");
+        try { return !File.Exists(probe.ToUpperInvariant()); } finally { File.Delete(probe); }
+    }
     internal static string ModelFile(string path, string value)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
@@ -286,7 +298,7 @@ static class V0443Checks2
                 var (archive, _) = Make(root, dir, "sensori.sqlite", U(2026, 12, 1), U(2026, 12, 1, 9));
                 string live = (string)Prop(archive, "Percorso")!, cfg = Path.Combine(dir, "sensori.json");
                 File.WriteAllText(cfg, "{ \"sensori\": [] }\n"); byte[] cfgBytes = File.ReadAllBytes(cfg);
-                byte[] liveBytes = File.ReadAllBytes(live);
+                byte[] liveBytes = SharedBytes(live);
                 string notBackup = Path.Combine(dir, "documento.txt"); File.WriteAllText(notBackup, "importante"); string folder = Path.Combine(dir, "una-cartella"); Directory.CreateDirectory(folder);
                 foreach (var (name, dst) in new[] { ("sensori.json (the configuration)", cfg), ("a sensori.json elsewhere", Path.Combine(dir, "altrove", "sensori.json")), ("the live archive", live), ("its -wal", live + "-wal"), ("its -shm", live + "-shm"), ("its -journal", live + "-journal"),
                     ("its lock file", live + ".lock"), ("a folder", folder), ("a file that is not a backup", notBackup), ("a prova.* file", Path.Combine(dir, "prova.sqlite")), ("a reference file", Path.Combine(dir, "x.sqlite.verifica.json")) })
@@ -297,7 +309,7 @@ static class V0443Checks2
                     }
                 Must(File.ReadAllBytes(cfg).SequenceEqual(cfgBytes), "sensori.json untouched");
                 Must(File.ReadAllText(notBackup) == "importante" && Directory.Exists(folder), "the other file and the folder untouched");
-                Must(File.ReadAllBytes(live).SequenceEqual(liveBytes), "the live archive untouched");
+                Must(SharedBytes(live).SequenceEqual(liveBytes), "the live archive untouched");
                 Must(!Directory.Exists(Path.Combine(dir, "altrove")), "no folder was created for a refused destination");
                 // a previous copy: replaced only with the flag
                 string c1 = Path.Combine(dir, "c1.sqlite"); Must(Ok(Backup(root, live, c1, false, cfg)), "first copy");
@@ -355,14 +367,14 @@ static class V0443Checks2
                 object? held = take.Invoke(null, new object?[] { live });
                 Must(held is not null, "the first holder takes the lock");
                 Must(take.Invoke(null, new object?[] { live }) is null, "a second holder does not");
-                byte[] before = File.ReadAllBytes(live);
+                byte[] before = SharedBytes(live);
                 var r1 = Restore(root, copy, live, true);
-                Must(!Ok(r1) && Code(r1) == 4 && Says(r1).Contains("Non è stato toccato nulla") && File.ReadAllBytes(live).SequenceEqual(before), "lock held: exit 4, nothing touched: " + Says(r1));
+                Must(!Ok(r1) && Code(r1) == 4 && Says(r1).Contains("Non è stato toccato nulla") && SharedBytes(live).SequenceEqual(before), "lock held: exit 4, nothing touched: " + Says(r1));
                 ((IDisposable)held!).Dispose();
                 // 2. no lock file (an older program), but another connection has the archive open in WAL mode: SQLite says so
                 var r2 = Restore(root, copy, live, true);
                 Must(!Ok(r2) && Code(r2) == 4 && Says(r2).Contains("ha ancora aperto l'archivio"), "an open connection without a lock file: exit 4: " + Says(r2));
-                Must(Directory.GetFiles(dir, "*.prima-del-ripristino-*").Length == 0 && File.ReadAllBytes(live).Length > 0, "no copy made, the archive is still there");
+                Must(Directory.GetFiles(dir, "*.prima-del-ripristino-*").Length == 0 && SharedBytes(live).Length > 0, "no copy made, the archive is still there");
                 NoLeftovers(dir, "after the refusals");
                 // 3. nobody holds it: the restore works
                 archive.GetType().GetMethod("Dispose")!.Invoke(archive, null);
@@ -538,7 +550,9 @@ static class V0443Checks2
                 archive.GetType().GetMethod("Dispose")!.Invoke(archive, null);
                 string hex = new string('a', 32), hex2 = new string('0', 31) + "f";
                 var gone = new[] { live + ".ripristino-" + hex, live + ".ripristino-" + hex + "-journal", live + ".ripristino-" + hex2 };
-                var stay = new[] { live + ".ripristino-xyz", live + ".ripristino-" + hex + ".bak", live + ".ripristino-" + hex.ToUpperInvariant(), Path.Combine(dir, "altro.sqlite.ripristino-" + hex), live + ".parziale-" + hex, live + ".ripristino-" + new string('a', 31), live + ".ripristino-" + hex + "0" };
+                var stay = new List<string> { live + ".ripristino-xyz", live + ".ripristino-" + hex + ".bak", Path.Combine(dir, "altro.sqlite.ripristino-" + hex), live + ".parziale-" + hex, live + ".ripristino-" + new string('a', 31), live + ".ripristino-" + hex + "0" };
+                // The upper-case name is a different file only where names are case-sensitive; elsewhere (Windows) it IS the first leftover.
+                if (CaseSensitiveNames(dir)) stay.Add(live + ".ripristino-" + hex.ToUpperInvariant());
                 foreach (string f in gone.Concat(stay)) File.WriteAllText(f, "residuo");
                 var r1 = Restore(root, copy, live, true);
                 Must(Ok(r1), "restore: " + Says(r1));

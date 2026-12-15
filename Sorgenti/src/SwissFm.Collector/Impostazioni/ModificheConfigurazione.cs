@@ -150,7 +150,7 @@ public static class ModificheConfigurazione
         try{return JsonNode.Parse(text,null,new JsonDocumentOptions{AllowTrailingCommas=true,CommentHandling=JsonCommentHandling.Skip,MaxDepth=16}) as JsonObject;}
         catch(JsonException){return null;}
     }
-    private static readonly JsonSerializerOptions Scrittura=new(){WriteIndented=true,Encoder=JavaScriptEncoder.UnsafeRelaxedJsonEscaping};
+    private static readonly JsonSerializerOptions Scrittura=new(){WriteIndented=true,NewLine="\n",Encoder=JavaScriptEncoder.UnsafeRelaxedJsonEscaping};
     /// <summary>The file text: indented, readable, the same names of the fields.</summary>
     public static string Testo(JsonObject root)=>root.ToJsonString(Scrittura).Replace("\r\n","\n").Replace("\n",Environment.NewLine)+Environment.NewLine;
 

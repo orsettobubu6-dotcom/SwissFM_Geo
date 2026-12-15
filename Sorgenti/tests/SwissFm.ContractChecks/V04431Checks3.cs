@@ -151,7 +151,9 @@ static class V04431Checks3
                 {
                     idle.Open();
                     var r = Restore(root, copy, live, true);
-                    Must(Ok(r), "LIMIT (expected-current, design 26.4.3): an idle connection in DELETE mode holds no lock and is not seen; the restore goes on: " + Says(r));
+                    // Windows itself refuses to replace a file that somebody has open: there the limit does not exist and the archive must come back as it was.
+                    if (OperatingSystem.IsWindows() && !Ok(r)) Must(Sha(live) == sha && Says(r).Contains("rimesso com'era"), "Windows: an idle connection blocks the replacement; the archive is put back as it was: " + Says(r));
+                    else Must(Ok(r), "LIMIT (expected-current, design 26.4.3): an idle connection in DELETE mode holds no lock and is not seen; the restore goes on: " + Says(r));
                 }
             }
             finally { try { Directory.Delete(dir, true); } catch { } }
