@@ -32,6 +32,16 @@ def sha256_bytes(b):
     return hashlib.sha256(b).hexdigest()
 
 
+def sha256_del_file_o_testo(cartella, nome, testo):
+    """R0 REV9 · the sha256 a reference declares for a log file is the one of the FILE (its bytes), which is what the manifest and the verifier compute. The text read from it is not
+    the same thing where a line ends with CR LF (a log written in text mode on Windows) or holds a byte that is not UTF-8. Without the file: the text."""
+    try:
+        with open(os.path.join(cartella, nome), "rb") as fh:
+            return sha256_bytes(fh.read())
+    except OSError:
+        return sha256_bytes(testo.encode("utf-8"))
+
+
 def percorso_dentro(cartella, rel):
     """The real path of «rel» inside «cartella»; ValueError when it is absolute, climbs out, or goes through a link that leaves the folder."""
     if not isinstance(rel, str) or not rel or os.path.isabs(rel) or "\x00" in rel:

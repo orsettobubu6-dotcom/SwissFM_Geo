@@ -200,6 +200,15 @@ jobs:
           c = collections.Counter(re.sub(r'[0-9a-f]{8,}\.*', 'H', x)[:110] for x in p)
           for k, v in c.most_common(30): print(v, k)
           for x in p[:6] + p[-6:]: print('EX', x[:500])
+          import subprocess
+          for mask in ('(R)', '(RD)'):
+              f = os.path.join(w, 'perm ' + mask[1:-1] + '.txt'); open(f, 'w').write('x')
+              r = subprocess.run(['icacls', f, '/deny', '*S-1-1-0:' + mask], capture_output=True, text=True); print('DENY', mask, r.returncode, (r.stdout + r.stderr).strip()[-200:])
+              try: open(f, 'rb').close(); print('  open: still readable')
+              except PermissionError as e: print('  open: PermissionError')
+              r = subprocess.run(['icacls', f, '/remove:d', '*S-1-1-0'], capture_output=True, text=True); print('  REMOVE', r.returncode, (r.stdout + r.stderr).strip()[-300:])
+              try: open(f, 'rb').close(); print('  after: readable')
+              except PermissionError as e: print('  after: PermissionError')
           PY
       - name: Prove what the job did (CI-007, CI-011), then the record of this job
         if: ${{ always() }}
