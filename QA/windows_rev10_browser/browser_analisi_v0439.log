@@ -1,0 +1,82 @@
+broker pronto
+Pagina del Raccoglitore: http://localhost:18766/
+2026-12-15 19:00:46 info: Raccoglitore[0] Raccoglitore 0.4.44.24: 11 sensor(s), page on http://localhost:18766/, database D:\a\_temp\browser_out\bw_browser_analisi_v0439\data\sensori.sqlite
+2026-12-15 19:00:46 info: Microsoft.Hosting.Lifetime[14] Now listening on: http://localhost:18766
+2026-12-15 19:00:46 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+2026-12-15 19:00:46 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Production
+2026-12-15 19:00:46 info: Microsoft.Hosting.Lifetime[0] Content root path: D:\a\_temp\browser_out\bw_browser_analisi_v0439
+2026-12-15 19:00:46 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker localhost:18885, client raccoglitore-runnervm7itno; subscribe only, nothing is published
+ok   il programma si avvia con la configurazione che ha i campi nuovi (limite orario, pausa)
+2026-12-15 19:00:48 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT session present False, delivery history known True
+2026-12-15 19:00:48 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Connected to the MQTT broker
+ok   collegato al punto di raccolta
+ok   le letture sono state pubblicate
+     giorno A = 12.12.2026, giorno B = 13.12.2026; letture pubblicate: 861
+ok   ogni sensore ha la sua ultima lettura (F6 nessuna)
+ok   la serie lunga e' tutta nell'archivio: 700 letture
+ok   «Adesso»: la tabella ha gli 11 sensori
+ok   21.4 «Freschezza 1»: «Aggiornato» con la forma (cerchio) E la parola, e la frase del programma
+ok   21.4 «Freschezza 2»: «In ritardo» con la forma (triangolo) E la parola, e la frase del programma
+ok   21.4 «Freschezza 3»: «Molto in ritardo» con la forma (triangolo) E la parola, e la frase del programma
+ok   21.4 «Freschezza 4»: «Fermo» con la forma (rombo) E la parola, e la frase del programma
+ok   21.4 «Freschezza 5»: «Ora nel futuro» con la forma (triangolo) E la parola, e la frase del programma
+ok   21.4 «Freschezza 6»: «Mai trasmesso» con la forma (rombo) E la parola, e la frase del programma
+ok   21.4 mai solo il colore: «in ritardo» e «molto in ritardo» hanno la stessa forma e lo stesso colore e si distinguono dalla PAROLA; «fermo» ha un'altra forma (rombo) e un altro colore; «aggiornato» il cerchio
+ok   21.4 una sola fonte: la riga di sintesi dice gli stessi numeri della tabella (2 trasmettono, 8 muti, 1 mai)
+ok   con la tastiera si arriva al nome del sensore «Serie lunga»
+ok   21.6 serie di 700 letture: il grafico dice «Grafico ridotto a 499 punti su 700: …» (frase del programma, a schermo)
+ok   21.6 il buco resta un buco: la linea ha due tratti (2 «M», 497 «L») e la nota lo dice
+ok   21.6 il nome accessibile del grafico dice che e' ridotto e il fuoco e' rimasto sul pulsante premuto
+ok   con la tastiera si arriva al nome del sensore «Temperatura sala»
+ok   21.6 una serie corta (o vuota nelle ultime 24 ore) non dice «ridotto»
+ok   21.6 «Freschezza 1» (poche letture vicine): il grafico c'e', un tratto solo, nessuna frase «ridotto»
+ok   con la tastiera si arriva alla vista «Qualità dei dati»
+ok   la vista si carica: un blocco per ognuno degli 11 sensori
+ok   le viste di prima ci sono tutte (cinque nella 0.4.39; dalla 0.4.40 sono sei, con «Grafici»; dalla 0.4.42 sette, con «Misure contro modello»)
+ok   21.3 contatore: «Totali per giorno e per mese» si apre da tastiera e dice che i totali sono calcolati adesso, mai conservati
+ok   21.3 contatore, giorno A: «non calcolabile (parziale: 14 kWh)», copertura 33.3 %, 24 h, con il motivo; mai uno zero
+ok   21.3 contatore, giorno B: «non calcolabile» in parole (nulla di certo: nessun «parziale»)
+ok   21.3 le tre famiglie hanno la loro etichetta dentro i totali: dati certi, letture escluse, raffronto
+ok   21.2 aumenti esclusi in parole: 1 fuori dal limite orario (100 kWh), 1 con il contatore sceso nel mezzo (1 kWh)
+ok   21.3 raffronto, giorno A: solo valide «non calcolabile», tutte le letture «42 kWh», effetto «non calcolabile», 1 calo
+ok   21.1 il calo e' riferito in parole, con il separatore svizzero nei numeri (da 1’114 kWh a 5 kWh)
+ok   21.3 la base dice metodo e limite: «metodo totali v1 (aumenti: contatore v1) · limite orario fino a 20 kWh»
+ok   21.3 contatore d'acqua: giorno A «11 m³» (91.6 %), giorno B «10.5 m³» (87.5 %), e in tutti e due la nota dell'aumento a cavallo (2.5 m³): a parte, non nel totale
+ok   21.3 contatore d'acqua: «Aumenti esclusi: nessuno (è un risultato certo).»
+ok   21.3 per mese: il mese intero, dove l'aumento a cavallo della mezzanotte conta (24 m³, totale o parziale)
+ok   21.3 valore del momento: la sezione si chiama «Minimo, media e massimo per giorno e per mese»; giorno B: 24 letture, 20 °C, 20.5 °C, 26 °C, copertura 100.0 %
+ok   21.5 sotto il sensore: «Silenzi (nessuna lettura valida per più di 1 h): N, … in tutto»
+ok   21.5 sotto la soglia: la pausa in parole e «Eventi: non calcolabile (trovati, parziali: 2) · metodo superamenti v2» (sette giorni: copertura sotto il 50 %)
+ok   con la tastiera si arriva alla vista «Impostazioni»
+ok   «Impostazioni»: l'elenco dei sensori con «Modifica»
+ok   con la tastiera si arriva a «Modifica Contatore di energia»
+ok   con la tastiera si apre «Altre impostazioni» del contatore
+ok   21.7 contatore: i tre campi nuovi ci sono, con etichetta, aiuto legato al campo, alti almeno 44 px; il limite massimo del file (20) e' gia' scritto
+ok   con la tastiera si arriva al campo del silenzio
+ok   con la tastiera si arriva al campo del limite massimo
+ok   21.7 un valore non ammesso: la frase del programma accanto al campo (role=alert), il campo segnato e con il fuoco; nulla salvato
+2026-12-15 19:01:58 info: Raccoglitore[0] Configuration changed from the page: Sensore modificato: CNT (indirizzo edificio/cnt)
+ok   21.7 corretto e salvato da tastiera: nel file «silenzio_minuti»: 180 e «limite_orario_max»: 25
+ok   dopo il salvataggio il fuoco non e' sul corpo della pagina
+ok   21.7 vale subito, senza riavvio: i totali del contatore usano il limite nuovo (25)
+ok   con la tastiera si arriva a «Modifica CO₂ sala»
+ok   21.7 un sensore che non e' un contatore: il campo del silenzio c'e', i limiti orari non sono mostrati
+ok   con la tastiera si aprono le soglie
+ok   con la tastiera si arriva al campo della pausa della soglia
+ok   21.7 la soglia ha «Pausa fra due eventi, in minuti», con il valore del file (30)
+2026-12-15 19:01:59 info: Raccoglitore[0] Configuration changed from the page: Sensore modificato: CO2 (indirizzo edificio/co2)
+ok   21.7 pausa portata a 0 da tastiera e salvata: nel file il campo non c'e' piu' (0 = ogni superamento e' un evento), la durata minima e' rimasta 10
+ok   [390 px, scuro] «Adesso»: la pagina non scorre di lato
+ok   [390 px, scuro] la scheda del sensore mostra forma e parola («Molto in ritardo») e la frase su una riga sua, dentro la scheda
+ok   [390 px, scuro] contrasto della parola sullo sfondo scuro almeno 4.5:1 (15.2:1)
+ok   [390 px, scuro] il grafico ridotto dice «Grafico ridotto a 499 punti su 700» e la frase sta nello schermo
+ok   [390 px, scuro] i totali del contatore d'acqua si aprono (bersaglio alto 44 px, almeno 44), mostrano «11 m³» e la pagina non scorre di lato (le tabelle scorrono nella loro zona)
+ok   [390 px, scuro] le tabelle dei totali sono zone con un nome che si possono scorrere da tastiera
+ok   la politica dei contenuti (CSP) e' quella di sempre, carattere per carattere
+ok   nessuna richiesta fuori da questo computer
+ok   nessuna richiesta della pagina sotto /api
+ok   la pagina ha chiesto la serie con «punti» e le rotte nuove dei totali
+ok   nessun errore nella console, nessuna violazione della CSP (escluso il rifiuto 400 voluto: 1)
+ok   il rifiuto 400 voluto (silenzio troppo corto) c'e' stato
+
+TOTALE ok=67 FAIL=0

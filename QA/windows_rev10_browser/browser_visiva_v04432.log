@@ -1,0 +1,48 @@
+  PASS confronto PNG (autoprova): due immagini uguali sono uguali
+  PASS confronto PNG (autoprova): un solo pixel diverso sta nella tolleranza dichiarata (0,20 % dei pixel)
+  PASS confronto PNG (autoprova): un quadrato 60x60 cambiato e' una differenza (15.0 % dei pixel)
+  PASS confronto PNG (autoprova): la stessa differenza dentro una regione mascherata non conta
+  PASS confronto PNG (autoprova): una dimensione diversa e' sempre una differenza
+  PASS confronto PNG (autoprova): la codifica e la decodifica danno gli stessi byte
+  PASS archivio costruito: letture fisse (01.01 – 31.03.2026, buco 10–13.02) e recenti
+
+== A · controlli funzionali (viste, grafici, elenco, tabelle, collegamento, qualita', buchi, verdetto, esportazioni, unita', decimali, ridimensionamento, errori, nessun dato)
+  PASS VIS-001 le viste della riga delle viste esistono (b-letture, b-grafici, b-analisi, b-escluse, b-confronto, b-verdetto, b-impostazioni)
+  PASS VIS-001 ogni vista si apre (pulsante premuto, vista visibile) e nessuna restituisce un errore
+  PASS VIS-003 l'elenco dei sensori mostra i due sensori con nome, ultimo valore e unita'
+  PASS VIS-004 la tabella ha intestazioni di colonna e ogni riga ha una cella per colonna
+  PASS VIS-005 lo stato del collegamento si vede con una FORMA (non solo un colore) e una frase: porta chiusa -> triangolo di avviso e «non risponde»
+  PASS VIS-006 la qualita' e' scritta in parole (non solo colore): il valore sospetto del sensore di temperatura dice «da verificare» con il motivo
+  PASS VIS-002 i grafici nel tempo: un grafico per sensore, con una linea disegnata, un nome accessibile e una dimensione
+  PASS VIS-006 nei grafici il valore sospetto ha una forma sua (triangolo), non solo un colore (1)
+  PASS VIS-008 il verdetto si calcola sul periodo fisso e mostra parola, frase e le due misure
+  PASS VIS-007 i buchi si vedono: la tabella della copertura dice la classe di copertura e i buchi per fascia (buco di 3 giorni nella fascia fino a una settimana)
+  PASS VIS-011 le unita' sono scritte accanto ai numeri (kWh, %)
+  PASS VIS-012 il separatore decimale e' il punto in tutta la tabella (nessun numero con la virgola decimale) e l'apostrofo svizzero solo per le migliaia: 0.0 10.7 0.0 10.7 0.0 8.5
+  PASS VIS-009 l'esportazione CSV del verdetto: un collegamento «Scarica la tabella (CSV)», 200, text/csv, con le righe «#» del metodo e la qualificazione di copertura
+  PASS VIS-010 l'esportazione ZIP del rapporto: 200, application/zip, inizia con «PK»
+  PASS VIS-013 il ridimensionamento (1280, 900, 390, 320 px): nessuna barra orizzontale della pagina, il contenuto sta nella larghezza
+  PASS VIS-014 nessun errore JavaScript e nessun messaggio di errore in console in tutta la parte A; nessuna finestra di dialogo; nessuna richiesta fuori da questo computer
+  PASS VIS-015 caricamento senza dati: l'elenco dice che non c'e' ancora nessuna lettura (nessuna cella vuota senza spiegazione, nessun errore) e i grafici non inventano linee
+  PASS archivio per i riferimenti: solo le letture fisse (nessun dato di oggi)
+
+== B · confronto con i riferimenti in tests/riferimenti_visivi/ (tolleranza: canale > 16/255 = pixel diverso; al massimo 0.20 % di pixel diversi e 8 % in ogni blocco 32x32)
+  PASS VIS-016 largo chiaro: il verdetto del periodo fisso e' pronto per l'immagine
+  FAIL verdetto_largo_chiaro: come il riferimento (67257 pixel diversi su 833146 = 8.073 %, blocco peggiore 66.2 %; 5 regioni mascherate)  >> differenze in D:\a\_temp\browser_out\shots_browser_visiva_v04432/verdetto_largo_chiaro.differenze.png
+  FAIL impostazioni_largo_chiaro: come il riferimento (50120 pixel diversi su 857002 = 5.848 %, blocco peggiore 57.5 %; 4 regioni mascherate)  >> differenze in D:\a\_temp\browser_out\shots_browser_visiva_v04432/impostazioni_largo_chiaro.differenze.png
+  FAIL elenco_struttura_largo_chiaro: come il riferimento (43215 pixel diversi su 797155 = 5.421 %, blocco peggiore 56.3 %; 7 regioni mascherate)  >> differenze in D:\a\_temp\browser_out\shots_browser_visiva_v04432/elenco_struttura_largo_chiaro.differenze.png
+  PASS VIS-016 stretto chiaro: il verdetto del periodo fisso e' pronto per l'immagine
+  FAIL verdetto_stretto_chiaro: come il riferimento (24615 pixel diversi su 199554 = 12.335 %, blocco peggiore 34.6 %; 5 regioni mascherate)  >> differenze in D:\a\_temp\browser_out\shots_browser_visiva_v04432/verdetto_stretto_chiaro.differenze.png
+  FAIL impostazioni_stretto_chiaro: come il riferimento (22401 pixel diversi su 199554 = 11.226 %, blocco peggiore 37.6 %; 4 regioni mascherate)  >> differenze in D:\a\_temp\browser_out\shots_browser_visiva_v04432/impostazioni_stretto_chiaro.differenze.png
+  FAIL elenco_struttura_stretto_chiaro: come il riferimento (12388 pixel diversi su 184190 = 6.726 %, blocco peggiore 34.6 %; 7 regioni mascherate)  >> differenze in D:\a\_temp\browser_out\shots_browser_visiva_v04432/elenco_struttura_stretto_chiaro.differenze.png
+  PASS VIS-016 largo scuro: il verdetto del periodo fisso e' pronto per l'immagine
+  FAIL verdetto_largo_scuro: come il riferimento (69572 pixel diversi su 833146 = 8.351 %, blocco peggiore 67.1 %; 5 regioni mascherate)  >> differenze in D:\a\_temp\browser_out\shots_browser_visiva_v04432/verdetto_largo_scuro.differenze.png
+  FAIL impostazioni_largo_scuro: come il riferimento (50809 pixel diversi su 857002 = 5.929 %, blocco peggiore 57.7 %; 4 regioni mascherate)  >> differenze in D:\a\_temp\browser_out\shots_browser_visiva_v04432/impostazioni_largo_scuro.differenze.png
+  FAIL elenco_struttura_largo_scuro: come il riferimento (44345 pixel diversi su 797155 = 5.563 %, blocco peggiore 57.1 %; 7 regioni mascherate)  >> differenze in D:\a\_temp\browser_out\shots_browser_visiva_v04432/elenco_struttura_largo_scuro.differenze.png
+  PASS VIS-016 stretto scuro: il verdetto del periodo fisso e' pronto per l'immagine
+  FAIL verdetto_stretto_scuro: come il riferimento (25062 pixel diversi su 199554 = 12.559 %, blocco peggiore 34.6 %; 5 regioni mascherate)  >> differenze in D:\a\_temp\browser_out\shots_browser_visiva_v04432/verdetto_stretto_scuro.differenze.png
+  FAIL impostazioni_stretto_scuro: come il riferimento (22291 pixel diversi su 199554 = 11.170 %, blocco peggiore 36.3 %; 4 regioni mascherate)  >> differenze in D:\a\_temp\browser_out\shots_browser_visiva_v04432/impostazioni_stretto_scuro.differenze.png
+  FAIL elenco_struttura_stretto_scuro: come il riferimento (12431 pixel diversi su 184190 = 6.749 %, blocco peggiore 34.1 %; 7 regioni mascherate)  >> differenze in D:\a\_temp\browser_out\shots_browser_visiva_v04432/elenco_struttura_stretto_scuro.differenze.png
+  PASS VIS-014 nessun errore JavaScript in console in tutta la corsa (A e B)
+
+TOTALE ok=30 FAIL=12

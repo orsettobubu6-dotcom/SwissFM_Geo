@@ -1,0 +1,162 @@
+ok   prima di cominciare la porta 18885 (broker) e la 18766 sono libere e la 18886 e' chiusa
+ok   il broker dice «broker pronto» e la sua porta 18885 e' aperta; la 18886 resta chiusa
+ok   il file di configurazione non esiste: si parte da zero
+Pagina del Raccoglitore: http://localhost:18766/
+2026-12-15 19:05:16 info: Raccoglitore[0] No collection point is set: the program starts «da configurare» and makes no connection attempt
+2026-12-15 19:05:16 info: Raccoglitore[0] Raccoglitore 0.4.44.24: 0 sensor(s), page on http://localhost:18766/, database D:\a\_temp\browser_out\bw_browser_uso_v0436\data\sensori.sqlite
+2026-12-15 19:05:16 info: Microsoft.Hosting.Lifetime[14] Now listening on: http://localhost:18766
+2026-12-15 19:05:16 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+2026-12-15 19:05:16 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Production
+2026-12-15 19:05:16 info: Microsoft.Hosting.Lifetime[0] Content root path: D:\a\_temp\browser_out\bw_browser_uso_v0436
+2026-12-15 19:05:16 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] No collection point is set: waiting for it to be set from the page (no connection is tried)
+ok   il programma si avvia senza file di configurazione e senza aprire il browser
+     POSIZIONE Y del primo campo del passo in corso a 390 px: prima (0.4.35) 1176 px, dopo (0.4.36) 376 px; differenza 800 px
+ok   18.8 a 390 px il primo campo del passo in corso si raggiunge scorrendo meno di prima (376 < 1176)
+ok   al primo avvio la pagina si apre da sola su «Primi passi» (vista aperta, pulsante e titolo)
+ok   18.1 i tre passi: «1 · Punto di raccolta: da fare», «2 · Primo sensore: da fare», «3 · Prima lettura: in attesa» (mai «Fatto: da fare»)
+ok   18.8 solo il passo in corso (il primo) e' aperto con il suo modulo; gli altri due sono una riga ciascuno
+ok   18.8 i passi che vengono dopo non hanno un modulo raggiungibile (i campi del sensore non sono a schermo)
+ok   18.2 «da fare» e «in attesa»: cerchio vuoto grigio (nessun riempimento, nessun triangolo) con la parola accanto
+ok   18.2 la riga «Nessun sensore ancora: cominciare dai «Primi passi»» non usa il triangolo di avviso
+ok   18.2 lo stato «Da configurare» non usa il triangolo di avviso
+ok   18.5 indirizzo e porta sono gia' scritti come valori veri: «localhost» e «1883» (non un esempio in grigio)
+ok   18.5 nulla e' salvato finche' non si salva: il file di configurazione non esiste ancora
+ok   18.6 un solo pulsante «Prova e salva» (niente «Prova il collegamento» + «Salva il punto di raccolta»), gia' attivo; «Salva lo stesso» non si vede
+ok   18.7 sotto il titolo una riga fissa: il punto di raccolta e' un «broker MQTT, per esempio Mosquitto»
+ok   ogni campo ha una vera <label for> e un aria-describedby
+ok   con la tastiera si arriva al campo: porta
+ok   con la tastiera si arriva a: «Prova e salva»
+2026-12-15 19:05:22 info: Raccoglitore[0] Configuration changed from the page: Punto di raccolta cambiato: indirizzo localhost, porta 18885, TLS no, utente non impostato, password non impostata
+2026-12-15 19:05:22 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker localhost:18885, client raccoglitore-runnervm7itno; subscribe only, nothing is published
+ok   18.6 «Prova e salva»: la prova riesce e il punto e' salvato con UNA azione; il passo 1 diventa «fatto»
+ok   nel file: «localhost» (proposto, mai scritto a mano) e la porta di prova
+ok   18.8 il passo 1 si chiude in una riga con «Modifica», il passo 2 si apre con il suo modulo e il fuoco e' sul suo primo campo
+ok   18.2 il passo fatto ha il cerchio pieno, gli altri il cerchio vuoto
+ok   l'esito del salvataggio e' scritto in alto nella vista (il passo 1 si e' chiuso) con una frase
+ok   il fuoco non e' sul corpo dopo: «Prova e salva»
+2026-12-15 19:05:24 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT session present False, delivery history known True
+2026-12-15 19:05:24 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Connected to the MQTT broker
+ok   lo stato in alto passa a «Collegato al punto di raccolta» da solo
+ok   con la tastiera si arriva al campo: nome del sensore
+ok   18.4 «Ascolta tutto per 30 secondi» si puo' premere senza indirizzo; «Prova» e' disattivato e dice perche'
+ok   con la tastiera si arriva a: «Ascolta tutto per 30 secondi»
+ok   18.4 durante l'ascolto: lo dice (regione viva), mostra i secondi che restano e offre «Annulla l'ascolto»
+ok   18.4 dopo 30 secondi (misurati: 30.1 s) compare l'elenco degli indirizzi che hanno trasmesso
+ok   18.4 l'elenco ha i due indirizzi che trasmettono, ciascuno con il numero di messaggi e l'ultimo messaggio (dalla 0.4.38 in parole)
+ok   18.4 la frase dice quanti indirizzi (regione viva) e il conto alla rovescia e' sparito
+ok   il fuoco non e' sul corpo dopo: «Ascolta tutto per 30 secondi»
+ok   con la tastiera si arriva a: l'indirizzo trovato «sala/prova/clima»
+ok   18.4 scegliere un indirizzo lo scrive nel campo «Indirizzo del sensore» (e ora «Prova» si puo' premere)
+ok   18.4 e prosegue come il risultato di «Prova»: il messaggio ricevuto e i nomi dei valori proposti (co2, temperatura)
+ok   18.4 l'elenco se ne va e il fuoco passa al risultato (mai sul corpo)
+ok   con la tastiera si arriva a: il nome del valore proposto «co2»
+ok   scegliere il nome proposto lo scrive nel campo «Nome del valore nel messaggio» e propone il tipo di misura «CO₂ (ppm)»
+ok   con la tastiera si arriva a: «Aggiungi il sensore»
+2026-12-15 19:05:55 info: Raccoglitore[0] Configuration changed from the page: Sensore aggiunto: CO2-SALA-PROVA (indirizzo sala/prova/clima)
+ok   la prima lettura compare in «Adesso» senza ricaricare la pagina (valore 812)
+ok   la pagina non e' stata ricaricata (il segno messo prima c'e' ancora)
+ok   dopo il primo sensore si e' portati in «Adesso» e il fuoco e' sul pulsante della vista
+ok   il fuoco non e' sul corpo dopo: «Aggiungi il sensore»
+     AZIONI dal primo avvio alla prima lettura visibile: 7 = 5 Invio + 2 campi riempiti (piu' 36 pressioni di Tab per spostarsi, 0 clic del mouse)
+     con la porta di tutti i giorni (1883, gia' scritta) il campo della porta non si tocca: 6 azioni = 5 Invio + 1 campo. Nella 0.4.35: 9 con la porta di prova, 8 con la 1883.
+     tempo dal primo avvio della pagina: 38.5 s (di cui 30 s di ascolto); dall'ultimo Invio alla lettura visibile: 2.5 s
+ok   numero di azioni misurato: 7 (5 Invio + 2 campi: la porta di prova e il nome); 6 con la porta 1883
+ok   nessuna scrittura oltre alle richieste della pagina: tutte sotto /pagina/configurazione (mai sotto /api)
+ok   18.4 «Ascolta tutto» e' UNA richiesta POST a /pagina/configurazione/ascolta-tutto
+ok   18.4 «Ascolta tutto» non ha scritto nulla nel file (un solo sensore, quello aggiunto dopo)
+ok   18.9 con una sola lettura: «Una sola lettura: il grafico compare dalla seconda.» al posto del disegno
+ok   riga di sintesi: «1 sensore trasmette», con il cerchio pieno
+ok   con la tastiera si arriva a: vista «Impostazioni»
+ok   18.10 con un sensore e una lettura i passi sono spariti DAVVERO (display none, altezza 0: nella 0.4.35 restavano a schermo con «da fare»)
+ok   18.10 la vista si chiama «Impostazioni», con le due sezioni intere e i loro titoli
+ok   il fuoco non e' sul corpo dopo: apertura di «Impostazioni»
+ok   con la tastiera si arriva al campo: nome del secondo sensore
+ok   con la tastiera si arriva al campo: indirizzo del secondo sensore
+2026-12-15 19:05:59 info: Raccoglitore[0] Configuration changed from the page: Sensore aggiunto: SENSORE-SBAGLIATO (indirizzo sala/prova/mai)
+ok   riga di sintesi: «1 sensore trasmette · 1 sensore non ha mai trasmesso (controllare l'indirizzo)», con il triangolo (e' un avviso)
+ok   18.10 lo stato della schermata 06: un sensore trasmette e uno no; i passi NON si vedono (sono tutti fatti)
+ok   il fuoco non e' sul corpo dopo: invio del modulo con Invio
+ok   18.9 con zero letture resta la frase di prima: «Nessuna lettura valida nelle ultime 24 ore.»
+2026-12-15 19:05:59 info: Raccoglitore[0] Configuration changed from the page: Sensore tolto: CO2-SALA-PROVA (le letture restano nell'archivio)
+2026-12-15 19:05:59 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Unsubscribed from a topic taken out of the configuration: sala/prova/clima
+ok   18.10 un sensore che non ha mai trasmesso: «1 · … fatto», «2 · Primo sensore: fatto», «3 · Prima lettura: in attesa» (non piu' «da fare» con un sensore presente)
+ok   18.10 finche' manca la prima lettura la vista si chiama di nuovo «Primi passi»
+ok   dopo «Togli» il fuoco e' sulla riga del passo dei sensori (mai sul corpo) e il passo resta aperto
+ok   riga di sintesi coerente con i passi: «Nessun sensore trasmette · 1 sensore non ha mai trasmesso…»
+2026-12-15 19:06:05 info: Raccoglitore[0] Configuration changed from the page: Sensore modificato: SENSORE-SBAGLIATO (indirizzo sala/prova/num)
+2026-12-15 19:06:05 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Unsubscribed from a topic taken out of the configuration: sala/prova/mai
+ok   18.1 quando la lettura arriva il terzo passo dice «3 · Prima lettura: arrivata», con il cerchio pieno, senza ricaricare
+ok   18.1 la pagina lo annuncia (regione viva) e scrive che tutto e' fatto
+ok   il fuoco non e' sul corpo dopo: modifica dell'indirizzo
+ok   18.10 riaprendo la vista i passi (tutti fatti) non ci sono piu' e la vista e' «Impostazioni»
+ok   18.7 localhost con la porta chiusa: «Su questo computer nessun punto di raccolta risponde a quella porta» e dice di installarne e avviarne uno, «per esempio Mosquitto»
+ok   18.7 solo testo: nessun collegamento esterno nella frase e nessuna richiesta fuori da questo computer
+ok   18.6 la prova non riuscita NON salva nulla (file identico) e lo dice
+ok   18.6 offre «Salva lo stesso» (seconda azione esplicita), legato al motivo con aria-describedby; l'esito e' una regione viva con forma e parola
+ok   il fuoco non e' sul corpo dopo: prova non riuscita
+ok   con la tastiera si arriva a «Salva lo stesso»
+2026-12-15 19:06:12 info: Raccoglitore[0] Configuration changed from the page: Punto di raccolta cambiato: indirizzo localhost, porta 18886, TLS no, utente non impostato, password non impostata
+2026-12-15 19:06:12 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] The collection point changed in the configuration: connecting again
+2026-12-15 19:06:12 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker localhost:18886, client raccoglitore-runnervm7itno; subscribe only, nothing is published
+2026-12-15 19:06:12 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Disconnected from the MQTT broker
+ok   18.6 «Salva lo stesso» salva (il file ha la porta chiusa) e lo dice; il pulsante sparisce e il fuoco non cade sul corpo
+ok   18.2 il punto di raccolta che non risponde e' un guasto: lo stato in alto ha il triangolo di avviso
+ok   18.6 la validazione del programma non cambia: porta non valida -> errore accanto al campo (aria-describedby, aria-invalid, fuoco sul campo), nessun «Salva lo stesso»
+2026-12-15 19:06:14 info: Raccoglitore[0] Configuration changed from the page: Punto di raccolta cambiato: indirizzo localhost, porta 18885, TLS no, utente non impostato, password non impostata
+ok   18.6 con la porta giusta «Prova e salva» (Invio nel campo) prova e salva: «Collegato e salvato», cerchio pieno
+2026-12-15 19:06:16 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Disconnected from the MQTT broker (Error while connecting host 'Unspecified/localhost:18886'.)
+2026-12-15 19:06:16 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT broker not reachable (Error while connecting host 'Unspecified/localhost:18886'.); next attempt in 1 s
+2026-12-15 19:06:16 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker localhost:18885, client raccoglitore-runnervm7itno; subscribe only, nothing is published
+2026-12-15 19:06:18 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT session present False, delivery history known True
+2026-12-15 19:06:18 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Connected to the MQTT broker
+ok   lo stato in alto torna «Collegato al punto di raccolta»
+ok   18.4 «Annulla l'ascolto»: si ferma subito, lo dice, nessun elenco, e il fuoco torna su «Ascolta tutto» (mai sul corpo)
+ok   18.4 annullato l'ascolto il posto e' libero: «Prova» dell'indirizzo risponde subito con i nomi dei valori
+ok   «Prova» propone anche il tipo di misura: scegliendo «temperatura» il campo «Che cosa misura» passa a «Temperatura (°C)» e lo dice
+ok   la proposta non scavalca una scelta fatta a mano: dopo aver scelto «Umidità» resta quella
+ok   prima di togliere c'e' un solo sensore nell'elenco
+ok   con la tastiera si arriva a «Togli»
+ok   e a «Sì, togli il sensore»
+2026-12-15 19:06:24 info: Raccoglitore[0] Configuration changed from the page: Sensore tolto: SENSORE-SBAGLIATO (le letture restano nell'archivio)
+2026-12-15 19:06:24 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Unsubscribed from a topic taken out of the configuration: sala/prova/num
+ok   il fuoco non e' sul corpo dopo: «Togli» dell'ultimo sensore
+ok   senza sensori tornano i «Primi passi»: passo 1 fatto (una riga), passo 2 in corso e aperto, passo 3 una riga
+ok   18.8 «Modifica» riapre il passo fatto (aria-expanded, aria-controls), con i valori salvati, e il fuoco va al suo primo campo
+ok   18.8 «Chiudi» lo richiude e il fuoco resta sul pulsante
+ok   desktop chiaro: nessuna barra di scorrimento orizzontale (1100 <= 1100)
+ok   desktop chiaro: tutti i bersagli di almeno 44 px
+ok   desktop chiaro: contrasto del testo di almeno 4.5:1 e del cerchio vuoto di almeno 3:1
+ok   a 390 px l'elenco di «Ascolta tutto» e' ancora a schermo (la pagina non e' stata ricaricata)
+ok   390 px chiaro: nessuna barra di scorrimento orizzontale (390 <= 390)
+ok   390 px chiaro: tutti i bersagli di almeno 44 px
+ok   390 px chiaro: contrasto del testo di almeno 4.5:1 e del cerchio vuoto di almeno 3:1
+ok   390 px scuro: nessuna barra di scorrimento orizzontale (390 <= 390)
+ok   390 px scuro: tutti i bersagli di almeno 44 px
+ok   390 px scuro: contrasto del testo di almeno 4.5:1 e del cerchio vuoto di almeno 3:1
+ok   il tema scuro e' attivo
+ok   desktop scuro: nessuna barra di scorrimento orizzontale (1100 <= 1100)
+ok   desktop scuro: tutti i bersagli di almeno 44 px
+ok   desktop scuro: contrasto del testo di almeno 4.5:1 e del cerchio vuoto di almeno 3:1
+ok   sullo schermo non c'e' nessun «/api/» e nessun nome tecnico (INSTANT, CUMULATIVE, UNCONFIGURED, ORA_INCERTA, _utc)
+2026-12-15 19:06:57 info: Raccoglitore[0] Configuration changed from the page: Sensore aggiunto: CO2-SALA-PROVA (indirizzo sala/prova/clima)
+ok   18.9 dalla seconda lettura il grafico compare (disegno con il suo nome accessibile)
+Pagina del Raccoglitore: http://localhost:18766/
+2026-12-15 19:06:59 info: Raccoglitore[0] Raccoglitore 0.4.44.24: 1 sensor(s), page on http://localhost:18766/, database D:\a\_temp\browser_out\bw_browser_uso_v0436\data\sensori.sqlite
+2026-12-15 19:06:59 info: Microsoft.Hosting.Lifetime[14] Now listening on: http://localhost:18766
+2026-12-15 19:06:59 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+2026-12-15 19:06:59 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Production
+2026-12-15 19:06:59 info: Microsoft.Hosting.Lifetime[0] Content root path: D:\a\_temp\browser_out\bw_browser_uso_v0436
+2026-12-15 19:06:59 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker localhost:18885, client raccoglitore-runnervm7itno; subscribe only, nothing is published
+ok   il programma e' stato chiuso e riaperto
+2026-12-15 19:07:01 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT session present False, delivery history known True
+2026-12-15 19:07:01 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Connected to the MQTT broker
+ok   18.3 in «Adesso», accanto a «da verificare», il motivo in parole: «ora incerta: arrivata subito dopo il collegamento; le prossime saranno valide»
+ok   390 px, «Adesso» con il motivo: nessuna barra orizzontale
+ok   18.3 «le prossime saranno valide» e' vero: passati i 30 secondi l'ultima lettura e' «valida» e il motivo non c'e' piu'
+ok   18.3 un solo vocabolario: la vista «Letture scartate» usa le stesse parole dei motivi («ora incerta: …», «valore impossibile», …) e si carica
+ok   nessun errore nella console, nessuna violazione della CSP (esclusi i 2 rifiuti 400/409 voluti e 1 richieste cadute mentre il copione riavviava il programma)
+ok   i rifiuti 400/409 voluti sono stati almeno 1 (la porta non valida)
+
+TOTALE ok=114 FAIL=0
+AZIONI dal primo avvio alla prima lettura: 7 (Invio 5 + campi 2); Tab: 36. Con la porta 1883: 6.
+POSIZIONE Y del primo campo a 390 px: prima 1176 px, dopo 376 px.

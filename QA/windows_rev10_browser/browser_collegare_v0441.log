@@ -1,0 +1,83 @@
+ok   primo avvio a 390 px: la pagina e' su «Primi passi»
+ok   23.E a 390 px il pulsante «Vai a «Prova con sensori finti»» e' visibile sotto i tre passi, con la sua frase
+ok   23.E a 390 px il pulsante non fa uscire nulla dallo schermo
+ok   23.E a 390 px con Tab si arriva al pulsante
+ok   23.E a 390 px Invio porta il fuoco su «Prova con sensori finti», che e' in vista
+ok   23.E il pulsante non cambia l'indirizzo della pagina e non avvia nulla da solo
+ok   primo avvio su uno schermo largo: «Primi passi» e il pulsante visibile
+ok   23.E su uno schermo largo Invio porta il fuoco su «Prova con sensori finti», che e' in vista
+ok   23.E dal primo avvio ai grafici passando dal pulsante: 2 Invio, e la pagina apre «Grafici» con sette tessere disegnate
+ok   … e i grafici si muovono (la linea della CO₂ cambia senza ricaricare la pagina)
+     MISURA (23.E): dal primo avvio ai grafici che si muovono passando dal pulsante sotto i passi: 2 azioni (2 Invio), con 5 pressioni di Tab per arrivare al pulsante (senza il pulsante: 15 pressioni di Tab per arrivare a «Prova con sensori finti»); nessun campo da riempire.
+ok   23.E il pulsante accorcia la strada da tastiera
+ok   23.C «Raggruppa per zona» c'e' in «Grafici» (i sensori finti hanno una zona), e' un interruttore con il suo nome, spento all'inizio; le tessere non sono raggruppate
+ok   23.C da tastiera (Spazio): tre zone in ordine alfabetico, ciascuna con il titolo e una riga di riepilogo
+ok   23.C il riepilogo dice quanti sensori, quanti aggiornati, in ritardo e fermi (3 + 2 + 2 = 7 sensori, tutti aggiornati)
+ok   23.C le sette tessere ci sono tutte, ciascuna sotto la sua zona, disegnate; il nome di una tessera e' un titolo un livello sotto quello della zona; il fuoco e' rimasto sull'interruttore
+ok   23.C raggruppati, i grafici continuano ad aggiornarsi
+ok   23.C ricaricata la pagina la scelta e' ricordata: interruttore acceso e tre zone in «Grafici»
+ok   23.C «Adesso»: lo stesso interruttore, acceso; la tabella ha una riga di titolo per zona (3) e le sette righe dei sensori sotto la loro zona
+ok   23.C la riga di una zona in «Adesso»: nome e riepilogo («Sala riunioni (finta)», «2 sensori: 2 aggiornati, 0 in ritardo, 0 fermi»)
+ok   23.C a 390 px la tabella raggruppata sta nello schermo (le righe delle zone sono larghe quanto le schede)
+ok   23.C spento da tastiera in «Adesso»: la tabella di prima (sette righe, nessun titolo di zona), il fuoco resta sull'interruttore, e anche quello di «Grafici» e' spento
+ok   23.A in «Qualita' dei dati» c'e' la sezione «Albero dei contatori», prima dei sensori, con la sua famiglia («dati certi»)
+ok   23.A l'albero e' rientrato: principale → tre sottocontatori → «Resto (non attribuito)» per ultimo
+ok   23.A accanto a ogni voce quello che dice il JSON: un numero in kWh (con la quota del principale) se «calcolabile», altrimenti «non calcolabile» con la causa sotto il nome
+ok   23.10 punto 1 una voce che «ha letture solo dalle…» non e' mai un numero: nel JSON e nella pagina e' «non calcolabile», senza totale e senza copertura del 100 %
+ok   23.A il resto: un numero con la sua quota se il bilancio del giorno e' calcolabile, altrimenti «non calcolabile» con la frase; e un bilancio e' calcolabile solo se lo sono tutte le sue voci
+ok   23.10 11a le energie dell'albero hanno tre decimali sotto 10 e un decimale da 10 in su, scritti sempre (mai «3» per 3.000)
+ok   23.10 11a le righe dell'albero tornano a vista: quando tutte le voci e il resto sono numeri, principale = somma dei tre sottocontatori + resto, entro l'arrotondamento (0.25 kWh al massimo); altrimenti non c'e' nessuna somma da controllare
+ok   23.10 11a le energie sono di un piccolo ufficio, non di mezzo kWh: se il principale del giorno intero e' un numero, e' di circa 173 kWh (fra 150 e 200)
+ok   23.10 11b il nome del contatore principale compare UNA volta sola nel suo albero (titolo e prima riga non si ripetono)
+     albero (ultimo giorno intero): 174.5 kWh = Sottocontatore clima (finto) 80.7 kWh · 46.3 % del principale + Sottocontatore luci (finto) 49.9 kWh · 28.6 % del principale + Sottocontatore prese (finto) 33.3 kWh · 19.1 % del principale + Resto (non attribuito) 10.6 kWh · 6.1 % del principale
+ok   23.A «Bilancio per giorno e per mese» si apre da tastiera: due tabelle delle voci (giorni, mesi) e due del raffronto, tutte a schede
+ok   23.A la tabella del bilancio: colonne Giorno, Voce, Consumo, Quota del principale, Copertura, Note; per ogni giorno la riga del principale, tre righe «└ …» e la riga del resto
+ok   23.10 11a anche le tabelle del bilancio scrivono i consumi con tre decimali sotto 10 e uno da 10 in su
+ok   23.A almeno un giorno ha il resto calcolato, in kWh con la sua quota in percento; un giorno senza dati dice «non calcolabile» in parole, mai zero
+ok   23.A le famiglie sono scritte: «dati certi» sulle voci, «raffronto» sul gemello con tutte le letture
+ok   23.B la sezione sorella «Coerenza potenza–contatore» (famiglia raffronto) nomina la coppia
+ok   23.B «Coerenza per giorno e per mese» si apre da tastiera: due tabelle a schede
+ok   23.B la tabella: energia dalla potenza, energia dal contatore, differenza, copertura della potenza, tolleranza, esito, note
+ok   23.B ogni esito ha una FORMA e una parola (cerchio «coerenti», triangolo «da controllare», cerchio vuoto «non calcolabile»): mai solo colore
+ok   23.B un giorno calcolabile scrive le due energie in kWh, la differenza con il segno e la percentuale, la tolleranza; uno non calcolabile dice perche'
+     coerenza per giorno: 09.12.2026 coerenti (−1.002 kWh (−0.6 %)); 10.12.2026 da controllare (+8.549 kWh (+4.7 %)); 11.12.2026 coerenti (−0.916 kWh (−0.5 %)); 12.12.2026 da controllare (+8.464 kWh (+4.7 %)); 13.12.2026 coerenti (−0.860 kWh (−0.5 %)); 14.12.2026 da controllare (+8.054 kWh (+4.6 %)); 15.12.2026 coerenti (−0.939 kWh (−0.6 %))
+ok   23.A a 390 px le tabelle del bilancio sono una scheda per riga: ogni cella su una riga sua con il nome della colonna davanti, intestazione nascosta alla vista, nulla esce dallo schermo
+ok   23.B a 390 px anche la tabella della coerenza e' a schede e l'albero rientrato sta nello schermo
+ok   schema scuro a 390 px: la sezione si legge (il testo e lo sfondo sono diversi) e nulla esce dallo schermo
+ok   23.A tessera ingrandita del contatore principale: «Resto dell'ultimo giorno intero (gg.mm.aaaa): … kWh (… % del principale).», famiglia «dati certi», e il collegamento al bilancio
+     tessera ingrandita: Resto dell'ultimo giorno intero (14.12.2026): 10.6 kWh (6.1 % del principale).
+ok   la tessera ingrandita di un sottocontatore non ha la riga del resto
+ok   il collegamento apre «Qualita' dei dati» con il bilancio di quel contatore aperto e il fuoco sul suo titolo apribile
+ok   una lettura vera scritta nell'archivio vero (il terzo passo e' fatto)
+ok   i sensori finti di prima ci sono ancora dopo il riavvio (sette) accanto ai sette veri
+ok   23.E con i tre passi fatti la vista si chiama «Impostazioni», i passi non si vedono e nemmeno il pulsante «Vai a «Prova con sensori finti»»
+ok   23.A modulo di un contatore: «Contatore principale» e' una scelta con il suo nome e il suo aiuto; offre «Nessuno» e i SOLI candidati validi (G, S1, ALTRO: stessa unita', non se' stesso, non l'acqua in m³)
+ok   23.A per un contatore si vedono anche «Resto massimo atteso (%)» e «Zona»; «Contatore dello stesso circuito» no (non e' una potenza)
+ok   23.C il campo «Zona» propone le zone gia' usate (Centrale termica, Piano 1)
+ok   scelta da tastiera (freccia giu'): «Contatore principale» = G
+ok   salvato da tastiera (Invio): nel file S2 ha «padre» G, «zona» Piano 2 e «resto_massimo_percento» 7.5
+ok   23.A dopo il salvataggio i candidati di G non comprendono i suoi sottocontatori (S1, S2): resta solo ALTRO
+ok   23.B modulo di una potenza: «Contatore dello stesso circuito» offre «Nessuno» e i contatori in kWh (non l'acqua); «Contatore principale» e «Resto massimo» non si vedono
+ok   scelto e salvato da tastiera: nel file POT ha «contatore_associato» G
+ok   modulo di un sensore che non e' ne' un contatore ne' una potenza: solo «Zona» (gia' «Piano 1»); niente «Contatore principale», niente «Contatore dello stesso circuito»
+ok   modulo di un sensore nuovo, «Contatore di energia»: i candidati sono i contatori in kWh entro i livelli (G, S1, S2, ALTRO)
+ok   … «Contatore d'acqua»: solo il contatore in m³; «CO₂»: il campo non c'e'
+ok   «Albero dei contatori» con veri e finti: due alberi distinti (G con S1 e S2; il contatore finto con i suoi tre), e due coppie in «Coerenza potenza–contatore»
+ok   l'albero dei sensori veri senza letture di ieri dice «non calcolabile» con la causa, mai un resto
+ok   23.10 O-4 preparazione: le letture di ieri dei due sottocontatori (tutto il giorno) e del principale (da mezzogiorno) sono nell'archivio vero
+     albero di G con il principale in ritardo: {"G":{"numero":"non calcolabile","nota":"il contatore «G» ha letture solo dalle 12:00 del 14.12.2026: non copre tutto il periodo"},"S1":{"numero":"2.880 kWh","nota":""},"S2":{"numero":"5.760 kWh","nota":""},"resto":{"numero":"non calcolabile","nota":"Non calcolabile: il contatore «G» ha letture solo dalle 12:00 del 14.12.2026: non copre tutto il periodo. Il resto non si calcola da dati parziali."}}
+ok   23.10 O-3 la pagina dice «non calcolabile» per il principale che comincia tardi, con la frase «ha letture solo dalle 12:00» sotto il suo nome (mai un numero con il 100 %)
+ok   23.10 O-4 i due sottocontatori che coprono tutto il giorno hanno il loro numero (2.88 e 5.76 kWh, senza quota, perche' il bilancio non si calcola)
+ok   23.10 O-4 il resto e' «non calcolabile» con la causa (il principale in ritardo) e NON e' calcolato dai dati parziali: nessun numero, nessuno zero
+ok   il file con zone «__proto__», «constructor», «toString» e' riletto a caldo, senza errori
+ok   23.10 5 «Adesso» raggruppato: otto gruppi, uno per nome (le tre parole speciali sono nomi come gli altri) e «Senza zona» per ultimo, una volta sola
+ok   23.10 5 i nomi sono quelli scritti e ogni gruppo ha i suoi sensori: «__proto__» 2 (G, S1), «Atrio» 1, «constructor» 1, «toString» 1, «Senza zona» 2 (S2, ACQUA)
+ok   23.10 5 «Grafici» raggruppato: otto titoli di zona, i riepiloghi sono quelli di ogni gruppo (nessuno ne sovrascrive un altro)
+ok   23.10 5 dopo un aggiornamento i riepiloghi restano quelli del loro gruppo: «__proto__» 2 sensori, «Senza zona» 2 sensori, «Atrio» 1 sensore
+ok   la politica dei contenuti e' quella di sempre, carattere per carattere
+ok   nessuna richiesta fuori da questo computer
+ok   nessuna finestra di conferma del browser
+ok   nessun errore nella console del browser in tutta la prova
+ok   nessuna eccezione non gestita nel registro del programma
+
+TOTALE ok=76 FAIL=0

@@ -1,0 +1,92 @@
+2026-12-15 19:09:23 info: Raccoglitore[0] Model MOD-1 read from its file (8760 hours)
+2026-12-15 19:09:23 info: Raccoglitore[0] Model MOD-2 read from its file (8760 hours)
+Pagina del Raccoglitore: http://localhost:18766/
+2026-12-15 19:09:23 info: Raccoglitore[0] Raccoglitore 0.4.44.24: 5 sensor(s), page on http://localhost:18766/, database D:\a\_temp\browser_out\bw_browser_raccoglitore_v0434\data\sensori.sqlite
+2026-12-15 19:09:23 info: Microsoft.Hosting.Lifetime[14] Now listening on: http://localhost:18766
+2026-12-15 19:09:23 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+2026-12-15 19:09:23 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Production
+2026-12-15 19:09:23 info: Microsoft.Hosting.Lifetime[0] Content root path: D:\a\_temp\browser_out\bw_browser_raccoglitore_v0434
+2026-12-15 19:09:23 info: Raccoglitore[0] Opening the page in the browser: http://localhost:18766/
+2026-12-15 19:09:23 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker 127.0.0.1:18885, client raccoglitore-brw34; subscribe only, nothing is published
+ok   il programma si avvia (crea l'archivio)
+2026-12-15 19:09:24 info: Raccoglitore[0] Model MOD-1 read from its file (8760 hours)
+2026-12-15 19:09:24 info: Raccoglitore[0] Model MOD-2 read from its file (8760 hours)
+Pagina del Raccoglitore: http://localhost:18766/
+2026-12-15 19:09:24 info: Raccoglitore[0] Raccoglitore 0.4.44.24: 5 sensor(s), page on http://localhost:18766/, database D:\a\_temp\browser_out\bw_browser_raccoglitore_v0434\data\sensori.sqlite
+2026-12-15 19:09:24 info: Microsoft.Hosting.Lifetime[14] Now listening on: http://localhost:18766
+2026-12-15 19:09:24 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+2026-12-15 19:09:24 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Production
+2026-12-15 19:09:24 info: Microsoft.Hosting.Lifetime[0] Content root path: D:\a\_temp\browser_out\bw_browser_raccoglitore_v0434
+2026-12-15 19:09:24 info: Raccoglitore[0] Opening the page in the browser: http://localhost:18766/
+2026-12-15 19:09:24 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker 127.0.0.1:18885, client raccoglitore-brw34; subscribe only, nothing is published
+ok   riavvio con le letture scritte
+2026-12-15 19:09:26 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT broker not reachable (Error while connecting host 'Unspecified/127.0.0.1:18885'.); next attempt in 1 s
+2026-12-15 19:09:26 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Disconnected from the MQTT broker (Error while connecting host 'Unspecified/127.0.0.1:18885'.)
+2026-12-15 19:09:27 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker 127.0.0.1:18885, client raccoglitore-brw34; subscribe only, nothing is published
+
+== punto 9 · prestazioni
+2026-12-15 19:09:29 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT broker not reachable (Error while connecting host 'Unspecified/127.0.0.1:18885'.); next attempt in 2 s
+2026-12-15 19:09:29 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Disconnected from the MQTT broker (Error while connecting host 'Unspecified/127.0.0.1:18885'.)
+     vista «Ultime letture» visibile, intervalli fatti scattare a mano: /pagina/stato, /pagina/serie
+ok   vista Ultime letture visibile: un giro del timer chiede lo stato (e la serie del sensore scelto)
+ok   scheda nascosta: un giro del timer non fa nessuna richiesta (0 richieste)
+     attendo 35 s reali con la scheda nascosta...
+2026-12-15 19:09:31 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker 127.0.0.1:18885, client raccoglitore-brw34; subscribe only, nothing is published
+2026-12-15 19:09:33 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Disconnected from the MQTT broker (Error while connecting host 'Unspecified/127.0.0.1:18885'.)
+2026-12-15 19:09:33 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT broker not reachable (Error while connecting host 'Unspecified/127.0.0.1:18885'.); next attempt in 4 s
+2026-12-15 19:09:37 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker 127.0.0.1:18885, client raccoglitore-brw34; subscribe only, nothing is published
+2026-12-15 19:09:39 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT broker not reachable (Error while connecting host 'Unspecified/127.0.0.1:18885'.); next attempt in 8 s
+2026-12-15 19:09:39 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Disconnected from the MQTT broker (Error while connecting host 'Unspecified/127.0.0.1:18885'.)
+2026-12-15 19:09:47 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker 127.0.0.1:18885, client raccoglitore-brw34; subscribe only, nothing is published
+2026-12-15 19:09:49 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Disconnected from the MQTT broker (Error while connecting host 'Unspecified/127.0.0.1:18885'.)
+2026-12-15 19:09:49 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT broker not reachable (Error while connecting host 'Unspecified/127.0.0.1:18885'.); next attempt in 16 s
+2026-12-15 19:10:05 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker 127.0.0.1:18885, client raccoglitore-brw34; subscribe only, nothing is published
+ok   scheda nascosta per 35 secondi veri (piu' di un giro del timer da 30 s): 0 richieste, misurate 0
+ok   quando la scheda torna visibile chiede subito lo stato (1 richiesta, misurate 1)
+2026-12-15 19:10:07 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Disconnected from the MQTT broker (Error while connecting host 'Unspecified/127.0.0.1:18885'.)
+2026-12-15 19:10:07 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT broker not reachable (Error while connecting host 'Unspecified/127.0.0.1:18885'.); next attempt in 32 s
+ok   vista «Analisi» aperta: un giro del timer non chiede lo stato ne' la serie (0 richieste, misurate 0)
+     attendo 33 s reali con la vista Letture visibile (il timer vero)...
+2026-12-15 19:10:39 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker 127.0.0.1:18885, client raccoglitore-brw34; subscribe only, nothing is published
+ok   vista Ultime letture visibile per 33 secondi veri: almeno 1 richiesta di stato dal timer (misurate 1)
+2026-12-15 19:10:41 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Disconnected from the MQTT broker (Error while connecting host 'Unspecified/127.0.0.1:18885'.)
+2026-12-15 19:10:41 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT broker not reachable (Error while connecting host 'Unspecified/127.0.0.1:18885'.); next attempt in 60 s
+     richieste dopo l'apertura delle Letture escluse: /pagina/analisi/escluse/riepilogo
+ok   vista «Letture escluse»: UNA sola richiesta (riepilogo), nessuna per sensore, nessuna di stato (misurate 1)
+ok   la vista mostra tutti e 5 i sensori e i messaggi scartati con quell'unica richiesta
+ok   «Aggiorna» nelle escluse: ancora una sola richiesta (misurate 1)
+
+== punto 8 · accessibilita
+     effetto delle escluse, a schermo: «−5 min (5 min in meno)»
+ok   1. un tempo negativo (-300 s) si legge «−5 min (5 min in meno)» con il segno U+2212 e la parola
+ok   1. e non si legge «23 h» ne' «5 min» senza segno nella colonna dell'effetto
+ok   2. dopo Invio su un sensore il fuoco e' ancora su un pulsante della tabella (BUTTON «Temperatura sala A»)
+ok   2. dopo 3 ridisegni della tabella (timer) il fuoco e' sullo stesso sensore, non sul corpo (BUTTON «Temperatura sala A»)
+     tabella dei sensori: Ultima lettura di ogni sensore. Il nome del sensore apre il grafico delle ultime 24 ore. Sensore Stato Ultimo valore Rilevato il Qualità CO2 sala A Aggiornato Trasmette · Ultima lettura 6 minuti fa. 575.5 ppm 15.12.2026 19:04 valida Temperatura sala A Aggiorna
+ok   7. nessun numero con tre decimali nella tabella («568.511» non c'e')
+ok   7. al massimo un decimale in ogni numero della tabella
+     titoli: {"letture":"Raccoglitore dei sensori","analisi":"Qualità dei dati · Raccoglitore dei sensori","escluse":"Letture scartate · Raccoglitore dei sensori","confronto":"Misurato e previsto · Raccoglitore dei sensori"}
+ok   11. il titolo della scheda cambia con la vista (4 titoli diversi)
+ok   11. la zona viva dice la vista aperta
+     zona viva dell'Analisi dopo il cambio di periodo: «Aggiornato alle 19:10. Oggi, dal 15.12.2026 al 15.12.2026.» poi «Aggiornato alle 19:10. Oggi, dal 15.12.2026 al 15.12.2026.»
+ok   11. cambiando periodo (Oggi) la zona viva dice QUALE periodo, con le date, e non solo «Aggiornato alle…»
+ok   3. scelto un modello con la tastiera il fuoco resta sul suo pulsante (aria-pressed true), non sul corpo (BUTTON «Edificio due»)
+ok   3. e tornando al primo modello: il fuoco resta nel gruppo, un solo pulsante premuto
+     telefono 390 px: pagina 390/390, riquadro della tabella 358/358, colonne Sensore, Stato, Ultimo valore, Rilevato il, Qualità, Persone presenti, riga: display block
+ok   4. a 390 px nessuna colonna e' fuori vista: ogni cella della prima riga e' dentro lo schermo (5 celle)
+ok   4. a 390 px il riquadro della tabella non scorre di lato (358 contro 358) e la pagina nemmeno (390 contro 390)
+ok   4. ogni scheda dice il nome di ogni dato (etichetta davanti al valore)
+     grafico a 390 px: disegno 358 px, mostrato 358 px, scala 1.00, testo disegnato 12 px, reso 12.0 px
+ok   5. le assi del grafico a 390 px sono rese a 12 px o piu' (reso 12.0 px; prima 5,5 px)
+ok   5. a 1280 px il disegno (720 px) non e' mai mostrato piu' piccolo di com'e' disegnato: testi resi 16.5 px (almeno 12)
+     zone che scorrono (36 in totale, 1 piu' larghe del riquadro): etichette ["Letture escluse di CO2 sala A per giorno"]
+ok   6. ogni zona che scorre di lato e' una regione con nome e raggiungibile con Tab (0 senza, su 1)
+     zone con tabindex 0: 36 su 36 (come prescrive la revisione: tabindex 0 esplicito su ogni zona con nome; una sola scorre di lato a 390 px)
+     rete interrotta: «Il Raccoglitore non risponde: la pagina riprova da sola fra 30 secondi. || Aggiornato alle 19:11. La pagina si aggiorna da sola ogni 30 secondi.»
+ok   8. rete interrotta: una frase in italiano, senza «Failed to fetch», «TypeError» o «NetworkError»
+ok   8. risposta che non e' JSON: una frase in italiano, senza «Unexpected token» o «JSON»
+     servizio fermato, a schermo: «Il servizio di ricezione si è fermato per un errore: le letture non arrivano più. Chiudere il programma e avviarlo di nuovo.» classe stato
+ok   pagina con il servizio di ricezione fermato: lo dice con la frase del programma (non «collegato»)
+ok   tema scuro a 390 px: sfondo scuro e nessuno scorrimento laterale (rgb(17, 25, 28), 390/390)
+
+TOTALE ok=32 FAIL=0

@@ -1,0 +1,99 @@
+UX-000 PASS il programma si avvia senza file di configurazione
+UX-000 PASS il limite di tempo delle richieste e' scritto in un posto solo (impostazioni.js) e vale 15000 ms
+UX-000 PASS la lettura della configurazione porta l'impronta e il gettone
+UX-000 PASS punto di raccolta scritto da fuori (localhost:18885, il broker)
+UX-000 PASS un sensore scritto da fuori
+UX-000 PASS i «Primi passi» sono finiti (la prima lettura e' arrivata dal broker)
+UX-000 PASS la pagina e' aperta su «Impostazioni» e pronta: stato READY, porta 18885
+UX-001 PASS mentre carica la riga dice «Caricamento…» e lo stato e' INITIAL_LOADING con aria-busy
+UX-001 PASS durante il primo caricamento non c'e' nessun campo che si possa scrivere
+UX-001 PASS finito il caricamento lo stato e' READY, i campi si scrivono e la riga «Caricamento…» e' sparita
+UX-001 PASS riaprendo la vista con rete lenta i campi restano visibili ma disabilitati (INITIAL_LOADING)
+UX-001 PASS poi tornano abilitati con il valore salvato
+UX-002 PASS mentre carica non si puo' scrivere nel campo della porta (disabilitato): il valore resta 18885
+UX-002 PASS a caricamento finito il campo mostra il valore salvato (nessuna risposta in ritardo ha riscritto qualcosa di diverso) e si puo' scrivere
+UX-002 PASS scrivendo nel campo lo stato diventa DIRTY
+UX-002 PASS con modifiche non salvate la riapertura NON disabilita i campi (e' solo un aggiornamento) e lo stato resta DIRTY
+UX-002 PASS la risposta in ritardo (porta 1111) e' SCARTATA: nel campo c'e' quello che si e' scritto (188889), anche dopo la risposta
+UX-002 PASS lo stato e' ancora DIRTY e la riga di stato non resta su «Caricamento…»
+UX-002 PASS riscrivendo il valore salvato non c'e' piu' nessuna modifica in sospeso (READY)
+UX-003 PASS due aperture ravvicinate fanno due richieste di lettura
+UX-003 PASS la prima, non piu' necessaria, e' ANNULLATA (AbortController): una richiesta fallisce per annullamento
+UX-003 PASS alla fine lo stato e' READY, nessun messaggio di errore, la riga «Caricamento…» e' sparita
+UX-003 PASS mentre contava solo l'ultima i campi erano disabilitati, poi si scrivono
+UX-004 PASS la risposta nuova e' usata e quella vecchia, arrivata dopo, non riscrive la porta (resta 18885, non 1111)
+UX-004 PASS si salva senza conflitto: l'impronta usata e' quella della lettura giusta
+UX-005 PASS il salvataggio riesce mentre la lettura e' ancora in corso: una sola scrittura, porta 18889 sul programma
+UX-005 PASS la risposta vecchia (porta 18888), che arriverebbe dopo il salvataggio, e' obsoleta: lo stato resta SAVED e il campo 18889
+UX-005 PASS il salvataggio successivo non da' conflitto
+UX-006 PASS durante il salvataggio lo stato e' SAVING, il pulsante dice di non essere premibile (aria-disabled) e la riga dice «Salvataggio in corso»
+UX-006 PASS doppio clic (e un terzo) = UNA sola richiesta di scrittura
+UX-006 PASS il valore e' salvato
+UX-006 PASS doppio clic su «Aggiungi il sensore» = UNA sola richiesta e un solo sensore nuovo
+UX-006 PASS quello che si scrive DOPO l'invio resta nel campo («mario») e lo stato torna DIRTY: la frase dice che NON e' salvato
+UX-006 PASS la porta inviata e' salvata (18889), «mario» NON e' sul programma
+UX-007 PASS un errore del programma dice in parole che NON e' salvato e perche' (stato ERROR)
+UX-007 PASS quello che e' scritto resta nel campo (18888) e sul programma c'e' ancora il valore di prima (18889)
+UX-007 PASS anche una risposta che non e' JSON (HTTP 502) da' una frase con il numero e dice che il salvataggio e' incerto
+UX-007 PASS la lettura che da' errore dice «HTTP 500», lo stato e' ERROR e c'e' il pulsante «Riprova a caricare»
+UX-007 PASS «Riprova» ricarica: la vista e' READY, il pulsante sparisce e i campi mostrano il valore del programma
+UX-008 PASS dopo 15 secondi senza risposta la pagina dice che il programma non ha risposto in tempo e che il salvataggio e' incerto
+UX-008 PASS il valore scritto resta nel campo e il pulsante si puo' premere di nuovo (non e' piu' SAVING)
+UX-008 PASS riprovando dopo il timeout il salvataggio riesce
+UX-008 PASS una lettura che non risponde: durante l'attesa i campi sono disabilitati, dopo 15 secondi c'e' la frase del timeout e il pulsante «Riprova»
+UX-008 PASS dopo l'errore di lettura i campi sono di nuovo utilizzabili e la riga dice che i valori possono non essere aggiornati
+UX-009 PASS il programma e' fermato
+UX-009 PASS «Prova e salva» a programma fermo dice che il programma non risponde e che non e' stato salvato nulla
+UX-009 PASS il salvataggio a programma fermo dice che la connessione e' interrotta e che non e' certo che sia salvato (stato ERROR)
+UX-009 PASS il valore scritto resta nel campo
+UX-009 PASS riaprire la vista a programma fermo: frase «non risponde», pulsante «Riprova», il valore resta
+UX-009 PASS e la riga non resta bloccata su «Caricamento…», i campi si possono usare
+UX-009 PASS il programma riparte (stessa cartella)
+UX-009 PASS «Riprova» a programma ripartito: legge, e con una modifica non salvata la vista resta DIRTY con il valore scritto (la risposta e' scartata)
+UX-009 PASS dopo la riconnessione si salva davvero (gettone nuovo, impronta ancora valida perche' il file non e' cambiato)
+UX-010 PASS uscendo da «Impostazioni» con modifiche non salvate compare l'avviso scritto in alto, e viene annunciato
+UX-010 PASS tornando a «Impostazioni» il valore scritto c'e' ancora, lo stato e' DIRTY e l'avviso e' sparito
+UX-010 PASS uscire dalla vista SENZA modifiche non mostra nessun avviso
+UX-010 PASS chiudere la scheda SENZA modifiche non chiede nulla
+UX-010 PASS chiudere la scheda CON modifiche non salvate fa comparire la domanda del browser (beforeunload)
+UX-011 PASS l'altra sessione scrive la porta 18887
+UX-011 PASS il salvataggio con la configurazione cambiata da un'altra sessione da' 409 e lo stato CONFLICT con una frase chiara
+UX-011 PASS la pagina mostra ENTRAMBE le versioni: sul programma 18887, scritto qui 18888
+UX-011 PASS sono offerte tre scelte: ricaricare, sovrascrivere, continuare a modificare
+UX-011 PASS nulla e' stato scritto: l'impronta sul programma e' ancora quella dell'altra sessione e la porta e' 18887
+UX-011 PASS il valore scritto qui e' ancora nel campo
+UX-011 PASS «Continua a modificare» chiude il pannello, resta DIRTY con il valore scritto
+UX-011 PASS riaprendo la vista la risposta e' scartata (resta 18888) e la riga dice che la configurazione e' cambiata altrove
+UX-011 PASS «Ricarica»: il campo mostra la porta del programma (18887), lo stato e' READY e la frase dice che le modifiche sono state scartate
+UX-011 PASS «Salva lo stesso, sovrascrivendo»: il valore scritto qui (18889) e' ora sul programma e lo stato e' SAVED
+UX-011 PASS l'altra sessione rinomina lo stesso sensore
+UX-011 PASS per il sensore il conflitto mostra il nome sul programma e quello scritto qui
+UX-011 PASS il modulo del sensore resta aperto con il nome scritto
+UX-011 PASS sovrascrivendo il sensore il nome scritto qui e' sul programma
+UX-011 PASS una scrittura SENZA impronta (un altro client) funziona come prima, anche con la configurazione cambiata
+UX-012 PASS salvando il punto di raccolta il modulo del sensore con testo non salvato resta aperto con il testo
+UX-012 PASS e lo stato dice DIRTY (c'e' ancora una modifica in sospeso)
+UX-012 PASS riaprire la vista non chiude ne' riscrive il modulo del sensore
+UX-012 PASS «Modifica» su un modulo con modifiche non lo chiude e dice come scartarle
+UX-012 PASS la lettura scartata non ha aggiunto il nuovo sensore alla lista: la lista e' quella di prima e il modulo resta
+UX-012 PASS salvare dopo che l'altra sessione ha aggiunto un sensore da' CONFLICT e il testo resta
+UX-012 PASS sovrascrivendo, il nome e' sul programma e l'altro sensore (aggiunto altrove) non e' stato tolto
+UX-012 PASS togliere un altro sensore con un modulo non salvato aperto non invia nulla e dice di salvare o chiudere prima
+UX-012 PASS «Chiudi senza salvare» scarta di proposito (il modulo si chiude) e lo stato torna READY
+UX-012 PASS su TUTTI gli scenari ogni valore scritto e' salvato, ancora a schermo, oppure scartato per scelta esplicita con la frase che lo dice: nessuna perdita silenziosa (23 valori controllati: 12 salvati, 9 a schermo, 2 scartati per scelta)
+UX-012 PASS la riga di stato non e' rimasta su «Caricamento…»
+UX-000 PASS nessun errore imprevisto della console (14 risposte di errore o connessioni cadute attese)
+UX-000 RISULTATO PASS (8 controlli riusciti, 0 falliti)
+UX-001 RISULTATO PASS (5 controlli riusciti, 0 falliti)
+UX-002 RISULTATO PASS (7 controlli riusciti, 0 falliti)
+UX-003 RISULTATO PASS (4 controlli riusciti, 0 falliti)
+UX-004 RISULTATO PASS (2 controlli riusciti, 0 falliti)
+UX-005 RISULTATO PASS (3 controlli riusciti, 0 falliti)
+UX-006 RISULTATO PASS (6 controlli riusciti, 0 falliti)
+UX-007 RISULTATO PASS (5 controlli riusciti, 0 falliti)
+UX-008 RISULTATO PASS (5 controlli riusciti, 0 falliti)
+UX-009 RISULTATO PASS (9 controlli riusciti, 0 falliti)
+UX-010 RISULTATO PASS (5 controlli riusciti, 0 falliti)
+UX-011 RISULTATO PASS (15 controlli riusciti, 0 falliti)
+UX-012 RISULTATO PASS (11 controlli riusciti, 0 falliti)
+TOTALE 85 riusciti, 0 falliti

@@ -1,0 +1,215 @@
+broker pronto
+ok   [largo] il file di configurazione non esiste: si parte da zero
+Pagina del Raccoglitore: http://localhost:18766/
+2026-12-15 19:02:06 info: Raccoglitore[0] No collection point is set: the program starts «da configurare» and makes no connection attempt
+2026-12-15 19:02:06 info: Raccoglitore[0] Raccoglitore 0.4.44.24: 0 sensor(s), page on http://localhost:18766/, database D:\a\_temp\browser_out\bw_browser_uso_v0438\data\sensori.sqlite
+2026-12-15 19:02:06 info: Microsoft.Hosting.Lifetime[14] Now listening on: http://localhost:18766
+2026-12-15 19:02:06 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+2026-12-15 19:02:06 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Production
+2026-12-15 19:02:06 info: Microsoft.Hosting.Lifetime[0] Content root path: D:\a\_temp\browser_out\bw_browser_uso_v0438
+2026-12-15 19:02:06 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] No collection point is set: waiting for it to be set from the page (no connection is tried)
+ok   [largo] il programma si avvia senza file di configurazione e senza aprire il browser
+ok   [largo] 20.E al primo avvio si vedono il titolo, la versione 0.4.44.24 e la vista «Primi passi» con i tre passi
+ok   [largo] 20.E NON si vedono: la riga «Nessun sensore ancora», il riquadro «Collegamento» («Da configurare») e la riga delle viste
+ok   [largo] 20.E la regola e' del programma: lo stato dice in_alto = {riepilogo:false, collegamento:false, viste:false} e i passi (in corso: 1)
+ok   [largo] con la tastiera si arriva al campo: porta
+ok   con la tastiera si arriva a: [largo] «Prova e salva»
+2026-12-15 19:02:09 info: Raccoglitore[0] Configuration changed from the page: Punto di raccolta cambiato: indirizzo localhost, porta 18885, TLS no, utente non impostato, password non impostata
+2026-12-15 19:02:09 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker localhost:18885, client raccoglitore-runnervm7itno; subscribe only, nothing is published
+ok   [largo] 20.B dopo «Prova e salva» il passo 2 si apre e il fuoco e' sul suo PRIMO campo, che e' l'indirizzo del sensore
+2026-12-15 19:02:11 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT session present False, delivery history known True
+2026-12-15 19:02:11 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Connected to the MQTT broker
+ok   [largo] 20.E con il punto di raccolta impostato il riquadro «Collegamento» compare (dice «Collegato…»); riepilogo e viste ancora no (nessun sensore)
+ok   [largo] 20.B l'ordine a schermo: indirizzo, «Ascolta tutto», «Prova questo indirizzo», poi il nome, poi «Che cosa misura»
+ok   [largo] 20.C «Ascolta tutto per 30 secondi» e' il pulsante in evidenza (primario, sfondo pieno) e si puo' premere senza indirizzo
+ok   [largo] 20.C l'altro si chiama «Prova questo indirizzo», non e' in evidenza, ed e' disattivato con il motivo scritto (aria-describedby) finche' l'indirizzo e' vuoto
+ok   [largo] 20.G l'aiuto dell'indirizzo e' UNA riga: «Se non lo si conosce, premere «Ascolta tutto».» (le regole non sono scritte), legato al campo
+ok   [largo] 20.B il nome e' vuoto finche' non c'e' un indirizzo, e «Aggiungi il sensore» dice che servono indirizzo e nome
+ok   con la tastiera si arriva a: [largo] «Ascolta tutto per 30 secondi»
+ok   [largo] dopo 30 secondi (misurati: 30.2 s) compare l'elenco con l'indirizzo che trasmette
+ok   [largo] 20.D nell'elenco, accanto all'indirizzo, il riassunto in parole «co2 = 812, temperatura = 21,5» (non il messaggio grezzo)
+ok   il fuoco non e' sul corpo dopo: [largo] «Ascolta tutto per 30 secondi»
+ok   con la tastiera si arriva a: [largo] l'indirizzo trovato «sala/prova/clima»
+ok   [largo] 20.D la frase del risultato: «…Il sensore manda 2 numeri: co2 = 812, temperatura = 21,5. Quale registrare?» (virgola per i decimali)
+ok   [largo] 20.D fuori da «Dettagli» non c'e' «JSON» ne' il messaggio grezzo (nessuna graffa)
+ok   [largo] 20.D il messaggio grezzo sta dentro «Dettagli», un <details> chiuso; il risultato resta una regione viva
+ok   [largo] scegliere l'indirizzo lo scrive nel campo, il fuoco passa al risultato e «Prova questo indirizzo» ora si puo' premere
+ok   [largo] 20.A accanto a «Il valore si chiama «co2»» e «…«temperatura»» c'e' UNA azione «Registra entrambi», che dice che cosa fa
+ok   [largo] 20.D «Dettagli» si apre da tastiera e mostra il messaggio (al massimo 200 caratteri resi sicuri)
+ok   con la tastiera si arriva a: [largo] «Registra entrambi»
+ok   [largo] 20.A «Registra entrambi» NON salva: apre un elenco compatto, una riga per numero («co2 = 812», «temperatura = 21,5»), con la spunta messa
+ok   [largo] 20.A/20.B nomi proposti «CO₂ sala/prova/clima» e «Temperatura sala/prova/clima», misure proposte «CO₂ (ppm)» e «Temperatura (°C)», codici proposti a schermo
+ok   [largo] 20.A ogni campo dell'elenco ha la sua <label for> e un aria-describedby; mentre l'elenco e' aperto il modulo di UN sensore e le scelte singole non sono a schermo
+ok   [largo] 20.A il fuoco e' gia' su «Salva i 2 sensori» (mai sul corpo)
+ok   con la tastiera si arriva a: [largo] «Salva i 2 sensori»
+2026-12-15 19:02:43 info: Raccoglitore[0] Configuration changed from the page: Sensori aggiunti insieme (2) dall'indirizzo sala/prova/clima: CO2-SALA-PROVA-CLIMA, TEMPERATURA-SALA-PROVA-CLIMA
+ok   [largo] DUE sensori, ciascuno con la prima lettura visibile in «Adesso» (812 ppm e 21.5 °C), senza ricaricare la pagina
+ok   [largo] dopo il salvataggio si e' portati in «Adesso» e il fuoco e' sul pulsante della vista
+     [largo] AZIONI dal primo avvio a DUE sensori con la prima lettura visibile: 6 = 5 Invio + 1 campo riempito (la porta di prova), piu' 13 pressioni di Tab; 0 clic del mouse
+     [largo] con la porta di tutti i giorni (1883, gia' scritta) il campo della porta non si tocca: 5 azioni. Nella 0.4.37 (misurate): 14 con la porta di prova, 13 con la 1883.
+     [largo] tempo dal primo avvio della pagina: 39.8 s (di cui 30 s di ascolto); dall'ultimo Invio alle due letture visibili: 2.3 s
+ok   [largo] numero di azioni misurato: 6 (5 Invio + 1 campo: la porta di prova); 5 con la porta 1883; nella 0.4.37 erano 14
+ok   [largo] 20.A UNA richiesta di scrittura per i due sensori: POST /pagina/configurazione/sensori (mai sotto /api)
+ok   [largo] 20.A nel file i due sensori: stesso indirizzo, ciascuno il suo valore, la sua unita' e il suo codice
+ok   [largo] 20.A una scrittura = UNA copia datata in piu' (in tutto 1: il file prima dei due sensori; il primo salvataggio non aveva nulla da copiare)
+ok   [largo] 20.E con i sensori compaiono la riga di riepilogo («2 sensori trasmettono») e la riga delle viste, con le viste di sempre (dalla 0.4.42 anche «Misure contro modello»)
+ok   il fuoco non e' sul corpo dopo: [largo] «Salva i 2 sensori»
+ok   20.I nessun sensore ha una stima degli occupanti: la colonna «Persone presenti» non c'e' (ne' intestazione ne' celle)
+2026-12-15 19:02:48 info: Raccoglitore[0] The configuration file changed and was read again: 2 sensor(s)
+ok   20.I con la stima configurata per il sensore di CO₂: la colonna c'e'; la cella del sensore di temperatura (senza stima) e' vuota
+ok   20.I lo stato dice per ogni sensore se la stima e' configurata (stima_configurata: campo in piu')
+Pagina del Raccoglitore: http://localhost:18766/
+2026-12-15 19:02:50 info: Raccoglitore[0] Raccoglitore 0.4.44.24: 2 sensor(s), page on http://localhost:18766/, database D:\a\_temp\browser_out\bw_browser_uso_v0438\data\sensori.sqlite
+2026-12-15 19:02:50 info: Microsoft.Hosting.Lifetime[14] Now listening on: http://localhost:18766
+2026-12-15 19:02:50 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+2026-12-15 19:02:50 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Production
+2026-12-15 19:02:50 info: Microsoft.Hosting.Lifetime[0] Content root path: D:\a\_temp\browser_out\bw_browser_uso_v0438
+2026-12-15 19:02:50 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker localhost:18885, client raccoglitore-runnervm7itno; subscribe only, nothing is published
+ok   il programma e' stato chiuso e riaperto
+2026-12-15 19:02:52 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT session present False, delivery history known True
+2026-12-15 19:02:52 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Connected to the MQTT broker
+ok   20.I (largo) sotto «da verificare» il motivo «ora incerta: …», su una riga sua sotto la parola, allineato a sinistra
+Pagina del Raccoglitore: http://localhost:18766/
+2026-12-15 19:03:22 info: Raccoglitore[0] Raccoglitore 0.4.44.24: 2 sensor(s), page on http://localhost:18766/, database D:\a\_temp\browser_out\bw_browser_uso_v0438\data\sensori.sqlite
+2026-12-15 19:03:22 info: Microsoft.Hosting.Lifetime[14] Now listening on: http://localhost:18766
+2026-12-15 19:03:22 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+2026-12-15 19:03:22 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Production
+2026-12-15 19:03:22 info: Microsoft.Hosting.Lifetime[0] Content root path: D:\a\_temp\browser_out\bw_browser_uso_v0438
+2026-12-15 19:03:22 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker localhost:18885, client raccoglitore-runnervm7itno; subscribe only, nothing is published
+ok   20.I (390 px) il motivo occupa tutta la larghezza della scheda (non la colonna destra): parte dal bordo sinistro della riga ed e' largo quanto la riga
+ok   20.I (390 px) la riga «Persone presenti» c'e' nella scheda del sensore di CO₂ (con la stima) e NON c'e' in quella della temperatura
+ok   20.F a 390 px le viste stanno su UNA riga (alta 55 px; nella 0.4.37: 148 px su tre righe) che scorre di lato con lo scorrimento del browser
+ok   20.F i pulsanti restano alti almeno 44 px e nessuna vista ha cambiato nome o e' sparita (dalla 0.4.42 una in piu', «Misure contro modello»)
+ok   20.F con Tab si passa da tutte le viste (cinque nella 0.4.38, sei dalla 0.4.40 con «Grafici», sette dalla 0.4.42 con «Misure contro modello»), ciascuna portata in vista dentro la riga, con il fuoco visibile
+ok   20.F la vista scelta («Impostazioni», l'ultima) e' portata in vista: la riga e' scorsa (scrollLeft 612) e il pulsante premuto e' tutto dentro
+2026-12-15 19:03:24 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT session present False, delivery history known True
+2026-12-15 19:03:24 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Connected to the MQTT broker
+ok   20.F anche quando e' il programma ad aprire una vista (dopo un salvataggio) il pulsante premuto e' portato in vista
+ok   20.H la vista «Impostazioni» ha finito di caricare prima che la prova scriva nei campi (la riga di stato non dice piu' «Caricamento…»)
+ok   20.H «Prova e salva» su una porta chiusa: prima la frase corta «Nessuna risposta su questa porta.» (33 caratteri, con la forma di avviso)
+ok   20.H poi «Cosa fare», un <details> CHIUSO, con la spiegazione intera di prima («Su questo computer nessun punto di raccolta risponde… per esempio Mosquitto…»)
+ok   20.H «Non è stato salvato nulla…» e «Salva lo stesso» restano fuori da «Cosa fare», visibili; nulla e' stato salvato
+ok   20.H «Cosa fare» si apre da tastiera e mostra la spiegazione
+2026-12-15 19:03:29 info: Raccoglitore[0] Configuration changed from the page: Punto di raccolta cambiato: indirizzo localhost, porta 18886, TLS no, utente non impostato, password non impostata
+2026-12-15 19:03:29 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] The collection point changed in the configuration: connecting again
+2026-12-15 19:03:29 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Disconnected from the MQTT broker
+2026-12-15 19:03:29 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker localhost:18886, client raccoglitore-runnervm7itno; subscribe only, nothing is published
+ok   il punto di raccolta che non risponde si vede in alto (triangolo di avviso, «non risponde da…»)
+2026-12-15 19:03:33 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Disconnected from the MQTT broker (Error while connecting host 'Unspecified/localhost:18886'.)
+2026-12-15 19:03:33 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT broker not reachable (Error while connecting host 'Unspecified/localhost:18886'.); next attempt in 1 s
+ok   20.H «Ascolta tutto» senza punto di raccolta che risponde: «Nessuna risposta su questa porta.» e «Cosa fare» chiuso con la spiegazione intera; nessun elenco; fuoco non sul corpo
+2026-12-15 19:03:34 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker localhost:18886, client raccoglitore-runnervm7itno; subscribe only, nothing is published
+2026-12-15 19:03:35 info: Raccoglitore[0] Configuration changed from the page: Punto di raccolta cambiato: indirizzo localhost, porta 18885, TLS no, utente non impostato, password non impostata
+ok   con la porta giusta «Prova e salva» prova e salva: «Collegato e salvato», cerchio pieno, nessun «Cosa fare»
+ok   20.G un indirizzo che infrange le regole («sala prova/+»): le regole compaiono come errore del campo, con la frase del programma (senza spazi, senza + e #), legate con aria-describedby; il fuoco resta nel campo
+ok   20.G la regola e' chiesta al programma con una lettura (GET /pagina/configurazione/controlla-indirizzo), non scritta nella pagina
+ok   20.G/20.B corretto l'indirizzo l'errore sparisce e il nome e' gia' scritto dal programma («CO₂ edificio/sala-1/co2»); ora «Aggiungi il sensore» si puo' premere
+2026-12-15 19:03:38 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT broker not reachable (Error while connecting host 'Unspecified/localhost:18886'.); next attempt in 2 s
+2026-12-15 19:03:38 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Disconnected from the MQTT broker (Error while connecting host 'Unspecified/localhost:18886'.)
+2026-12-15 19:03:38 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker localhost:18885, client raccoglitore-runnervm7itno; subscribe only, nothing is published
+ok   20.B un nome scritto a mano non viene piu' toccato quando l'indirizzo cambia
+ok   20.B nulla e' salvato finche' non si salva: il file ha ancora i due sensori
+2026-12-15 19:03:40 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT session present False, delivery history known True
+2026-12-15 19:03:40 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Connected to the MQTT broker
+ok   20.H «Prova questo indirizzo» senza messaggi (dopo 30 s): «Nessun messaggio in 30 secondi su questo indirizzo.» e «Cosa fare» chiuso con la spiegazione intera
+ok   20.D/20.A «Prova questo indirizzo» da' lo stesso risultato: la frase con i numeri, «Dettagli» chiuso e «Registra entrambi»
+ok   20.A una coppia indirizzo + valore gia' configurata e' rifiutata: la frase accanto alla riga (aria-invalid, aria-describedby, fuoco sulla riga), nulla scritto (tutti o nessuno)
+ok   20.A la spunta si toglie da tastiera (Spazio): «Salva 1 sensore» e i campi della riga si spengono; senza spunte «Salva» e' disattivato e dice perche'
+ok   20.A «Annulla» chiude l'elenco, il risultato torna a schermo e il fuoco e' sul risultato (mai sul corpo)
+ok   largo chiaro, elenco di «Registra entrambi» aperto: nessuna barra di scorrimento orizzontale della pagina (1100 <= 1100)
+ok   largo chiaro, elenco di «Registra entrambi» aperto: tutti i bersagli di almeno 44 px
+ok   largo chiaro, elenco di «Registra entrambi» aperto: contrasto del testo di almeno 4.5:1
+ok   largo chiaro, elenco di «Registra entrambi» aperto: ogni campo ha una vera <label for> e un aria-describedby
+ok   390 px chiaro, elenco di «Registra entrambi» aperto: nessuna barra di scorrimento orizzontale della pagina (390 <= 390)
+ok   390 px chiaro, elenco di «Registra entrambi» aperto: tutti i bersagli di almeno 44 px
+ok   390 px chiaro, elenco di «Registra entrambi» aperto: contrasto del testo di almeno 4.5:1
+ok   390 px chiaro, elenco di «Registra entrambi» aperto: ogni campo ha una vera <label for> e un aria-describedby
+ok   390 px scuro, elenco di «Registra entrambi» aperto: nessuna barra di scorrimento orizzontale della pagina (390 <= 390)
+ok   390 px scuro, elenco di «Registra entrambi» aperto: tutti i bersagli di almeno 44 px
+ok   390 px scuro, elenco di «Registra entrambi» aperto: contrasto del testo di almeno 4.5:1
+ok   390 px scuro, elenco di «Registra entrambi» aperto: ogni campo ha una vera <label for> e un aria-describedby
+ok   il tema scuro e' attivo
+ok   sullo schermo non c'e' nessun «/api/», nessun «JSON» e nessun nome tecnico (INSTANT, CUMULATIVE, UNCONFIGURED, ORA_INCERTA, _utc)
+FAIL 20.J su questo computer (Linux) l'interruttore «Avvia con Windows» NON e' mostrato; la sezione dice che c'e' solo su Windows e che restano i due file .cmd  >> {"interruttore":0,"campo":0,"stato":"L'avvio automatico dalla pagina non è disponibile perché il programma non è stato avviato dal suo file SwissFm.Raccoglitore.exe.","cmd":"Lo stesso si può fare senza la pagina: doppio clic su «Avvio_automatico_SI.cmd» nella cartella del programma per attivarlo, su «Avvio_automatico_NO.cmd» per toglierlo. Non è un servizio di Windows: parte quando l'utente accede, non a computer acceso senza accesso."}
+ok   20.J la lettura della configurazione porta lo stato dell'avvio automatico, senza nessun percorso: {disponibile:false, attivo:false, frase}
+ok   20.J (simulato) dove il programma dice «disponibile» c'e' l'interruttore: una casella con ruolo «switch», la sua etichetta (44 px), spento, e lo stato in parole con la forma («Non attivo: …»)
+ok   20.J (simulato) con la tastiera (Tab, Spazio) si accende: lo stato diventa «Attivo: …» con il cerchio pieno, lo si annuncia, il fuoco resta sull'interruttore
+ok   20.J la richiesta della pagina porta SOLO acceso/spento: il corpo e' esattamente {"attivo":true}, con il gettone e in JSON; nessun percorso, nessun nome
+ok   20.J (simulato) se il programma non riesce: la frase in italiano con che cosa fare (role=alert) e l'interruttore torna allo stato vero (ancora acceso)
+ok   20.J (simulato) e si spegne: «Non attivo: …», l'errore di prima sparisce
+2026-12-15 19:04:16 info: Raccoglitore[0] The configuration file changed and was read again: 0 sensor(s)
+2026-12-15 19:04:16 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] The collection point changed in the configuration: connecting again
+2026-12-15 19:04:16 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker localhost:18886, client raccoglitore-runnervm7itno; subscribe only, nothing is published
+2026-12-15 19:04:16 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Disconnected from the MQTT broker
+ok   20.E senza sensori ma con il punto di raccolta impostato che NON risponde: il riquadro «Collegamento» si vede, con il triangolo di avviso e «non risponde…» (il guasto non e' nascosto)
+ok   20.E riepilogo e riga delle viste non si vedono; la pagina, che era su «Adesso», e' riportata su «Primi passi» (passo 2 in corso)
+ok   20.E lo dice il programma: in_alto = {riepilogo:false, collegamento:true, viste:false}
+2026-12-15 19:04:20 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Disconnected from the MQTT broker (Error while connecting host 'Unspecified/localhost:18886'.)
+2026-12-15 19:04:20 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT broker not reachable (Error while connecting host 'Unspecified/localhost:18886'.); next attempt in 1 s
+ok   con l'ultimo file della pagina caricato in ritardo (2,5 s dopo lo stato) la pagina si apre comunque su «Primi passi», senza aspettare il giro dei 30 secondi (2.8 s)
+ok   la politica dei contenuti (CSP) e' quella di sempre, carattere per carattere
+ok   [390 px] il file di configurazione non esiste: si parte da zero
+Pagina del Raccoglitore: http://localhost:18766/
+2026-12-15 19:04:20 info: Raccoglitore[0] No collection point is set: the program starts «da configurare» and makes no connection attempt
+2026-12-15 19:04:20 info: Raccoglitore[0] Raccoglitore 0.4.44.24: 0 sensor(s), page on http://localhost:18766/, database D:\a\_temp\browser_out\bw_browser_uso_v0438\data\sensori.sqlite
+2026-12-15 19:04:20 info: Microsoft.Hosting.Lifetime[14] Now listening on: http://localhost:18766
+2026-12-15 19:04:20 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+2026-12-15 19:04:20 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Production
+2026-12-15 19:04:20 info: Microsoft.Hosting.Lifetime[0] Content root path: D:\a\_temp\browser_out\bw_browser_uso_v0438
+2026-12-15 19:04:20 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] No collection point is set: waiting for it to be set from the page (no connection is tried)
+ok   [390 px] il programma si avvia senza file di configurazione e senza aprire il browser
+ok   [390 px] 20.E al primo avvio si vedono il titolo, la versione 0.4.44.24 e la vista «Primi passi» con i tre passi
+ok   [390 px] 20.E NON si vedono: la riga «Nessun sensore ancora», il riquadro «Collegamento» («Da configurare») e la riga delle viste
+ok   [390 px] 20.E la regola e' del programma: lo stato dice in_alto = {riepilogo:false, collegamento:false, viste:false} e i passi (in corso: 1)
+     POSIZIONE Y del primo campo al primo avvio a 390 px: prima (0.4.37) 829 px, dopo (0.4.38) 376 px; differenza 453 px (i passi cominciano a 137 px)
+ok   [390 px] 20.E a 390 px il primo campo si raggiunge scorrendo meno di prima (376 < 829)
+ok   [390 px] con la tastiera si arriva al campo: porta
+ok   con la tastiera si arriva a: [390 px] «Prova e salva»
+2026-12-15 19:04:24 info: Raccoglitore[0] Configuration changed from the page: Punto di raccolta cambiato: indirizzo localhost, porta 18885, TLS no, utente non impostato, password non impostata
+2026-12-15 19:04:24 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker localhost:18885, client raccoglitore-runnervm7itno; subscribe only, nothing is published
+ok   [390 px] 20.B dopo «Prova e salva» il passo 2 si apre e il fuoco e' sul suo PRIMO campo, che e' l'indirizzo del sensore
+2026-12-15 19:04:26 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT session present False, delivery history known True
+2026-12-15 19:04:26 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Connected to the MQTT broker
+ok   [390 px] 20.E con il punto di raccolta impostato il riquadro «Collegamento» compare (dice «Collegato…»); riepilogo e viste ancora no (nessun sensore)
+ok   [390 px] 20.B l'ordine a schermo: indirizzo, «Ascolta tutto», «Prova questo indirizzo», poi il nome, poi «Che cosa misura»
+ok   [390 px] 20.C «Ascolta tutto per 30 secondi» e' il pulsante in evidenza (primario, sfondo pieno) e si puo' premere senza indirizzo
+ok   [390 px] 20.C l'altro si chiama «Prova questo indirizzo», non e' in evidenza, ed e' disattivato con il motivo scritto (aria-describedby) finche' l'indirizzo e' vuoto
+ok   [390 px] 20.G l'aiuto dell'indirizzo e' UNA riga: «Se non lo si conosce, premere «Ascolta tutto».» (le regole non sono scritte), legato al campo
+ok   [390 px] 20.B il nome e' vuoto finche' non c'e' un indirizzo, e «Aggiungi il sensore» dice che servono indirizzo e nome
+ok   con la tastiera si arriva a: [390 px] «Ascolta tutto per 30 secondi»
+ok   [390 px] dopo 30 secondi (misurati: 30.1 s) compare l'elenco con l'indirizzo che trasmette
+ok   [390 px] 20.D nell'elenco, accanto all'indirizzo, il riassunto in parole «co2 = 812, temperatura = 21,5» (non il messaggio grezzo)
+ok   il fuoco non e' sul corpo dopo: [390 px] «Ascolta tutto per 30 secondi»
+ok   con la tastiera si arriva a: [390 px] l'indirizzo trovato «sala/prova/clima»
+ok   [390 px] 20.D la frase del risultato: «…Il sensore manda 2 numeri: co2 = 812, temperatura = 21,5. Quale registrare?» (virgola per i decimali)
+ok   [390 px] 20.D fuori da «Dettagli» non c'e' «JSON» ne' il messaggio grezzo (nessuna graffa)
+ok   [390 px] 20.D il messaggio grezzo sta dentro «Dettagli», un <details> chiuso; il risultato resta una regione viva
+ok   [390 px] scegliere l'indirizzo lo scrive nel campo, il fuoco passa al risultato e «Prova questo indirizzo» ora si puo' premere
+ok   [390 px] 20.A accanto a «Il valore si chiama «co2»» e «…«temperatura»» c'e' UNA azione «Registra entrambi», che dice che cosa fa
+ok   con la tastiera si arriva a: [390 px] «Registra entrambi»
+ok   [390 px] 20.A «Registra entrambi» NON salva: apre un elenco compatto, una riga per numero («co2 = 812», «temperatura = 21,5»), con la spunta messa
+ok   [390 px] 20.A/20.B nomi proposti «CO₂ sala/prova/clima» e «Temperatura sala/prova/clima», misure proposte «CO₂ (ppm)» e «Temperatura (°C)», codici proposti a schermo
+ok   [390 px] 20.A ogni campo dell'elenco ha la sua <label for> e un aria-describedby; mentre l'elenco e' aperto il modulo di UN sensore e le scelte singole non sono a schermo
+ok   [390 px] 20.A il fuoco e' gia' su «Salva i 2 sensori» (mai sul corpo)
+ok   con la tastiera si arriva a: [390 px] «Salva i 2 sensori»
+2026-12-15 19:04:58 info: Raccoglitore[0] Configuration changed from the page: Sensori aggiunti insieme (2) dall'indirizzo sala/prova/clima: CO2-SALA-PROVA-CLIMA, TEMPERATURA-SALA-PROVA-CLIMA
+ok   [390 px] DUE sensori, ciascuno con la prima lettura visibile in «Adesso» (812 ppm e 21.5 °C), senza ricaricare la pagina
+ok   [390 px] dopo il salvataggio si e' portati in «Adesso» e il fuoco e' sul pulsante della vista
+     [390 px] AZIONI dal primo avvio a DUE sensori con la prima lettura visibile: 6 = 5 Invio + 1 campo riempito (la porta di prova), piu' 9 pressioni di Tab; 0 clic del mouse
+     [390 px] con la porta di tutti i giorni (1883, gia' scritta) il campo della porta non si tocca: 5 azioni. Nella 0.4.37 (misurate): 14 con la porta di prova, 13 con la 1883.
+     [390 px] tempo dal primo avvio della pagina: 39.2 s (di cui 30 s di ascolto); dall'ultimo Invio alle due letture visibili: 2.3 s
+ok   [390 px] numero di azioni misurato: 6 (5 Invio + 1 campo: la porta di prova); 5 con la porta 1883; nella 0.4.37 erano 14
+ok   [390 px] 20.A UNA richiesta di scrittura per i due sensori: POST /pagina/configurazione/sensori (mai sotto /api)
+ok   [390 px] 20.A nel file i due sensori: stesso indirizzo, ciascuno il suo valore, la sua unita' e il suo codice
+ok   [390 px] 20.A una scrittura = UNA copia datata in piu' (in tutto 1: il file prima dei due sensori; il primo salvataggio non aveva nulla da copiare)
+ok   [390 px] 20.E con i sensori compaiono la riga di riepilogo («2 sensori trasmettono») e la riga delle viste, con le viste di sempre (dalla 0.4.42 anche «Misure contro modello»)
+ok   il fuoco non e' sul corpo dopo: [390 px] «Salva i 2 sensori»
+ok   [390 px] dopo il primo avvio: la riga delle viste e' una riga sola (55 px) e la pagina non scorre di lato
+ok   nessuna richiesta fuori da questo computer
+ok   nessuna richiesta della pagina sotto /api
+ok   nessun errore nella console, nessuna violazione della CSP (esclusi i 2 rifiuti 400/409 voluti e 0 richieste cadute mentre il copione riavviava il programma)
+ok   i rifiuti 400/409 voluti sono stati almeno 1 (la coppia gia' configurata)
+
+TOTALE ok=138 FAIL=1
+AZIONI dal primo avvio a DUE sensori con la prima lettura visibile (solo tastiera): schermo largo 6 (Invio 5 + campi 1; Tab 13), 390 px 6 (Invio 5 + campi 1; Tab 9). Con la porta 1883: 5. Nella 0.4.37, misurate: 14 (13 con la 1883).
+POSIZIONE Y del primo campo al primo avvio a 390 px: prima (0.4.37) 829 px, dopo 376 px.

@@ -1,0 +1,94 @@
+ok   primo avvio: la pagina e' su «Primi passi», senza riga delle viste e senza avviso dei dati inventati
+ok   22.C.1 in «Primi passi» c'e' il riquadro «Sensori di prova (finti)» con il pulsante «Prova con sensori finti» e la sua spiegazione
+ok   22.C.9 da tastiera: con Tab si arriva a «Prova con sensori finti»
+ok   22.C.9 UNA azione (Invio) e la pagina apre da sola «Grafici» con sette tessere disegnate
+ok   il fuoco e' sul titolo della vista «Grafici»
+ok   22.A i grafici si muovono: la linea della CO₂ cambia e «Aggiornato alle hh:mm:ss» avanza, senza ricaricare la pagina
+ok   22.A il valore scritto in grande di una tessera cambia da solo (era «440 ppm»)
+     MISURA: dal primissimo avvio ai grafici che si muovono con i sensori finti: 1 azione (un Invio su «Prova con sensori finti»), piu' 15 pressioni di Tab per arrivarci; nessun campo da riempire.
+ok   «Aggiornato alle hh:mm:ss» e la frase sull'aggiornamento ogni 5 secondi
+ok   22.C.3 nessun file di configurazione e' stato creato; i file di prova sono a parte
+ok   22.A una tessera per sensore: nome (senza «(finto)», che e' nel segno accanto), ultimo valore con l'unita', parola e forma della freschezza (cerchio «Aggiornato»)
+ok   22.C.4 ogni tessera di un sensore finto porta il segno «finto» accanto al nome
+ok   22.A ogni disegno ha un riassunto in testo (ruolo img, nome con il sensore, l'ultimo valore e lo stato) e lo stesso testo sotto la tessera
+ok   22.A soglia della CO₂: linea a tratti lunghi con il suo nome scritto (forma e parola, non solo colore)
+ok   22.A il contatore e' disegnato a gradini (consumo all'ora) e il testo lo dice
+ok   22.B sul contatore la curva del modello: linea a tratti corti (diversa dalla linea piena delle misure e dai tratti lunghi delle soglie), con la legenda «Previsto dal modello (anno tipo)» e «Famiglia: raffronto»
+ok   22.B gli altri sensori (CO₂, temperatura, potenza senza modello) non hanno curva ne' legenda, e nessun errore
+ok   la griglia su uno schermo largo ha piu' colonne
+ok   22.C.4 l'avviso in alto: «DATI INVENTATI: sensori di prova attivi.», visibile, con «Togli i sensori finti»; la riga di sintesi conta i veri e dice i finti a parte
+ok   «Ferma l'aggiornamento» da tastiera: il pulsante diventa «Riprendi l'aggiornamento» e la riga lo dice
+ok   fermo: in 13 secondi nessuna richiesta dei grafici e la linea non cambia
+ok   «Riprendi l'aggiornamento»: le richieste ripartono e la linea cambia di nuovo
+ok   22.A annunci con parsimonia: la zona annunciata della vista dice solo il fermo e la ripresa, non ogni aggiornamento
+ok   … e dopo altri aggiornamenti la zona annunciata non e' cambiata («Aggiornato alle» non e' una zona annunciata)
+ok   scheda nascosta: in 12 secondi nessuna richiesta dei grafici
+ok   scheda di nuovo visibile: le richieste ripartono subito
+ok   un'altra vista aperta («Adesso»): in 12 secondi nessuna richiesta dei grafici
+ok   22.C.4 «Adesso»: i sette sensori finti con il segno «finto» accanto al nome, e il grafico di «Adesso» porta «(finto)» nel titolo
+ok   tornando a «Grafici» le richieste ripartono
+ok   22.A il programma non risponde: la pagina lo dice chiaro («Il programma non risponde dalle hh:mm:ss: i grafici restano quelli dell'ultimo aggiornamento…»)
+ok   … e l'ultimo disegno resta (sette tessere con il loro disegno)
+ok   quando il programma risponde di nuovo la frase sparisce e i grafici riprendono da soli
+ok   periodo «24 ore» da tastiera: la riga di stato lo dice, il pulsante e' quello premuto
+ok   22.A lo stesso asse del tempo su tutte le tessere (le stesse due estremita')
+ok   24 ore: la linea e' ridotta e lo dice («Grafico ridotto a N punti su M…»)
+ok   24 ore: il buco della potenza resta un buco: i tratti della linea sono 1 + i buchi dentro la finestra, calcolati dall'ora (da 2 a 2)
+ok   24 ore: la temperatura rifiutata (999 °C) non e' disegnata ed e' contata nel testo
+ok   22.A Invio sul nome di una tessera la ingrandisce nella stessa vista: il riquadro si apre, il fuoco va al suo titolo, il pulsante dice «espanso»
+ok   22.C.4 la tessera ingrandita di un sensore finto ha il segno «finto» nel titolo
+ok   con Tab si arriva al disegno (prende il fuoco e ha un nome che spiega le frecce)
+ok   22.A freccia sinistra: si legge l'ultimo punto (ora, valore, previsto dal modello) e nel disegno c'e' la linea verticale con il riquadro
+ok   22.A le frecce spostano il punto: sinistra va al precedente, destra torna, Inizio va al primo, Fine all'ultimo
+ok   22.A con il puntatore: il punto sotto il puntatore e' letto (un altro punto)
+ok   22.A minimo, media e massimo sulle letture valide del periodo, con la loro famiglia («dati certi»)
+ok   22.A copertura della finestra (copertura v1)
+ok   22.B differenza misurato − previsto nei termini del confronto: ore usate, misurato, previsto, differenza in kWh e in percento; famiglia raffronto; il formato del modello dichiarato; i limiti
+ok   22.A «Tabella dei punti disegnati» (aperta da tastiera): l'alternativa al disegno, con la colonna del previsto; dice che sono dati inventati
+ok   Esc chiude il riquadro e il fuoco torna al nome della tessera
+ok   22.B tessera ingrandita della CO₂: nessuna curva, nessun confronto, nessun errore; la soglia c'e'
+ok   per una linea il punto letto dice ora, valore e qualita'
+ok   22.A «Apri «Qualita' dei dati» per questo sensore»: si apre la vista e il fuoco va al blocco di quel sensore
+ok   22.C.4 «Qualita' dei dati»: avviso in alto; i sette sensori hanno «(finto)» nel nome
+ok   22.C.4 «Letture scartate»: avviso in alto; «(finto)» nei nomi; la lettura rifiutata e quella da verificare ci sono
+ok   22.C.4/22.B «Misurato e previsto»: avviso in alto; il modello «Modello di prova (finto)» con il suo formato dichiarato («Modello nel formato di EnergyPlus…»)
+ok   22.C.4 «Primi passi»: avviso in alto; il riquadro dice che sono attivi, offre «Togli i sensori finti» e il rapporto a parte; «Prova con sensori finti» non c'e' piu'
+ok   22.C.8 con i soli sensori finti i tre «Primi passi» restano da fare (guardano solo i sensori veri)
+ok   22.D «Totali per giorno e per mese» aperto a 390 px: le tabelle ci sono
+ok   22.D a 390 px ogni riga dei totali e' una scheda: nulla scorre di lato (ne' la tabella ne' la pagina), nessuna cella esce dallo schermo
+ok   22.D nessuna informazione persa: ogni cella non vuota e' visibile e ha davanti il nome della sua colonna (le stesse colonne di prima: Giorno/Mese, Durata, Consumo, Copertura, Note)
+     MISURA 22.D: a 390 px 4 tabelle dei totali, 80 celle, riga (scheda) piu' alta 228 px, larghezza della pagina 390 px su 390.
+ok   22.D su uno schermo largo la tabella dei totali e' quella di prima (righe di tabella, intestazione visibile)
+ok   22.A a 390 px: una colonna di tessere, nulla esce di lato, la riga delle viste scorre di lato, testi dei disegni di almeno 12 px, pulsanti alti almeno 44 px, l'avviso dei dati inventati sta nello schermo
+ok   schema scuro a 390 px: sfondo scuro; contrasto di almeno 4,5:1 per l'avviso, il segno «finto» e il valore; misure e modello con colori diversi (oltre al tratto diverso)
+ok   prefers-reduced-motion: nessuna animazione e nessuna transizione sulle tessere e sulle linee
+ok   … e con il movimento ridotto i grafici si aggiornano lo stesso (il disegno e' sostituito, non animato)
+ok   a 390 px la tessera ingrandita e la sua tabella dei punti (a schede) stanno nello schermo
+ok   22.C.6 «Togli i sensori finti» (dall'avviso in alto): la conferma e' scritta nella pagina, con la frase esatta, e il fuoco va a «Si', togli i sensori finti»; nessuna finestra del browser
+ok   «Annulla»: la conferma sparisce, il fuoco torna al pulsante, i sensori finti ci sono ancora
+ok   22.C.6 confermato: l'avviso sparisce, la riga delle viste non c'e' piu' e la pagina torna a «Primi passi» con «Prova con sensori finti»
+ok   la pagina dice che cosa e' stato cancellato e che cosa no
+ok   22.C.6 nulla di inventato resta: nessun file di prova, nessun sensore nello stato, nessun segno «finto» ne' tessera nella pagina
+ok   nessuna finestra di conferma del browser e' mai stata aperta
+ok   un sensore vero scritto nel file vale subito (senza riavvio)
+ok   7 letture vere scritte nell'archivio vero (una «da verificare»)
+ok   22.C.8 con un sensore vero presente «Prova con sensori finti» apre «Grafici» con 8 tessere: prima quella vera, poi le sette finte
+ok   22.C.8 la tessera vera non ha il segno «finto»; le sette finte si'; la vera ha il bordo normale
+ok   22.A sulla tessera vera la lettura «da verificare» e' un TRIANGOLO (forma, non solo colore) e il testo la conta
+ok   22.C.8 la riga di sintesi conta solo il sensore vero e dice i finti a parte: «1 sensore trasmette · piu' 7 sensori finti (di prova)»
+ok   22.C.8 «Adesso» con veri e finti: 8 righe, il segno «finto» solo sulle sette finte
+ok   22.C.3 il file dei sensori e le letture vere non sono cambiati (stessa impronta, stesse righe, nessuna riga nel registro delle modifiche)
+ok   il programma riparte
+ok   22.C.7 dopo il riavvio i sensori finti sono ancora attivi e l'avviso c'e' dal primo disegno (insieme alla versione e alla tabella)
+ok   aperta direttamente su «Grafici» (/#grafici): 8 tessere e l'avviso
+ok   «Togli i sensori finti» da «Impostazioni»: la stessa conferma scritta nella pagina
+ok   22.C.6 tolti con un sensore vero presente: l'avviso sparisce, la riga delle viste resta, la sintesi torna a «1 sensore …» senza finti
+ok   in «Grafici» resta la sola tessera vera, senza segni «finto»; nessun file di prova; file dei sensori e letture vere intatti
+ok   la politica dei contenuti (CSP) e' quella di sempre, carattere per carattere
+ok   nessuna richiesta fuori da questo computer
+ok   nessuna richiesta della pagina sotto /api
+ok   la pagina ha usato le rotte nuove: GET /pagina/grafici, GET /pagina/grafici/dettaglio, le due POST dei sensori finti
+ok   nessun errore nella console, nessuna violazione della CSP (esclusi i 1 errori di rete voluti, a rete spenta)
+ok   nel registro del programma nessuna eccezione
+
+TOTALE ok=90 FAIL=0

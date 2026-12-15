@@ -1,0 +1,89 @@
+ok   archivio costruito: 8'637 letture valide del contatore (01.01 – 31.03.2026)
+ok   la riga delle viste ha sette viste, «Misure contro modello» dopo «Misurato e previsto»
+ok   da tastiera: Tab da «Misurato e previsto» arriva a «Misure contro modello»
+ok   Invio apre la vista; titolo della scheda e indirizzo #verdetto
+ok   il verdetto arriva (Ultimi 12 mesi, il periodo d'apertura)
+ok   «Ultimi 12 mesi» (all'apertura): il periodo e' quello svizzero di oggi, e il verdetto mostrato e' quello del programma per lo stesso periodo
+ok   24.6 verdetto grande con forma e parola: «Coerente», cerchio pieno; la frase dei mesi (NMBE 0.0 %, CV(RMSE) 10.3 %: «verdetto v2», divisore n−1; con v1 era 8.4 %)
+ok   la parola del verdetto e' grande (almeno 1.6 volte il testo)
+ok   le due misure contro i limiti: mesi 3 (ne servono 3) +0.0 / 10.3 % (v2: 8.4 % con v1), giorni con «limiti provvisori»
+ok   24.6 grafico dei mesi: modello a tratti corti «3 4», misurato pieno, un gradino per ogni mese contato (3 di 4), nome per chi non vede, legenda con «Famiglia: raffronto»
+ok   tabella dei mesi: 4 righe; gennaio 744.000 / 669.600 / +74.400 kWh, sì; aprile «no» con il motivo
+ok   MAT431-019 la tabella «Copertura dei dati»: ore, copertura complessiva con la soglia DA CONFERMARE, giorni e mesi contati, buchi, osservazioni utili, versione «verdetto v2»
+ok   «Scarica la tabella (CSV)»: la stessa rotta con formato=csv, 200 text/csv, la riga di gennaio grezza
+ok   indizi: nessuno, detto in parole; limiti con «PROVVISORIA» e gli arrotondamenti
+ok   da tastiera «Anno civile scorso»: il periodo e' l'anno svizzero scorso, il verdetto mostrato e' quello del programma; il fuoco resta sul pulsante, che e' premuto
+ok   «Personalizzato» mostra «Dal» e «Al» e porta il fuoco su «Dal»
+ok   un anno senza dati (2025): «Non calcolabile», cerchio vuoto, i due motivi
+ok   senza mesi contati il grafico lo dice in parole (nessun disegno vuoto)
+ok   dal 01.01 al 20.01.2026 (gennaio conta: 20 giorni su 31, ma e' un mese solo): giudizio sui giorni, provvisorio: «Coerente» con NMBE +10.0 % (il limite e' dentro)
+ok   il periodo e' scritto in giorni: «dal 01.01.2026 al 20.01.2026»; il grafico e' dei giorni
+ok   secondo modello: «Da rivedere», triangolo; l'indizio «×1000» nella lista degli indizi
+ok   24.6 a 390 px nulla esce dallo schermo, le tabelle sono schede con il nome della colonna, il grafico sta nello schermo, bersagli di 44 px
+ok   24.6 tema scuro: sfondo scuro, la parola del verdetto con contrasto almeno 4.5:1
+ok   SP-2 Europe/Zurich / 23:30Z: all'apertura «Ultimi 12 mesi» chiede le mezzanotti svizzere (2025-12-31T23:00:00Z → 2026-12-06T23:00:00Z)
+ok   SP-2 Europe/Zurich / 23:30Z: «30g» chiede 2026-11-06T23:00:00Z → 2026-12-06T23:00:00Z e scrive «dal 07.11.2026 al 06.12.2026»
+ok   SP-2 Europe/Zurich / 23:30Z: «anno» chiede 2024-12-31T23:00:00Z → 2025-12-31T23:00:00Z e scrive «dal 01.01.2025 al 31.12.2025»
+ok   SP-2 Europe/Zurich / 23:30Z: «12m» chiede 2025-12-31T23:00:00Z → 2026-12-06T23:00:00Z e scrive «dal 01.01.2026 al 06.12.2026»
+ok   SP-2 Europe/Zurich / 23:30Z: «Personalizzato» 24.10–25.10.2026 chiede 2026-10-23T22:00:00Z → 2026-10-25T23:00:00Z (49 ore: il 25.10 ha 25 ore)
+ok   SP-2 Europe/Zurich / 23:30Z: i giorni proposti in «Personalizzato» sono svizzeri (2026-11-07 … 2026-12-06)
+ok   SP-2 Europe/Zurich / 16:00Z: all'apertura «Ultimi 12 mesi» chiede le mezzanotti svizzere (2025-12-31T23:00:00Z → 2026-12-06T23:00:00Z)
+ok   SP-2 Europe/Zurich / 16:00Z: «30g» chiede 2026-11-06T23:00:00Z → 2026-12-06T23:00:00Z e scrive «dal 07.11.2026 al 06.12.2026»
+ok   SP-2 Europe/Zurich / 16:00Z: «anno» chiede 2024-12-31T23:00:00Z → 2025-12-31T23:00:00Z e scrive «dal 01.01.2025 al 31.12.2025»
+ok   SP-2 Europe/Zurich / 16:00Z: «12m» chiede 2025-12-31T23:00:00Z → 2026-12-06T23:00:00Z e scrive «dal 01.01.2026 al 06.12.2026»
+ok   SP-2 Europe/Zurich / 16:00Z: «Personalizzato» 24.10–25.10.2026 chiede 2026-10-23T22:00:00Z → 2026-10-25T23:00:00Z (49 ore: il 25.10 ha 25 ore)
+ok   SP-2 Europe/Zurich / 16:00Z: i giorni proposti in «Personalizzato» sono svizzeri (2026-11-07 … 2026-12-06)
+ok   SP-2 Europe/Zurich / 10.11: all'apertura «Ultimi 12 mesi» chiede le mezzanotti svizzere (2025-11-30T23:00:00Z → 2026-11-10T23:00:00Z)
+ok   SP-2 Europe/Zurich / 10.11: «30g» chiede 2026-10-11T22:00:00Z → 2026-11-10T23:00:00Z e scrive «dal 12.10.2026 al 10.11.2026»
+ok   SP-2 Europe/Zurich / 10.11: «anno» chiede 2024-12-31T23:00:00Z → 2025-12-31T23:00:00Z e scrive «dal 01.01.2025 al 31.12.2025»
+ok   SP-2 Europe/Zurich / 10.11: «12m» chiede 2025-11-30T23:00:00Z → 2026-11-10T23:00:00Z e scrive «dal 01.12.2025 al 10.11.2026»
+ok   SP-2 Europe/Zurich / 10.11: «Personalizzato» 24.10–25.10.2026 chiede 2026-10-23T22:00:00Z → 2026-10-25T23:00:00Z (49 ore: il 25.10 ha 25 ore)
+ok   SP-2 Europe/Zurich / 10.11: i giorni proposti in «Personalizzato» sono svizzeri (2026-10-12 … 2026-11-10)
+ok   SP-2 America/New_York / 23:30Z: all'apertura «Ultimi 12 mesi» chiede le mezzanotti svizzere (2025-12-31T23:00:00Z → 2026-12-06T23:00:00Z)
+ok   SP-2 America/New_York / 23:30Z: «30g» chiede 2026-11-06T23:00:00Z → 2026-12-06T23:00:00Z e scrive «dal 07.11.2026 al 06.12.2026»
+ok   SP-2 America/New_York / 23:30Z: «anno» chiede 2024-12-31T23:00:00Z → 2025-12-31T23:00:00Z e scrive «dal 01.01.2025 al 31.12.2025»
+ok   SP-2 America/New_York / 23:30Z: «12m» chiede 2025-12-31T23:00:00Z → 2026-12-06T23:00:00Z e scrive «dal 01.01.2026 al 06.12.2026»
+ok   SP-2 America/New_York / 23:30Z: «Personalizzato» 24.10–25.10.2026 chiede 2026-10-23T22:00:00Z → 2026-10-25T23:00:00Z (49 ore: il 25.10 ha 25 ore)
+ok   SP-2 America/New_York / 23:30Z: i giorni proposti in «Personalizzato» sono svizzeri (2026-11-07 … 2026-12-06)
+ok   SP-2 America/New_York / 16:00Z: all'apertura «Ultimi 12 mesi» chiede le mezzanotti svizzere (2025-12-31T23:00:00Z → 2026-12-06T23:00:00Z)
+ok   SP-2 America/New_York / 16:00Z: «30g» chiede 2026-11-06T23:00:00Z → 2026-12-06T23:00:00Z e scrive «dal 07.11.2026 al 06.12.2026»
+ok   SP-2 America/New_York / 16:00Z: «anno» chiede 2024-12-31T23:00:00Z → 2025-12-31T23:00:00Z e scrive «dal 01.01.2025 al 31.12.2025»
+ok   SP-2 America/New_York / 16:00Z: «12m» chiede 2025-12-31T23:00:00Z → 2026-12-06T23:00:00Z e scrive «dal 01.01.2026 al 06.12.2026»
+ok   SP-2 America/New_York / 16:00Z: «Personalizzato» 24.10–25.10.2026 chiede 2026-10-23T22:00:00Z → 2026-10-25T23:00:00Z (49 ore: il 25.10 ha 25 ore)
+ok   SP-2 America/New_York / 16:00Z: i giorni proposti in «Personalizzato» sono svizzeri (2026-11-07 … 2026-12-06)
+ok   SP-2 America/New_York / 10.11: all'apertura «Ultimi 12 mesi» chiede le mezzanotti svizzere (2025-11-30T23:00:00Z → 2026-11-10T23:00:00Z)
+ok   SP-2 America/New_York / 10.11: «30g» chiede 2026-10-11T22:00:00Z → 2026-11-10T23:00:00Z e scrive «dal 12.10.2026 al 10.11.2026»
+ok   SP-2 America/New_York / 10.11: «anno» chiede 2024-12-31T23:00:00Z → 2025-12-31T23:00:00Z e scrive «dal 01.01.2025 al 31.12.2025»
+ok   SP-2 America/New_York / 10.11: «12m» chiede 2025-11-30T23:00:00Z → 2026-11-10T23:00:00Z e scrive «dal 01.12.2025 al 10.11.2026»
+ok   SP-2 America/New_York / 10.11: «Personalizzato» 24.10–25.10.2026 chiede 2026-10-23T22:00:00Z → 2026-10-25T23:00:00Z (49 ore: il 25.10 ha 25 ore)
+ok   SP-2 America/New_York / 10.11: i giorni proposti in «Personalizzato» sono svizzeri (2026-10-12 … 2026-11-10)
+ok   SP-2 Asia/Tokyo / 23:30Z: all'apertura «Ultimi 12 mesi» chiede le mezzanotti svizzere (2025-12-31T23:00:00Z → 2026-12-06T23:00:00Z)
+ok   SP-2 Asia/Tokyo / 23:30Z: «30g» chiede 2026-11-06T23:00:00Z → 2026-12-06T23:00:00Z e scrive «dal 07.11.2026 al 06.12.2026»
+ok   SP-2 Asia/Tokyo / 23:30Z: «anno» chiede 2024-12-31T23:00:00Z → 2025-12-31T23:00:00Z e scrive «dal 01.01.2025 al 31.12.2025»
+ok   SP-2 Asia/Tokyo / 23:30Z: «12m» chiede 2025-12-31T23:00:00Z → 2026-12-06T23:00:00Z e scrive «dal 01.01.2026 al 06.12.2026»
+ok   SP-2 Asia/Tokyo / 23:30Z: «Personalizzato» 24.10–25.10.2026 chiede 2026-10-23T22:00:00Z → 2026-10-25T23:00:00Z (49 ore: il 25.10 ha 25 ore)
+ok   SP-2 Asia/Tokyo / 23:30Z: i giorni proposti in «Personalizzato» sono svizzeri (2026-11-07 … 2026-12-06)
+ok   SP-2 Asia/Tokyo / 16:00Z: all'apertura «Ultimi 12 mesi» chiede le mezzanotti svizzere (2025-12-31T23:00:00Z → 2026-12-06T23:00:00Z)
+ok   SP-2 Asia/Tokyo / 16:00Z: «30g» chiede 2026-11-06T23:00:00Z → 2026-12-06T23:00:00Z e scrive «dal 07.11.2026 al 06.12.2026»
+ok   SP-2 Asia/Tokyo / 16:00Z: «anno» chiede 2024-12-31T23:00:00Z → 2025-12-31T23:00:00Z e scrive «dal 01.01.2025 al 31.12.2025»
+ok   SP-2 Asia/Tokyo / 16:00Z: «12m» chiede 2025-12-31T23:00:00Z → 2026-12-06T23:00:00Z e scrive «dal 01.01.2026 al 06.12.2026»
+ok   SP-2 Asia/Tokyo / 16:00Z: «Personalizzato» 24.10–25.10.2026 chiede 2026-10-23T22:00:00Z → 2026-10-25T23:00:00Z (49 ore: il 25.10 ha 25 ore)
+ok   SP-2 Asia/Tokyo / 16:00Z: i giorni proposti in «Personalizzato» sono svizzeri (2026-11-07 … 2026-12-06)
+ok   SP-2 Asia/Tokyo / 10.11: all'apertura «Ultimi 12 mesi» chiede le mezzanotti svizzere (2025-11-30T23:00:00Z → 2026-11-10T23:00:00Z)
+ok   SP-2 Asia/Tokyo / 10.11: «30g» chiede 2026-10-11T22:00:00Z → 2026-11-10T23:00:00Z e scrive «dal 12.10.2026 al 10.11.2026»
+ok   SP-2 Asia/Tokyo / 10.11: «anno» chiede 2024-12-31T23:00:00Z → 2025-12-31T23:00:00Z e scrive «dal 01.01.2025 al 31.12.2025»
+ok   SP-2 Asia/Tokyo / 10.11: «12m» chiede 2025-11-30T23:00:00Z → 2026-11-10T23:00:00Z e scrive «dal 01.12.2025 al 10.11.2026»
+ok   SP-2 Asia/Tokyo / 10.11: «Personalizzato» 24.10–25.10.2026 chiede 2026-10-23T22:00:00Z → 2026-10-25T23:00:00Z (49 ore: il 25.10 ha 25 ore)
+ok   SP-2 Asia/Tokyo / 10.11: i giorni proposti in «Personalizzato» sono svizzeri (2026-10-12 … 2026-11-10)
+ok   SP-2 nove pagine (tre fusi × tre istanti) provate, nessun errore nella console
+ok   sensori finti avviati dalla pagina
+ok   riaprendo la vista, «Modello di prova (finto)» e' fra i modelli e l'avviso DATI INVENTATI e' in alto
+ok   24.7 il modello finto (v4): il verdetto sui giorni e' calcolabile subito ed e' provvisorio («Coerente» o «Da rivedere», mai «Non calcolabile»), con la nota dei sensori finti
+ok   i giorni contati della tabella sono quelli del programma (almeno 14), e le due misure scritte sono le sue
+ok   la politica dei contenuti e' quella di sempre, carattere per carattere
+ok   nessuna richiesta fuori da questo computer
+ok   nessuna finestra di conferma del browser
+ok   nessun errore nella console del browser in tutta la prova
+ok   nessuna eccezione non gestita nel registro del programma
+
+TOTALE ok=87 FAIL=0

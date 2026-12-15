@@ -1,0 +1,25 @@
+broker pronto
+Pagina del Raccoglitore: http://localhost:18766/
+2026-12-15 19:05:05 info: Raccoglitore[0] No collection point is set: the program starts «da configurare» and makes no connection attempt
+2026-12-15 19:05:05 info: Raccoglitore[0] Raccoglitore 0.4.44.24: 0 sensor(s), page on http://localhost:18766/, database D:\a\_temp\browser_out\bw_browser_correzioni_v0437\data\sensori.sqlite
+2026-12-15 19:05:05 info: Microsoft.Hosting.Lifetime[14] Now listening on: http://localhost:18766
+2026-12-15 19:05:05 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+2026-12-15 19:05:05 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Production
+2026-12-15 19:05:05 info: Microsoft.Hosting.Lifetime[0] Content root path: D:\a\_temp\browser_out\bw_browser_correzioni_v0437
+2026-12-15 19:05:05 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] No collection point is set: waiting for it to be set from the page (no connection is tried)
+ok   il programma si avvia senza file di configurazione
+ok   la pagina mostra il modulo del punto di raccolta con localhost gia' scritto
+ok   la prova e' in corso (richiesta trattenuta dal copione)
+ok   il campo della porta e' stato cambiato durante la prova
+2026-12-15 19:05:12 info: Raccoglitore[0] Configuration changed from the page: Punto di raccolta cambiato: indirizzo localhost, porta 18885, TLS no, utente non impostato, password non impostata
+2026-12-15 19:05:12 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker localhost:18885, client raccoglitore-runnervm7itno; subscribe only, nothing is published
+ok   la prova riesce e la pagina dice «Collegato e salvato»
+ok   alla rotta del salvataggio vanno indirizzo, porta, utente e TLS della prova (porta 18885, non 18886)
+ok   nel file c'e' la porta provata
+ok   dopo il salvataggio il campo mostra la porta salvata, non quella scritta durante la prova
+2026-12-15 19:05:14 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT session present False, delivery history known True
+2026-12-15 19:05:14 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Connected to the MQTT broker
+ok   il programma si collega davvero al punto di raccolta provato
+     corpo provato: {"indirizzo":"localhost","porta":"18885","utente":"","tls":false} · corpo salvato: porta 18885
+
+TOTALE ok=9 FAIL=0
