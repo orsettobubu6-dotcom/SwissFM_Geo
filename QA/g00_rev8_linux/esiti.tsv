@@ -1,0 +1,54 @@
+piattaforma	0
+build Debug -warnaserror	0
+build Release -warnaserror	0
+ContractChecks	0
+inventario dei controlli saltati	0
+Puro test_verifica_roadmap	0
+Puro test_strumenti_v04432	0
+Puro test_evidenze_v04432	0
+Puro test_ci_v04432	0
+Puro test_ci_v04433	0
+SQL test_fm_v030_sql	0
+SQL test_telemetry_v031_sql	0
+SQL test_alarm_energy_v033_sql	0
+Python test_base_v0443	0
+Python test_correzioni_v0443	0
+Python test_verdetto_v04431	0
+Python test_matematica_v04432	0
+Python test_matematica_v04433	0
+Python test_precondizione_v04433	0
+Python test_sqlite_v04431	0
+Python test_riserve_v04431	0
+Python test_cybersecurity_v04431	0
+Python test_cybersecurity_v04432	0
+Python test_compat_v04431	2
+Python test_compat_v04432	2
+Python test_compat_v04433	2
+Python test_regressioni_v04431	2
+Python test_regressioni_v04432	2
+Python test_verdetto_v0442	0
+Python test_collegare_v0441	0
+Python test_grafici_v0440	0
+Python test_analisi_v0439	0
+Python test_uso_v0438	0
+Python test_correzioni_v0437	0
+Python test_uso_v0436	0
+Python test_uso_v0435	0
+Python test_correzioni_v0434	0
+Python test_analisi_v0433	0
+Python test_analisi_v0432	0
+Python test_raccoglitore_v0431	0
+Geo + archivio ripristinato (spazio di rete privato)	0
+Browser browser_impostazioni_v04433	0
+Browser browser_visiva_v04432	1
+Browser browser_verdetto_v0442	0
+Browser browser_collegare_v0441	0
+Browser browser_grafici_v0440	0
+Browser browser_analisi_v0439	0
+Browser browser_uso_v0438	0
+Browser browser_correzioni_v0437	0
+Browser browser_uso_v0436	0
+Browser browser_uso_v0435	0
+Browser browser_raccoglitore_v0434	0
+Smoke Linux (file pubblicato)	0
+REG431-020 baseline completa	1
