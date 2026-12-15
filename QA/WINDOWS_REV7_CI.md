@@ -9,7 +9,7 @@ Impronta dei sorgenti calcolata su Windows: `aa5745a4a1babe9ea08c37dfda13950673a
 | Collector: build `-warnaserror`, file unico win-x64, prova di avvio | PASS |
 | Geo: interfaccia web, restore, dipendenza SQLite nativa, build `-warnaserror` | PASS |
 | Geo: controlli di contratto | **FAIL** · 518 superati, 6 falliti, 21 saltati (Linux: 524 / 0 / 21) |
-| ExperimentalChecks (ricevute MQTT REV6–REV7 incluse) | PASS · 173 superati, 0 falliti |
+| ExperimentalChecks (ricevute MQTT REV6–REV7 incluse) | PASS · 159 superati, 0 falliti (corretto il 15.12.2026: il 173 scritto prima sommava per errore le 14 prove di avvio del passo successivo) |
 | Geo: file unico win-x64 e prova di avvio | PASS |
 
 ## I 6 controlli di contratto falliti su Windows
