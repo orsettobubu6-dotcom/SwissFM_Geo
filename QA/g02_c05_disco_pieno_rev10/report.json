@@ -1,0 +1,508 @@
+{
+ "kind": "development probe, not gate evidence",
+ "probe": "real full disk under the archive",
+ "mode": "ordinary MQTT (no experimental switch)",
+ "platform": "linux",
+ "broker": "mosquitto version 2.0.18",
+ "source_tree_sha256": "da30039a8878edfd52fafb4fcb8cb674e542bb727d747ff07a75932d5e82aad4",
+ "collector_dll_sha256": "1f319811684f4c79daccbf7d5aaeb854a14e9bc41ab160bf59e9f39807a51ebd",
+ "seed": 20261215,
+ "scenarios": [
+  {
+   "name": "D1 disco pieno vero, letture con ID, spazio liberato senza riavvio",
+   "expected": 1832,
+   "readings": 1832,
+   "lost": 0,
+   "duplicated": 0,
+   "foreign": 0,
+   "bad_metadata": 0,
+   "receipts": 1832,
+   "quarantine": 0,
+   "reading_conflicts": 0,
+   "rejects": 0,
+   "archivio_meta_rows": 1,
+   "integrity": "ok",
+   "broker_dup_redeliveries": 0,
+   "collector_kills": 0,
+   "anonymous": false,
+   "mechanism": "tmpfs mounted by the probe, filled by a ballast file until ENOSPC",
+   "filesystem_bytes": 16777216,
+   "ballast_bytes": 12455936,
+   "free_bytes_when_full": 0,
+   "max_free_bytes_seen_while_full": 0,
+   "disk_full_for_s": 40.3,
+   "files_on_disk_before_fill": {
+    "collector.sqlite": 139264,
+    "collector.sqlite-shm": 32768,
+    "collector.sqlite-wal": 4144752,
+    "collector.sqlite.lock": 9
+   },
+   "files_on_disk_end_of_full": {
+    "ballast.bin": 12455936,
+    "collector.sqlite": 139264,
+    "collector.sqlite-shm": 32768,
+    "collector.sqlite-wal": 4145152,
+    "collector.sqlite.lock": 9
+   },
+   "sent_while_full": 1532,
+   "stored_while_full": 51,
+   "not_stored_while_full": 1481,
+   "broker_log_while_full": {
+    "publish_sent_to_collector": 71,
+    "publish_sent_with_dup": 0,
+    "puback_from_collector": 51,
+    "connect_of_collector": 0
+   },
+   "acknowledged_but_not_stored_while_full": 0,
+   "collector_alive_whole_full_disk": true,
+   "status_http_errors_while_full": 0,
+   "killed_while_full": false,
+   "integrity_after_full_before_restart": null,
+   "log_sentence_first_seen_s": 1.0,
+   "log_lines": {
+    "fail: SwissFm.Collector.Acquisizione.ServizioMqtt[0] A reading could not be stored (SQLite 13): the MQTT acknowledgement is withheld, it stays at the broker and is written again shortly; waiting now: N": 1
+   },
+   "page_sentence_first_seen_s": 1.0,
+   "page_sentence": "Collegato, ma l'archivio non si lascia scrivere: 1 letture aspettano e vengono scritte appena possibile.",
+   "page_sentences_seen_while_full": {
+    "Collegato, ma l'archivio non si lascia scrivere: N letture aspettano e vengono scritte appena possibile.": 40
+   },
+   "page_words_found_end_of_full": [
+    "non si lascia scrivere"
+   ],
+   "page_counters_end_of_full": {
+    "ricevute": 351,
+    "scritte": 351,
+    "doppioni": 0,
+    "troppo_vicine": 0,
+    "illeggibili": 0,
+    "ripetute": 0,
+    "in_attesa": 1,
+    "perse": 0
+   },
+   "page_sentence_after_drain": "Collegato al punto di raccolta dei sensori: le letture arrivano da sole.",
+   "page_counters_after_drain": {
+    "ricevute": 1832,
+    "scritte": 1832,
+    "doppioni": 0,
+    "troppo_vicine": 0,
+    "illeggibili": 0,
+    "ripetute": 0,
+    "in_attesa": 0,
+    "perse": 0
+   },
+   "drain_after_space_freed_s": 2.4,
+   "timeline_every_5s": [
+    {
+     "t": 5.1,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 10.1,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 15.1,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 20.2,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 25.2,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 30.2,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 35.3,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 40.3,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    }
+   ],
+   "checks": {
+    "alive": true,
+    "writes_really_failed": true,
+    "nothing_acknowledged_that_was_not_stored": true,
+    "alarm_in_log": true,
+    "alarm_on_status_page": true,
+    "full_long_enough": true,
+    "backlog_drained": true,
+    "archive_intact_before_restart": true
+   },
+   "reconciled": true,
+   "status": "PASS",
+   "unmount": "umount",
+   "elapsed_s": 50.2
+  },
+  {
+   "name": "D2 disco pieno vero, letture con ID, kill -9 a disco pieno, riavvio dopo lo spazio liberato",
+   "expected": 1832,
+   "readings": 1832,
+   "lost": 0,
+   "duplicated": 0,
+   "foreign": 0,
+   "bad_metadata": 0,
+   "receipts": 1832,
+   "quarantine": 0,
+   "reading_conflicts": 0,
+   "rejects": 0,
+   "archivio_meta_rows": 1,
+   "integrity": "ok",
+   "broker_dup_redeliveries": 20,
+   "collector_kills": 1,
+   "anonymous": false,
+   "mechanism": "tmpfs mounted by the probe, filled by a ballast file until ENOSPC",
+   "filesystem_bytes": 16777216,
+   "ballast_bytes": 12455936,
+   "free_bytes_when_full": 0,
+   "max_free_bytes_seen_while_full": 0,
+   "disk_full_for_s": 40.3,
+   "files_on_disk_before_fill": {
+    "collector.sqlite": 139264,
+    "collector.sqlite-shm": 32768,
+    "collector.sqlite-wal": 4144752,
+    "collector.sqlite.lock": 9
+   },
+   "files_on_disk_end_of_full": {
+    "ballast.bin": 12455936,
+    "collector.sqlite": 139264,
+    "collector.sqlite-shm": 32768,
+    "collector.sqlite-wal": 4145152,
+    "collector.sqlite.lock": 9
+   },
+   "sent_while_full": 1532,
+   "stored_while_full": 51,
+   "not_stored_while_full": 1481,
+   "broker_log_while_full": {
+    "publish_sent_to_collector": 71,
+    "publish_sent_with_dup": 0,
+    "puback_from_collector": 51,
+    "connect_of_collector": 0
+   },
+   "acknowledged_but_not_stored_while_full": 0,
+   "collector_alive_whole_full_disk": true,
+   "status_http_errors_while_full": 0,
+   "killed_while_full": true,
+   "integrity_after_full_before_restart": "ok",
+   "log_sentence_first_seen_s": 1.0,
+   "log_lines": {
+    "fail: SwissFm.Collector.Acquisizione.ServizioMqtt[0] A reading could not be stored (SQLite 13): the MQTT acknowledgement is withheld, it stays at the broker and is written again shortly; waiting now: N": 1,
+    "info: Raccoglitore[0] Raccoglitore 0.4.44.24: 1 sensor(s), page on http://localhost:47353/ (key required for /api), database <scratch>/disco_final/d2/disk/collector.sqlite": 1
+   },
+   "page_sentence_first_seen_s": 1.0,
+   "page_sentence": "Collegato, ma l'archivio non si lascia scrivere: 1 letture aspettano e vengono scritte appena possibile.",
+   "page_sentences_seen_while_full": {
+    "Collegato, ma l'archivio non si lascia scrivere: N letture aspettano e vengono scritte appena possibile.": 40
+   },
+   "page_words_found_end_of_full": [
+    "non si lascia scrivere"
+   ],
+   "page_counters_end_of_full": {
+    "ricevute": 351,
+    "scritte": 351,
+    "doppioni": 0,
+    "troppo_vicine": 0,
+    "illeggibili": 0,
+    "ripetute": 0,
+    "in_attesa": 1,
+    "perse": 0
+   },
+   "page_sentence_after_drain": "Collegato al punto di raccolta dei sensori: le letture arrivano da sole.",
+   "page_counters_after_drain": {
+    "ricevute": 1481,
+    "scritte": 1481,
+    "doppioni": 0,
+    "troppo_vicine": 0,
+    "illeggibili": 0,
+    "ripetute": 0,
+    "in_attesa": 0,
+    "perse": 0
+   },
+   "drain_after_space_freed_s": 1.1,
+   "timeline_every_5s": [
+    {
+     "t": 5.0,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 10.1,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 15.1,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 20.2,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 25.2,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 30.2,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 35.3,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 40.3,
+     "alive": true,
+     "stored": 51,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    }
+   ],
+   "checks": {
+    "alive": true,
+    "writes_really_failed": true,
+    "nothing_acknowledged_that_was_not_stored": true,
+    "alarm_in_log": true,
+    "alarm_on_status_page": true,
+    "full_long_enough": true,
+    "backlog_drained": true,
+    "archive_intact_before_restart": true
+   },
+   "reconciled": true,
+   "status": "PASS",
+   "unmount": "umount",
+   "elapsed_s": 49.0
+  },
+  {
+   "name": "D3 disco pieno vero, letture senza ID, spazio liberato senza riavvio",
+   "expected": 1832,
+   "readings": 1832,
+   "lost": 0,
+   "duplicated": 0,
+   "foreign": 0,
+   "bad_metadata": 0,
+   "receipts": 0,
+   "quarantine": 0,
+   "reading_conflicts": 0,
+   "rejects": 0,
+   "archivio_meta_rows": 1,
+   "integrity": "ok",
+   "broker_dup_redeliveries": 0,
+   "collector_kills": 0,
+   "anonymous": true,
+   "mechanism": "tmpfs mounted by the probe, filled by a ballast file until ENOSPC",
+   "filesystem_bytes": 16777216,
+   "ballast_bytes": 12476416,
+   "free_bytes_when_full": 0,
+   "max_free_bytes_seen_while_full": 0,
+   "disk_full_for_s": 40.3,
+   "files_on_disk_before_fill": {
+    "collector.sqlite": 135168,
+    "collector.sqlite-shm": 32768,
+    "collector.sqlite-wal": 4128272,
+    "collector.sqlite.lock": 9
+   },
+   "files_on_disk_end_of_full": {
+    "ballast.bin": 12476416,
+    "collector.sqlite": 135168,
+    "collector.sqlite-shm": 32768,
+    "collector.sqlite-wal": 4128768,
+    "collector.sqlite.lock": 9
+   },
+   "sent_while_full": 1532,
+   "stored_while_full": 109,
+   "not_stored_while_full": 1423,
+   "broker_log_while_full": {
+    "publish_sent_to_collector": 129,
+    "publish_sent_with_dup": 0,
+    "puback_from_collector": 109,
+    "connect_of_collector": 0
+   },
+   "acknowledged_but_not_stored_while_full": 0,
+   "collector_alive_whole_full_disk": true,
+   "status_http_errors_while_full": 0,
+   "killed_while_full": false,
+   "integrity_after_full_before_restart": null,
+   "log_sentence_first_seen_s": 1.0,
+   "log_lines": {
+    "fail: SwissFm.Collector.Acquisizione.ServizioMqtt[0] A reading could not be stored (SQLite 13): the MQTT acknowledgement is withheld, it stays at the broker and is written again shortly; waiting now: N": 1
+   },
+   "page_sentence_first_seen_s": 1.0,
+   "page_sentence": "Collegato, ma l'archivio non si lascia scrivere: 1 letture aspettano e vengono scritte appena possibile.",
+   "page_sentences_seen_while_full": {
+    "Collegato, ma l'archivio non si lascia scrivere: N letture aspettano e vengono scritte appena possibile.": 40
+   },
+   "page_words_found_end_of_full": [
+    "non si lascia scrivere"
+   ],
+   "page_counters_end_of_full": {
+    "ricevute": 409,
+    "scritte": 409,
+    "doppioni": 0,
+    "troppo_vicine": 0,
+    "illeggibili": 0,
+    "ripetute": 0,
+    "in_attesa": 1,
+    "perse": 0
+   },
+   "page_sentence_after_drain": "Collegato al punto di raccolta dei sensori: le letture arrivano da sole.",
+   "page_counters_after_drain": {
+    "ricevute": 1832,
+    "scritte": 1832,
+    "doppioni": 0,
+    "troppo_vicine": 0,
+    "illeggibili": 0,
+    "ripetute": 0,
+    "in_attesa": 0,
+    "perse": 0
+   },
+   "drain_after_space_freed_s": 2.2,
+   "timeline_every_5s": [
+    {
+     "t": 5.0,
+     "alive": true,
+     "stored": 109,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 10.1,
+     "alive": true,
+     "stored": 109,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 15.1,
+     "alive": true,
+     "stored": 109,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 20.2,
+     "alive": true,
+     "stored": 109,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 25.2,
+     "alive": true,
+     "stored": 109,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 30.2,
+     "alive": true,
+     "stored": 109,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 35.3,
+     "alive": true,
+     "stored": 109,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 40.3,
+     "alive": true,
+     "stored": 109,
+     "free_bytes": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    }
+   ],
+   "checks": {
+    "alive": true,
+    "writes_really_failed": true,
+    "nothing_acknowledged_that_was_not_stored": true,
+    "alarm_in_log": true,
+    "alarm_on_status_page": true,
+    "full_long_enough": true,
+    "backlog_drained": true,
+    "archive_intact_before_restart": true
+   },
+   "reconciled": true,
+   "status": "PASS",
+   "unmount": "umount",
+   "elapsed_s": 50.0
+  }
+ ]
+}

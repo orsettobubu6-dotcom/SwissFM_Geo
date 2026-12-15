@@ -1,0 +1,29 @@
+# Rapporto dei totali per giorno e per mese - Raccoglitore dei sensori 0.4.44.24
+# Periodo: dal 2026-12-12 al 2026-12-15 compreso (giorni interi, ora svizzera); in UTC da 2026-12-11T23:00:00Z a 2026-12-15T23:00:00Z (escluso)
+# Metodo: totali v1 (aumenti: contatore v1) e min-media-max v1 (su copertura v1); versione del programma: 0.4.44.24
+# Prodotto il: 2026-12-15T20:35:16Z (UTC)
+# Istantanea: c5c66bf7-3ad0-472b-bec8-90ae35145972:1729:0:0:cb01cc94782370d0:21c5099a5fe1e8fb@2026-12-15T20:35:16Z (le letture e gli scarti usati sono solo quelli registrati fino a questo punto; la configurazione dei sensori e i file dei modelli sono quelli di cui l'istantanea porta l'impronta; «Prodotto il» è l'istante di riferimento, non l'ora in cui il file è stato scritto; rifatto con la stessa istantanea, il rapporto ha lo stesso contenuto, oppure il programma dice che l'archivio, la configurazione o un modello sono cambiati e non lo rifà; non sono coperti: la versione del programma e delle sue regole di calcolo, i dati dei fusi orari del computer)
+# Identità dell'istantanea (istantanea v2): archivio c5c66bf7-3ad0-472b-bec8-90ae35145972, intervallo 2026-12-12 … 2026-12-15 (in UTC da 2026-12-11T23:00:00Z a 2026-12-15T23:00:00Z, escluso), ultima lettura inclusa: numero 1729, osservata 2026-12-14T13:29:16Z, impronta della configurazione cb01cc94782370d0, impronta dei modelli 21c5099a5fe1e8fb, algoritmi: copertura v1, superamenti v1, escluse v1, raffronto v1, totali v1, contatore v1, min-media-max v1, superamenti v2, silenzio v1, schema dei dati 194ca3d3b2c0b3b1, impronta dei dati (impronta dati istantanea v1) 4dc7b5fb3ab743afc141683932a64d1d167f1ab0bcdd9cf0f87decdbd53202b0 su 1729 letture e 0 scarti, elaborato (UTC) 2026-12-15T20:35:16Z, programma 0.4.44.24, il dettaglio è in istantanea.json
+# Famiglia: dati certi. Regola dei dati certi: contano solo le letture valide; quelle da verificare e quelle rifiutate si contano ma non entrano in nessun calcolo, e sotto il 50 % di copertura i totali sono «non calcolabili» (mai uno zero).
+# Totali: giorni e mesi di calendario interi in ora svizzera (un giorno del cambio dell'ora dura 23 o 25 ore). Contatore: somma degli aumenti certi fra due letture valide consecutive; un calo non aggiunge nulla; un aumento fuori dal limite orario o con un calo nel mezzo non conta (vedi totali_esclusi.csv); un aumento a cavallo di un buco conta solo se il buco sta tutto dentro il periodo, altrimenti è riferito a parte (colonne «a_cavallo»). Stato «parziale»: sotto il 50 % di copertura il numero scritto è ciò che si è trovato, non un totale. Valore del momento: minimo, media aritmetica e massimo delle letture valide.
+codice;nome;unita;tipo;passo;periodo;da_utc;a_utc;stato;copertura_pct;totale;minimo;media;massimo;letture_o_aumenti;a_cavallo_numero;a_cavallo_somma;nota
+CNT;Contatore di energia DEV;kWh;contatore;giorno;2026-12-12;2026-12-11T23:00:00Z;2026-12-12T23:00:00Z;calcolabile;97.5;18.2;;;;26;0;0;
+CNT;Contatore di energia DEV;kWh;contatore;giorno;2026-12-13;2026-12-12T23:00:00Z;2026-12-13T23:00:00Z;calcolabile;99.5;100.8;;;;144;0;0;
+CNT;Contatore di energia DEV;kWh;contatore;giorno;2026-12-14;2026-12-13T23:00:00Z;2026-12-14T23:00:00Z;calcolabile;99.5;100.9;;;;144;0;0;
+CNT;Contatore di energia DEV;kWh;contatore;giorno;2026-12-15;2026-12-14T23:00:00Z;2026-12-15T23:00:00Z;calcolabile;100.0;90.6;;;;228;0;0;
+CNT;Contatore di energia DEV;kWh;contatore;mese;2026-12;2026-11-30T23:00:00Z;2026-12-31T23:00:00Z;calcolabile;100.0;310.5;;;;542;0;0;
+TEMP;Temperatura DEV;C;valore;giorno;2026-12-12;2026-12-11T23:00:00Z;2026-12-12T23:00:00Z;calcolabile;100.0;;19.1;20.4;21.7;27;;;
+TEMP;Temperatura DEV;C;valore;giorno;2026-12-13;2026-12-12T23:00:00Z;2026-12-13T23:00:00Z;calcolabile;100.0;;19;20.95;22.9;144;;;
+TEMP;Temperatura DEV;C;valore;giorno;2026-12-14;2026-12-13T23:00:00Z;2026-12-14T23:00:00Z;calcolabile;100.0;;19;21.017;22.9;144;;;
+TEMP;Temperatura DEV;C;valore;giorno;2026-12-15;2026-12-14T23:00:00Z;2026-12-15T23:00:00Z;calcolabile;99.9;;19;21.615;24.9;227;;;
+TEMP;Temperatura DEV;C;valore;mese;2026-12;2026-11-30T23:00:00Z;2026-12-31T23:00:00Z;calcolabile;99.9;;19;21.219;24.9;542;;;
+CO2;CO2 DEV;ppm;valore;giorno;2026-12-12;2026-12-11T23:00:00Z;2026-12-12T23:00:00Z;calcolabile;100.0;;513;956.815;1560;27;;;
+CO2;CO2 DEV;ppm;valore;giorno;2026-12-13;2026-12-12T23:00:00Z;2026-12-13T23:00:00Z;calcolabile;100.0;;512;1060.306;1599;144;;;
+CO2;CO2 DEV;ppm;valore;giorno;2026-12-14;2026-12-13T23:00:00Z;2026-12-14T23:00:00Z;calcolabile;100.0;;510;1053.417;1597;144;;;
+CO2;CO2 DEV;ppm;valore;giorno;2026-12-15;2026-12-14T23:00:00Z;2026-12-15T23:00:00Z;calcolabile;99.9;;508;1043.515;1596;227;;;
+CO2;CO2 DEV;ppm;valore;mese;2026-12;2026-11-30T23:00:00Z;2026-12-31T23:00:00Z;calcolabile;99.9;;508;1046.288;1599;542;;;
+LATE;Sensore in ritardo DEV;C;valore;giorno;2026-12-12;2026-12-11T23:00:00Z;2026-12-12T23:00:00Z;non calcolabile;non calcolabile;;non calcolabile;non calcolabile;non calcolabile;0;;;In questo periodo il sensore non aveva ancora trasmesso.
+LATE;Sensore in ritardo DEV;C;valore;giorno;2026-12-13;2026-12-12T23:00:00Z;2026-12-13T23:00:00Z;calcolabile;59.7;;10;10.5;11;2;;;
+LATE;Sensore in ritardo DEV;C;valore;giorno;2026-12-14;2026-12-13T23:00:00Z;2026-12-14T23:00:00Z;parziale;45.2;;10;non calcolabile;16;49;;;La copertura dei dati in questo periodo è sotto il 50 %: minimo, media e massimo non si possono calcolare.
+LATE;Sensore in ritardo DEV;C;valore;giorno;2026-12-15;2026-12-14T23:00:00Z;2026-12-15T23:00:00Z;parziale;47.7;;10;non calcolabile;16;49;;;La copertura dei dati in questo periodo è sotto il 50 %: minimo, media e massimo non si possono calcolare.
+LATE;Sensore in ritardo DEV;C;valore;mese;2026-12;2026-11-30T23:00:00Z;2026-12-31T23:00:00Z;parziale;46.6;;10;non calcolabile;16;100;;;La copertura dei dati in questo periodo è sotto il 50 %: minimo, media e massimo non si possono calcolare.

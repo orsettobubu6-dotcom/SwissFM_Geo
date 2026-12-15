@@ -1,0 +1,12 @@
+Pagina del Raccoglitore: http://localhost:47443/
+2026-12-15 20:28:43 info: Raccoglitore[0] Raccoglitore 0.4.44.24: 1 sensor(s), page on http://localhost:47443/ (key required for /api), database <scratch>/blocco_final/l1/collector.sqlite
+2026-12-15 20:28:43 info: Microsoft.Hosting.Lifetime[14] Now listening on: http://localhost:47443
+2026-12-15 20:28:43 info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.
+2026-12-15 20:28:43 info: Microsoft.Hosting.Lifetime[0] Hosting environment: Production
+2026-12-15 20:28:43 info: Microsoft.Hosting.Lifetime[0] Content root path: <scratch>/blocco_final/l1
+2026-12-15 20:28:43 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Collecting from MQTT broker 127.0.0.1:56211, client swissfm-qualification-dev; subscribe only, nothing is published
+2026-12-15 20:28:43 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] MQTT session present False, delivery history known True
+2026-12-15 20:28:43 info: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Connected to the MQTT broker
+2026-12-15 20:29:17 fail: SwissFm.Collector.Acquisizione.ServizioMqtt[0] A reading could not be stored (SQLite 5): the MQTT acknowledgement is withheld, it stays at the broker and is written again shortly; waiting now: 1
+2026-12-15 20:30:50 info: Microsoft.Hosting.Lifetime[0] Application is shutting down...
+2026-12-15 20:30:50 warn: SwissFm.Collector.Acquisizione.ServizioMqtt[0] Disconnected from the MQTT broker

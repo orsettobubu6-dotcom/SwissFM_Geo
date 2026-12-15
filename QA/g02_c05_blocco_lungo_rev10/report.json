@@ -1,0 +1,348 @@
+{
+ "kind": "development probe, not gate evidence",
+ "probe": "long archive write lock",
+ "mode": "ordinary MQTT (no experimental switch)",
+ "platform": "linux",
+ "broker": "mosquitto version 2.0.18",
+ "source_tree_sha256": "da30039a8878edfd52fafb4fcb8cb674e542bb727d747ff07a75932d5e82aad4",
+ "collector_dll_sha256": "1f319811684f4c79daccbf7d5aaeb854a14e9bc41ab160bf59e9f39807a51ebd",
+ "seed": 20261215,
+ "scenarios": [
+  {
+   "name": "L1 archivio bloccato in scrittura a lungo, letture con ID",
+   "expected": 230,
+   "readings": 230,
+   "lost": 0,
+   "duplicated": 0,
+   "foreign": 0,
+   "bad_metadata": 0,
+   "receipts": 230,
+   "quarantine": 0,
+   "reading_conflicts": 0,
+   "rejects": 0,
+   "archivio_meta_rows": 1,
+   "integrity": "ok",
+   "broker_dup_redeliveries": 0,
+   "collector_kills": 0,
+   "anonymous": false,
+   "busy_timeout_pragma_in_source_s": 5,
+   "default_timeout_of_the_sqlite_library_s": 30,
+   "lock_held_s": 120.4,
+   "sent_while_locked": 210,
+   "stored_while_locked": 0,
+   "collector_alive_whole_lock": true,
+   "broker_log_during_lock": {
+    "publish_sent_to_collector": 20,
+    "publish_sent_with_dup": 0,
+    "puback_from_collector": 0,
+    "connect_of_collector": 0,
+    "pingreq_from_collector": 4
+   },
+   "broker_log_after_release": {
+    "publish_sent_to_collector": 190,
+    "publish_sent_with_dup": 0,
+    "puback_from_collector": 210,
+    "connect_of_collector": 0,
+    "pingreq_from_collector": 0
+   },
+   "log_sentence_first_seen_s": 31.2,
+   "log_line": "2026-12-15 20:29:17 fail: SwissFm.Collector.Acquisizione.ServizioMqtt[0] A reading could not be stored (SQLite 5): the MQTT acknowledgement is withheld, it stays at the broker and is written again shortly; waiting now: 1",
+   "log_lines_distinct": [
+    "2026-12-15 20:29:17 fail: SwissFm.Collector.Acquisizione.ServizioMqtt[0] A reading could not be stored (SQLite 5): the MQTT acknowledgement is withheld, it stays at the broker and is written again shortly; waiting now: N"
+   ],
+   "log_lines_could_not_be_stored": 1,
+   "page_sentence_first_seen_s": 31.2,
+   "page_sentence": "Collegato, ma l'archivio non si lascia scrivere: 1 letture aspettano e vengono scritte appena possibile.",
+   "page_max_in_attesa": 1,
+   "page_state_end_of_lock": "CONNECTED",
+   "page_sentence_end_of_lock": "Collegato, ma l'archivio non si lascia scrivere: 1 letture aspettano e vengono scritte appena possibile.",
+   "page_counters_end_of_lock": {
+    "ricevute": 20,
+    "scritte": 20,
+    "doppioni": 0,
+    "troppo_vicine": 0,
+    "illeggibili": 0,
+    "ripetute": 0,
+    "in_attesa": 1,
+    "perse": 0
+   },
+   "page_sentence_after_drain": "Collegato al punto di raccolta dei sensori: le letture arrivano da sole.",
+   "page_counters_after_drain": {
+    "ricevute": 230,
+    "scritte": 230,
+    "doppioni": 0,
+    "troppo_vicine": 0,
+    "illeggibili": 0,
+    "ripetute": 0,
+    "in_attesa": 0,
+    "perse": 0
+   },
+   "drain_after_release_s": 0.4,
+   "timeline_every_10s": [
+    {
+     "t": 10.1,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 0
+    },
+    {
+     "t": 20.1,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 0
+    },
+    {
+     "t": 30.2,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 0
+    },
+    {
+     "t": 40.2,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 50.2,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 60.3,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 70.3,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 80.3,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 90.3,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 100.4,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 110.4,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 120.4,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    }
+   ],
+   "checks": {
+    "alive": true,
+    "nothing_stored_while_locked": true,
+    "no_puback_while_locked": true,
+    "log_sentence_seen": true,
+    "page_sentence_seen": true,
+    "lock_long_enough": true
+   },
+   "reconciled": true,
+   "status": "PASS",
+   "elapsed_s": 128.2
+  },
+  {
+   "name": "L2 archivio bloccato in scrittura a lungo, letture senza ID",
+   "expected": 230,
+   "readings": 230,
+   "lost": 0,
+   "duplicated": 0,
+   "foreign": 0,
+   "bad_metadata": 0,
+   "receipts": 0,
+   "quarantine": 0,
+   "reading_conflicts": 0,
+   "rejects": 0,
+   "archivio_meta_rows": 1,
+   "integrity": "ok",
+   "broker_dup_redeliveries": 0,
+   "collector_kills": 0,
+   "anonymous": true,
+   "busy_timeout_pragma_in_source_s": 5,
+   "default_timeout_of_the_sqlite_library_s": 30,
+   "lock_held_s": 120.4,
+   "sent_while_locked": 210,
+   "stored_while_locked": 0,
+   "collector_alive_whole_lock": true,
+   "broker_log_during_lock": {
+    "publish_sent_to_collector": 20,
+    "publish_sent_with_dup": 0,
+    "puback_from_collector": 0,
+    "connect_of_collector": 0,
+    "pingreq_from_collector": 4
+   },
+   "broker_log_after_release": {
+    "publish_sent_to_collector": 190,
+    "publish_sent_with_dup": 0,
+    "puback_from_collector": 210,
+    "connect_of_collector": 0,
+    "pingreq_from_collector": 0
+   },
+   "log_sentence_first_seen_s": 31.1,
+   "log_line": "2026-12-15 20:31:26 fail: SwissFm.Collector.Acquisizione.ServizioMqtt[0] A reading could not be stored (SQLite 5): the MQTT acknowledgement is withheld, it stays at the broker and is written again shortly; waiting now: 1",
+   "log_lines_distinct": [
+    "2026-12-15 20:31:26 fail: SwissFm.Collector.Acquisizione.ServizioMqtt[0] A reading could not be stored (SQLite 5): the MQTT acknowledgement is withheld, it stays at the broker and is written again shortly; waiting now: N"
+   ],
+   "log_lines_could_not_be_stored": 1,
+   "page_sentence_first_seen_s": 31.1,
+   "page_sentence": "Collegato, ma l'archivio non si lascia scrivere: 1 letture aspettano e vengono scritte appena possibile.",
+   "page_max_in_attesa": 1,
+   "page_state_end_of_lock": "CONNECTED",
+   "page_sentence_end_of_lock": "Collegato, ma l'archivio non si lascia scrivere: 1 letture aspettano e vengono scritte appena possibile.",
+   "page_counters_end_of_lock": {
+    "ricevute": 20,
+    "scritte": 20,
+    "doppioni": 0,
+    "troppo_vicine": 0,
+    "illeggibili": 0,
+    "ripetute": 0,
+    "in_attesa": 1,
+    "perse": 0
+   },
+   "page_sentence_after_drain": "Collegato al punto di raccolta dei sensori: le letture arrivano da sole.",
+   "page_counters_after_drain": {
+    "ricevute": 230,
+    "scritte": 230,
+    "doppioni": 0,
+    "troppo_vicine": 0,
+    "illeggibili": 0,
+    "ripetute": 0,
+    "in_attesa": 0,
+    "perse": 0
+   },
+   "drain_after_release_s": 0.4,
+   "timeline_every_10s": [
+    {
+     "t": 10.1,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 0
+    },
+    {
+     "t": 20.1,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 0
+    },
+    {
+     "t": 30.1,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 0
+    },
+    {
+     "t": 40.2,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 50.2,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 60.2,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 70.3,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 80.3,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 90.3,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 100.3,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 110.4,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    },
+    {
+     "t": 120.4,
+     "alive": true,
+     "stored": 0,
+     "state": "CONNECTED",
+     "in_attesa": 1
+    }
+   ],
+   "checks": {
+    "alive": true,
+    "nothing_stored_while_locked": true,
+    "no_puback_while_locked": true,
+    "log_sentence_seen": true,
+    "page_sentence_seen": true,
+    "lock_long_enough": true
+   },
+   "reconciled": true,
+   "status": "PASS",
+   "elapsed_s": 128.4
+  }
+ ]
+}
