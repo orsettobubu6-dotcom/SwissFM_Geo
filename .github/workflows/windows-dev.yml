@@ -193,6 +193,7 @@ jobs:
           python -B - <<'PY'
           import sys, re, os, shutil, tempfile, collections
           sys.path.insert(0, 'tools'); sys.argv = ['x']
+          sys.stdout.reconfigure(encoding='utf-8', errors='replace')
           import test_evidenze_v04432 as t
           print('fixture esito', t.FIXTURE['esito']); print(t.FIXTURE['testo'][-1200:])
           w = tempfile.mkdtemp(); ev = os.path.join(w, 'evidence'); shutil.copytree(t.FIXTURE['evidenze'], ev, symlinks=True)

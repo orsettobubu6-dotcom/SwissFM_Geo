@@ -32,6 +32,12 @@ def sha256_bytes(b):
     return hashlib.sha256(b).hexdigest()
 
 
+def testo_di_log(b):
+    """R0 REV9 · the text of a log file for the derivation: UTF-8, and a line that ends with CR LF (a log written in text mode on Windows) is the same line as one that ends with LF.
+    The sha256 of a reference stays the one of the BYTES (leggi_ref checks it before this)."""
+    return b.decode("utf-8", errors="replace").replace("\r\n", "\n")
+
+
 def sha256_del_file_o_testo(cartella, nome, testo):
     """R0 REV9 · the sha256 a reference declares for a log file is the one of the FILE (its bytes), which is what the manifest and the verifier compute. The text read from it is not
     the same thing where a line ends with CR LF (a log written in text mode on Windows) or holds a byte that is not UTF-8. Without the file: the text."""
@@ -432,7 +438,7 @@ def deriva(cartella, refs, nome_sezione):
             r["errori"].append("ruolo del file di log non valido: %r (ammessi %s)" % (ruolo, ", ".join(RUOLI)))
             continue
         try:
-            contenuti[ruolo] = leggi_ref(cartella, ref).decode("utf-8", errors="replace")
+            contenuti[ruolo] = testo_di_log(leggi_ref(cartella, ref))
         except ValueError as e:
             r["errori"].append(str(e))
     if "log" not in contenuti:
@@ -471,7 +477,7 @@ def deriva_piattaforma_corsa(cartella, ref):
     """(platform or None, run id or None, source hash or None, errors) from a «piattaforma» reference: {"file","sha256","ruolo":"log","sezione":"piattaforma"}. The section must be there ONCE, carry the run id and
     the source hash, and show one platform."""
     try:
-        testo = leggi_ref(cartella, ref).decode("utf-8", errors="replace")
+        testo = testo_di_log(leggi_ref(cartella, ref))
     except ValueError as e:
         return None, None, None, [str(e)]
     sez = sezioni(testo)
