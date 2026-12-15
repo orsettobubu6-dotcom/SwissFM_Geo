@@ -387,6 +387,44 @@ static class V0443Checks2
             finally { try { Directory.Delete(dir, true); } catch { } }
         });
 
+        // R0 REV11 · Since REV8 the restore on Windows asks the SYSTEM first (Copia.ApertoDaAltri: an exclusive open, refused while any other handle to the file is open), so case 2 of SP-5 above is answered there and
+        // the question to SQLITE that follows is no longer reached in that scenario. What still reaches it, on every system, is a program that opens the archive AFTER the question to the system: here a connection is
+        // opened at the point «preimmagine» (the seam of the checks, which comes after that question and before the one to SQLite). The points seen prove where the restore stopped.
+        check("CONTRACT R0 REV11 (SP-5, la domanda a SQLite) un programma che apre l'archivio dopo la domanda al sistema e prima di quella a SQLite è trovato da SQLite: uscita 4 con «ha ancora aperto l'archivio», il ripristino si ferma tra «preimmagine» e «dopo-verifica», nulla è toccato e nulla resta; chiusa quella connessione il ripristino riesce", () =>
+        {
+            string dir = Temp("sp5q");
+            var seam = ((Type)Copy(root)).GetProperty("PuntoDiGuasto", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!;
+            SqliteConnection? late = null;
+            try
+            {
+                var (archive, _) = Make(root, dir, "sensori.sqlite", U(2026, 12, 1), U(2026, 12, 1, 9));
+                string live = (string)Prop(archive, "Percorso")!, copy = Path.Combine(dir, "c.sqlite");
+                Must(Ok(Backup(root, live, copy, false)), "copy");
+                archive.GetType().GetMethod("Dispose")!.Invoke(archive, null);   // nobody has the archive when the restore starts: neither the lock file nor the question to the system (Windows) stops it
+                byte[] before = SharedBytes(live);
+                var points = new List<string>();
+                seam.SetValue(null, (Action<string>)(p =>
+                {
+                    points.Add(p);
+                    if (p != "preimmagine" || late is not null) return;
+                    late = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = live, Mode = SqliteOpenMode.ReadWrite, Pooling = false }.ToString());
+                    late.Open(); using var k = late.CreateCommand(); k.CommandText = "SELECT COUNT(*) FROM letture"; k.ExecuteScalar();   // it has read: in WAL mode it now keeps the archive
+                }));
+                var r = Restore(root, copy, live, true);
+                Must(late is not null && points.SequenceEqual(new[] { "preimmagine" }), "the restore went past the question to the system and stopped before «dopo-verifica»: " + string.Join(",", points) + " · " + Says(r));
+                Must(!Ok(r) && Code(r) == 4 && Says(r).Contains("ha ancora aperto l'archivio") && Says(r).Contains("Non è stato toccato nulla"), "a connection opened after the question to the system: SQLite finds it, exit 4: " + Says(r));
+                Must(SharedBytes(live).SequenceEqual(before), "the archive is byte for byte as it was");
+                var left = Directory.GetFiles(dir).Select(Path.GetFileName).Where(n => n!.Contains(".prima-del-ripristino-") || n.Contains(".preimmagine-") || n.Contains(".analisi-") || n.Contains(".guasto-") || n.Contains(".sospeso-")).ToList();
+                Must(left.Count == 0, "no copy made, no pre-image or scratch copy left: " + string.Join(",", left));
+                NoLeftovers(dir, "after the refusal");
+                // the connection is closed: the same restore works
+                late!.Dispose(); late = null; seam.SetValue(null, null);
+                var r2 = Restore(root, copy, live, true);
+                Must(Ok(r2), "free: restored: " + Says(r2));
+            }
+            finally { seam.SetValue(null, null); late?.Dispose(); try { Directory.Delete(dir, true); } catch { } }
+        });
+
         check("CONTRACT v0.4.43 (ciclo 2, N-3, N-4, N-5) l'impronta dei modelli: il NOME del file entra (è nel rapporto), il contenuto è quello dei byte LETTI (non quello del disco adesso), A poi B poi A si vede; indirizzo MQTT, chiave del valore e intervallo minimo NON entrano e il rapporto è identico byte per byte", () =>
         {
             string dir = Temp("c2fp");

@@ -1133,17 +1133,17 @@ class TestCorrezione1(Banco):
         import subprocess
         self.tutto_verde()
         tool = os.path.join(AQUI, "firma_approvazione.py")
-        env = dict(os.environ)
+        env = dict(os.environ)   # R0 REV11 · the tool writes UTF-8 whatever the console is: its output is read as UTF-8 (with text=True alone a Windows runner in UTF-8 mode could not decode the cp1252 of a python -I child, and the output was None)
         base = [sys.executable, "-B", "-I", tool, "--registro", self.skip_path, "--file", self.appr_path, "--hash", H1, "--da", "Proprietario", "--riferimento", "decisione di prova"]
-        r = subprocess.run(base + ["--id", "SK01"], capture_output=True, text=True, env=env)
+        r = subprocess.run(base + ["--id", "SK01"], capture_output=True, text=True, encoding="utf-8", env=env)
         self.assertEqual(0, r.returncode, r.stdout + r.stderr)
-        r = subprocess.run(base + ["--id", "SK03"], capture_output=True, text=True, env=env)   # critical: refused, with or without a key
+        r = subprocess.run(base + ["--id", "SK03"], capture_output=True, text=True, encoding="utf-8", env=env)   # critical: refused, with or without a key
         self.assertEqual(2, r.returncode)
         self.assertIn("non si approva MAI", r.stderr)
-        r = subprocess.run(base + ["--id", "SK99"], capture_output=True, text=True, env=env)
+        r = subprocess.run(base + ["--id", "SK99"], capture_output=True, text=True, encoding="utf-8", env=env)
         self.assertEqual(2, r.returncode)
         senza_chiave = {k: v for k, v in env.items() if k != vr.ENV_CHIAVE}
-        r = subprocess.run(base + ["--id", "SK02"], capture_output=True, text=True, env=senza_chiave)
+        r = subprocess.run(base + ["--id", "SK02"], capture_output=True, text=True, encoding="utf-8", env=senza_chiave)
         self.assertEqual(2, r.returncode)
         self.assertIn(vr.ENV_CHIAVE, r.stderr)
         self.assertNotIn(CHIAVE.decode(), r.stdout + r.stderr)
@@ -1453,8 +1453,9 @@ class TestCorrezione2(Banco):
     def test_G2_tree_hash_della_cartella_dei_log_deve_dire_lo_stesso_hash(self):
         self.verde_con_log()
         pth = os.path.join(self.logdir, "tree.hash")
+        # R0 REV11 · the file is written with «\n» as it is declared (newline="\n"): in text mode Windows wrote «\r\n», so the bytes on disk were not the ones whose sha256 the evidence declares two lines below
         for contenuto, ok in ((H1 + "\n", True), (H2 + "\n", False), ("", False)):
-            with open(pth, "w") as f:
+            with open(pth, "w", newline="\n") as f:
                 f.write(contenuto)
             self.modifica_ev("linux", lambda e: e["ambiente"].update(prova_hash={"ruolo": "hash", "file": "tree.hash", "sha256": dl.sha256_bytes(contenuto.encode())}))
             rc, out, err = self.run_vr("--json")
@@ -1463,7 +1464,7 @@ class TestCorrezione2(Banco):
             if not ok:
                 self.assertIn("tree.hash della cartella dei log", " ".join(s["evidenze"]["linux.json"]["errori"]))
         # a tree.hash that was edited after the evidence was written (sha256 no longer the declared one)
-        with open(pth, "w") as f:
+        with open(pth, "w", newline="\n") as f:
             f.write(H1 + "\n")
         self.modifica_ev("linux", lambda e: e["ambiente"].update(prova_hash={"ruolo": "hash", "file": "tree.hash", "sha256": "0" * 64}))
         self.invalida("sha256")
@@ -1605,7 +1606,7 @@ class TestCorrezione2(Banco):
         self.tutto_verde()
         tool = os.path.join(AQUI, "firma_approvazione.py")
         base = [sys.executable, "-B", "-I", tool, "--registro", self.skip_path, "--file", self.appr_path, "--hash", H1, "--da", "Proprietario", "--riferimento", "decisione di prova", "--id", "SK01"]
-        r = subprocess.run(base, capture_output=True, text=True, env=dict(os.environ))
+        r = subprocess.run(base, capture_output=True, text=True, encoding="utf-8", env=dict(os.environ))
         self.assertEqual(0, r.returncode, r.stdout + r.stderr)
         self.scrivi_ev("linux", evidenza("linux", [("A-C01", "PASS", [saltato("gpkg")]), ("A-C02", "PASS"), ("B-C01", "PASS"), ("C-C01", "PASS"), ("D-C01", "PASS"), ("R1", "PASS")]))
         self.assertEqual("GO", self.stato()["autorizzazione"]["A"])
@@ -1617,7 +1618,30 @@ class TestCorrezione2(Banco):
             self.assertEqual("NO-GO", s["autorizzazione"]["A"], campo)
             self.assertIn("firma HMAC non valida", s["approvazioni"]["rifiutate"][0]["motivo"])
             os.remove(self.appr_path)
-            self.assertEqual(0, subprocess.run(base, capture_output=True, text=True, env=dict(os.environ)).returncode)
+            self.assertEqual(0, subprocess.run(base, capture_output=True, text=True, encoding="utf-8", env=dict(os.environ)).returncode)
+
+    # ---- R0 REV11: the output of the two programs is UTF-8 whatever the console is (the condition of a Windows runner, made here with PYTHONIOENCODING: no -I, which would ignore it)
+    def test_REV11_il_verificatore_scrive_UTF8_anche_con_una_console_cp1252(self):
+        import subprocess
+        self.tutto_verde()
+        rm = rm_piccola()
+        rm["titolo"] = "prova \u2192 \u00abgate\u00bb"   # «→» is not in cp1252 (the real roadmap has it): with the encoding of the console --json stopped there (UnicodeEncodeError, exit 1)
+        self.scrivi_rm(rm)
+        a = ["--roadmap", self.rm_path, "--skip-classificati", self.skip_path, "--evidenze", self.ev, "--radice", self.t, "--adesso", ADESSO, "--approvazioni", self.appr_path, "--albero", ALBERI[H1], "--versione", "1.0", "--no-scrivi", "--json"]
+        r = subprocess.run([sys.executable, "-B", os.path.join(AQUI, "verifica_roadmap.py")] + a, capture_output=True, env=dict(os.environ, PYTHONIOENCODING="cp1252"), timeout=120)
+        self.assertEqual(0, r.returncode, r.stderr[-500:])
+        self.assertNotIn(b"Traceback", r.stderr)
+        s = json.loads(r.stdout.decode("utf-8"))
+        self.assertEqual("prova \u2192 \u00abgate\u00bb", s["roadmap"]["titolo"])
+        self.assertEqual(self.stato(), s)   # the same state as the call inside this process
+
+    def test_REV11_lo_strumento_del_proprietario_scrive_UTF8_anche_con_una_console_cp1252(self):
+        import subprocess
+        self.tutto_verde()
+        base = [sys.executable, "-B", os.path.join(AQUI, "firma_approvazione.py"), "--registro", self.skip_path, "--file", self.appr_path, "--hash", H1, "--da", "Proprietario", "--riferimento", "decisione di prova"]
+        r = subprocess.run(base + ["--id", "SK03"], capture_output=True, env=dict(os.environ, PYTHONIOENCODING="cp1252"), timeout=120)
+        self.assertEqual(2, r.returncode)
+        self.assertIn("\u00abcritico\u00bb: uno skip critico, da correggere o non classificato non si approva MAI", r.stderr.decode("utf-8"))   # in cp1252 «\xab» alone is not UTF-8: decode would raise
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ v0.4.43.2 phase C: THREE independent dimensions (RES-001..RES-012)

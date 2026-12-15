@@ -91,4 +91,9 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    # R0 REV11 · the output is UTF-8 whatever the console says, as every reader of the kit expects (windows_log.py and ci_provenienza.py decode it as UTF-8). On Windows a redirected output takes the code page of the
+    # system (cp1252), which python -I does not let the environment change: the refusals (they quote with «…») reached a parent that reads UTF-8 as bytes it could not decode. Nothing changes on Linux.
+    for _f in (sys.stdout, sys.stderr):
+        if hasattr(_f, "reconfigure"):
+            _f.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main(sys.argv))

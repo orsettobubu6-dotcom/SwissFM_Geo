@@ -175,7 +175,7 @@ def problemi_verificatore_severo(rc, uscita):
 def prova_verificatore_severo(albero, versione=VERSIONE):
     """Runs `verifica_roadmap.py --strict --gate G00` (a child process, python -B -I) on the extracted tree and reads the exit code."""
     argv = [sys.executable, "-B", "-I", os.path.join(AQUI, "verifica_roadmap.py"), "--strict", "--gate", "G00", "--versione", versione, "--radice", os.path.dirname(AQUI), "--evidenze", albero, "--no-scrivi"]
-    pr = subprocess.run(argv, capture_output=True, text=True, timeout=300)
+    pr = subprocess.run(argv, capture_output=True, text=True, encoding="utf-8", timeout=300)   # R0 REV11 · the verifier writes UTF-8 whatever the console is, and it is read as UTF-8: with text=True alone a Windows runner in UTF-8 mode could not decode the cp1252 of this python -I child, and the output was None
     return problemi_verificatore_severo(pr.returncode, pr.stdout + pr.stderr)
 
 
@@ -835,7 +835,7 @@ class TestEVD(Base):
         env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LANG": "C.UTF-8"}
         cmd = [sys.executable, "-B", "-I", os.path.join(AQUI, "verifica_roadmap.py"), "--roadmap", os.path.join(AQUI, "roadmap", "roadmap.json"), "--skip-classificati", os.path.join(AQUI, vr.FILE_SKIP),
                "--albero", FIXTURE["albero"], "--evidenze", pulita, "--radice", os.path.join(self.t, "radice"), "--versione", VERSIONE, "--no-scrivi", "--json"]
-        r = subprocess.run(cmd, capture_output=True, text=True, cwd=lavoro, env=env, timeout=120)
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", cwd=lavoro, env=env, timeout=120)   # R0 REV11 · UTF-8, as the verifier writes it on every system
         self.assertIn(r.returncode, (0, 2), r.stderr[-500:])   # 0 or NO-GO (G00 is not closed here): never 4 (invalid evidence) and never a crash
         st = json.loads(r.stdout)
         self.assertTrue(st["evidenze_portabili"])
