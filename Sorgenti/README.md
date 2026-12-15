@@ -1,6 +1,6 @@
 # Raccoglitore dei sensori v0.4.44.24 DEV — correzioni di compatibilita (SwissFM Geo v0.4.44.24 DEV)
 
-> **DEV R0 REV10 · Solo dati di prova. G00 NO-GO.** Leggere le [note di revisione](docs/REVISIONE_R0.md), il [changelog della REV6](docs/CHANGELOG_R0_REV6.md) (prove del registro delle ricevute MQTT) e il [changelog della REV7](docs/CHANGELOG_R0_REV7.md) (compatibilità delle suite storiche) e il [changelog della REV8](docs/CHANGELOG_R0_REV8.md) (prima esecuzione su Windows).
+> **DEV R0 REV11 · Solo dati di prova. G00 NO-GO.** Leggere le [note di revisione](docs/REVISIONE_R0.md), il [changelog della REV6](docs/CHANGELOG_R0_REV6.md) (prove del registro delle ricevute MQTT) e il [changelog della REV7](docs/CHANGELOG_R0_REV7.md) (compatibilità delle suite storiche) e il [changelog della REV8](docs/CHANGELOG_R0_REV8.md) (prima esecuzione su Windows).
 
 Nessun gate approvato. Vedere `docs/CHANGELOG_V044424.md`.
 

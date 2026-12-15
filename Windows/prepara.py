@@ -16,7 +16,7 @@ copytree('web/dist',root/'web/dist',dirs_exist_ok=True)
 for name in ['SwissFm.Api.exe','appsettings.json','SwissFm.Api.staticwebassets.endpoints.json']:copy2(Path('publish-Api')/name,root/name)
 for name in ['SwissFm.Raccoglitore.exe','SwissFm.Raccoglitore.staticwebassets.endpoints.json']:copy2(Path('publish-Collector')/name,collector/name)
 doc(root/'0_INIZIA_QUI.txt',r'''
-SwissFM Geo 0.4.44.24 DEV · R0 REV10 · Windows x64
+SwissFM Geo 0.4.44.24 DEV · R0 REV11 · Windows x64
 =================================================
 
 Versione di collaudo. Usare solo dati di prova in una cartella locale nuova.
@@ -67,8 +67,8 @@ La coda persistente resta sperimentale e disattivata. Usare un broker di
 prova con sessione persistente e capienza adeguata. Non collegare impianti.
 Usare letture sintetiche con ora del sensore e identificativi univoci.
 
-Impronta SHA-256 dei sorgenti R0 REV10
-da30039a8878edfd52fafb4fcb8cb674e542bb727d747ff07a75932d5e82aad4
+Impronta SHA-256 dei sorgenti R0 REV11
+6aff313c4aabb17e5df031a3bc818ccd79571727686cc3f5a43cc07719575aa8
 ''')
 doc(root/'data/LEGGIMI.txt',r'''SwissFM Geo · Archivio locale di prova
 
